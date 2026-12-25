@@ -3,6 +3,8 @@ package app.chhuti
 import android.content.Context
 import kotlinx.serialization.json.Json
 import java.io.File
+import java.nio.file.Files
+import java.nio.file.StandardCopyOption
 
 class TripStore(context: Context) {
     private val file = File(context.filesDir, "chhuti-state.json")
@@ -22,8 +24,16 @@ class TripStore(context: Context) {
     fun save(state: AppState) {
         val tmp = File(file.parentFile, "chhuti-state.json.tmp")
         tmp.writeText(json.encodeToString(AppState.serializer(), state))
-        if (file.exists()) file.delete()
-        tmp.renameTo(file)
+        try {
+            Files.move(
+                tmp.toPath(),
+                file.toPath(),
+                StandardCopyOption.REPLACE_EXISTING,
+                StandardCopyOption.ATOMIC_MOVE,
+            )
+        } catch (_: Exception) {
+            Files.move(tmp.toPath(), file.toPath(), StandardCopyOption.REPLACE_EXISTING)
+        }
     }
 }
 

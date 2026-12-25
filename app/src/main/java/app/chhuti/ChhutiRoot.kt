@@ -58,6 +58,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
@@ -234,6 +235,7 @@ private fun HomeScreen(
             Modifier
                 .fillMaxSize()
                 .padding(padding)
+                .navigationBarsPadding()
                 .verticalScroll(rememberScrollState())
                 .padding(horizontal = 22.dp, vertical = 18.dp),
         ) {
@@ -346,6 +348,7 @@ private fun TripFormScreen(existing: Trip?, onBack: () -> Unit, onSave: (Trip) -
     }
     var picking by remember { mutableStateOf<String?>(null) }
     var error by remember { mutableStateOf<String?>(null) }
+    val keyboard = LocalSoftwareKeyboardController.current
 
     ScreenScaffold(
         title = if (existing == null) "New trip" else "Edit trip",
@@ -367,6 +370,7 @@ private fun TripFormScreen(existing: Trip?, onBack: () -> Unit, onSave: (Trip) -
                     else -> null
                 }
                 if (error == null) {
+                    keyboard?.hide()
                     val base = existing ?: Trip(
                         id = UUID.randomUUID().toString(),
                         name = name.trim(),
@@ -405,6 +409,11 @@ private fun TripFormScreen(existing: Trip?, onBack: () -> Unit, onSave: (Trip) -
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
             singleLine = true,
         )
+        val budgetPreview = budget.toLongOrNull()
+        if (budgetPreview != null && budgetPreview > 0L) {
+            Spacer(Modifier.height(6.dp))
+            Text(VisaEngine.money(budgetPreview), color = ChhutiMuted, fontSize = 13.sp)
+        }
         Spacer(Modifier.height(18.dp))
         Text("Who is going", style = MaterialTheme.typography.titleMedium)
         Spacer(Modifier.height(8.dp))
@@ -559,7 +568,19 @@ private fun CountryScreen(
         trip.nepalFirstVisitThisYear,
         trip.sgdToBdt,
     )
-    ScreenScaffold(title = country.name, onBack = onBack) {
+    ScreenScaffold(
+        title = country.name,
+        onBack = onBack,
+        footer = {
+            PrimaryButton("Plan this trip") { onChoose() }
+            Spacer(Modifier.height(8.dp))
+            Text(
+                "A visa can still be refused, and entry is decided at the border. Recheck the official page before you pay.",
+                color = ChhutiMuted,
+                fontSize = 13.sp,
+            )
+        },
+    ) {
         FitChip(assessment.fitLabel, assessment.fit)
         Spacer(Modifier.height(12.dp))
         Text(country.visa.headline, style = MaterialTheme.typography.headlineMedium)
@@ -652,14 +673,6 @@ private fun CountryScreen(
                 Text("Checked ${source.checkedOn}", color = ChhutiMuted, fontSize = 12.sp)
             }
         }
-        Spacer(Modifier.height(12.dp))
-        PrimaryButton("Plan this trip") { onChoose() }
-        Spacer(Modifier.height(8.dp))
-        Text(
-            "A visa can still be refused, and entry is decided at the border. Recheck the official page before you pay.",
-            color = ChhutiMuted,
-            fontSize = 13.sp,
-        )
     }
 }
 
@@ -747,13 +760,16 @@ private fun TripHomeScreen(
             Row(
                 Modifier
                     .fillMaxWidth()
+                    .padding(bottom = 8.dp)
                     .clip(RoundedCornerShape(14.dp))
+                    .border(1.dp, ChhutiLine, RoundedCornerShape(14.dp))
                     .clickable { onDay(day.date) }
-                    .padding(vertical = 10.dp),
+                    .padding(horizontal = 14.dp, vertical = 12.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Column(Modifier.weight(1f)) {
                     Text(Dates.pretty(day.date), color = ChhutiRed, fontWeight = FontWeight.SemiBold, fontSize = 13.sp)
+                    Spacer(Modifier.height(2.dp))
                     Text(day.title.ifBlank { "Add the day’s plan" }, style = MaterialTheme.typography.titleMedium)
                     if (day.notes.isNotBlank()) Text(day.notes, color = ChhutiMuted, fontSize = 13.sp, maxLines = 2)
                 }
@@ -778,14 +794,25 @@ private fun DayScreen(trip: Trip, date: String, onBack: () -> Unit, onChange: (T
         val nextDays = days.map { if (it.date == date) it.copy(title = title.trim(), notes = notes.trim()) else it }
         onChange(trip.copy(days = nextDays))
     }
+    val keyboard = LocalSoftwareKeyboardController.current
     BackHandler {
         save()
         onBack()
     }
-    ScreenScaffold(title = Dates.pretty(date), onBack = {
-        save()
-        onBack()
-    }) {
+    ScreenScaffold(
+        title = Dates.pretty(date),
+        onBack = {
+            save()
+            onBack()
+        },
+        footer = {
+            PrimaryButton("Save day") {
+                keyboard?.hide()
+                save()
+                onBack()
+            }
+        },
+    ) {
         OutlinedTextField(title, { title = it }, label = { Text("What happens today") }, modifier = Modifier.fillMaxWidth())
         Spacer(Modifier.height(10.dp))
         OutlinedTextField(
@@ -794,11 +821,6 @@ private fun DayScreen(trip: Trip, date: String, onBack: () -> Unit, onChange: (T
             label = { Text("Notes") },
             modifier = Modifier.fillMaxWidth().height(160.dp),
         )
-        Spacer(Modifier.height(16.dp))
-        PrimaryButton("Save day") {
-            save()
-            onBack()
-        }
     }
 }
 
@@ -807,10 +829,33 @@ private fun CostsScreen(trip: Trip, country: CountryFile?, onBack: () -> Unit, o
     var label by remember { mutableStateOf("") }
     var amount by remember { mutableStateOf("") }
     var error by remember { mutableStateOf<String?>(null) }
+    val keyboard = LocalSoftwareKeyboardController.current
     val visa = country?.let { VisaEngine.visaCostBdt(it, trip.travellers.size, trip.nepalFirstVisitThisYear, trip.sgdToBdt) }
     val entered = trip.costs.sumOf { it.amountBdt }
     val total = entered + (visa ?: 0L)
-    ScreenScaffold(title = "Costs", onBack = onBack) {
+    ScreenScaffold(
+        title = "Costs",
+        onBack = onBack,
+        footer = {
+            if (error != null) {
+                Text(error!!, color = ChhutiRed, modifier = Modifier.padding(bottom = 8.dp))
+            }
+            PrimaryButton("Add cost") {
+                val value = amount.toLongOrNull()
+                error = when {
+                    label.isBlank() -> "Give this cost a name."
+                    value == null || value <= 0L -> "Enter the amount in taka."
+                    else -> null
+                }
+                if (error == null && value != null) {
+                    keyboard?.hide()
+                    onChange(trip.copy(costs = trip.costs + CostItem(UUID.randomUUID().toString(), label.trim(), value, "Trip")))
+                    label = ""
+                    amount = ""
+                }
+            }
+        },
+    ) {
         Text("Every figure here is for the whole party, in taka.", color = ChhutiMuted)
         Spacer(Modifier.height(12.dp))
         TotalRow("Budget", trip.budgetBdt)
@@ -852,24 +897,6 @@ private fun CostsScreen(trip: Trip, country: CountryFile?, onBack: () -> Unit, o
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
             singleLine = true,
         )
-        Spacer(Modifier.height(10.dp))
-        if (error != null) {
-            Text(error!!, color = ChhutiRed)
-            Spacer(Modifier.height(8.dp))
-        }
-        PrimaryButton("Add cost") {
-            val value = amount.toLongOrNull()
-            error = when {
-                label.isBlank() -> "Give this cost a name."
-                value == null || value <= 0L -> "Enter the amount in taka."
-                else -> null
-            }
-            if (error == null && value != null) {
-                onChange(trip.copy(costs = trip.costs + CostItem(UUID.randomUUID().toString(), label.trim(), value, "Trip")))
-                label = ""
-                amount = ""
-            }
-        }
     }
 }
 

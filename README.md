@@ -47,6 +47,10 @@ Install it on a phone or emulator:
 adb install -r app/build/outputs/apk/debug/app-debug.apk
 ```
 
+## Status
+
+The app builds and the unit tests pass. A full 4-person trip has not yet been finished and rechecked on a device. Current status, gaps, and the next plan are in [HANDOFF.md](HANDOFF.md).
+
 ## License
 
 MIT. See [LICENSE](LICENSE).
