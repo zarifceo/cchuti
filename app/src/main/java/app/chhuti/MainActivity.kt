@@ -10,9 +10,10 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         val app = application as ChhutiApp
+        val account = androidx.lifecycle.ViewModelProvider(this)[Account::class.java]
         setContent {
             ChhutiTheme {
-                ChhutiRoot(app.store, app.catalog)
+                AuthGate(account, app)
             }
         }
     }

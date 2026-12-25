@@ -14,3 +14,24 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
       - run: sdkmanager "platforms;android-36" "build-tools;35.0.0"
       - run: ./gradlew testDebugUnitTest assembleDebug assembleDebugAndroidTest lintRelease bundleRelease
+  database:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_HOST_AUTH_METHOD: trust
+        ports:
+          - 127.0.0.1:5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          psql -h 127.0.0.1 -U postgres -v ON_ERROR_STOP=1 \
+            -f supabase/tests/bootstrap.sql \
+            -f supabase/migrations/202612250001_private_trips.sql \
+            -f supabase/tests/private.sql

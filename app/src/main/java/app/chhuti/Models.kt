@@ -89,6 +89,7 @@ data class CostItem(
     val label: String,
     val amountBdt: Long,
     val category: String,
+    val payerId: String? = null,
 )
 
 @Serializable
@@ -106,6 +107,10 @@ data class Trip(
     val costs: List<CostItem> = emptyList(),
     val checkedDocuments: List<String> = emptyList(),
     val updatedAt: Long = 0L,
+    val destination: Place? = null,
+    val stops: List<Stop> = emptyList(),
+    val checklist: List<PackingItem> = emptyList(),
+    val bookings: List<Booking> = emptyList(),
 )
 
 @Serializable

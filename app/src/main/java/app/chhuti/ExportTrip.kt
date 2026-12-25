@@ -54,6 +54,7 @@ object ExportTrip {
             appendLine("Travellers: $people")
             appendLine("Budget: ${VisaEngine.money(trip.budgetBdt)}")
             appendLine()
+            trip.destination?.let { appendLine("Base: ${it.name} · ${it.area}") }
             if (country != null) {
                 appendLine("Destination: ${country.name}")
                 appendLine(country.visa.headline)
@@ -90,13 +91,31 @@ object ExportTrip {
                 }
                 appendLine()
             } else {
-                appendLine("No destination chosen yet.")
+                if (trip.destination == null) appendLine("No destination chosen yet.") else appendLine("Visa rules not reviewed for this destination.")
                 appendLine()
+            }
+            fun appendPlace(stop: Stop) {
+                appendLine("  ${stop.time.ifBlank { "Flexible" }} · ${stop.place.name} (${stop.minutes} min)")
+                appendLine("  https://www.google.com/maps/search/?api=1&query=${stop.place.lat},${stop.place.lon}")
+                if (stop.notes.isNotBlank()) appendLine("  ${stop.notes}")
             }
             appendLine("Days")
             trip.days.forEach { day ->
                 appendLine("${Dates.pretty(day.date)} — ${day.title.ifBlank { "Open day" }}")
                 if (day.notes.isNotBlank()) appendLine("  ${day.notes}")
+                trip.stops.filter { it.date == day.date }.forEach { appendPlace(it) }
+            }
+            if (trip.stops.any { it.date.isBlank() }) {
+                appendLine("Saved places")
+                trip.stops.filter { it.date.isBlank() }.forEach { appendPlace(it) }
+            }
+            if (trip.bookings.isNotEmpty()) {
+                appendLine("Reservations")
+                trip.bookings.sortedBy { it.date }.forEach { appendLine("${it.date} · ${it.kind} · ${it.name} · ${it.details}") }
+            }
+            if (trip.checklist.isNotEmpty()) {
+                appendLine("Packing & tasks")
+                trip.checklist.forEach { appendLine(if (it.done) "[x] ${it.name}" else "[ ] ${it.name}") }
             }
             appendLine()
             appendLine("Costs")
@@ -104,6 +123,7 @@ object ExportTrip {
             if (country != null && visa == null) appendLine("Visa fees excluded from the taka total.")
             trip.costs.forEach { appendLine("${it.label}: ${VisaEngine.money(it.amountBdt)}") }
             appendLine("Total entered: ${VisaEngine.money(total)}")
+            trip.settlements().forEach { appendLine("${it.from.name} pays ${it.to.name} ${VisaEngine.money(it.amount)}") }
             appendLine()
             appendLine("Made with Chhuti. Visa rules change. This export is a planning note, not a visa decision.")
         }

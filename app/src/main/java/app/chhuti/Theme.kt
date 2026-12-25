@@ -18,13 +18,13 @@ private val ChhutiFont = FontFamily(
     Font(R.font.noto_sans_bengali_semibold, FontWeight.Bold),
 )
 
-val ChhutiRed = Color(0xFFC8102E)
-val ChhutiRedDark = Color(0xFF8E0B20)
-val ChhutiInk = Color(0xFF1C1C1C)
-val ChhutiMuted = Color(0xFF6F6A6A)
-val ChhutiLine = Color(0xFFE7E1E1)
-val ChhutiWash = Color(0xFFFBF8F8)
-val ChhutiSoftRed = Color(0xFFFDECEE)
+val ChhutiRed = Color(0xFFD8422B)
+val ChhutiRedDark = Color(0xFFA42A1D)
+val ChhutiInk = Color(0xFF132F36)
+val ChhutiMuted = Color(0xFF53686B)
+val ChhutiLine = Color(0xFFE0E8E6)
+val ChhutiWash = Color(0xFFF4F7F5)
+val ChhutiSoftRed = Color(0xFFFFEDE7)
 
 private val scheme = lightColorScheme(
     primary = ChhutiRed,

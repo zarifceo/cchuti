@@ -74,7 +74,7 @@ import java.util.UUID
 
 private sealed class Screen : java.io.Serializable {
     data object Home : Screen()
-    data class EditTrip(val tripId: String?) : Screen()
+    data class EditTrip(val tripId: String?, val city: Place? = null) : Screen()
     data class Destinations(val tripId: String) : Screen()
     data class Country(val tripId: String, val countryId: String) : Screen()
     data class TripHome(val tripId: String) : Screen()
@@ -84,7 +84,8 @@ private sealed class Screen : java.io.Serializable {
 }
 
 @Composable
-fun ChhutiRoot(store: TripStore, catalog: CountryCatalog) {
+internal fun ChhutiRoot(store: TripStore, catalog: CountryCatalog, account: Account? = null) {
+    var profile by rememberSaveable { mutableStateOf(false) }
     val loaded = remember { runCatching { store.load() } }
     if (loaded.isFailure) {
         AlertDialog(
@@ -136,21 +137,32 @@ fun ChhutiRoot(store: TripStore, catalog: CountryCatalog) {
 
     BackHandler(enabled = stack.size > 1) { back() }
 
+    val screens = androidx.compose.runtime.saveable.rememberSaveableStateHolder()
+    if (profile && account != null) {
+        AccountSheet(account, state.trips, { upsert(it) }, { previous ->
+            val merged = AppState((state.trips + previous).distinctBy { it.id })
+            store.save(merged)
+            state = merged
+            true
+        }) { profile = false }
+    }
     when (val current = screen) {
         Screen.Home -> HomeScreen(
             trips = state.trips,
             catalog = catalog,
             onOpen = { go(Screen.TripHome(it)) },
-            onNew = { go(Screen.EditTrip(null)) },
+            onNew = { go(Screen.EditTrip(null, it)) },
             onAbout = { go(Screen.About) },
+            onProfile = { profile = true },
             onDelete = { id -> persist(AppState(state.trips.filterNot { it.id == id })) },
         )
         is Screen.EditTrip -> TripFormScreen(
             existing = current.tripId?.let { trip(it) },
+            initial = current.city,
             onBack = { back() },
             onSave = { saved ->
                 upsert(saved)
-                if (saved.countryId == null) {
+                if (saved.countryId == null && saved.destination == null && current.tripId == null) {
                     resetTo(Screen.Home, Screen.Destinations(saved.id))
                 } else {
                     resetTo(Screen.Home, Screen.TripHome(saved.id))
@@ -193,16 +205,18 @@ fun ChhutiRoot(store: TripStore, catalog: CountryCatalog) {
             if (trip == null) {
                 LaunchedEffect(current.tripId) { resetTo(Screen.Home) }
             } else {
-                TripHomeScreen(
-                    trip = trip,
-                    country = trip.countryId?.let { catalog.get(it) },
-                    onBack = { back() },
-                    onEdit = { go(Screen.EditTrip(trip.id)) },
-                    onDestinations = { go(Screen.Destinations(trip.id)) },
-                    onDay = { go(Screen.Day(trip.id, it)) },
-                    onCosts = { go(Screen.Costs(trip.id)) },
-                    onChange = { upsert(it) },
-                )
+                screens.SaveableStateProvider("trip-" + trip.id) {
+                    TripHomeScreen(
+                        trip = trip,
+                        country = trip.countryId?.let { catalog.get(it) },
+                        onBack = { back() },
+                        onEdit = { go(Screen.EditTrip(trip.id)) },
+                        onDestinations = { go(Screen.Destinations(trip.id)) },
+                        onDay = { go(Screen.Day(trip.id, it)) },
+                        onCosts = { go(Screen.Costs(trip.id)) },
+                        onChange = { upsert(it) },
+                    )
+                }
             }
         }
         is Screen.Day -> {
@@ -237,11 +251,12 @@ fun ChhutiRoot(store: TripStore, catalog: CountryCatalog) {
 
 internal fun Trip.chooseDestination(id: String) = copy(
     countryId = id,
+    destination = destination?.takeIf { it.country == id } ?: guides.firstOrNull { it.city.country == id }?.city,
     days = syncDays(this),
     checkedDocuments = if (countryId == id) checkedDocuments else emptyList(),
 )
 
-private fun Context.openOfficialPage(url: String) {
+internal fun Context.openOfficialPage(url: String) {
     try {
         startActivity(Intent(Intent.ACTION_VIEW, url.toUri()))
     } catch (_: android.content.ActivityNotFoundException) {
@@ -256,123 +271,24 @@ private fun syncDays(trip: Trip): List<DayPlan> {
     }
 }
 
-@Composable
-private fun HomeScreen(
-    trips: List<Trip>,
-    catalog: CountryCatalog,
-    onOpen: (String) -> Unit,
-    onNew: () -> Unit,
-    onAbout: () -> Unit,
-    onDelete: (String) -> Unit,
-) {
-    var pendingDelete by remember { mutableStateOf<Trip?>(null) }
-    Scaffold(
-        containerColor = Color.White,
-    ) { padding ->
-        Column(
-            Modifier
-                .fillMaxSize()
-                .padding(padding)
-                .navigationBarsPadding()
-                .verticalScroll(rememberScrollState())
-                .padding(horizontal = 22.dp, vertical = 18.dp),
-        ) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Box(
-                    Modifier
-                        .size(36.dp)
-                        .clip(CircleShape)
-                        .background(ChhutiRed),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    Text("ছু", color = Color.White, fontWeight = FontWeight.Bold)
-                }
-                Spacer(Modifier.width(10.dp))
-                Column {
-                    Text("Chhuti", style = MaterialTheme.typography.titleLarge)
-                    Text("Visa first. Then the trip.", color = ChhutiMuted, fontSize = 13.sp)
-                }
-                Spacer(Modifier.weight(1f))
-                TextButton(onClick = onAbout) { Text("Sources", color = ChhutiRed) }
-            }
-            Spacer(Modifier.height(28.dp))
-            Text("Where can this passport actually go?", style = MaterialTheme.typography.headlineMedium)
-            Spacer(Modifier.height(8.dp))
-            Text(
-                "Put in the dates, the people, and the budget. Chhuti checks five family destinations against published visa rules for an ordinary Bangladeshi passport.",
-                style = MaterialTheme.typography.bodyLarge,
-                color = ChhutiMuted,
-            )
-            Spacer(Modifier.height(24.dp))
-            if (trips.isEmpty()) {
-                EmptyCard(
-                    title = "No trips yet",
-                    body = "Start with a family trip. Nothing leaves this phone.",
-                    action = "Plan a trip",
-                    onAction = onNew,
-                )
-            } else {
-                Text("Saved trips", style = MaterialTheme.typography.titleMedium)
-                Spacer(Modifier.height(10.dp))
-                trips.forEach { trip ->
-                    val country = trip.countryId?.let { catalog.get(it) }
-                    TripCard(trip, country?.name ?: "No destination yet", onOpen = { onOpen(trip.id) }, onDelete = { pendingDelete = trip })
-                    Spacer(Modifier.height(10.dp))
-                }
-                Spacer(Modifier.height(8.dp))
-                PrimaryButton("Plan another trip", onNew)
-            }
-            Spacer(Modifier.height(24.dp))
-        }
-    }
-    val doomed = pendingDelete
-    if (doomed != null) {
-        AlertDialog(
-            onDismissRequest = { pendingDelete = null },
-            title = { Text("Delete this trip?") },
-            text = { Text("${doomed.name} will be removed from this phone.") },
-            confirmButton = {
-                TextButton(onClick = {
-                    onDelete(doomed.id)
-                    pendingDelete = null
-                }) { Text("Delete", color = ChhutiRed) }
-            },
-            dismissButton = {
-                TextButton(onClick = { pendingDelete = null }) { Text("Keep") }
-            },
-        )
-    }
-}
-
-@Composable
-private fun TripCard(trip: Trip, place: String, onOpen: () -> Unit, onDelete: () -> Unit) {
-    Row(
-        Modifier
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(18.dp))
-            .border(1.dp, ChhutiLine, RoundedCornerShape(18.dp))
-            .clickable(onClick = onOpen)
-            .padding(16.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Column(Modifier.weight(1f)) {
-            Text(trip.name, style = MaterialTheme.typography.titleMedium)
-            Spacer(Modifier.height(4.dp))
-            Text("$place · ${Dates.pretty(trip.startDate)} – ${Dates.pretty(trip.endDate)}", color = ChhutiMuted, fontSize = 13.sp)
-            Text("${trip.travellers.size} travellers · ${VisaEngine.money(trip.budgetBdt)}", color = ChhutiMuted, fontSize = 13.sp)
-        }
-        IconButton(onClick = onDelete) {
-            Icon(Icons.Outlined.Delete, contentDescription = "Delete trip", tint = ChhutiMuted)
-        }
-    }
-}
-
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun TripFormScreen(existing: Trip?, onBack: () -> Unit, onSave: (Trip) -> Unit) {
-    var name by rememberSaveable { mutableStateOf(existing?.name ?: "Family trip") }
+private fun TripFormScreen(existing: Trip?, initial: Place?, onBack: () -> Unit, onSave: (Trip) -> Unit) {
+    var name by rememberSaveable { mutableStateOf(existing?.name ?: initial?.let { "Trip to ${it.name}" } ?: "Family trip") }
+    var city by rememberSaveable { mutableStateOf(existing?.basePlace() ?: initial) }
+    var search by rememberSaveable { mutableStateOf(false) }
+    var starter by rememberSaveable { mutableStateOf(initial?.guideIndex()?.let { it >= 0 } == true) }
+    if (search) PlaceSearch(null, { search = false }) {
+        city = it
+        starter = it.guideIndex() >= 0
+        if (name == "Family trip") name = "Trip to ${it.name}"
+        search = false
+    }
     var start by rememberSaveable { mutableStateOf(existing?.startDate ?: Dates.format(LocalDate.now().plusDays(45))) }
-    var end by rememberSaveable { mutableStateOf(existing?.endDate ?: Dates.format(LocalDate.now().plusDays(51))) }
+    val guideDays = guides.getOrNull(initial?.guideIndex() ?: -1)?.let { (it.highlights.size + 1) / 2 } ?: 7
+    var end by rememberSaveable {
+        mutableStateOf(existing?.endDate ?: Dates.format(Dates.parse(start).plusDays(guideDays - 1L)))
+    }
     var budget by rememberSaveable { mutableStateOf(existing?.budgetBdt?.toString() ?: "250000") }
     var travellers by rememberSaveable {
         mutableStateOf(
@@ -389,7 +305,7 @@ private fun TripFormScreen(existing: Trip?, onBack: () -> Unit, onSave: (Trip) -
         AlertDialog(
             onDismissRequest = { pending = null },
             title = { Text("Remove plans outside these dates?") },
-            text = { Text("Saving these dates will delete day plans outside the new trip. Your costs will stay.") },
+            text = { Text("Day notes outside the new dates will be deleted. Their stops move to Saved. Costs and reservations stay.") },
             confirmButton = { TextButton(onClick = { onSave(next) }) { Text("Save dates") } },
             dismissButton = { TextButton(onClick = { pending = null }) { Text("Cancel") } },
         )
@@ -405,7 +321,7 @@ private fun TripFormScreen(existing: Trip?, onBack: () -> Unit, onSave: (Trip) -
             if (error != null) {
                 Text(error!!, color = ChhutiRed, modifier = Modifier.padding(bottom = 8.dp))
             }
-            PrimaryButton(if (existing == null) "See where you can go" else "Save changes") {
+            PrimaryButton(when { existing != null -> "Save changes"; city == null -> "Compare visas"; else -> "Create trip" }) {
                 val startDate = runCatching { Dates.parse(start) }.getOrNull()
                 val endDate = runCatching { Dates.parse(end) }.getOrNull()
                 val money = budget.toLongOrNull()
@@ -428,29 +344,40 @@ private fun TripFormScreen(existing: Trip?, onBack: () -> Unit, onSave: (Trip) -
                         budgetBdt = money!!,
                         travellers = travellers,
                     )
-                    val next = base.copy(
+                    val next = base.onDates(start, end).copy(
                         name = name.trim(),
                         startDate = start,
                         endDate = end,
                         budgetBdt = money!!,
                         travellers = travellers,
-                        days = syncDays(base.copy(startDate = start, endDate = end)),
-                    )
+                        countryId = city?.country,
+                        destination = city,
+                        checkedDocuments = if (city?.country == base.countryId) base.checkedDocuments else emptyList(),
+                    ).let { updated ->
+                        val guide = city?.let { guides.getOrNull(it.guideIndex()) }
+                        if (existing == null && starter && guide != null) updated.withGuide(guide) else updated
+                    }
                     val removesPlans = base.days.any { day ->
                         day.date !in start..end && (day.title.isNotBlank() || day.notes.isNotBlank())
                     }
-                    if (removesPlans) pending = next else onSave(next)
+                    if (removesPlans || base.stops.any { it.date.isNotEmpty() && it.date !in start..end }) pending = next else onSave(next)
                 }
             }
         },
     ) {
-        Text("Dates, people, and a taka budget. The next screen asks the visa question.", color = ChhutiMuted)
+        DestinationField(city, { search = true })
+        if (existing == null && (city?.guideIndex() ?: -1) >= 0) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text("Start with a suggested itinerary", modifier = Modifier.weight(1f))
+                androidx.compose.material3.Switch(checked = starter, onCheckedChange = { starter = it })
+            }
+        }
         Spacer(Modifier.height(16.dp))
         OutlinedTextField(name, { name = it }, label = { Text("Trip name") }, modifier = Modifier.fillMaxWidth(), singleLine = true)
         Spacer(Modifier.height(10.dp))
-        DateField("Leaving Dhaka", start) { picking = "start" }
+        DateField("Departure", start) { picking = "start" }
         Spacer(Modifier.height(10.dp))
-        DateField("Back in Dhaka", end) { picking = "end" }
+        DateField("Return", end) { picking = "end" }
         Spacer(Modifier.height(10.dp))
         OutlinedTextField(
             budget,
@@ -491,7 +418,9 @@ private fun TripFormScreen(existing: Trip?, onBack: () -> Unit, onSave: (Trip) -
             }) { Text("Add person") }
             Spacer(Modifier.width(8.dp))
             if (travellers.size > 1) {
-                TextButton(onClick = { travellers = travellers.dropLast(1) }) { Text("Remove last", color = ChhutiMuted) }
+                TextButton(onClick = { if (existing?.costs?.any { it.payerId == travellers.last().id } == true) {
+                    error = "This person has payments. Remove those costs first."
+                } else travellers = travellers.dropLast(1) }) { Text("Remove last", color = ChhutiMuted) }
             }
         }
     }
@@ -506,7 +435,13 @@ private fun TripFormScreen(existing: Trip?, onBack: () -> Unit, onSave: (Trip) -
                     val millis = picker.selectedDateMillis
                     if (millis != null) {
                         val date = Instant.ofEpochMilli(millis).atZone(ZoneOffset.UTC).toLocalDate()
-                        if (picking == "start") start = Dates.format(date) else end = Dates.format(date)
+                        if (picking == "start") {
+                            if (existing == null && date.isAfter(Dates.parse(end))) {
+                                val duration = Dates.tripDays(start, end)
+                                end = Dates.format(date.plusDays(duration - 1L))
+                            }
+                            start = Dates.format(date)
+                        } else end = Dates.format(date)
                     }
                     picking = null
                 }) { Text("Set", color = ChhutiRed) }
@@ -729,114 +664,6 @@ private fun CountryScreen(
 }
 
 @Composable
-private fun TripHomeScreen(
-    trip: Trip,
-    country: CountryFile?,
-    onBack: () -> Unit,
-    onEdit: () -> Unit,
-    onDestinations: () -> Unit,
-    onDay: (String) -> Unit,
-    onCosts: () -> Unit,
-    onChange: (Trip) -> Unit,
-) {
-    val context = LocalContext.current
-    val synced = trip.copy(days = syncDays(trip))
-    LaunchedEffect(trip.id, trip.startDate, trip.endDate, trip.days) {
-        if (synced.days != trip.days) onChange(synced)
-    }
-    val assessment = country?.let {
-        VisaEngine.assess(it, trip.startDate, trip.endDate, trip.travellers.size, trip.budgetBdt, LocalDate.now(), trip.nepalFirstVisitThisYear, trip.sgdToBdt)
-    }
-    val visa = country?.let { VisaEngine.visaCostBdt(it, trip.travellers.size, trip.nepalFirstVisitThisYear, trip.sgdToBdt) }
-    val spent = trip.costs.sumOf { it.amountBdt } + (visa ?: 0L)
-
-    ScreenScaffold(
-        title = trip.name,
-        onBack = onBack,
-        action = {
-            IconButton(onClick = { ExportTrip.share(context, synced, country) }) {
-                Icon(Icons.Outlined.IosShare, contentDescription = "Export trip", tint = ChhutiRed)
-            }
-        },
-    ) {
-        Text("${Dates.pretty(trip.startDate)} – ${Dates.pretty(trip.endDate)} · ${trip.travellers.size} travellers", color = ChhutiMuted)
-        Spacer(Modifier.height(12.dp))
-        if (country == null || assessment == null) {
-            EmptyCard("No destination yet", "Pick a place after the visa check.", "Choose a destination", onDestinations)
-        } else {
-            Column(
-                Modifier
-                    .fillMaxWidth()
-                    .clip(RoundedCornerShape(18.dp))
-                    .background(ChhutiWash)
-                    .padding(16.dp),
-            ) {
-                Text(country.name, style = MaterialTheme.typography.titleLarge)
-                Spacer(Modifier.height(4.dp))
-                FitChip(assessment.fitLabel, assessment.fit)
-                Spacer(Modifier.height(8.dp))
-                Text(assessment.latestApplyNote, style = MaterialTheme.typography.bodyLarge)
-                Spacer(Modifier.height(4.dp))
-                Text(assessment.visaCostLabel, color = ChhutiMuted)
-                Spacer(Modifier.height(8.dp))
-                TextButton(onClick = onDestinations) { Text("Change destination", color = ChhutiRed) }
-            }
-            Spacer(Modifier.height(16.dp))
-            Text("Documents", style = MaterialTheme.typography.titleLarge)
-            Spacer(Modifier.height(6.dp))
-            country.documents.forEach { doc ->
-                Row(verticalAlignment = Alignment.Top) {
-                    Checkbox(
-                        checked = trip.checkedDocuments.contains(doc.id),
-                        onCheckedChange = { checked ->
-                            val next = if (checked) trip.checkedDocuments + doc.id else trip.checkedDocuments - doc.id
-                            onChange(trip.copy(checkedDocuments = next))
-                        },
-                        colors = CheckboxDefaults.colors(checkedColor = ChhutiRed),
-                    )
-                    Column(Modifier.padding(top = 12.dp, bottom = 8.dp)) {
-                        Text(doc.text, style = MaterialTheme.typography.bodyLarge)
-                        if (!doc.confirmed) {
-                            Text("Not fully confirmed.", color = ChhutiRed, fontSize = 12.sp)
-                        }
-                    }
-                }
-            }
-        }
-        Spacer(Modifier.height(12.dp))
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-            Text("Days", style = MaterialTheme.typography.titleLarge)
-            TextButton(onClick = onEdit) { Text("Edit trip", color = ChhutiRed) }
-        }
-        synced.days.forEach { day ->
-            Row(
-                Modifier
-                    .fillMaxWidth()
-                    .padding(bottom = 8.dp)
-                    .clip(RoundedCornerShape(14.dp))
-                    .border(1.dp, ChhutiLine, RoundedCornerShape(14.dp))
-                    .clickable { onDay(day.date) }
-                    .padding(horizontal = 14.dp, vertical = 12.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Column(Modifier.weight(1f)) {
-                    Text(Dates.pretty(day.date), color = ChhutiRed, fontWeight = FontWeight.SemiBold, fontSize = 13.sp)
-                    Spacer(Modifier.height(2.dp))
-                    Text(day.title.ifBlank { "Add the day’s plan" }, style = MaterialTheme.typography.titleMedium)
-                    if (day.notes.isNotBlank()) Text(day.notes, color = ChhutiMuted, fontSize = 13.sp, maxLines = 2)
-                }
-            }
-        }
-        Spacer(Modifier.height(8.dp))
-        OutlinedButton(onClick = onCosts, modifier = Modifier.fillMaxWidth()) {
-            Text("Costs · ${VisaEngine.money(spent)} of ${VisaEngine.money(trip.budgetBdt)}")
-        }
-        Spacer(Modifier.height(8.dp))
-        PrimaryButton("Export and share") { ExportTrip.share(context, synced, country) }
-    }
-}
-
-@Composable
 private fun DayScreen(trip: Trip, date: String, onBack: () -> Unit, onChange: (Trip) -> Unit) {
     val days = syncDays(trip)
     val current = days.find { it.date == date } ?: DayPlan(date)
@@ -879,6 +706,8 @@ private fun DayScreen(trip: Trip, date: String, onBack: () -> Unit, onChange: (T
 @Composable
 private fun CostsScreen(trip: Trip, country: CountryFile?, onBack: () -> Unit, onChange: (Trip) -> Unit) {
     var label by rememberSaveable { mutableStateOf("") }
+    var payer by rememberSaveable { mutableStateOf<String?>(null) }
+    var category by rememberSaveable { mutableStateOf("Transport") }
     var amount by rememberSaveable { mutableStateOf("") }
     var error by rememberSaveable { mutableStateOf<String?>(null) }
     val keyboard = LocalSoftwareKeyboardController.current
@@ -902,7 +731,7 @@ private fun CostsScreen(trip: Trip, country: CountryFile?, onBack: () -> Unit, o
                 }
                 if (error == null && value != null) {
                     keyboard?.hide()
-                    onChange(trip.copy(costs = trip.costs + CostItem(UUID.randomUUID().toString(), label.trim(), value, "Trip")))
+                    onChange(trip.copy(costs = trip.costs + CostItem(UUID.randomUUID().toString(), label.trim(), value, category, payer)))
                     label = ""
                     amount = ""
                 }
@@ -924,7 +753,7 @@ private fun CostsScreen(trip: Trip, country: CountryFile?, onBack: () -> Unit, o
             Row(Modifier.fillMaxWidth().padding(vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
                     Text(item.label, style = MaterialTheme.typography.titleMedium)
-                    Text(item.category, color = ChhutiMuted, fontSize = 12.sp)
+                    Text(listOfNotNull(item.category, trip.travellers.find { it.id == item.payerId }?.name).joinToString(" · "), color = ChhutiMuted, fontSize = 12.sp)
                 }
                 Text(VisaEngine.money(item.amountBdt), fontWeight = FontWeight.SemiBold)
                 IconButton(onClick = { onChange(trip.copy(costs = trip.costs.filterNot { it.id == item.id })) }) {
@@ -940,6 +769,11 @@ private fun CostsScreen(trip: Trip, country: CountryFile?, onBack: () -> Unit, o
             color = if (left >= 0) ChhutiInk else ChhutiRed,
         )
         Spacer(Modifier.height(16.dp))
+        Text("Category")
+        ChoiceRow(listOf("Transport", "Stay", "Food", "Tickets", "Other"), category) { category = it }
+        Text("Paid by")
+        val payers = listOf("Unassigned") + trip.travellers.map { it.name }
+        ChoiceIndex(payers, trip.travellers.indexOfFirst { it.id == payer } + 1) { payer = trip.travellers.getOrNull(it-1)?.id }
         OutlinedTextField(label, { label = it }, label = { Text("Cost name, for example flights") }, modifier = Modifier.fillMaxWidth(), singleLine = true)
         Spacer(Modifier.height(8.dp))
         OutlinedTextField(
@@ -979,7 +813,7 @@ private fun AboutScreen(catalog: CountryCatalog, onBack: () -> Unit) {
             Spacer(Modifier.height(10.dp))
         }
         Text(
-            "No account, no server, no analytics. Trips stay in this app’s storage on the phone. Opening a source link uses the browser, and only if you tap it.",
+            "Trips stay on this phone unless you export or back them up. Worldwide search sends the query and optional coordinates to Photon. The map requests tiles from OpenStreetMap. Links open in another app. No analytics.",
             color = ChhutiMuted,
         )
     }
@@ -1035,7 +869,7 @@ private fun ScreenScaffold(
 }
 
 @Composable
-private fun PrimaryButton(label: String, onClick: () -> Unit) {
+internal fun PrimaryButton(label: String, onClick: () -> Unit) {
     Button(
         onClick = onClick,
         modifier = Modifier.fillMaxWidth().height(52.dp),
@@ -1056,23 +890,6 @@ private fun DateField(label: String, value: String, onClick: () -> Unit) {
     ) {
         Text(label, color = ChhutiMuted, fontSize = 12.sp)
         Text(Dates.pretty(value), style = MaterialTheme.typography.titleMedium)
-    }
-}
-
-@Composable
-private fun EmptyCard(title: String, body: String, action: String, onAction: () -> Unit) {
-    Column(
-        Modifier
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(18.dp))
-            .background(ChhutiWash)
-            .padding(18.dp),
-    ) {
-        Text(title, style = MaterialTheme.typography.titleLarge)
-        Spacer(Modifier.height(6.dp))
-        Text(body, color = ChhutiMuted)
-        Spacer(Modifier.height(12.dp))
-        PrimaryButton(action, onAction)
     }
 }
 

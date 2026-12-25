@@ -13,8 +13,18 @@ android {
         applicationId = "app.chhuti"
         minSdk = 26
         targetSdk = 36
-        versionCode = 1
-        versionName = "1.0.0"
+        val projectUrl = providers.environmentVariable("SUPABASE_URL").orNull.orEmpty().trim().trimEnd('/')
+        val publicKey = providers.environmentVariable("SUPABASE_PUBLISHABLE_KEY").orNull.orEmpty().trim()
+        require(projectUrl.isEmpty() || projectUrl.matches(Regex("https://[a-z0-9-]+[.]supabase[.]co"))) {
+            "Use the HTTPS project URL for SUPABASE_URL."
+        }
+        require(publicKey.isEmpty() || publicKey.matches(Regex("sb_publishable_[A-Za-z0-9_-]+"))) {
+            "Only a Supabase publishable client key can be packaged in the app."
+        }
+        buildConfigField("String", "PROJECT_URL", "\"$projectUrl\"")
+        buildConfigField("String", "PUBLIC_KEY", "\"$publicKey\"")
+        versionCode = 2
+        versionName = "2.0.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
@@ -38,6 +48,7 @@ android {
     }
 
     buildFeatures {
+        buildConfig = true
         compose = true
     }
 
@@ -82,6 +93,8 @@ dependencies {
     implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.9.0")
     implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.9.0")
     implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.8.1")
+    implementation("androidx.security:security-crypto:1.1.0")
+    implementation("org.osmdroid:osmdroid-android:6.1.20")
     implementation("androidx.core:core-ktx:1.16.0")
 
     androidTestImplementation(composeBom)
@@ -90,6 +103,7 @@ dependencies {
     androidTestImplementation("androidx.test.ext:junit:1.2.1")
 
     debugImplementation("androidx.compose.ui:ui-tooling")
+    debugImplementation("androidx.compose.ui:ui-test-manifest")
 
     testImplementation(composeBom)
     testImplementation("androidx.compose.ui:ui-test-junit4")

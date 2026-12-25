@@ -1,58 +1,32 @@
-# Chhuti
+# Chhuti · ছুটি
 
-Chhuti is an offline Android trip planner for people travelling on an ordinary Bangladeshi passport. The first question is the visa: whether one is needed, how long it takes, what it costs, and the latest day to apply. After a destination is chosen, the trip can be planned day by day, with costs for everyone in taka.
+Chhuti is an Android travel planner for groups travelling from Bangladesh. It supports worldwide place search, eight illustrated starter itineraries, day-by-day scheduling, a map, reservations, checklists, private backups and group costs in taka.
 
-The name is the Bangla word for a holiday, ছুটি.
+## Plan a trip
 
-## What it does
+1. Sign in or create an account. In Explore, open a guide, search for a city worldwide, or tap Plan a trip to compare visa requirements.
+2. Choose dates, a budget and travellers. Starter trips include suggested stops that you can change or remove.
+3. Add places to a day or put them in Saved for later. Tap a stop to change its day, time or duration. Check overlap warnings. Use the arrows to reorder. Optimize keeps the first stop and looks for shorter straight-line paths across the remaining stops.
+4. The Map tab shows pins for the selected day or saved list. Long press to add a pin. Get directions in Maps opens an external route for two to five stops. Confirm actual transit times, ferries, opening hours and reservations separately.
+5. In Budget, assign payers to split shared expenses equally. The group total includes estimated visa fees when known. Settlement excludes unassigned costs and visa estimates.
+6. Use Details for reservations, packing and visa documents. Use the share icon to export a text itinerary.
+7. Account can upload private snapshots, list the latest 100, restore a separate copy or delete a snapshot. Local changes do not automatically sync.
 
-- Start a trip with dates, travellers, and a budget in taka.
-- Compare five family destinations from Dhaka: Thailand, Malaysia, Singapore, Maldives, and Nepal.
-- Show documents, the planning deadline, official source links, and the date those sources were checked.
-- Say plainly when a rule could not be confirmed.
-- Keep a day-by-day plan and a running total for the whole party.
-- Save trips on the phone, work with no network, and export a trip as text to share.
+## Requirements
 
-There is no account, no backend, and no analytics. The app does not request internet permission. A source link opens in the browser only when someone taps it.
+The app supports Android 8 and newer. Build with JDK 21, Android platform 36 and Build Tools 35.0.0. Follow [Supabase setup](docs/supabase.md) before distributing an APK. The test build supports one-time project configuration on the device when build variables are absent.
 
-## Big decisions
-
-- **Native Android, Kotlin, Jetpack Compose.** The deliverable is an installable APK, and the trip data never needs a server.
-- **Visa notes are JSON files, one per country, in `countries/`.** Anyone can correct a country on GitHub without touching app code. See [docs/adding-a-country.md](docs/adding-a-country.md).
-- **Five starting countries.** Thailand, Malaysia, and Singapore need a visa before travel. Maldives and Nepal are the easier family options, with visa on arrival. That mix is the usual first map for a Dhaka family trip.
-- **Only official sources.** Embassy, high commission, immigration, and the destination’s foreign ministry. Fees, processing times, and document lists are copied from those pages. Gaps stay visible in the app.
-- **Budget fit uses visa fees, not guessed hotel prices.** Flight and hotel amounts are entered by the traveller. Malaysia’s taka figures are the Dhaka mission’s published approximations. Singapore stays in Singapore dollars until the traveller enters a rate.
-- **Planning deadlines are conservative.** Where an office publishes both a processing time and an “apply at least N days before” rule, Chhuti uses the earlier date. Visa on arrival does not get a fake apply-by date. Public holidays are not in the calendar. Taka amounts use Bangladeshi grouping, such as ৳2,50,000.
-- **Red and white, with red reserved for actions and status.** The look is plain and spacious. It does not use any bank’s logo or artwork. Type is Noto Sans Bengali so Bangla names render on the phone. The font license is [docs/fonts-OFL.txt](docs/fonts-OFL.txt).
-- **Local storage only.** Trips are written to app storage as JSON. Export uses the Android share sheet.
-
-## Visa information
-
-Each country file records `checkedOn`. The notes in this first version were checked on 25 December 2026. Visa rules change. The app is a planning aid, not a visa decision, and entry is always decided by the destination.
-
-## Run locally
-
-You need JDK 17 or newer and an Android SDK with platform 36.
-
-```bash
-./gradlew testDebugUnitTest
-./gradlew assembleDebug
+```sh
+./gradlew testDebugUnitTest assembleDebug assembleDebugAndroidTest
+./gradlew lintRelease assembleRelease bundleRelease
 ```
 
-The debug APK is `app/build/outputs/apk/debug/app-debug.apk`.
+The first build downloads dependencies and Robolectric SDKs. The Compose tests mount the planner with isolated storage. See [release checks](docs/release.md) for separate authentication, upgrade and network checks.
 
-Install it on a phone or emulator:
+## Coverage
 
-```bash
-adb install -r app/build/outputs/apk/debug/app-debug.apk
-```
+Starter guides cover Krabi, Kathmandu, Kuala Lumpur, Malé, Tokyo, Paris, Istanbul and Singapore. The official visa source notes cover Malaysia, Maldives, Nepal, Singapore and Thailand for an ordinary Bangladeshi passport. They are dated snapshots. Always verify current rules with the relevant authority. See [adding a country](docs/adding-a-country.md).
 
-## Status
+Geocoding uses Photon by komoot. Map data and tiles are from [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). Public endpoints are suitable for light development traffic. Review [Photon hosting](https://github.com/komoot/photon) and the [tile policy](https://operations.osmfoundation.org/policies/tiles/) before scaling. Illustrations are stylized destination artwork.
 
-The default test task runs the visa calculations, local storage and export tests, and a four-person Compose trip under Robolectric. The first run downloads test SDKs from Maven Central. The same trip test also runs on an Android device.
-
-See the [release checklist](docs/release.md) for device testing, packaging and signing, the [privacy notice](docs/privacy.md) for data handling, and [HANDOFF.md](HANDOFF.md) for verification notes.
-
-## License
-
-MIT. See [LICENSE](LICENSE).
+[Privacy](docs/privacy.md) · [Font license](docs/fonts-OFL.txt) · [MIT license](LICENSE)
