@@ -128,6 +128,7 @@ data class Assessment(
     val fitLabel: String,
     val latestApplyDate: String?,
     val latestApplyNote: String,
+    val latestApplyShort: String,
     val visaCostBdt: Long?,
     val visaCostLabel: String,
     val tripDays: Int,

@@ -22,7 +22,7 @@ There is no account, no backend, and no analytics. The app does not request inte
 - **Five starting countries.** Thailand, Malaysia, and Singapore need a visa before travel. Maldives and Nepal are the easier family options, with visa on arrival. That mix is the usual first map for a Dhaka family trip.
 - **Only official sources.** Embassy, high commission, immigration, and the destination’s foreign ministry. Fees, processing times, and document lists are copied from those pages. Gaps stay visible in the app.
 - **Budget fit uses visa fees, not guessed hotel prices.** Flight and hotel amounts are entered by the traveller. Malaysia’s taka figures are the Dhaka mission’s published approximations. Singapore stays in Singapore dollars until the traveller enters a rate.
-- **Planning deadlines are conservative.** Where an office publishes both a processing time and an “apply at least N days before” rule, Chhuti uses the earlier date. Public holidays are not in the calendar.
+- **Planning deadlines are conservative.** Where an office publishes both a processing time and an “apply at least N days before” rule, Chhuti uses the earlier date. Visa on arrival does not get a fake apply-by date. Public holidays are not in the calendar. Taka amounts use Bangladeshi grouping, such as ৳2,50,000.
 - **Red and white, with red reserved for actions and status.** The look is plain and spacious. It does not use any bank’s logo or artwork. Type is Noto Sans Bengali so Bangla names render on the phone. The font license is [docs/fonts-OFL.txt](docs/fonts-OFL.txt).
 - **Local storage only.** Trips are written to app storage as JSON. Export uses the Android share sheet.
 

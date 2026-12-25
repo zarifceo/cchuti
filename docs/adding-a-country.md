@@ -69,7 +69,8 @@ Use a short lowercase id, for example `countries/sri-lanka.json`. The `id` field
 - `fee.currency` can be `BDT`, or another currency. If the mission publishes a taka approximation, put it in `approxBdtPerPerson`. Do not invent an exchange rate.
 - `fee.laterFeeBdt` is only needed when a later visit costs a published taka fee, as with Nepal.
 - `processing.weekend` is `bangladesh` (Friday and Saturday off), `malaysia` (Saturday and Sunday off), or `none`.
-- `applyLeadCalendarDays` is the official “apply at least N days before travel” figure. Use `0` or omit a deadline for visa on arrival. The app uses the earlier of this date and the processing-time date.
+- `applyLeadCalendarDays` is the official “apply at least N days before travel” figure. Use `0` or omit a deadline for visa on arrival. For a visa that must be issued before travel, the app uses the earlier of this date and the processing-time date.
+- Visa on arrival and visa-free entries do not get a latest apply date, even if an optional embassy route has a processing time. Put that optional timing in `applyLeadNote`.
 - `applyEarliestCalendarDays` is optional. Use it when the authority says not to apply more than N days before arrival.
 - Every source needs the URL and the date you opened it.
 - `checkedOn` is the date you last read the official pages, not the date you edited a sentence.

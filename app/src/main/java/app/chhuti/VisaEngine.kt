@@ -59,7 +59,9 @@ object VisaEngine {
 
         val latest = latestApplyDate(country, departure)
         val latestText = latest?.let { Dates.format(it) }
-        val latestNote = latestApplyNote(country, latest, today)
+        val earliest = earliestApplyDate(country, departure)
+        val latestNote = latestApplyNote(country, latest, earliest, today)
+        val latestShort = latestApplyShort(country, latest, earliest, today)
 
         if (latest != null && today.isAfter(latest)) {
             reasons += "The planning deadline to apply was ${Dates.pretty(Dates.format(latest))}."
@@ -101,6 +103,7 @@ object VisaEngine {
             fitLabel = fitLabel,
             latestApplyDate = latestText,
             latestApplyNote = latestNote,
+            latestApplyShort = latestShort,
             visaCostBdt = visaCost,
             visaCostLabel = visaLabel,
             tripDays = tripDays,
@@ -109,7 +112,7 @@ object VisaEngine {
     }
 
     fun latestApplyDate(country: CountryFile, departure: LocalDate): LocalDate? {
-        if (country.visa.kind == "on_arrival" && (country.visa.processing.workingDaysMax == 0)) {
+        if (country.visa.kind == "on_arrival" || country.visa.kind == "visa_free") {
             return null
         }
         val candidates = mutableListOf<LocalDate>()
@@ -169,24 +172,68 @@ object VisaEngine {
         }
     }
 
-    fun money(amount: Long): String {
-        val raw = amount.toString()
-        val grouped = raw.reversed().chunked(3).joinToString(",").reversed()
-        return "৳$grouped"
+    fun earliestApplyDate(country: CountryFile, departure: LocalDate): LocalDate? {
+        val days = country.visa.applyEarliestCalendarDays ?: return null
+        if (days <= 0) return null
+        return departure.minusDays(days.toLong())
     }
 
-    private fun latestApplyNote(country: CountryFile, latest: LocalDate?, today: LocalDate): String {
-        if (country.visa.kind == "on_arrival" && country.visa.processing.workingDaysMax == 0) {
+    fun money(amount: Long): String {
+        val sign = if (amount < 0) "-" else ""
+        val raw = kotlin.math.abs(amount).toString()
+        if (raw.length <= 3) return "$sign৳$raw"
+        val last3 = raw.takeLast(3)
+        var rest = raw.dropLast(3)
+        val parts = mutableListOf<String>()
+        while (rest.length > 2) {
+            parts.add(0, rest.takeLast(2))
+            rest = rest.dropLast(2)
+        }
+        if (rest.isNotEmpty()) parts.add(0, rest)
+        return "$sign৳${parts.joinToString(",")},$last3"
+    }
+
+    private fun latestApplyNote(
+        country: CountryFile,
+        latest: LocalDate?,
+        earliest: LocalDate?,
+        today: LocalDate,
+    ): String {
+        if (country.visa.kind == "on_arrival" || country.visa.kind == "visa_free") {
             return country.visa.applyLeadNote
         }
         if (latest == null) {
             return "A latest apply date could not be calculated from the confirmed rules."
         }
         val pretty = Dates.pretty(Dates.format(latest))
-        return if (today.isAfter(latest)) {
+        val deadline = if (today.isAfter(latest)) {
             "Latest planning day to apply was $pretty. ${country.visa.applyLeadNote}"
         } else {
             "Apply by $pretty. ${country.visa.applyLeadNote}"
+        }
+        return if (earliest != null && today.isBefore(earliest)) {
+            "$deadline Applications for this arrival open around ${Dates.pretty(Dates.format(earliest))}."
+        } else {
+            deadline
+        }
+    }
+
+    private fun latestApplyShort(
+        country: CountryFile,
+        latest: LocalDate?,
+        earliest: LocalDate?,
+        today: LocalDate,
+    ): String {
+        if (country.visa.kind == "on_arrival" || country.visa.kind == "visa_free") {
+            return country.visa.applyLeadNote
+        }
+        if (latest == null) return "Latest apply date could not be calculated."
+        val pretty = Dates.pretty(Dates.format(latest))
+        val deadline = if (today.isAfter(latest)) "Planning day to apply was $pretty." else "Apply by $pretty."
+        return if (earliest != null && today.isBefore(earliest)) {
+            "$deadline Window opens around ${Dates.pretty(Dates.format(earliest))}."
+        } else {
+            deadline
         }
     }
 
@@ -199,10 +246,11 @@ object VisaEngine {
     ): String {
         val fee = country.visa.fee
         if (country.id == "nepal") {
+            val later = money((fee.laterFeeBdt ?: 0).toLong() * people)
             return if (nepalFirstVisitThisYear) {
-                "৳0 if this is everyone’s first Nepal tourist visa of the visa year"
+                "৳0, marked as everyone’s first Nepal tourist visa of the visa year"
             } else {
-                "${money((fee.laterFeeBdt ?: 0).toLong() * people)} at the embassy’s 30-day eTA fee"
+                "৳0 if this is everyone’s first Nepal tourist visa of the visa year. Otherwise $later at the 30-day eTA fee."
             }
         }
         if (fee.amount == 0.0) return "৳0 visa fee"

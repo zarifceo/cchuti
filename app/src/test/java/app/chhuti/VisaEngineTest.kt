@@ -39,6 +39,20 @@ class VisaEngineTest {
         val nepal = country("nepal")
         assertEquals(0L, VisaEngine.visaCostBdt(nepal, 4, true, null))
         assertEquals(24200L, VisaEngine.visaCostBdt(nepal, 4, false, null))
+        assertNull(VisaEngine.latestApplyDate(nepal, LocalDate.of(2027, 2, 8)))
+    }
+
+    @Test
+    fun takaUsesBangladeshiGrouping() {
+        assertEquals("৳2,50,000", VisaEngine.money(250000))
+        assertEquals("৳24,200", VisaEngine.money(24200))
+        assertEquals("৳0", VisaEngine.money(0))
+    }
+
+    @Test
+    fun singaporeWindowOpensThirtyDaysBeforeArrival() {
+        val earliest = VisaEngine.earliestApplyDate(country("singapore"), LocalDate.of(2027, 2, 8))
+        assertEquals(LocalDate.of(2027, 1, 9), earliest)
     }
 
     @Test
