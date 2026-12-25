@@ -1,0 +1,66 @@
+{
+  "id": "maldives",
+  "name": "Maldives",
+  "nameBn": "মালদ্বীপ",
+  "hub": "Malé",
+  "tripIdea": "A short island stay. The visa is free; the hotels usually are not.",
+  "passport": "Ordinary Bangladeshi passport",
+  "checkedOn": "2026-12-25",
+  "visa": {
+    "kind": "on_arrival",
+    "headline": "Tourist visa on arrival, no fee stated for the first 30 days",
+    "summary": "Maldives Immigration grants a tourist visa on arrival. Travellers do not need pre-approval, but they must meet the entry rules. The Immigration Act says a visiting foreign national may remain up to 30 days from entry without paying a fee. Entry is still at the officer’s discretion.",
+    "stayDays": 30,
+    "stayNote": "Maldives Immigration Act: up to 30 days from entry without payment of any fees. A longer stay needs permission and a fee.",
+    "stayConfirmed": true,
+    "fee": {
+      "label": "Tourist visa on arrival, up to 30 days",
+      "amount": 0,
+      "currency": "BDT",
+      "perPerson": true,
+      "confirmed": true,
+      "note": "No visa fee for the initial tourist stay of up to 30 days. The IMUGA Traveller Declaration is free. Use only the official portal."
+    },
+    "processing": {
+      "workingDaysMin": 0,
+      "workingDaysMax": 0,
+      "weekend": "none",
+      "confirmed": true,
+      "note": "No advance visa application. Submit the Traveller Declaration within 96 hours before arrival."
+    },
+    "applyLeadCalendarDays": 0,
+    "applyLeadNote": "No visa to apply for in advance. The declaration opens 96 hours before the flight.",
+    "applyUrl": "https://imuga.immigration.gov.mv/",
+    "applyHow": "Complete the free Traveller Declaration on the official IMUGA portal within 96 hours before arrival. Each traveller, including children, submits their own declaration."
+  },
+  "documents": [
+    { "id": "passport", "text": "Passport or travel document with a machine-readable zone and at least 1 month’s validity. Passports with an extended validity are not accepted.", "confirmed": true },
+    { "id": "ticket", "text": "Confirmed return journey tickets.", "confirmed": true },
+    { "id": "hotel", "text": "Prepaid confirmed booking at a registered facility, or sufficient funds, or approved sponsorship.", "confirmed": true },
+    { "id": "funds", "text": "Sufficient funds to cover the stay, unless sponsored.", "confirmed": true },
+    { "id": "imuga", "text": "IMUGA Traveller Declaration for every traveller, submitted within 96 hours before arrival.", "confirmed": true },
+    { "id": "yf", "text": "Yellow fever certificate if arriving from, or recently travelling through, a country with risk of yellow fever. Children under one year are exempt.", "confirmed": true },
+    { "id": "child-passport", "text": "Children and minors need their own passport.", "confirmed": true }
+  ],
+  "unconfirmed": [
+    "The tourist-visa page checked on 25 December 2026 lists entry rules but does not itself print the 30-day figure. The 30-day unpaid stay is taken from the Maldives Immigration Act hosted by Maldives Immigration, and from Maldivian mission pages.",
+    "Whether a Bangladeshi passport needs any extra paper beyond the general tourist rules. The immigration page does not list a Bangladesh-specific extra requirement."
+  ],
+  "sources": [
+    {
+      "title": "Maldives Immigration — Tourist visa on arrival, page updated 10 September 2026",
+      "url": "https://www.immigration.gov.mv/visa/tourist-visa",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "title": "Maldives Immigration Act 2007, English text hosted by Maldives Immigration",
+      "url": "https://www.immigration.gov.mv/downloads/act-regulations/Acts/The-Maldives_Immigration-Act-2007-English.pdf",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "title": "Maldives Ministry of Foreign Affairs — Maldives visa",
+      "url": "https://www.foreign.gov.mv/index.php/en/consular/for-foreigners-visiting-maldives/maldives-visa",
+      "checkedOn": "2026-12-25"
+    }
+  ]
+}

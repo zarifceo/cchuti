@@ -1,0 +1,100 @@
+package app.chhuti
+
+import android.content.Context
+import android.content.Intent
+import androidx.core.content.FileProvider
+import java.io.File
+
+object ExportTrip {
+    fun share(context: Context, trip: Trip, country: CountryFile?) {
+        val text = render(trip, country)
+        val dir = File(context.cacheDir, "exports").apply { mkdirs() }
+        val safe = trip.name.replace(Regex("[^A-Za-z0-9]+"), "-").trim('-').ifBlank { "trip" }
+        val file = File(dir, "$safe.txt")
+        file.writeText(text)
+        val uri = FileProvider.getUriForFile(context, "${context.packageName}.files", file)
+        val intent = Intent(Intent.ACTION_SEND).apply {
+            type = "text/plain"
+            putExtra(Intent.EXTRA_SUBJECT, "Chhuti trip: ${trip.name}")
+            putExtra(Intent.EXTRA_TEXT, text)
+            putExtra(Intent.EXTRA_STREAM, uri)
+            addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+        }
+        context.startActivity(Intent.createChooser(intent, "Share trip"))
+    }
+
+    fun render(trip: Trip, country: CountryFile?): String {
+        val people = trip.travellers.joinToString(", ") { "${it.name} (${it.kind})" }
+        val costs = trip.costs.sumOf { it.amountBdt }
+        val visa = if (country != null) {
+            VisaEngine.visaCostBdt(
+                country,
+                trip.travellers.size,
+                trip.nepalFirstVisitThisYear,
+                trip.sgdToBdt,
+            )
+        } else {
+            null
+        }
+        val total = costs + (visa ?: 0L)
+        return buildString {
+            appendLine("Chhuti trip")
+            appendLine(trip.name)
+            appendLine("${Dates.pretty(trip.startDate)} to ${Dates.pretty(trip.endDate)}")
+            appendLine("Travellers: $people")
+            appendLine("Budget: ${VisaEngine.money(trip.budgetBdt)}")
+            appendLine()
+            if (country != null) {
+                appendLine("Destination: ${country.name}")
+                appendLine(country.visa.headline)
+                appendLine(country.visa.summary)
+                val assessment = VisaEngine.assess(
+                    country,
+                    trip.startDate,
+                    trip.endDate,
+                    trip.travellers.size,
+                    trip.budgetBdt,
+                    java.time.LocalDate.now(),
+                    trip.nepalFirstVisitThisYear,
+                    trip.sgdToBdt,
+                )
+                appendLine(assessment.latestApplyNote)
+                appendLine("Visa cost: ${assessment.visaCostLabel}")
+                appendLine("Visa information checked on ${country.checkedOn}. Confirm on the official links before you apply.")
+                appendLine()
+                appendLine("Documents")
+                country.documents.forEach { doc ->
+                    val mark = if (trip.checkedDocuments.contains(doc.id)) "[x]" else "[ ]"
+                    appendLine("$mark ${doc.text}")
+                }
+                if (country.unconfirmed.isNotEmpty()) {
+                    appendLine()
+                    appendLine("Not confirmed")
+                    country.unconfirmed.forEach { appendLine("- $it") }
+                }
+                appendLine()
+                appendLine("Sources")
+                country.sources.forEach { source ->
+                    appendLine("- ${source.title} (checked ${source.checkedOn})")
+                    appendLine("  ${source.url}")
+                }
+                appendLine()
+            } else {
+                appendLine("No destination chosen yet.")
+                appendLine()
+            }
+            appendLine("Days")
+            trip.days.forEach { day ->
+                appendLine("${Dates.pretty(day.date)} — ${day.title.ifBlank { "Open day" }}")
+                if (day.notes.isNotBlank()) appendLine("  ${day.notes}")
+            }
+            appendLine()
+            appendLine("Costs")
+            if (visa != null) appendLine("Visa fees: ${VisaEngine.money(visa)}")
+            trip.costs.forEach { appendLine("${it.label}: ${VisaEngine.money(it.amountBdt)}") }
+            appendLine("Total entered: ${VisaEngine.money(total)}")
+            appendLine()
+            appendLine("Made with Chhuti. Visa rules change. This export is a planning note, not a visa decision.")
+        }
+    }
+}

@@ -1,0 +1,88 @@
+{
+  "id": "thailand",
+  "name": "Thailand",
+  "nameBn": "থাইল্যান্ড",
+  "hub": "Bangkok",
+  "tripIdea": "City days in Bangkok, or a beach week if the visa window allows.",
+  "passport": "Ordinary Bangladeshi passport",
+  "checkedOn": "2026-12-25",
+  "visa": {
+    "kind": "required_before_travel",
+    "headline": "Visa required before you travel",
+    "summary": "Bangladesh is not on Thailand’s published 30-day visa-exemption list dated 15 September 2026. An ordinary Bangladeshi passport needs a visa issued before departure. The Royal Thai Embassy in Dhaka publishes e-Visa fees and a tourist-visa checklist.",
+    "stayDays": 60,
+    "stayNote": "Department of Consular Affairs: tourist visa stay is 60 days per entry. Single-entry visa validity is 3 months; multiple-entry validity is 6 months.",
+    "stayConfirmed": true,
+    "fee": {
+      "label": "Tourist visa, single entry",
+      "amount": 4500,
+      "currency": "BDT",
+      "perPerson": true,
+      "confirmed": true,
+      "note": "Royal Thai Embassy Dhaka fee notice, effective 1 September 2025. Multiple-entry tourist visa is 22,500 BDT. Fees are non-refundable."
+    },
+    "processing": {
+      "workingDaysMin": 7,
+      "workingDaysMax": 7,
+      "weekend": "bangladesh",
+      "confirmed": true,
+      "note": "Embassy: Thai tourist visa takes 7 working days from the day the application is submitted. Applicants are advised to apply at least two weeks before the planned trip. The 7-working-day note is dated 7 December 2023 and may predate the current e-Visa flow, so leave extra time."
+    },
+    "applyLeadCalendarDays": 14,
+    "applyLeadNote": "Embassy advises submitting at least two weeks before the planned trip.",
+    "applyUrl": "https://www.thaievisa.go.th/",
+    "applyHow": "Apply on the official Thai e-Visa site and follow the Royal Thai Embassy Dhaka payment instructions. The embassy’s e-Visa payment notice is dated 21 August 2025."
+  },
+  "documents": [
+    { "id": "passport", "text": "Passport valid for at least six months, with blank pages. First-time applicants: submit previous passport too, if any.", "confirmed": true },
+    { "id": "photo", "text": "Colour passport photos, white background, taken within the past 6 months (embassy checklist: 3.5 x 4.5 cm).", "confirmed": true },
+    { "id": "funds", "text": "Bank solvency letter and recent statements. Embassy checklist: at least 20,000 baht per person and 40,000 baht per family, or 60,000 taka per person and 120,000 taka per family.", "confirmed": true },
+    { "id": "ticket", "text": "Round-trip air ticket or booking confirmation.", "confirmed": true },
+    { "id": "job", "text": "Visa request letter, plus employer recommendation or salary papers, student papers, or professional certificate, depending on occupation.", "confirmed": true },
+    { "id": "family", "text": "Proof of relationship when applying as a family. Marriage certificate translated into English and notarised if it is in Bangla.", "confirmed": true },
+    { "id": "minor", "text": "Parents’ consent letter for applicants under 18.", "confirmed": true },
+    { "id": "evisa-docs", "text": "e-Visa portal also asks for biodata page, photo, proof of current location, travel booking, accommodation, and financial evidence of at least 20,000 THB. The Dhaka embassy may ask for more.", "confirmed": true }
+  ],
+  "unconfirmed": [
+    "Whether the Dhaka embassy still applies the December 2023 “7 working days” processing note to every e-Visa case in December 2026.",
+    "Exact bank-payment hours and the current Payment Information Summary steps. Confirm on the embassy site before you pay.",
+    "Child visa fees. The published fee table does not say that children pay a different amount, and it does not say they are free."
+  ],
+  "sources": [
+    {
+      "title": "Royal Thai Embassy Dhaka — Tourist Visa (TR)",
+      "url": "https://dhaka.thaiembassy.org/en/publicservice/tourist-visa-tr-2",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "title": "Royal Thai Embassy Dhaka — Tourist Visa requirements",
+      "url": "https://dhaka.thaiembassy.org/en/publicservice/tourist-visa-tr",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "title": "Royal Thai Embassy Dhaka — Consular Service Fee (Updated September 2025)",
+      "url": "https://dhaka.thaiembassy.org/en/content/consular-service-fee-updated-september-2025",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "title": "Royal Thai Embassy Dhaka — Facilitation of e-Visa payment",
+      "url": "https://dhaka.thaiembassy.org/en/content/facilitation-ofe-visa-payment",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "title": "Thai e-Visa — Tourist visas",
+      "url": "https://www.thaievisa.go.th/visa/tourist-visa",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "title": "Department of Consular Affairs — Tourist visa stay of 60 days",
+      "url": "https://consular.mfa.go.th/th/publicservice/นักท่องเที่ยว-tourist-visa",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "title": "Thai MFA — 30-day visa exemption list, 15 September 2026 (Bangladesh is not listed)",
+      "url": "https://image.mfa.go.th/mfa/0/zE6021nSnu/บริการประชาชน/ผ.30.pdf",
+      "checkedOn": "2026-12-25"
+    }
+  ]
+}

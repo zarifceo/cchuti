@@ -1,0 +1,78 @@
+{
+  "id": "malaysia",
+  "name": "Malaysia",
+  "nameBn": "মালয়েশিয়া",
+  "hub": "Kuala Lumpur",
+  "tripIdea": "A family city break in Kuala Lumpur, with a side trip if the 30-day stay allows.",
+  "passport": "Ordinary Bangladeshi passport",
+  "checkedOn": "2026-12-25",
+  "visa": {
+    "kind": "required_before_travel",
+    "headline": "eVISA required before you travel",
+    "summary": "Malaysian Immigration lists Bangladesh among countries that need a visa. The High Commission in Dhaka says a regular Bangladeshi passport needs a visa and may stay not more than 30 days. Social visits use the official eVISA portal.",
+    "stayDays": 30,
+    "stayNote": "Stay not more than 30 days for a social visit.",
+    "stayConfirmed": true,
+    "fee": {
+      "label": "eVISA visa fee plus processing fee",
+      "amount": 125,
+      "currency": "MYR",
+      "perPerson": true,
+      "confirmed": true,
+      "approxBdtPerPerson": 3100,
+      "note": "Dhaka mission: visa fee RM 20 (about BDT 600) plus processing fee RM 105 (about BDT 2,500). Card convenience fee is extra: 0.8% for e-Commerce/Mastercard, 1.7% for some e-wallets. The taka figures are the mission’s approximations, not a live rate."
+    },
+    "processing": {
+      "workingDaysMin": 2,
+      "workingDaysMax": 7,
+      "weekend": "malaysia",
+      "confirmed": true,
+      "note": "Official eVISA terms: 2 to 7 working days after payment and a complete submission, excluding weekends and Malaysian public holidays. Incomplete files, document requests, and interviews are outside that window. The clock can reset."
+    },
+    "applyLeadCalendarDays": 30,
+    "applyLeadNote": "MYVISA terms say applications must be made 14 days before travel. The Malaysian mission in Dhaka recommends applying at least 30 days before departure. Chhuti uses 30 days as the planning deadline.",
+    "applyUrl": "https://malaysiavisa.imi.gov.my/",
+    "applyHow": "Apply online at the official MYVISA portal from the country of residence. Print the approved eVISA on A4 paper and carry it to the checkpoint."
+  },
+  "documents": [
+    { "id": "photo", "text": "Passport-sized studio photo.", "confirmed": true },
+    { "id": "passport", "text": "Passport biodata page, valid at least more than 6 months from the travel date.", "confirmed": true },
+    { "id": "ticket", "text": "Confirmed return ticket, if applicable.", "confirmed": true },
+    { "id": "hotel", "text": "Proof of paid accommodation.", "confirmed": true },
+    { "id": "minor", "text": "Birth certificate for applicants under 18.", "confirmed": true },
+    { "id": "other", "text": "Other supporting documents if the mission asks. The portal lists this as a requirement without a fixed extra checklist.", "confirmed": true },
+    { "id": "print", "text": "Printed approved eVISA, passport, return ticket, and paid accommodation for the entry checkpoint.", "confirmed": true }
+  ],
+  "unconfirmed": [
+    "The Dhaka mission page also lists bank statements, solvency letters, and invitation letters under visa headings. It is not fully clear which of those the eVISA upload screen will demand for a tourist trip. Check the portal before you apply.",
+    "Malaysian public holidays are not built into the date calculator. Add extra days around holidays.",
+    "Whether a child pays the same RM 20 + RM 105. The fee note does not publish a child discount."
+  ],
+  "sources": [
+    {
+      "title": "Immigration Department of Malaysia — Visa requirement by country",
+      "url": "https://www.imi.gov.my/index.php/en/main-services/visa/visa-requirement-by-country/",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "title": "Ministry of Foreign Affairs Malaysia, Dhaka — Visa requirements for foreigners",
+      "url": "https://www.kln.gov.my/web/bgd_dhaka/requirement_foreigner",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "title": "MYVISA terms and conditions, updated 1 December 2026",
+      "url": "https://malaysiavisa.imi.gov.my/terms-and-conditions/",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "title": "MYVISA — documents required before applying",
+      "url": "https://malaysiavisa.imi.gov.my/assets/faq/requirements.html",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "title": "Malaysian mission Dhaka — eVISA processing time",
+      "url": "https://www.kln.gov.my/web/bgd_dhaka/post/for-information-",
+      "checkedOn": "2026-12-25"
+    }
+  ]
+}
