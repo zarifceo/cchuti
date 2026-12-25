@@ -1,0 +1,73 @@
+{
+  "id": "singapore",
+  "name": "Singapore",
+  "nameBn": "সিঙ্গাপুর",
+  "hub": "Singapore",
+  "tripIdea": "A short family trip: gardens, hawker food, and one or two paid sights.",
+  "passport": "Ordinary Bangladeshi passport",
+  "checkedOn": "2026-12-25",
+  "visa": {
+    "kind": "required_before_travel",
+    "headline": "Visa required before you travel",
+    "summary": "ICA lists Bangladesh among travel documents that need a Singapore entry visa. The High Commission in Dhaka says ordinary Bangladeshi passports must apply before arrival. Diplomatic and official passports are exempt. A visa is not a guarantee of entry.",
+    "stayDays": null,
+    "stayNote": "The length of stay is decided at the checkpoint and is not tied to the visa’s validity. Chhuti does not invent a day count.",
+    "stayConfirmed": false,
+    "fee": {
+      "label": "Visa processing fee",
+      "amount": 30,
+      "currency": "SGD",
+      "perPerson": true,
+      "confirmed": true,
+      "note": "High Commission Dhaka: Bangladesh taka equivalent of SGD 30 per applicant, excluding the agent’s fee. ICA lists a S$30 non-refundable processing fee. The exact taka amount and the agent fee are not published as a fixed number on the pages checked."
+    },
+    "processing": {
+      "workingDaysMin": 5,
+      "workingDaysMax": 5,
+      "weekend": "bangladesh",
+      "confirmed": true,
+      "note": "High Commission Dhaka: complete applications take at least 5 working days, excluding the day of submission. Peak periods can take longer. ICA’s general page says within three working days for applications it describes; for a Dhaka application, use the High Commission’s longer figure."
+    },
+    "applyLeadCalendarDays": null,
+    "applyLeadNote": "ICA advises applying within 30 days before arrival. That is a window, not a promise that a late file will be ready.",
+    "applyEarliestCalendarDays": 30,
+    "applyUrl": "https://dhaka.mfa.gov.sg/consular-services/visa-information/visa-application/",
+    "applyHow": "From Dhaka, applications go online through an authorised visa agent of the High Commission. ICA does not take applications at immigration counters."
+  },
+  "documents": [
+    { "id": "passport", "text": "Passport valid at least six months from the date of arrival.", "confirmed": true },
+    { "id": "form", "text": "Completed Form 14A.", "confirmed": true },
+    { "id": "loi", "text": "Letter of Introduction from a local contact: a Singapore citizen or permanent resident aged at least 21 for a social visit, or a Singapore-registered company for a business visit.", "confirmed": true },
+    { "id": "photo", "text": "Recent colour passport photo, white background, taken within the past 3 months, face 25–35 mm from chin to crown.", "confirmed": true },
+    { "id": "biodata", "text": "Photocopy of the passport biodata page.", "confirmed": true },
+    { "id": "sgac", "text": "SG Arrival Card within 3 days before arrival. This is not a visa, and ICA says the card is free.", "confirmed": true }
+  ],
+  "unconfirmed": [
+    "The taka equivalent of SGD 30 on the day you pay.",
+    "Each authorised agent’s own service fee.",
+    "How long stay will be granted on arrival.",
+    "Whether every child needs a separate fee. The High Commission says SGD 30 per applicant and does not publish a child exemption."
+  ],
+  "sources": [
+    {
+      "title": "High Commission of Singapore in Dhaka — Visa application, updated 6 October 2026",
+      "url": "https://dhaka.mfa.gov.sg/consular-services/visa-information/visa-application/",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "title": "ICA — Visa guidelines, updated 25 November 2026",
+      "url": "https://www.ica.gov.sg/information-and-e-services/entry-and-departure/entering-singapore/visa-guidelines",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "title": "ICA — Bangladesh visa detail, updated 26 October 2026",
+      "url": "https://www.ica.gov.sg/enter-transit-depart/entering-singapore/visa_requirements/visa-detail-page/bangladesh",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "title": "ICA — Visiting Singapore",
+      "url": "https://www.ica.gov.sg/about-ica/news-and-publications/public-advisories/visiting-singapore",
+      "checkedOn": "2026-12-25"
+    }
+  ]
+}
