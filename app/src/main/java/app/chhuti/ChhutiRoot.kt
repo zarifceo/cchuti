@@ -1,7 +1,7 @@
 package app.chhuti
 
 import android.content.Intent
-import android.net.Uri
+import androidx.core.net.toUri
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -53,6 +53,10 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.foundation.layout.consumeWindowInsets
+import android.content.Context
+import android.widget.Toast
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -68,7 +72,7 @@ import java.time.LocalDate
 import java.time.ZoneOffset
 import java.util.UUID
 
-private sealed class Screen {
+private sealed class Screen : java.io.Serializable {
     data object Home : Screen()
     data class EditTrip(val tripId: String?) : Screen()
     data class Destinations(val tripId: String) : Screen()
@@ -81,13 +85,33 @@ private sealed class Screen {
 
 @Composable
 fun ChhutiRoot(store: TripStore, catalog: CountryCatalog) {
-    var state by remember { mutableStateOf(store.load()) }
-    var stack by remember { mutableStateOf(listOf<Screen>(Screen.Home)) }
+    val loaded = remember { runCatching { store.load() } }
+    if (loaded.isFailure) {
+        AlertDialog(
+            onDismissRequest = {},
+            title = { Text("Couldn’t open saved trips") },
+            text = { Text("Your original file is untouched. Restart the app to try again.") },
+            confirmButton = {},
+        )
+        return
+    }
+    var state by remember { mutableStateOf(loaded.getOrThrow()) }
+    var unsaved by remember { mutableStateOf(false) }
+    var stack by rememberSaveable { mutableStateOf(listOf<Screen>(Screen.Home)) }
     val screen = stack.last()
 
     fun persist(next: AppState) {
         state = next
-        store.save(next)
+        unsaved = runCatching { store.save(next) }.isFailure
+    }
+
+    if (unsaved) {
+        AlertDialog(
+            onDismissRequest = {},
+            title = { Text("Changes haven’t been saved") },
+            text = { Text("Free up space and retry before closing Chhuti.") },
+            confirmButton = { TextButton(onClick = { persist(state) }) { Text("Retry") } },
+        )
     }
 
     fun trip(id: String) = state.trips.find { it.id == id }
@@ -157,7 +181,7 @@ fun ChhutiRoot(store: TripStore, catalog: CountryCatalog) {
                     country = country,
                     onBack = { back() },
                     onChoose = {
-                        upsert(trip.copy(countryId = country.id, days = syncDays(trip)))
+                        upsert(trip.chooseDestination(country.id))
                         resetTo(Screen.Home, Screen.TripHome(trip.id))
                     },
                     onTripChange = { upsert(it) },
@@ -208,6 +232,20 @@ fun ChhutiRoot(store: TripStore, catalog: CountryCatalog) {
             }
         }
         Screen.About -> AboutScreen(catalog = catalog, onBack = { back() })
+    }
+}
+
+internal fun Trip.chooseDestination(id: String) = copy(
+    countryId = id,
+    days = syncDays(this),
+    checkedDocuments = if (countryId == id) checkedDocuments else emptyList(),
+)
+
+private fun Context.openOfficialPage(url: String) {
+    try {
+        startActivity(Intent(Intent.ACTION_VIEW, url.toUri()))
+    } catch (_: android.content.ActivityNotFoundException) {
+        Toast.makeText(this, "Install a browser to open this source.", Toast.LENGTH_LONG).show()
     }
 }
 
@@ -332,11 +370,11 @@ private fun TripCard(trip: Trip, place: String, onOpen: () -> Unit, onDelete: ()
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun TripFormScreen(existing: Trip?, onBack: () -> Unit, onSave: (Trip) -> Unit) {
-    var name by remember { mutableStateOf(existing?.name ?: "Family trip") }
-    var start by remember { mutableStateOf(existing?.startDate ?: Dates.format(LocalDate.now().plusDays(45))) }
-    var end by remember { mutableStateOf(existing?.endDate ?: Dates.format(LocalDate.now().plusDays(51))) }
-    var budget by remember { mutableStateOf(existing?.budgetBdt?.toString() ?: "250000") }
-    var travellers by remember {
+    var name by rememberSaveable { mutableStateOf(existing?.name ?: "Family trip") }
+    var start by rememberSaveable { mutableStateOf(existing?.startDate ?: Dates.format(LocalDate.now().plusDays(45))) }
+    var end by rememberSaveable { mutableStateOf(existing?.endDate ?: Dates.format(LocalDate.now().plusDays(51))) }
+    var budget by rememberSaveable { mutableStateOf(existing?.budgetBdt?.toString() ?: "250000") }
+    var travellers by rememberSaveable {
         mutableStateOf(
             existing?.travellers ?: listOf(
                 Traveller(UUID.randomUUID().toString(), "Adult 1", "Adult"),
@@ -346,8 +384,18 @@ private fun TripFormScreen(existing: Trip?, onBack: () -> Unit, onSave: (Trip) -
             ),
         )
     }
-    var picking by remember { mutableStateOf<String?>(null) }
-    var error by remember { mutableStateOf<String?>(null) }
+    var pending by remember { mutableStateOf<Trip?>(null) }
+    pending?.let { next ->
+        AlertDialog(
+            onDismissRequest = { pending = null },
+            title = { Text("Remove plans outside these dates?") },
+            text = { Text("Saving these dates will delete day plans outside the new trip. Your costs will stay.") },
+            confirmButton = { TextButton(onClick = { onSave(next) }) { Text("Save dates") } },
+            dismissButton = { TextButton(onClick = { pending = null }) { Text("Cancel") } },
+        )
+    }
+    var picking by rememberSaveable { mutableStateOf<String?>(null) }
+    var error by rememberSaveable { mutableStateOf<String?>(null) }
     val keyboard = LocalSoftwareKeyboardController.current
 
     ScreenScaffold(
@@ -357,7 +405,7 @@ private fun TripFormScreen(existing: Trip?, onBack: () -> Unit, onSave: (Trip) -
             if (error != null) {
                 Text(error!!, color = ChhutiRed, modifier = Modifier.padding(bottom = 8.dp))
             }
-            PrimaryButton("See where you can go") {
+            PrimaryButton(if (existing == null) "See where you can go" else "Save changes") {
                 val startDate = runCatching { Dates.parse(start) }.getOrNull()
                 val endDate = runCatching { Dates.parse(end) }.getOrNull()
                 val money = budget.toLongOrNull()
@@ -365,6 +413,7 @@ private fun TripFormScreen(existing: Trip?, onBack: () -> Unit, onSave: (Trip) -
                     name.isBlank() -> "Give the trip a name."
                     startDate == null || endDate == null -> "Choose both dates."
                     endDate.isBefore(startDate) -> "The return date is before the leaving date."
+                    Dates.tripDays(start, end) > 366 -> "Choose a trip of up to one year."
                     travellers.any { it.name.isBlank() } -> "Every traveller needs a name."
                     money == null || money <= 0L -> "Enter a budget in taka."
                     else -> null
@@ -379,16 +428,18 @@ private fun TripFormScreen(existing: Trip?, onBack: () -> Unit, onSave: (Trip) -
                         budgetBdt = money!!,
                         travellers = travellers,
                     )
-                    onSave(
-                        base.copy(
-                            name = name.trim(),
-                            startDate = start,
-                            endDate = end,
-                            budgetBdt = money!!,
-                            travellers = travellers,
-                            days = syncDays(base.copy(startDate = start, endDate = end)),
-                        ),
+                    val next = base.copy(
+                        name = name.trim(),
+                        startDate = start,
+                        endDate = end,
+                        budgetBdt = money!!,
+                        travellers = travellers,
+                        days = syncDays(base.copy(startDate = start, endDate = end)),
                     )
+                    val removesPlans = base.days.any { day ->
+                        day.date !in start..end && (day.title.isNotBlank() || day.notes.isNotBlank())
+                    }
+                    if (removesPlans) pending = next else onSave(next)
                 }
             }
         },
@@ -557,7 +608,7 @@ private fun CountryScreen(
     onTripChange: (Trip) -> Unit,
 ) {
     val context = LocalContext.current
-    var rate by remember { mutableStateOf(trip.sgdToBdt?.toString().orEmpty()) }
+    var rate by rememberSaveable { mutableStateOf(trip.sgdToBdt?.toString().orEmpty()) }
     val assessment = VisaEngine.assess(
         country,
         trip.startDate,
@@ -602,7 +653,7 @@ private fun CountryScreen(
         Spacer(Modifier.height(10.dp))
         InfoBlock("How to apply", country.visa.applyHow)
         TextButton(onClick = {
-            context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(country.visa.applyUrl)))
+            context.openOfficialPage(country.visa.applyUrl)
         }) { Text("Open official application page", color = ChhutiRed) }
 
         if (country.id == "nepal") {
@@ -621,7 +672,8 @@ private fun CountryScreen(
             OutlinedTextField(
                 rate,
                 {
-                    rate = it.filter { ch -> ch.isDigit() || ch == '.' }
+                    if (!it.matches(Regex("[0-9]{0,6}([.][0-9]{0,6})?"))) return@OutlinedTextField
+                    rate = it
                     onTripChange(trip.copy(sgdToBdt = rate.toDoubleOrNull()))
                 },
                 label = { Text("Your SGD to taka rate") },
@@ -666,7 +718,7 @@ private fun CountryScreen(
             Column(
                 Modifier
                     .fillMaxWidth()
-                    .clickable { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(source.url))) }
+                    .clickable { context.openOfficialPage(source.url) }
                     .padding(vertical = 8.dp),
             ) {
                 Text(source.title, color = ChhutiRed, fontWeight = FontWeight.Medium)
@@ -788,8 +840,8 @@ private fun TripHomeScreen(
 private fun DayScreen(trip: Trip, date: String, onBack: () -> Unit, onChange: (Trip) -> Unit) {
     val days = syncDays(trip)
     val current = days.find { it.date == date } ?: DayPlan(date)
-    var title by remember { mutableStateOf(current.title) }
-    var notes by remember { mutableStateOf(current.notes) }
+    var title by rememberSaveable(date) { mutableStateOf(current.title) }
+    var notes by rememberSaveable(date) { mutableStateOf(current.notes) }
     fun save() {
         val nextDays = days.map { if (it.date == date) it.copy(title = title.trim(), notes = notes.trim()) else it }
         onChange(trip.copy(days = nextDays))
@@ -826,9 +878,9 @@ private fun DayScreen(trip: Trip, date: String, onBack: () -> Unit, onChange: (T
 
 @Composable
 private fun CostsScreen(trip: Trip, country: CountryFile?, onBack: () -> Unit, onChange: (Trip) -> Unit) {
-    var label by remember { mutableStateOf("") }
-    var amount by remember { mutableStateOf("") }
-    var error by remember { mutableStateOf<String?>(null) }
+    var label by rememberSaveable { mutableStateOf("") }
+    var amount by rememberSaveable { mutableStateOf("") }
+    var error by rememberSaveable { mutableStateOf<String?>(null) }
     val keyboard = LocalSoftwareKeyboardController.current
     val visa = country?.let { VisaEngine.visaCostBdt(it, trip.travellers.size, trip.nepalFirstVisitThisYear, trip.sgdToBdt) }
     val entered = trip.costs.sumOf { it.amountBdt }
@@ -845,6 +897,7 @@ private fun CostsScreen(trip: Trip, country: CountryFile?, onBack: () -> Unit, o
                 error = when {
                     label.isBlank() -> "Give this cost a name."
                     value == null || value <= 0L -> "Enter the amount in taka."
+                    value > 999_999_999_999L - entered -> "Combined costs must be below one trillion taka."
                     else -> null
                 }
                 if (error == null && value != null) {
@@ -919,7 +972,7 @@ private fun AboutScreen(catalog: CountryCatalog, onBack: () -> Unit) {
                     fontSize = 14.sp,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .clickable { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(source.url))) }
+                        .clickable { context.openOfficialPage(source.url) }
                         .padding(vertical = 6.dp),
                 )
             }
@@ -945,6 +998,7 @@ private fun ScreenScaffold(
             Modifier
                 .fillMaxSize()
                 .padding(padding)
+                .consumeWindowInsets(padding)
                 .imePadding(),
         ) {
             Row(

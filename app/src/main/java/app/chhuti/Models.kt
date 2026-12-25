@@ -74,7 +74,7 @@ data class Traveller(
     val id: String,
     val name: String,
     val kind: String,
-)
+) : java.io.Serializable
 
 @Serializable
 data class DayPlan(

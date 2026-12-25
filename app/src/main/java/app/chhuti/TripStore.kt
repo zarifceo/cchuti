@@ -6,8 +6,8 @@ import java.io.File
 import java.nio.file.Files
 import java.nio.file.StandardCopyOption
 
-class TripStore(context: Context) {
-    private val file = File(context.filesDir, "chhuti-state.json")
+class TripStore internal constructor(private val file: File) {
+    constructor(context: Context) : this(File(context.filesDir, "chhuti-state.json"))
     private val json = Json {
         ignoreUnknownKeys = true
         prettyPrint = true
@@ -16,9 +16,7 @@ class TripStore(context: Context) {
 
     fun load(): AppState {
         if (!file.exists()) return AppState()
-        return runCatching {
-            json.decodeFromString(AppState.serializer(), file.readText())
-        }.getOrElse { AppState() }
+        return json.decodeFromString(AppState.serializer(), file.readText())
     }
 
     fun save(state: AppState) {

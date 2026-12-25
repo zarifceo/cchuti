@@ -49,7 +49,9 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 
 ## Status
 
-The app builds and the unit tests pass. A full 4-person trip has not yet been finished and rechecked on a device. Current status, gaps, and the next plan are in [HANDOFF.md](HANDOFF.md).
+The default test task runs the visa calculations, local storage and export tests, and a four-person Compose trip under Robolectric. The first run downloads test SDKs from Maven Central. The same trip test also runs on an Android device.
+
+See the [release checklist](docs/release.md) for device testing, packaging and signing, the [privacy notice](docs/privacy.md) for data handling, and [HANDOFF.md](HANDOFF.md) for verification notes.
 
 ## License
 

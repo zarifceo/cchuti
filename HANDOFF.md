@@ -2,7 +2,7 @@
 
 This is the pickup note for Chhuti. Read this first, then `README.md` and `docs/adding-a-country.md`.
 
-The previous session stopped before the original “done” bar. The app builds, unit tests pass, and the main screens exist. A full 4-person trip was not finished and rechecked on a device.
+The offline four-person acceptance trip passed on an Android 10 emulator. See [release instructions](docs/release.md) for packaging, device checks and remaining publication work.
 
 ## What the app is
 
@@ -65,29 +65,23 @@ Docs and project files:
 - `LICENSE` (MIT)
 - `docs/adding-a-country.md`
 - `docs/fonts-OFL.txt`
-- Unit tests in `app/src/test/java/app/chhuti/VisaEngineTest.kt` (11 tests)
+- 11 visa tests, three storage/export tests, and one Compose flow shared by Robolectric and Android instrumentation
+- GitHub Actions in `.github/workflows/android.yml`
+- [Privacy notice](docs/privacy.md) and [release checklist](docs/release.md)
 
 ## What was verified
 
-- `./gradlew testDebugUnitTest assembleDebug` succeeded. 11 unit tests passed.
-- Debug APK builds at `app/build/outputs/apk/debug/app-debug.apk`. The APK is gitignored.
-- On an emulator, these screens were opened and screenshotted: home, new trip, destination list, Nepal, Malaysia, trip home, Sources.
-- A saved trip survived app relaunch: “Family trip”, 4 travellers, 8–14 Feb 2027, budget `৳2,50,000`, Malaysia, two documents checked.
-- Manifest has no internet permission.
+- Gradle built debug, instrumentation and release APKs and a release bundle. All 15 local tests passed. Release lint reported zero errors.
+- A software-rendered Android 10 emulator had Wi-Fi and mobile data disabled and no default network. The instrumentation test opened all five country pages, checked source sections and selected Malaysia.
+- Kuala Lumpur week, 8–14 February 2027, has four travellers, a ৳2,50,000 budget, two checked documents, seven complete titles and notes, flights for ৳1,20,000 and a hotel for ৳45,000. The first day survived activity recreation. The total including estimated visa fees was ৳1,77,400.
+- The exported text included the plans, notes and costs. Android displayed the file in its share sheet. No message was sent.
+- After force-stop and relaunch, the trip appeared on the home screen and the saved JSON was byte-for-byte identical.
+- The test-signed release APK installed over the debug build and showed the saved trip. The unaccelerated emulator had slow launches and content provider timeouts during forced restarts with an active chooser. A subsequent cold launch succeeded. Check cold starts and sharing on a physical phone.
+- The APK requests no internet permission. Keep signing keys and APKs outside version control.
 
-## What is not done
+## Remaining work
 
-The original done bar was: install the APK, plan a full trip for 4 people from start to finish with no internet, close the app, open it again, and everything is still there.
-
-That full pass was not completed.
-
-- Day plans were only partly entered during emulator automation. Saved titles were truncated (`F`, `KLC`) because input was interrupted. Do not treat those saved day texts as real trip content.
-- Costs were not added in the last device pass.
-- Export / share sheet was not confirmed in the last device pass.
-- Close-and-reopen after a complete planned trip was not confirmed.
-- Day editor, costs, edit trip, empty home, delete dialog, and the share sheet still need a careful visual pass.
-- No release build, no Play listing, no CI workflow.
-- `androidx.navigation:navigation-compose` is declared and unused. Navigation is a manual screen stack.
+Recheck the Thai embassy and Nepal Immigration pages before publication. The development network denied access, so the existing source dates and uncertainty notes remain. Verify on physical hardware, sign the bundle with the publisher’s key, and complete store disclosures.
 
 Visa recheck notes from 25 December 2026, later the same day:
 
@@ -96,29 +90,6 @@ Visa recheck notes from 25 December 2026, later the same day:
 - Maldives Immigration tourist-visa page and the Immigration Act PDF were re-read. The Act says a visiting foreign national may remain up to 30 days from entry without paying a fee.
 - Nepal Embassy Dhaka visa page was re-read and still matches the Nepal file. Nepal Immigration timed out again.
 - Royal Thai Embassy Dhaka and Thai MFA pages entered maintenance at 22:00 Thailand time on 25 December 2026. Thai e-Visa also redirected to maintenance. The 30-day exemption list dated 15 September 2026 was re-read and still does not include Bangladesh. Thailand fee, checklist, and processing pages could not be re-read after maintenance started. Recheck those official pages before treating the Thailand fee as freshly confirmed.
-
-## Known device-test caveats
-
-The emulator used here was software-rendered and slow. Fast automated taps caused ANRs. `adb exec-out screencap` sometimes returned a stale frame. Device-side `adb shell screencap` was more reliable. Those are test-environment problems, and they are also a reason the last QA pass is incomplete.
-
-## Suggested plan
-
-1. Re-read the Thailand official pages after maintenance, and update `countries/thailand.json` if any fee, checklist, or processing sentence changed. Keep gaps in `unconfirmed`.
-2. Re-read Nepal Immigration if the site is up, and update stay / child-fee notes only from that official page.
-3. Run the app on a real phone or a faster emulator. Walk this path with no network:
-   - new trip, 4 people, dates, taka budget
-   - compare all 5 countries
-   - open each country page and check sources, dates, and unconfirmed boxes
-   - choose one destination
-   - tick documents
-   - fill every day
-   - add costs and confirm the taka total for everyone
-   - export
-   - force-stop, reopen, confirm the trip is unchanged
-4. Fix anything that fails that walk, especially day saving, keyboard covering buttons, and export.
-5. Screenshot every screen on a phone-sized display and fix layout issues.
-6. Add a small CI workflow that runs `./gradlew testDebugUnitTest assembleDebug`.
-7. Keep visa edits in `countries/*.json`. Do not hardcode fees in Kotlin.
 
 ## How to run
 

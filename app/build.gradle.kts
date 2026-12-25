@@ -42,13 +42,23 @@ android {
     }
 
     sourceSets {
+        getByName("test").java.srcDir("src/sharedTest/java")
+        getByName("androidTest").java.srcDir("src/sharedTest/java")
         getByName("main") {
             assets.srcDir(layout.buildDirectory.dir("generated/countryAssets"))
         }
     }
 
     testOptions {
-        unitTests.isIncludeAndroidResources = false
+        unitTests.isIncludeAndroidResources = true
+        unitTests.all {
+            it.maxHeapSize = "3g"
+            // Keep Robolectric's downloaded SDKs in a writable build cache.
+            it.systemProperty("user.home", gradle.gradleUserHomeDir.absolutePath)
+            for (key in listOf("https.proxyHost", "https.proxyPort", "http.nonProxyHosts")) {
+                System.getProperty(key)?.let { value -> it.systemProperty(key, value) }
+            }
+        }
     }
 }
 
@@ -71,12 +81,20 @@ dependencies {
     implementation("androidx.activity:activity-compose:1.10.1")
     implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.9.0")
     implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.9.0")
-    implementation("androidx.navigation:navigation-compose:2.9.0")
     implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.8.1")
     implementation("androidx.core:core-ktx:1.16.0")
 
+    androidTestImplementation(composeBom)
+    androidTestImplementation("androidx.compose.ui:ui-test-junit4")
+    androidTestImplementation("androidx.test:runner:1.6.2")
+    androidTestImplementation("androidx.test.ext:junit:1.2.1")
+
     debugImplementation("androidx.compose.ui:ui-tooling")
 
+    testImplementation(composeBom)
+    testImplementation("androidx.compose.ui:ui-test-junit4")
+    testImplementation("androidx.test.ext:junit:1.2.1")
+    testImplementation("org.robolectric:robolectric:4.16.1")
     testImplementation("junit:junit:4.13.2")
     testImplementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.8.1")
 }

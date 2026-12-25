@@ -7,16 +7,26 @@ import java.io.File
 
 object ExportTrip {
     fun share(context: Context, trip: Trip, country: CountryFile?) {
+        try {
+            send(context, trip, country)
+        } catch (_: java.io.IOException) {
+            android.widget.Toast.makeText(context, "Couldn’t write the export. Check free space.", android.widget.Toast.LENGTH_LONG).show()
+        } catch (_: android.content.ActivityNotFoundException) {
+            android.widget.Toast.makeText(context, "No sharing app available.", android.widget.Toast.LENGTH_LONG).show()
+        }
+    }
+
+    private fun send(context: Context, trip: Trip, country: CountryFile?) {
         val text = render(trip, country)
         val dir = File(context.cacheDir, "exports").apply { mkdirs() }
-        val safe = trip.name.replace(Regex("[^A-Za-z0-9]+"), "-").trim('-').ifBlank { "trip" }
-        val file = File(dir, "$safe.txt")
+        val safe = trip.name.replace(Regex("[^A-Za-z0-9]+"), "-").trim('-').take(80).ifBlank { "trip" }
+        val file = File.createTempFile("trip-$safe-", ".txt", dir)
         file.writeText(text)
         val uri = FileProvider.getUriForFile(context, "${context.packageName}.files", file)
         val intent = Intent(Intent.ACTION_SEND).apply {
             type = "text/plain"
-            putExtra(Intent.EXTRA_SUBJECT, "Chhuti trip: ${trip.name}")
-            putExtra(Intent.EXTRA_TEXT, text)
+            putExtra(Intent.EXTRA_SUBJECT, "Chhuti trip: ${trip.name.take(120)}")
+            if (text.length <= 64_000) putExtra(Intent.EXTRA_TEXT, text)
             putExtra(Intent.EXTRA_STREAM, uri)
             addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
         }
@@ -91,6 +101,7 @@ object ExportTrip {
             appendLine()
             appendLine("Costs")
             if (visa != null) appendLine("Visa fees: ${VisaEngine.money(visa)}")
+            if (country != null && visa == null) appendLine("Visa fees excluded from the taka total.")
             trip.costs.forEach { appendLine("${it.label}: ${VisaEngine.money(it.amountBdt)}") }
             appendLine("Total entered: ${VisaEngine.money(total)}")
             appendLine()
