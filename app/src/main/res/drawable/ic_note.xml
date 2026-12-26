@@ -1,10 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The same boat as a notification icon. Android only uses its shape. -->
+<!-- The same boat for notifications. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp"
     android:height="24dp"
-    android:viewportWidth="24"
-    android:viewportHeight="24">
-    <path android:fillColor="#FFFFFFFF" android:pathData="M2,11.6L7.2,19.4L16.8,19.4L22,11.6L12,14.7z" />
-    <path android:fillColor="#FFFFFFFF" android:pathData="M12,3.8L17.6,12L12,13.7L6.4,12z" />
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group android:pivotX="54" android:pivotY="56" android:scaleX="1.65" android:scaleY="1.65">
+        <path android:fillColor="#FFFFFFFF" android:pathData="M53,30V55.5H37Z" />
+        <path android:fillColor="#FFFFFFFF" android:pathData="M55,30V55.5H71Z" />
+        <path android:fillColor="#FFFFFFFF" android:pathData="M27,58H81L73.3,70.6C66,68.6 60,68.6 54,71.4S41.500,75.600 34.700,70.600Z" />
+        <path android:fillColor="#FFFFFFFF" android:pathData="M31,76C39,81.5 47,80.5 54,77S69,72.500 77,76L74,80.500C67,77.500 61,78.500 54,82S40,86 34,81.500Z" />
+    </group>
 </vector>

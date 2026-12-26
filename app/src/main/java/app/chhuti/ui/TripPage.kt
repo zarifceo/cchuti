@@ -110,7 +110,7 @@ private fun icon(part: Part) = when (part) {
                             Part.OVERVIEW -> Overview(view, ::go)
                             Part.PLAN -> PlanTab(view, day) { day = it }
                             Part.MAP -> MapTab(view, day) { day = it }
-                            Part.BOOK -> Scrolling { TripBookings(view) }
+                            Part.BOOK -> Scrolling { TripBookings(view, { go(Part.MONEY) }, { go(Part.PREPARE) }) }
                             Part.MONEY -> MoneyTab(view)
                             Part.PREPARE -> PrepareTab(view)
                             Part.MEMORIES -> MemoriesTab(view)
@@ -166,7 +166,10 @@ private fun icon(part: Part) = when (part) {
                 Text(trip.name, Modifier.semantics { heading() }, style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 if (!large) Hint(countdown(trip, view.today))
             } else Spacer(Modifier.weight(1f))
-            if (view.shared) RoundButton(Icons.AutoMirrored.Rounded.Chat, t(R.string.trip_chat)) { stage.nav.open(Page.Chat(trip.id)) }
+            if (view.shared) {
+                val unread = chatUnread(view)
+                BadgedBox({ if (unread > 0) Badge { Text(if (unread > 99) "99+" else num(unread)) } }) { RoundButton(Icons.AutoMirrored.Rounded.Chat, t(R.string.trip_chat)) { stage.nav.open(Page.Chat(trip.id)) } }
+            }
             if (stage.desk.cloud != null) BadgedBox({ if (view.link?.clashes?.isNotEmpty() == true) Badge() }) {
                 RoundButton(if (view.shared) Icons.Rounded.Group else Icons.Rounded.GroupAdd, t(R.string.plan_together)) { stage.nav.open(Page.Together(trip.id)) }
             }

@@ -1,13 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- A folded paper boat and the sun: a day off. -->
+<!-- A folded paper boat on the river: a day off. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <path android:fillColor="#FFF0B24A" android:pathData="M67.5,38.5a7,7 0,1 0,14 0a7,7 0,1 0,-14 0z" />
-    <path android:fillColor="#FFFFFFFF" android:pathData="M25,52L41,76L67,76L83,52L54,61z" />
-    <path android:fillColor="#FFF9DFD8" android:pathData="M25,52L41,76L54,61z" />
-    <path android:fillColor="#FFFFFFFF" android:pathData="M54,30L71.5,55.6L54,61z" />
-    <path android:fillColor="#FFFFE4DC" android:pathData="M54,30L54,61L36.5,55.6z" />
+    <path android:fillColor="#FFFFCFBE" android:pathData="M54,29V58H35.9Z" />
+    <path android:fillColor="#FFFFFFFF" android:pathData="M54,29V58H72.1Z" />
+    <path android:fillColor="#FFFFFFFF" android:pathData="M26,57H82L68.5,79H39.5Z" />
+    <path android:fillColor="#FFFFDFD3" android:pathData="M26,57H54L39.5,79Z" />
+    <path android:fillColor="#FF12806F" android:pathData="M0,74C9,69.5 18,69.5 27,74S45,78.5 54,74S72,69.5 81,74S99,78.5 108,74V108H0Z" />
+    <path android:fillColor="#FF0A5C55" android:pathData="M0,82C9,86.5 18,86.5 27,82S45,77.5 54,82S72,86.5 81,82S99,77.5 108,82V108H0Z" />
 </vector>

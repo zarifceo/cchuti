@@ -162,7 +162,7 @@ private fun Stage.openTrips(dates: List<String>): List<Trip> = book.state?.trips
     SoftButton(t(R.string.astra_other_photo), Modifier.fillMaxWidth(), onClick = again)
 }
 
-@androidx.annotation.StringRes private fun kindName(kind: String) = when (kind) { "Ferry" -> R.string.by_ferry; "Transfer" -> R.string.astra_transfer; "Insurance" -> R.string.astra_insurance; else -> bookingName(kind) }
+@androidx.annotation.StringRes private fun ticketKind(kind: String) = when (kind) { "Ferry" -> R.string.by_ferry; "Transfer" -> R.string.astra_transfer; "Insurance" -> R.string.astra_insurance; else -> bookingName(kind) }
 
 /** What was read, as tickets, places and costs. Everything ticked is saved together, with one way back. */
 @Composable private fun Found(brought: Brought, given: Trip?, again: () -> Unit) {
@@ -182,7 +182,7 @@ private fun Stage.openTrips(dates: List<String>): List<Trip> = book.state?.trips
     var costs by rememberSaveable(target) { mutableStateOf(found.costs.indices.filter { trip?.twin(found.costs[it]) == null }) }
     var days by rememberSaveable { mutableStateOf(mapOf<Int, String>()) }
     var dating by rememberSaveable { mutableStateOf<Int?>(null) }
-    val kinds = found.bookings.map { t(kindName(it.kind)) }
+    val kinds = found.bookings.map { t(ticketKind(it.kind)) }
     val here = brought.places.firstNotNullOfOrNull { it.second }
     val city = remember(here) { here?.let { stage.atlas.guideFor(it)?.place } ?: here }
     val newName = city?.let { t(R.string.trip_name_for, it.label()) } ?: t(R.string.astra_new_trip)
