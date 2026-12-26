@@ -28,6 +28,7 @@ import java.time.LocalDate
 import java.util.UUID
 
 private val wide = Modifier.padding(horizontal = 20.dp)
+private val checking = setOf("review", "waiting")
 
 /** The comments under one post, newest first. */
 @Stable
@@ -92,7 +93,7 @@ private class Talked(private val circle: Circle, private val post: String) {
                     if (post.kind == "tip") post.place()?.let { Tag(it) }
                     if (post.kind != "trip" && post.title.isNotBlank()) Text(post.title, Modifier.semantics { heading() }, style = MaterialTheme.typography.displaySmall)
                     Row(verticalAlignment = Alignment.CenterVertically) { Author(post, Modifier.weight(1f)); if (!post.mine) FollowButton(circle, post.author.id, post.author.followed) }
-                    if (post.status != "live") Banner(t(if (post.status == "review") R.string.people_checking_text else if (post.status == "blocked") R.string.people_blocked_text else R.string.people_hidden_text) + if (post.reason.isNotBlank()) "\n" + post.reason else "", tone = if (post.status == "review") Tone.INFO else Tone.WARN, title = t(statusWord(post.status)))
+                    if (post.status != "live") Banner(t(if (post.status in checking) R.string.people_checking_text else if (post.status == "blocked") R.string.people_blocked_text else R.string.people_hidden_text) + if (post.reason.isNotBlank()) "\n" + post.reason else "", tone = if (post.status in checking) Tone.INFO else Tone.WARN, title = t(statusWord(post.status)))
                     if (post.body.isNotBlank()) Text(post.body, style = MaterialTheme.typography.bodyLarge)
                     trouble?.let { Banner(t(it), tone = Tone.WARN, action = t(R.string.try_again)) { round++ } }
                 }
@@ -275,11 +276,13 @@ private fun LazyListScope.talk(circle: Circle, post: Post, talked: Talked, scope
     // The same words keep their id, so trying again after a lost answer doesn't say them twice.
     val id = rememberSaveable(text) { newId() }
     fun send() {
-        if (text.isBlank()) return
+        val words = text
+        if (words.isBlank()) return
         task.run {
-            val said = circle.community.comment(post.id, text.trim(), id)
+            val said = circle.community.comment(post.id, words.trim(), id)
             talked.list = listOf(said) + talked.list.filterNot { it.id == said.id }
-            text = ""
+            // Whatever was typed while this one was on its way stays.
+            if (text == words) text = ""
             circle.scope.launch { try { if (said.status == "review" && circle.community.review("comment", said.id, bengali) != null) { talked.load(); circle.keep(listOf(circle.community.post(post.id))) } } catch (e: CancellationException) { throw e } catch (_: Exception) { } }
         }
     }
@@ -363,7 +366,7 @@ private val reasons = listOf("spam" to R.string.people_r_spam, "rude" to R.strin
             circle.posts.values.filter { it.author.id == id }.forEach { circle.keep(listOf(it.copy(author = it.author.copy(followed = now)))) }
             circle.people[id]?.let { circle.keep(it.copy(followed = now, followers = (it.followers + if (now) 1 else -1).coerceAtLeast(0))) }
             circle.mine?.let { circle.keep(it.copy(following = (it.following + if (now) 1 else -1).coerceAtLeast(0))) }
-            circle.feed(FeedQuery(FeedTab.FOLLOWING)).stale = true
+            circle.outdate(FeedTab.FOLLOWING)
         }
     }
     if (followed) SoftButton(t(R.string.people_followed), modifier, busy = task.busy, icon = Icons.Rounded.Check, onClick = ::tap)

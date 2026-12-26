@@ -247,6 +247,8 @@ private val TripView.unsent get() = link != null && (link.revision == 0 || link.
     val errand = rememberErrand()
     val state = stage.desk.syncing.collectAsState().value[view.id]
     val owner = link.role == "owner"
+    val circle = circle()
+    val context = LocalContext.current
     var managing by rememberSaveable { mutableStateOf<String?>(null) }
     var leaving by rememberSaveable { mutableStateOf(false) }
     var stopping by rememberSaveable { mutableStateOf(false) }
@@ -279,7 +281,7 @@ private val TripView.unsent get() = link != null && (link.revision == 0 || link.
     managing?.let { id -> link.members.find { it.id == id }?.let { MemberSheet(view, it, cloud) { managing = null } } }
     if (stopping) Ask(t(R.string.stop_sharing), t(R.string.stop_sharing_ask), t(R.string.stop_sharing), danger = true, dismiss = { stopping = false }) {
         stopping = false
-        errand.run { stage.home.backend.value?.community?.stopSharing(view.id) ?: cloud.signed { stopSharing(it, view.id) }; stage.book.link(view.id) { null } }
+        errand.run { stage.home.backend.value?.community?.stopSharing(view.id) ?: cloud.signed { stopSharing(it, view.id) }; stage.book.link(view.id) { null }; circle?.forget(view.id); context.chatForget(cloud.me, view.id) }
     }
     if (leaving) {
         var keep by rememberSaveable { mutableStateOf(true) }

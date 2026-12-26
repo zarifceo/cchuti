@@ -22,10 +22,10 @@ internal data class ChatPage(val messages: List<ChatMessage>, val more: Boolean 
 /** A message on its way. After [failed] it waits for [TripChat.retry]. */
 internal data class Outgoing(val id: String, val body: String, val replyTo: String? = null, val failed: Boolean = false)
 
-/** [older] says that there are earlier messages to load. [ended] is true once this person is no longer on the trip. */
+/** [last] is the number of the latest change this phone knows. [older] says that there are earlier messages to load. [ended] is true once this person is no longer on the trip. */
 internal data class ChatState(
     val messages: List<ChatMessage> = emptyList(), val sending: List<Outgoing> = emptyList(), val older: Boolean = false,
-    val loaded: Boolean = false, val offline: Boolean = false, val ended: Boolean = false,
+    val loaded: Boolean = false, val offline: Boolean = false, val ended: Boolean = false, val last: Long = 0,
 )
 
 internal fun List<ChatMessage>.with(news: List<ChatMessage>): List<ChatMessage> = if (news.isEmpty()) this else (associateBy { it.id } + news.associateBy { it.id }).values.sortedBy { it.seq }
@@ -42,17 +42,20 @@ internal class TripChat(private val cloud: Cloud, private val trip: String) {
 
     /** Fetches what is new, or the latest messages the first time. */
     suspend fun refresh() = turn.withLock {
-        do {
+        while (true) {
             val after = last
             val page = page { if (after != null) put("after", after) }
+            // Numbers only go back when the trip was shared anew under its old id. Then this is another chat.
+            if (after != null && page.last < after) { last = null; now.update { it.copy(messages = emptyList(), older = false) }; continue }
             last = page.last
             now.update { state ->
                 // A change to a message that isn't loaded yet comes with loadOlder. Shown now, it would hide those in between.
                 val from = state.messages.firstOrNull()?.seq?.takeIf { after != null && state.older } ?: 0
-                state.copy(messages = state.messages.with(page.messages.filter { it.seq >= from }), sending = state.sending.filterNot { mine -> page.messages.any { it.id == mine.id } },
-                    older = if (after == null) page.more else state.older, loaded = true, offline = false)
+                state.copy(messages = (if (state.ended) emptyList() else state.messages).with(page.messages.filter { it.seq >= from }), sending = state.sending.filterNot { mine -> page.messages.any { it.id == mine.id } },
+                    older = if (after == null) page.more else state.older, loaded = true, offline = false, ended = false, last = page.last)
             }
-        } while (after != null && page.more)
+            if (after == null || !page.more) break
+        }
     }
 
     suspend fun loadOlder() = turn.withLock {
@@ -61,15 +64,21 @@ internal class TripChat(private val cloud: Cloud, private val trip: String) {
         now.update { it.copy(messages = it.messages.with(page.messages), older = page.more) }
     }
 
-    /** Keeps the chat up to date until its coroutine is cancelled. Asks less often while nothing gets through. */
+    /** Keeps the chat up to date until its coroutine is cancelled. Asks less often while nothing gets through or nobody writes, up to every 20 seconds. */
     suspend fun watch(every: Long = 4000) {
         var wait = every
+        var quiet = 0
         while (true) {
-            wait = try { refresh(); every }
+            val before = now.value.last
+            wait = try { refresh(); quiet = if (now.value.last == before) quiet + 1 else 0; every * (1 + quiet / 15).coerceAtMost(5) }
                 catch (e: SignedOut) { throw e }
                 catch (_: IOException) { now.update { it.copy(offline = true) }; (wait * 2).coerceAtMost(60_000) }
                 catch (e: ServiceError) {
-                    if (e.code == "trip_not_found") { now.update { it.copy(ended = true) }; return }
+                    if (e.code == "trip_not_found") {
+                        // Whoever is invited again starts with a fresh look.
+                        turn.withLock { last = null; now.update { it.copy(ended = true) } }
+                        return
+                    }
                     (wait * 2).coerceAtMost(60_000)
                 }
             delay(wait)
@@ -102,7 +111,7 @@ internal class TripChat(private val cloud: Cloud, private val trip: String) {
         finally {
             val done = sent
             now.update { state ->
-                if (done != null) state.copy(messages = state.messages.with(listOf(done)), sending = state.sending.filterNot { it.id == done.id })
+                if (done != null) state.copy(messages = state.messages.with(listOf(done)), sending = state.sending.filterNot { it.id == done.id }, last = maxOf(state.last, done.seq))
                 else state.copy(sending = state.sending.map { if (it.id == message.id) it.copy(failed = true) else it })
             }
         }

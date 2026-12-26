@@ -67,6 +67,9 @@ internal class Circle(val cloud: Cloud, val photos: PhotoStore, val me: String) 
     fun chat(trip: String) = chats.getOrPut(trip) { TripChat(cloud, trip) }
     fun album(trip: String) = albums.getOrPut(trip) { SharedAlbum(TripAlbum(cloud, photos, trip), scope) }
 
+    /** After sharing has stopped. The same trip can be shared anew, with an empty chat and album. */
+    fun forget(trip: String) { chats.remove(trip); albums.remove(trip) }
+
     /** Lists come without the plan of a trip. One that was fetched before stays. */
     fun keep(list: List<Post>) = list.forEach { posts[it.id] = if (it.trip == null) it.copy(trip = posts[it.id]?.trip) else it }
     fun keep(profile: Profile) { people[profile.id] = profile; if (profile.id == me) known = true }
@@ -77,12 +80,14 @@ internal class Circle(val cloud: Cloud, val photos: PhotoStore, val me: String) 
         feeds.values.forEach { it.stale = true }
     }
 
+    fun outdate(tab: FeedTab) = feeds.values.filter { it.query.tab == tab }.forEach { it.stale = true }
+
     suspend fun loadMe(): Profile? { val found = community.myProfile(); if (found == null) people.remove(me) else people[me] = found; known = true; return found }
 
     private fun change(id: String, edit: (Post) -> Post) { posts[id]?.let { posts[id] = edit(it) } }
 
     fun like(post: Post, failed: (Int) -> Unit) = mark(post, !post.liked, { p, on, n -> p.copy(liked = on, likes = n) }, { it.liked }, { it.likes }, community::like, failed)
-    fun save(post: Post, failed: (Int) -> Unit) = mark(post, !post.saved, { p, on, n -> p.copy(saved = on, saves = n) }, { it.saved }, { it.saves }, community::save, failed)
+    fun save(post: Post, failed: (Int) -> Unit) = mark(post, !post.saved, { p, on, n -> p.copy(saved = on, saves = n) }, { it.saved }, { it.saves }, { id, on -> community.save(id, on).also { outdate(FeedTab.SAVED) } }, failed)
 
     /** Shows at once and takes it back when the server says no. */
     private fun mark(post: Post, on: Boolean, set: (Post, Boolean, Int) -> Post, isOn: (Post) -> Boolean, count: (Post) -> Int, send: suspend (String, Boolean) -> Int, failed: (Int) -> Unit) {
@@ -105,17 +110,19 @@ internal class Circle(val cloud: Cloud, val photos: PhotoStore, val me: String) 
     val cloud = stage.desk.cloud ?: return null
     val who = stage.desk.who?.user ?: return null
     val photos = LocalPhotoStore.current ?: stage.home.backend.collectAsState().value?.photos ?: return null
-    return remember(cloud, who, photos) { latest?.takeIf { it.cloud === cloud && it.me == who && it.photos === photos } ?: Circle(cloud, photos, who).also { latest = it } }
+    return remember(cloud, who, photos) { latest?.takeIf { it.cloud === cloud && it.me == who && it.photos === photos } ?: Circle(cloud, photos, who).also { latest?.scope?.cancel(); latest = it } }
 }
 
 /** One list of posts, page after page. */
 @Stable
-internal class Feed(private val circle: Circle, private val query: FeedQuery) {
+internal class Feed(private val circle: Circle, val query: FeedQuery) {
     private var ids by mutableStateOf(listOf<String>())
     private var next by mutableStateOf<String?>(null)
     var loaded by mutableStateOf(false); private set
     var busy by mutableStateOf(false); private set
     var trouble by mutableStateOf<Int?>(null); private set
+    /** Whether [trouble] is about the next page, so that the words stand at the end of the list. */
+    var atEnd by mutableStateOf(false); private set
     var stale = true
     val posts get() = ids.mapNotNull(circle.posts::get)
     val more get() = next != null
@@ -136,7 +143,7 @@ internal class Feed(private val circle: Circle, private val query: FeedQuery) {
             loaded = true
             stale = false
             trouble = null
-        } catch (e: CancellationException) { throw e } catch (e: Exception) { trouble = trouble(e) } finally { busy = false }
+        } catch (e: CancellationException) { throw e } catch (e: Exception) { trouble = trouble(e); atEnd = cursor != null } finally { busy = false }
     }
 }
 
@@ -170,11 +177,14 @@ internal class Feed(private val circle: Circle, private val query: FeedQuery) {
 internal class Task(private val scope: CoroutineScope) {
     var busy by mutableStateOf(false); private set
     var trouble by mutableStateOf<Int?>(null)
+    private var job: Job? = null
+    /** Returns when nothing is on its way any more. What was sent before may still have arrived. */
+    suspend fun stop() { job?.cancelAndJoin() }
     fun run(action: suspend () -> Unit) {
         if (busy) return
         busy = true
         trouble = null
-        scope.launch { try { action() } catch (e: CancellationException) { throw e } catch (e: Exception) { trouble = trouble(e) } finally { busy = false } }
+        job = scope.launch { try { action() } catch (e: CancellationException) { throw e } catch (e: Exception) { trouble = trouble(e) } finally { busy = false } }
     }
 }
 @Composable internal fun rememberTask(): Task { val scope = rememberCoroutineScope(); return remember { Task(scope) } }
@@ -261,6 +271,7 @@ internal const val ALBUM_FOLDER = "album"
 
 /** For signing out and deleting the account: removes album photos and the reading marks of chats from this phone. */
 internal fun forgetPeople(context: Context) {
+    latest?.scope?.cancel()
     latest = null
     Sent.held.evictAll()
     File(context.cacheDir, ALBUM_FOLDER).deleteRecursively()

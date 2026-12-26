@@ -89,7 +89,7 @@ private val wide = Modifier.padding(horizontal = 20.dp)
                         Pill(t(word), on = tab == one) { tab = one }
                 }
             }
-            feed.trouble?.let { word -> item(key = "trouble") { Banner(t(word), wide.padding(top = 10.dp), Tone.WARN, action = t(R.string.try_again)) { scope.launch { feed.refresh() } } } }
+            feed.trouble?.takeIf { !feed.atEnd }?.let { word -> item(key = "trouble") { Banner(t(word), wide.padding(top = 10.dp), Tone.WARN, action = t(R.string.try_again)) { scope.launch { feed.refresh() } } } }
             when {
                 !feed.loaded && feed.trouble == null -> items(3, key = { "wait$it" }) { Loading(wide.padding(top = 18.dp).fillMaxWidth().height(if (it == 1) 180.dp else 360.dp), MaterialTheme.shapes.large) }
                 feed.loaded && posts.isEmpty() -> item(key = "none") { Quiet(tab, country, { sharing = true }) { tab = FeedTab.POPULAR } }
@@ -100,6 +100,7 @@ private val wide = Modifier.padding(horizontal = 20.dp)
                 if (i % 5 == 3 && i < posts.lastIndex && next < journeys.size && tab != FeedTab.SAVED && tab != FeedTab.FOLLOWING) journeys[next++].let { item(key = "by-${it.id}") { JourneyCard(it, wide.padding(top = 22.dp)) } }
             }
             if (feed.busy && feed.loaded && !pulled && posts.isNotEmpty()) item(key = "more") { Box(Modifier.fillMaxWidth().padding(24.dp), Alignment.Center) { CircularProgressIndicator(Modifier.size(28.dp), strokeWidth = 3.dp) } }
+            feed.trouble?.takeIf { feed.atEnd }?.let { word -> item(key = "trouble-end") { Banner(t(word), wide.padding(top = 22.dp), Tone.WARN, action = t(R.string.try_again)) { scope.launch { feed.loadMore() } } } }
             // While there is little to read, our own journeys carry the page.
             if ((feed.loaded || feed.trouble != null) && !feed.more && posts.size < 8 && tab != FeedTab.SAVED) official(journeys.drop(next).take(8))
         }
@@ -451,8 +452,9 @@ internal fun PublishedTrip.cities(): List<Place> = buildList { (listOfNotNull(de
     }
 }
 
-internal fun statusWord(status: String) = when (status) { "review" -> R.string.people_checking; "blocked" -> R.string.people_blocked; else -> R.string.people_hidden }
-internal fun statusIcon(status: String) = if (status == "review") Icons.Rounded.HourglassTop else Icons.Rounded.VisibilityOff
+/** "waiting" is a post in review that couldn't be looked at just now. */
+internal fun statusWord(status: String) = when (status) { "review", "waiting" -> R.string.people_checking; "blocked" -> R.string.people_blocked; else -> R.string.people_hidden }
+internal fun statusIcon(status: String) = if (status == "review" || status == "waiting") Icons.Rounded.HourglassTop else Icons.Rounded.VisibilityOff
 
 /** Like, comments and save. */
 @Composable internal fun Acts(circle: Circle, post: Post, modifier: Modifier = Modifier, front: Color = MaterialTheme.colorScheme.onSurfaceVariant, comments: () -> Unit = {}) {

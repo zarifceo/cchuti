@@ -193,6 +193,70 @@ class CommunityTest {
         assertEquals(listOf("Beach day"), trip.published().plan.map { it.title })
     }
 
+    @Test fun homesAddressesAndNumbersToCallAreLeftOutUnlessAsked() {
+        fun personal(name: String, guide: String? = null) = Trip("t", "Trip", "2027-02-08", "2027-02-08", 0, listOf(Traveller("1", "Traveller 1", "Adult")),
+            stops = listOf(Stop(Place(name, "Dhaka", 23.8, 90.36, guide = guide), id = "s"))).personalStops().isNotEmpty()
+        for (own in listOf("Home", "home ", "My house", "our flat", "Mum's place", "Grandma’s house", "Karim's flat", "House 12, Road 5, Dhanmondi", "Flat 4B", "Nanu bari", "Amar basa",
+            "বাসা", "আমার বাসা", "আমাদের বাড়ি", "নানুর বাড়ি", "ভাইয়ের বাসা", "বাসা ১২, রোড ৫", "Pick up Rafi 01711-000000", "Driver +880 1711 000000")) assertTrue(own, personal(own))
+        for (open in listOf("Sydney Opera House", "Homestay by the lake", "Our homestay", "White House", "Rest House Cafe", "7 Eleven", "Platform 9", "ঠাকুরবাড়ি", "আহসান মঞ্জিল", "Night market", "Jorasanko Thakur Bari")) assertFalse(open, personal(open))
+        assertFalse("Our own guide places are never somebody's", personal("House 12", "krabi/railay-west"))
+    }
+
+    @Test fun aHomeUsedAsACityStaysPrivateToo() {
+        val home = Place("Zubaida's flat", "Mirpur", 23.8, 90.36)
+        val shown = full.copy(destination = home, days = listOf(DayPlan("2027-02-08", "Start", city = home, transport = "Car"))).published()
+        assertNull(shown.destination)
+        assertEquals(listOf(PublishedDay(1, "Start", null, "Car")), shown.plan)
+    }
+
+    @Test fun joiningATripAgainOpensItsChatAgain() = runBlocking<Unit> {
+        var member = true
+        val server = mutableListOf(ChatMessage("one", 1, "x", "Nila", "Hello"))
+        val chat = TripChat(cloud { _, body ->
+            if (!member) throw ServiceError(404, "trip_not_found")
+            val after = body["after"]?.jsonPrimitive?.long ?: 0
+            buildJsonObject { put("last", server.last().seq); put("messages", tripJson.encodeToJsonElement(server.filter { it.seq > after })) }
+        }, "trip")
+        chat.refresh()
+        member = false
+        chat.watch(1)
+        assertTrue(chat.state.value.ended)
+        member = true
+        server += ChatMessage("two", 2, "x", "Nila", "Welcome back")
+        chat.refresh()
+        assertFalse("the chat stayed closed", chat.state.value.ended)
+        assertEquals(listOf("one", "two"), chat.state.value.messages.map { it.id })
+    }
+
+    @Test fun aTripSharedAnewStartsANewChat() = runBlocking<Unit> {
+        var server = (1L..5L).map { ChatMessage("old$it", it, "x", "Nila", "Old $it") }
+        val chat = TripChat(cloud { _, body ->
+            val after = body["after"]?.jsonPrimitive?.long ?: 0
+            buildJsonObject { put("last", server.last().seq); put("messages", tripJson.encodeToJsonElement(server.filter { it.seq > after })) }
+        }, "trip")
+        chat.refresh()
+        server = listOf(ChatMessage("new1", 1, "x", "Nila", "New"), ChatMessage("new2", 2, "x", "Nila", "Newer"))
+        chat.refresh()
+        assertEquals(listOf("new1", "new2"), chat.state.value.messages.map { it.id })
+    }
+
+    @Test fun aQuietChatAsksLessOftenAndANewMessageWakesItUp() = kotlinx.coroutines.test.runTest {
+        var asked = 0
+        var last = 1L
+        val chat = TripChat(cloud { _, _ -> asked++; buildJsonObject { put("last", last); putJsonArray("messages") {} } }, "trip")
+        val watching = launch { chat.watch() }
+        testScheduler.advanceTimeBy(60_000); val first = asked
+        testScheduler.advanceTimeBy(29 * 60_000); val before = asked
+        assertTrue("$first in a minute", first in 13..16)
+        testScheduler.advanceTimeBy(600_000)
+        assertTrue("${asked - before} in ten quiet minutes", asked - before in 28..32)
+        last = 2
+        testScheduler.advanceTimeBy(20_001); val woken = asked
+        testScheduler.advanceTimeBy(40_000)
+        assertTrue("${asked - woken} after a new message", asked - woken in 9..11)
+        watching.cancel()
+    }
+
     @Test fun oddAnswersCountAsNoConnection() = runBlocking<Unit> {
         for (odd in listOf(JsonNull, JsonPrimitive("<html>"), JsonArray(listOf(JsonNull)), buildJsonObject { put("posts", 3) }, buildJsonObject { putJsonArray("posts") { add(JsonNull) } })) {
             val community = Community(cloud { _, _ -> odd }, Photos())
