@@ -1,0 +1,37 @@
+{
+ "result": {
+  "merchant": "Namuna Bhorta Ghor",
+  "date": "2027-01-14",
+  "currency": "BDT",
+  "total": 1533,
+  "category": "Food",
+  "items": [
+   {
+    "name": "Plain rice x4",
+    "amount": 120
+   },
+   {
+    "name": "Mixed bhorta x2",
+    "amount": 300
+   },
+   {
+    "name": "Rupchanda fry x2",
+    "amount": 900
+   },
+   {
+    "name": "Dal x2",
+    "amount": 80
+   },
+   {
+    "name": "Water 1 litre x2",
+    "amount": 60
+   }
+  ],
+  "unclear": ""
+ },
+ "left": {
+  "actions": 59,
+  "plans": 12,
+  "scans": 24
+ }
+}

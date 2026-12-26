@@ -1,0 +1,24 @@
+{
+ "result": {
+  "intro": "You want a short beach break the whole family can enjoy, without spending everything.",
+  "picks": [
+   {
+    "id": "bangladesh",
+    "headline": "Cox's Bazar, the easy beach choice",
+    "why": "It is inside Bangladesh, so no visa is needed, and February is a good season there. The trip is about 310 km from home and leaves about 9800 taka per person each day after visa and fares.",
+    "watch": "Book rooms early for the dates, since February can be busy, and check the price before you go."
+   },
+   {
+    "id": "nepal",
+    "headline": "Kathmandu, city and mountains together",
+    "why": "The embassy in Dhaka says Bangladeshi nationals can get a tourist visa on arrival, and this trip leaves about 7400 taka per person each day. It is about 670 km away, so the travel is longer but still manageable for five days.",
+    "watch": "The season is mixed, so check the mountain weather before you go, and note that a second visa in the same year would be charged."
+   }
+  ]
+ },
+ "left": {
+  "actions": 59,
+  "plans": 12,
+  "scans": 25
+ }
+}

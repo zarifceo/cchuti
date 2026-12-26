@@ -1,0 +1,132 @@
+{
+ "result": {
+  "title": "Six days in Bangkok and Krabi",
+  "intro": "This plan gives you three days in Bangkok for food, markets and the Grand Palace, then three days in Krabi with a long boat day to Hong Island and beaches at Ao Nang, Railay and Phra Nang. It keeps temples to a minimum, as you asked. Tiger Cave Temple is left out because of the steep climb, and the Walking Street does not fall on a weekend evening in this plan.",
+  "tips": [
+   "Book the Grand Palace visit early and dress with covered shoulders and long trousers, or you will be turned away at the gate.",
+   "Halal food is easy to find around Sukhumvit Soi 3, Pratunam and the lanes near Haroon Mosque, so look for the halal sign and eat there for most meals.",
+   "Ask a hotel front desk for prayer times and the nearest mosque on each day, since they change over the trip and the boat days start early.",
+   "Ao Nang has many halal stalls and eateries, so a long boat day can be packed with rice and crab curry at a cheaper stall rather than a beach restaurant.",
+   "Check the boat operator's timetable and return time before you leave, because the Hong Island day depends on the weather and the sea."
+  ],
+  "packing": [
+   "Light long-sleeve shirt for temples and the palace",
+   "Long trousers or a long skirt",
+   "Reef-safe sunscreen",
+   "Dry bag for phones and cash on boats",
+   "Water shoes for rocky beaches",
+   "Small umbrella for afternoon rain",
+   "Light jacket for air conditioned malls",
+   "Refillable water bottle"
+  ],
+  "days": [
+   {
+    "date": "2027-01-08",
+    "title": "Arrival and Chinatown evening",
+    "note": "You arrive at 14:10, so rest at the hotel first and head out after dark. Ask at the hotel about the way to Yaowarat, and check the stall hours before you go, as I do not have live timings.",
+    "stops": [
+     {
+      "id": "bangkok/yaowarat-road",
+      "time": "17:30",
+      "minutes": 120,
+      "why": "Go after dark for seafood, fruit and dessert stalls, and ask before ordering, since much of the meat here is pork."
+     }
+    ]
+   },
+   {
+    "date": "2027-01-09",
+    "title": "Palace and temple morning",
+    "note": "Dress covered for the Grand Palace, since shorts, sleeveless tops and mini skirts are not let in. Zuhr comes around midday, so check the exact time for Bangkok before you leave Wat Pho, and ask the staff where you can pray.",
+    "stops": [
+     {
+      "id": "bangkok/grand-palace",
+      "time": "08:30",
+      "minutes": 150,
+      "why": "Walk straight to the main gate and ignore anyone outside who says it is closed, as that is a known trick."
+     },
+     {
+      "id": "bangkok/wat-pho",
+      "time": "11:30",
+      "minutes": 75,
+      "why": "Follow the 46-metre Reclining Buddha to see the pearl-inlaid soles; the temple's school also offers massage."
+     }
+    ]
+   },
+   {
+    "date": "2027-01-10",
+    "title": "Markets, mall and wetland walk",
+    "note": "Start early at Pratunam, where the stalls are quieter before the crowds. Look for the halal sign when you eat rice, and check opening hours before you go. Zuhr falls around midday, so pray before you head to the mall.",
+    "stops": [
+     {
+      "id": "bangkok/pratunam-market",
+      "time": "09:00",
+      "minutes": 120,
+      "why": "Shop in the morning and buy three or more pieces of one design, because many stalls then offer the wholesale rate."
+     },
+     {
+      "id": "bangkok/siam-paragon",
+      "time": "13:30",
+      "minutes": 150,
+      "why": "Visit the basement aquarium in the hot hours while others shop, then meet up in the food hall."
+     },
+     {
+      "id": "bangkok/benjakitti-forest-park",
+      "time": "17:30",
+      "minutes": 75,
+      "why": "In the last hour of light, take the raised boardwalk over the wetland and watch the towers behind begin to glow."
+     }
+    ]
+   },
+   {
+    "date": "2027-01-11",
+    "title": "Arrival and Ao Nang beach",
+    "note": "You arrive in Krabi at 15:00, so keep the afternoon light. Ao Nang has many halal stalls and restaurants, so food is easy to find. Maghrib falls at sunset, so plan your walk back with that in mind, and check boat hours at the booths before you go.",
+    "stops": [
+     {
+      "id": "krabi/ao-nang-beach",
+      "time": "16:30",
+      "minutes": 120,
+      "why": "Buy longtail boat tickets at the beachfront booths, then walk west to quieter Nopparat Thara for sunset."
+     }
+    ]
+   },
+   {
+    "date": "2027-01-12",
+    "title": "Boat day to Hong Island",
+    "note": "Take a tour boat out in the morning and a longtail back to Railay in the afternoon. Ao Nang and Krabi Town have many halal restaurants and stalls, so eat there before you leave for the boats.",
+    "stops": [
+     {
+      "id": "krabi/hong-island",
+      "time": "08:00",
+      "minutes": 240,
+      "why": "Climb the steps to the viewpoint as soon as the boat lands, then swim once the tour groups have thinned out."
+     },
+     {
+      "id": "krabi/railay-west",
+      "time": "15:00",
+      "minutes": 150,
+      "why": "No road reaches Railay, so come by longtail with a dry bag and check the time of the last boat before you settle in."
+     }
+    ]
+   },
+   {
+    "date": "2027-01-13",
+    "title": "Phra Nang beach in the morning",
+    "note": "Leave by 15:00, so pray Zuhr before you go, since it falls after midday. Pack your bags before you walk, and carry only what you need to the beach.",
+    "stops": [
+     {
+      "id": "krabi/phra-nang-cave-beach",
+      "time": "08:30",
+      "minutes": 120,
+      "why": "Walk here from Railay East and zip your bag shut, because the monkeys here know about snacks."
+     }
+    ]
+   }
+  ]
+ },
+ "left": {
+  "actions": 59,
+  "plans": 11,
+  "scans": 25
+ }
+}

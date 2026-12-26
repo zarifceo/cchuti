@@ -1,0 +1,27 @@
+{
+ "result": {
+  "reply": "Day 2 in Bangkok has five stops, so I propose dropping the two late ones: Pratunam Market and Benjakitti Forest Park. You keep the Grand Palace, Wat Pho and Wat Arun, which fit the morning and early afternoon, and the day ends near 14:15. Nothing changes until you accept.",
+  "ops": [
+   {
+    "type": "remove_stop",
+    "stop": "00000000-0000-4000-8000-000000000006",
+    "why": "Lighter day: the market is a long way off and takes most of the afternoon."
+   },
+   {
+    "type": "remove_stop",
+    "stop": "00000000-0000-4000-8000-000000000007",
+    "why": "Lighter day: the park adds a second long trip after the market."
+   }
+  ],
+  "follow": [
+   "Keep the Grand Palace and cut the temples",
+   "Add a rest stop after Wat Arun",
+   "Move Pratunam to Sunday"
+  ]
+ },
+ "left": {
+  "actions": 59,
+  "plans": 12,
+  "scans": 25
+ }
+}

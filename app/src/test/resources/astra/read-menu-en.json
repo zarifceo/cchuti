@@ -1,0 +1,72 @@
+{
+ "result": {
+  "language": "Thai",
+  "summary": "A simple canal-side kitchen menu of rice dishes, noodles, tom yum, fish and beer. Pork and alcohol are on the menu, so ask before ordering. The prices are printed in baht, and I cannot confirm today's prices.",
+  "lines": [
+   {
+    "text": "ข้าวมันไก่",
+    "translation": "Chicken rice, steamed rice cooked in chicken broth, with chicken",
+    "note": "Ask whether the chicken and broth are halal."
+   },
+   {
+    "text": "ข้าวผัดกุ้ง",
+    "translation": "Fried rice with shrimp",
+    "note": ""
+   },
+   {
+    "text": "ผัดกะเพราหมูสับ ไข่ดาว",
+    "translation": "Stir-fried holy basil with minced pork, topped with a fried egg",
+    "note": "Contains pork."
+   },
+   {
+    "text": "ก๋วยเตี๋ยวน้ำตก",
+    "translation": "Noodle soup with grilled sliced meat and a spicy broth",
+    "note": "Meat and broth; ask which meat."
+   },
+   {
+    "text": "ต้มยำทะเล",
+    "translation": "Spicy sour seafood soup",
+    "note": "Ask if the broth has pork or fish sauce."
+   },
+   {
+    "text": "ปลากะพงนึ่งมะนาว",
+    "translation": "Steamed sea bass with lime",
+    "note": ""
+   },
+   {
+    "text": "หมูกรอบคะน้า",
+    "translation": "Crispy pork stir-fried with Chinese kale",
+    "note": "Contains pork."
+   },
+   {
+    "text": "ผัดผักบุ้งไฟแดง",
+    "translation": "Stir-fried morning glory with red chilli",
+    "note": ""
+   },
+   {
+    "text": "ข้าวเหนียวมะม่วง",
+    "translation": "Sticky rice with mango",
+    "note": ""
+   },
+   {
+    "text": "เบียร์ช้าง",
+    "translation": "Chang beer",
+    "note": "Alcohol."
+   },
+   {
+    "text": "ชาเย็น",
+    "translation": "Iced milk tea",
+    "note": ""
+   }
+  ],
+  "halal": {
+   "level": "avoid",
+   "why": "Pork dishes and beer are on the menu. The chicken rice, nam tok noodles and tom yum broth are left to ask about; the seafood and fish dishes and the vegetable dish look less risky."
+  }
+ },
+ "left": {
+  "actions": 59,
+  "plans": 12,
+  "scans": 24
+ }
+}

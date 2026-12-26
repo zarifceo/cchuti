@@ -93,6 +93,29 @@ class AstraTest {
         assertEquals("Thanks", phrases.result.phrases.single().use)
     }
 
+    /** Answers the hosted function gave in December 2026. See docs/astra.md. */
+    @Test fun realAnswersAreRead() = runBlocking<Unit> {
+        fun saved(name: String) = astra(File("src/test/resources/astra/$name.json").readText())
+        for (name in listOf("plan-thai-en", "plan-thai-bn", "plan-nepal-bn")) {
+            val plan = saved(name).plan(false, trip.planRequest(atlas, places, AstraBrief())).result
+            assertTrue(name, plan.title.isNotEmpty() && plan.days.all { it.title.isNotEmpty() } && plan.days.flatMap { it.stops }.all { it.why.isNotEmpty() })
+            for (stop in plan.days.flatMap { it.stops }) assertNotNull(stop.id, atlas.guide(stop.id.substringBefore('/'))?.stops?.find { it.guide == stop.id })
+        }
+        for (language in listOf("en", "bn")) assertTrue(saved("match-$language").match(false, MatchRequest(AstraBrief(), emptyList())).result.picks.isNotEmpty())
+        for ((name, changes) in listOf("guide-lighter-en" to 2, "guide-history-bn" to 2, "guide-visa-en" to 1))
+            assertEquals(name, changes, saved(name).guide(false, trip.guideRequest(atlas, places, "x")).result.ops.size)
+        for (name in listOf("check-thai-en", "check-nepal-bn")) assertTrue(name, saved(name).check(false, trip.checkRequest(atlas, places)).result.cards.any { it.ops.isNotEmpty() })
+        assertEquals("K7QZ4M", saved("import-flight-en").import(false, ImportRequest("x")).result.bookings.last().code)
+        assertEquals(9240.0, saved("import-hotel-bn").import(true, ImportRequest("x")).result.costs.single().amount, 0.0)
+        for (language in listOf("en", "bn")) {
+            assertEquals(1533.0, saved("receipt-$language").receipt(false, ReceiptRequest(emptyList())).result.total!!, 0.0)
+            assertEquals("avoid", saved("read-menu-$language").read(false, ReadRequest(to = language)).result.halal!!.level)
+            assertEquals(16, saved("phrases-thai-$language").phrases(false, PhrasesRequest("Thailand")).result.phrases.size)
+            assertTrue(saved("recap-$language").recap(false, trip.recapRequest(atlas, false)).result.story.isNotEmpty())
+        }
+        for (name in listOf("place-railay-en", "place-hagia-bn")) assertNotNull(name, saved(name).place(false, PlaceRequest(PlaceQuestion("x"))).result.phrase)
+    }
+
     @Test fun everyFailureHasAName() {
         for (error in AstraError.entries) if (error.code.isNotEmpty()) assertEquals(error, problem(ServiceError(400, error.code)).error)
         assertEquals(AstraError.OFFLINE, problem(IOException()).error)
