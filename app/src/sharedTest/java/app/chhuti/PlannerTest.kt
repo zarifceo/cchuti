@@ -46,7 +46,13 @@ open class PlannerTest {
     private fun name(english: String, bangla: String) = if (bengali) bangla else english
     private fun word(id: Int, vararg values: Any) = words.getString(id, *values)
     private fun node(text: String) = ui.onAllNodes(hasText(text) or hasContentDescription(text)).onLast()
-    private fun press(text: String) { node(text).run { runCatching { performScrollTo() }; performSemanticsAction(SemanticsActions.OnClick) }; ui.waitForIdle() }
+    private fun press(text: String) {
+        val wanted = hasText(text) or hasContentDescription(text)
+        val lists = ui.onAllNodes(hasScrollToNodeAction())
+        // Long lists only hold what is near the screen.
+        for (i in lists.fetchSemanticsNodes().indices) if (ui.onAllNodes(wanted).fetchSemanticsNodes().isEmpty()) runCatching { lists[i].performScrollToNode(hasAnyDescendant(wanted) or wanted) }
+        node(text).run { runCatching { performScrollTo() }; performSemanticsAction(SemanticsActions.OnClick) }; ui.waitForIdle()
+    }
     private fun press(id: Int, vararg values: Any) = press(word(id, *values))
     private fun enter(id: Int, text: String, vararg values: Any) = ui.onAllNodes(hasSetTextAction() and hasText(word(id, *values))).onLast().run { runCatching { performScrollTo() }; performTextReplacement(text) }
     private fun sees(text: String, part: Boolean = false) = ui.waitUntil(10_000) { ui.onAllNodesWithText(text, substring = part).fetchSemanticsNodes().isNotEmpty() }
