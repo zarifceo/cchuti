@@ -54,6 +54,7 @@ open class DiscoverGalleryTest : ScreenTest() {
     }
 }
 @Config(qualifiers = "w411dp-h891dp-night-420dpi") class DarkDiscoverGalleryTest : DiscoverGalleryTest() { override val look = "dark" }
+@Config(qualifiers = "w411dp-h891dp-night-420dpi") class BlackDiscoverGalleryTest : DiscoverGalleryTest() { override val look = "black"; override val pure = true }
 @Config(qualifiers = "bn-w411dp-h891dp-420dpi") class BengaliDiscoverGalleryTest : DiscoverGalleryTest() { override val look = "bn" }
 @Config(qualifiers = "w360dp-h740dp-320dpi", fontScale = 2f) class LargeTextDiscoverGalleryTest : DiscoverGalleryTest() { override val look = "large" }
 /** The whole of each page at once. */

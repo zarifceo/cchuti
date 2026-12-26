@@ -244,18 +244,23 @@ internal const val UNPLANNED = -1
         Box(Modifier.fillMaxWidth().heightIn(min = 156.dp).lift(shape).clip(shape).then(if (view.canEdit) Modifier.clickable(role = Role.Button, onClick = edit) else Modifier)) {
             DayCover(trip, day.date, Modifier.matchParentSize())
             Box(Modifier.matchParentSize().background(shade))
-            if (weather != null) FlowRow(Modifier.padding(14.dp), Arrangement.spacedBy(8.dp), Arrangement.spacedBy(6.dp)) {
-                val back = MaterialTheme.colorScheme.surfaceContainerLowest
-                Tag(t(R.string.low_high, weather.low, weather.high) + " " + t(skyName(weather.code)), icon = skyIcon(weather.code), back = back)
-                if (weather.rain != null && weather.rain >= 40) Tag(t(R.string.percent, weather.rain), icon = Icons.Rounded.Umbrella, back = back)
-                Dates.minutes(weather.sunset)?.let { Tag(t(R.string.sunset, clock(it)), icon = Icons.Rounded.WbTwilight, back = back) }
-            }
-            Row(Modifier.align(Alignment.BottomStart).caption(60.dp * LocalConfiguration.current.fontScale).padding(start = 18.dp, end = 14.dp, bottom = 16.dp), Arrangement.spacedBy(10.dp), Alignment.Bottom) {
-                Column(Modifier.weight(1f)) {
-                    Text(t(R.string.day_number, index + 1) + " · " + shortDate(day.date) + (city?.let { " · " + it.label() } ?: ""), color = Color.White, style = MaterialTheme.typography.labelLarge)
-                    Text(day.title.ifBlank { t(if (view.canEdit) R.string.name_this_day else R.string.trip_a_day) }, Modifier.semantics { heading() }, color = Color.White, style = MaterialTheme.typography.headlineMedium, maxLines = 3, overflow = TextOverflow.Ellipsis)
+            // One under the other, so with large text the card grows and nothing lies on the title.
+            Column(Modifier.fillMaxWidth().heightIn(min = 156.dp), Arrangement.SpaceBetween) {
+                FlowRow(Modifier.padding(14.dp), Arrangement.spacedBy(8.dp), Arrangement.spacedBy(6.dp)) {
+                    if (weather != null) {
+                        val back = MaterialTheme.colorScheme.surfaceContainerLowest
+                        Tag(t(R.string.low_high, weather.low, weather.high) + " " + t(skyName(weather.code)), icon = skyIcon(weather.code), back = back)
+                        if (weather.rain != null && weather.rain >= 40) Tag(t(R.string.percent, weather.rain), icon = Icons.Rounded.Umbrella, back = back)
+                        Dates.minutes(weather.sunset)?.let { Tag(t(R.string.sunset, clock(it)), icon = Icons.Rounded.WbTwilight, back = back) }
+                    }
                 }
-                if (view.canEdit) Icon(Icons.Rounded.Edit, t(R.string.change), Modifier.padding(bottom = 5.dp).size(20.dp), tint = Color.White)
+                Row(Modifier.caption(60.dp * LocalConfiguration.current.fontScale).padding(start = 18.dp, end = 14.dp, bottom = 16.dp), Arrangement.spacedBy(10.dp), Alignment.Bottom) {
+                    Column(Modifier.weight(1f)) {
+                        Text(t(R.string.day_number, index + 1) + " · " + shortDate(day.date) + (city?.let { " · " + it.label() } ?: ""), color = Color.White, style = MaterialTheme.typography.labelLarge)
+                        Text(day.title.ifBlank { t(if (view.canEdit) R.string.name_this_day else R.string.trip_a_day) }, Modifier.semantics { heading() }, color = Color.White, style = MaterialTheme.typography.headlineMedium, maxLines = 3, overflow = TextOverflow.Ellipsis)
+                    }
+                    if (view.canEdit) Icon(Icons.Rounded.Edit, t(R.string.change), Modifier.padding(bottom = 5.dp).size(20.dp), tint = Color.White)
+                }
             }
         }
         if (day.notes.isNotBlank()) Text(day.notes)
@@ -315,7 +320,7 @@ internal const val UNPLANNED = -1
                 Row {
                     Column(Modifier.weight(1f).padding(top = 5.dp)) {
                         Text(name, style = MaterialTheme.typography.titleMedium, maxLines = 3, overflow = TextOverflow.Ellipsis)
-                        if (route == null) Hint(listOf(duration(stop.minutes), stop.place.area).filter { it.isNotBlank() }.joinToString(" · "))
+                        if (route == null) Hint(listOf(duration(stop.minutes), stop.place.areaLabel()).filter { it.isNotBlank() }.joinToString(" · "))
                     }
                     if (view.canEdit) Box {
                         IconButton({ menu = true }, Modifier.size(44.dp)) { Icon(Icons.Rounded.MoreVert, t(R.string.more_for, name), tint = scheme.onSurfaceVariant) }
@@ -487,7 +492,7 @@ internal class LiveText(private val typed: MutableState<String>, private val sto
         if (view.canEdit) IconButton({ stage.nav.back(); view.edit(removed) { old -> old.copy(stops = old.stops.filterNot { it.id == id }) } }) { Icon(Icons.Rounded.DeleteOutline, t(R.string.remove_stop)) }
     }) {
         PlacePhoto(place, Modifier.fillMaxWidth().height(if (tight()) 140.dp else 210.dp).lift(MaterialTheme.shapes.large).clip(MaterialTheme.shapes.large), 960)
-        if (place.area.isNotBlank()) Hint(place.area)
+        place.areaLabel().let { if (it.isNotBlank()) Hint(it) }
         if (point != null) Banner(if (bengali()) point.tipBn else point.tip)
         if (view.canEdit) {
             Hint(t(R.string.day))

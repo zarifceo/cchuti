@@ -129,7 +129,7 @@ internal fun <T> LazyListScope.grid(list: List<T>, columns: Int, key: (T) -> Any
         if (season.isNotEmpty()) item(key = "season") { Season(season, month) }
         item(key = "moods") {
             Rail(t(R.string.disc_moods), Modifier.padding(top = 18.dp)) {
-                items(moods, key = { it.first }) { (name, guide) -> PhotoCard(t(themeName(name)), Modifier.width(132.dp).height(168.dp), picture = { Cover(guide, it) }) { theme = name } }
+                items(moods, key = { it.first }) { (name, guide) -> PhotoCard(t(themeName(name)), Modifier.width(wide(132.dp)).height(168.dp), picture = { Cover(guide, it) }) { theme = name } }
             }
         }
         if (easy.isNotEmpty()) item(key = "easy") {
@@ -179,7 +179,7 @@ internal fun Stage.openPlace(place: Place, trip: String? = null) {
     val nav = stage().nav
     val shape = MaterialTheme.shapes.large
     val roomy = columns() > 1
-    Box(modifier.fillMaxWidth().lift(shape).clip(shape).background(Brush.linearGradient(listOf(Color(0xFF0A5B6E), Color(0xFF07736B), Color(0xFF0A5F4F)))).clickable(role = Role.Button) { nav.open(Page.Where) }) {
+    Box(modifier.fillMaxWidth().lift(shape).clip(shape).background(Brush.linearGradient(if (LocalDark.current) listOf(Color(0xFF303335), Color(0xFF1F2123)) else listOf(Color(0xFF0A5B6E), Color(0xFF07736B), Color(0xFF0A5F4F)))).clickable(role = Role.Button) { nav.open(Page.Where) }) {
         Canvas(Modifier.matchParentSize()) {
             val at = Offset(size.width * 0.86f, size.height * 0.18f)
             for (i in 1..4) drawCircle(Color.White.copy(alpha = 0.10f - i * 0.015f), size.height * (0.28f + i * 0.24f), at, style = Stroke(1.5.dp.toPx()))

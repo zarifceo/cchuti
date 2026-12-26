@@ -615,5 +615,6 @@ open class CommunityScreensTest : ScreenTest() {
 }
 
 @Config(qualifiers = "w411dp-h891dp-night-420dpi") class DarkCommunityScreensTest : CommunityScreensTest() { override val look = "dark" }
+@Config(qualifiers = "w411dp-h891dp-night-420dpi") class BlackCommunityScreensTest : CommunityScreensTest() { override val look = "black"; override val pure = true }
 @Config(qualifiers = "bn-w360dp-h800dp-420dpi") class BengaliCommunityScreensTest : CommunityScreensTest() { override val look = "bn" }
 @Config(qualifiers = "w360dp-h740dp-420dpi") class LargeCommunityScreensTest : CommunityScreensTest() { override val look = "large"; override val large = 1.6f }

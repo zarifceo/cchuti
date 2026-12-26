@@ -151,7 +151,7 @@ internal enum class Tone { INFO, WARN, ERROR, GOOD }
 @Composable internal fun Tag(text: String, modifier: Modifier = Modifier, icon: ImageVector? = null, back: Color = MaterialTheme.colorScheme.surfaceContainerHigh, front: Color = MaterialTheme.colorScheme.onSurface) {
     Row(modifier.background(back, CircleShape).padding(horizontal = 11.dp, vertical = 5.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp)) {
         if (icon != null) Icon(icon, null, Modifier.size(15.dp), tint = front)
-        Text(text, color = front, style = MaterialTheme.typography.labelMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        Text(text, color = front, style = MaterialTheme.typography.labelMedium, maxLines = 2, overflow = TextOverflow.Ellipsis)
     }
 }
 
@@ -334,7 +334,7 @@ internal enum class Typing { TEXT, NAME, NUMBER, EMAIL, PASSWORD, NEW_PASSWORD, 
     // While it is locked the sheet doesn't slide away at all, because by the time [close] is asked it would already be gone.
     val held by rememberUpdatedState(locked)
     val state = rememberModalBottomSheetState(skipPartiallyExpanded = true, confirmValueChange = remember { { it != SheetValue.Hidden || !held() } })
-    ModalBottomSheet(close, sheetState = state, containerColor = MaterialTheme.colorScheme.surface) {
+    ModalBottomSheet(close, sheetState = state, containerColor = MaterialTheme.colorScheme.run { if (surface == Color.Black) surfaceContainer else surface }) {
         Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).imePadding().padding(start = 20.dp, end = 20.dp, bottom = 28.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(title, Modifier.weight(1f).semantics { heading() }, style = MaterialTheme.typography.headlineSmall)
@@ -371,7 +371,9 @@ private fun Long.date() = Instant.ofEpochMilli(this).atZone(ZoneOffset.UTC).toLo
     DatePickerDialog(close, confirmButton = {
         TextButton({ state.selectedStartDateMillis?.let { first -> pick(first.date(), (state.selectedEndDateMillis ?: first).date()) }; close() }, enabled = state.selectedStartDateMillis != null) { Text(t(R.string.choose)) }
     }, dismissButton = { TextButton(close) { Text(t(R.string.cancel)) } }) {
-        DateRangePicker(state, Modifier.weight(1f), title = { Text(t(R.string.when_travel), Modifier.padding(start = 24.dp, top = 20.dp)) }, showModeToggle = false)
+        DateRangePicker(state, Modifier.weight(1f), title = { Text(t(R.string.when_travel), Modifier.padding(start = 24.dp, top = 20.dp)) }, headline = {
+            Text(state.selectedStartDateMillis?.let { first -> dates(Dates.format(first.date()), Dates.format((state.selectedEndDateMillis ?: first).date())) }.orEmpty(), Modifier.padding(start = 24.dp, end = 16.dp, top = 6.dp, bottom = 14.dp), style = MaterialTheme.typography.titleLarge)
+        }, showModeToggle = false)
     }
 }
 

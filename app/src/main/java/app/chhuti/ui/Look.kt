@@ -44,12 +44,12 @@ internal val LocalRoom = compositionLocalOf { 28.dp }
 /** The colours of the sky outside at [hour], from top to bottom. The last one is always the screen's own ground. */
 @Composable internal fun skyColors(hour: Int = remember { LocalTime.now().hour }): List<Color> {
     val ground = MaterialTheme.colorScheme.background
-    // At night only a breath of colour, so grey stays grey and black stays black.
+    // Dark stays grey at every hour, with a breath of warmth when the sun is low.
     return if (LocalDark.current) when (hour) {
-        in 5..8 -> listOf(Color(0xFF3A2C28), ground, ground)
-        in 9..16 -> listOf(Color(0xFF22303A), ground, ground)
-        in 17..19 -> listOf(Color(0xFF3B2A2A), ground, ground)
-        else -> listOf(Color(0xFF24262F), ground, ground)
+        in 5..8 -> listOf(Color(0xFF322E2C), ground, ground)
+        in 9..16 -> listOf(Color(0xFF2A2C2E), ground, ground)
+        in 17..19 -> listOf(Color(0xFF332E2D), ground, ground)
+        else -> listOf(Color(0xFF242527), ground, ground)
     } else when (hour) {
         in 5..8 -> listOf(Color(0xFFFFD3B5), Color(0xFFFFE9D9), ground)
         in 9..16 -> listOf(Color(0xFFA9DDF2), Color(0xFFDDF2F7), ground)
@@ -72,14 +72,19 @@ internal val LocalRoom = compositionLocalOf { 28.dp }
 internal val aurora = listOf(Color(0xFFFF7A59), Color(0xFFFFB648), Color(0xFF2EC4B0), Color(0xFF4C8DFF), Color(0xFFFF7A59))
 internal val auroraLine: Brush get() = Brush.linearGradient(aurora.take(4))
 
-/** Astra, the guide: a small living light. It turns slowly, and faster while she is [thinking]. */
-@Composable internal fun Orb(size: Dp, modifier: Modifier = Modifier, thinking: Boolean = false) {
+/** Astra, the guide: a small living light. It turns slowly, and faster while she is [thinking]. [still] is for places that are always on the screen, where moving would only cost battery. */
+@Composable internal fun Orb(size: Dp, modifier: Modifier = Modifier, thinking: Boolean = false, still: Boolean = false) {
+    if (still) { OrbPicture(size, modifier, { 0f }, { 1f }); return }
     val time = rememberInfiniteTransition(label = "orb")
-    val turn by time.animateFloat(0f, 360f, infiniteRepeatable(tween(if (thinking) 2600 else 14_000, easing = LinearEasing)), label = "turn")
-    val breath by time.animateFloat(0.94f, 1f, infiniteRepeatable(tween(if (thinking) 620 else 2600, easing = FastOutSlowInEasing), RepeatMode.Reverse), label = "breath")
+    val turn = time.animateFloat(0f, 360f, infiniteRepeatable(tween(if (thinking) 2600 else 14_000, easing = LinearEasing)), label = "turn")
+    val breath = time.animateFloat(0.94f, 1f, infiniteRepeatable(tween(if (thinking) 620 else 2600, easing = FastOutSlowInEasing), RepeatMode.Reverse), label = "breath")
+    OrbPicture(size, modifier, { turn.value }, { breath.value })
+}
+
+@Composable private fun OrbPicture(size: Dp, modifier: Modifier, turn: () -> Float, breath: () -> Float) {
     Canvas(modifier.size(size)) {
-        val r = this.size.minDimension / 2 * breath
-        rotate(turn) {
+        val r = this.size.minDimension / 2 * breath()
+        rotate(turn()) {
             drawCircle(Brush.sweepGradient(aurora), r)
             drawCircle(Brush.radialGradient(listOf(Color(0xE6FFFFFF), Color.Transparent), Offset(center.x - r * 0.34f, center.y - r * 0.38f), r * 0.95f), r)
             drawCircle(Brush.radialGradient(listOf(Color(0x99FF5E7A), Color.Transparent), Offset(center.x + r * 0.45f, center.y + r * 0.4f), r * 0.8f), r)
@@ -106,7 +111,7 @@ internal val auroraLine: Brush get() = Brush.linearGradient(aurora.take(4))
         Surface(onClick, Modifier.fillMaxWidth().lift(CircleShape).auroraEdge(CircleShape), shape = CircleShape, color = MaterialTheme.colorScheme.surfaceContainerLowest) {
             Row(Modifier.heightIn(min = 58.dp).padding(start = 9.dp, end = 16.dp, top = 7.dp, bottom = 7.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 Orb(40.dp)
-                Text(hint, Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurface, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                Text(hint, Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurface, maxLines = 3, overflow = TextOverflow.Ellipsis)
                 Icon(Icons.Rounded.ArrowUpward, null, Modifier.size(20.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
@@ -131,7 +136,7 @@ internal val auroraLine: Brush get() = Brush.linearGradient(aurora.take(4))
 @Composable internal fun Door(icon: ImageVector, label: String, modifier: Modifier = Modifier, back: Color = MaterialTheme.colorScheme.secondaryContainer, front: Color = MaterialTheme.colorScheme.onSecondaryContainer, onClick: () -> Unit) {
     Column(modifier.widthIn(min = 72.dp).clip(MaterialTheme.shapes.medium).clickable(role = Role.Button, onClick = onClick).padding(vertical = 8.dp, horizontal = 2.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(7.dp)) {
         Box(Modifier.size(56.dp).background(back, MaterialTheme.shapes.medium), Alignment.Center) { Icon(icon, null, Modifier.size(27.dp), tint = front) }
-        Text(label, style = MaterialTheme.typography.labelMedium, textAlign = TextAlign.Center, maxLines = 2, overflow = TextOverflow.Ellipsis)
+        Text(label, style = MaterialTheme.typography.labelMedium.fitted(1.5f), textAlign = TextAlign.Center, maxLines = 3, overflow = TextOverflow.Ellipsis)
     }
 }
 
@@ -165,9 +170,9 @@ internal val auroraLine: Brush get() = Brush.linearGradient(aurora.take(4))
         picture(Modifier.matchParentSize())
         Box(Modifier.matchParentSize().background(shade))
         top()
-        Column(Modifier.align(Alignment.BottomStart).caption().padding(start = 14.dp, end = 14.dp, bottom = 14.dp)) {
-            Text(title, color = Color.White, style = if (big) MaterialTheme.typography.headlineMedium else MaterialTheme.typography.titleMedium, maxLines = 2, overflow = TextOverflow.Ellipsis)
-            if (line != null) Text(line, color = Color.White.copy(alpha = 0.94f), style = if (big) MaterialTheme.typography.bodyMedium else MaterialTheme.typography.labelMedium, maxLines = 2, overflow = TextOverflow.Ellipsis)
+        Column(Modifier.align(Alignment.BottomStart).caption().padding(start = 12.dp, end = 10.dp, bottom = 13.dp)) {
+            Text(title, color = Color.White, style = if (big) MaterialTheme.typography.headlineMedium else MaterialTheme.typography.titleMedium.fitted(1.6f), maxLines = 2, overflow = TextOverflow.Ellipsis)
+            if (line != null) Text(line, color = Color.White.copy(alpha = 0.94f), style = if (big) MaterialTheme.typography.bodyMedium else MaterialTheme.typography.labelMedium, maxLines = 3, overflow = TextOverflow.Ellipsis)
         }
     }
 }
@@ -216,8 +221,8 @@ internal fun ticketShape(at: Float, corner: Dp = 24.dp, notch: Dp = 11.dp, densi
 
 /** A grey shape that breathes while something loads. */
 @Composable internal fun Loading(modifier: Modifier = Modifier, shape: Shape = MaterialTheme.shapes.medium) {
-    val alpha by rememberInfiniteTransition(label = "loading").animateFloat(0.45f, 1f, infiniteRepeatable(tween(850), RepeatMode.Reverse), label = "alpha")
-    Box(modifier.alpha(alpha).background(MaterialTheme.colorScheme.surfaceContainerHigh, shape))
+    val shown = rememberInfiniteTransition(label = "loading").animateFloat(0.45f, 1f, infiniteRepeatable(tween(850), RepeatMode.Reverse), label = "alpha")
+    Box(modifier.graphicsLayer { alpha = shown.value }.background(MaterialTheme.colorScheme.surfaceContainerHigh, shape))
 }
 
 /** Astra at work, saying what she is doing. [lines] follow each other so a wait of some seconds stays alive. */
@@ -237,16 +242,17 @@ internal class BarItem(val icon: ImageVector, val iconOn: ImageVector, val label
 /** Floats over the page. The orb in the middle is Astra. */
 @Composable internal fun FloatingBar(items: List<BarItem>, selected: Int, modifier: Modifier = Modifier, onPick: (Int) -> Unit) {
     val scheme = MaterialTheme.colorScheme
-    val back = if (LocalDark.current) scheme.surfaceContainer.copy(alpha = 0.96f) else Color(0xF7FFFFFF)
+    val back = if (LocalDark.current) scheme.surfaceContainer else Color.White
     // Five labels share one line, so they only grow as far as they fit.
-    val grow = (1.25f / LocalConfiguration.current.fontScale).coerceAtMost(1f)
-    Box(modifier.fillMaxWidth().navigationBarsPadding().padding(horizontal = 14.dp, vertical = 10.dp), Alignment.BottomCenter) {
+    val grow = LocalConfiguration.current.run { (1.1f * (screenWidthDp / 360f).coerceIn(0.9f, 1.2f) / fontScale).coerceAtMost(1f) }
+    // The page fades out behind it, so no half line of text looks out below the bar.
+    Box(modifier.fillMaxWidth().background(Brush.verticalGradient(0f to scheme.background.copy(alpha = 0f), 0.6f to scheme.background.copy(alpha = 0.86f), 1f to scheme.background)).navigationBarsPadding().padding(horizontal = 14.dp, vertical = 10.dp), Alignment.BottomCenter) {
         Row(Modifier.widthIn(max = 520.dp).fillMaxWidth().lift(CircleShape, 22.dp).background(back, CircleShape).clip(CircleShape).padding(horizontal = 6.dp).selectableGroup(), verticalAlignment = Alignment.CenterVertically) {
             items.forEachIndexed { i, item ->
                 val on = i == selected
                 val tint by androidx.compose.animation.animateColorAsState(if (on) scheme.primary else scheme.onSurfaceVariant, label = "tint")
-                Column(Modifier.weight(1f).clip(CircleShape).selectable(on, role = Role.Tab) { onPick(i) }.heightIn(min = 66.dp).padding(vertical = 8.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
-                    if (i == items.size / 2) Orb(34.dp, thinking = false) else Icon(if (on) item.iconOn else item.icon, null, Modifier.size(25.dp), tint = tint)
+                Column(Modifier.weight(1f).clip(MaterialTheme.shapes.medium).selectable(on, role = Role.Tab) { onPick(i) }.heightIn(min = 66.dp).padding(vertical = 8.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
+                    if (i == items.size / 2) Orb(34.dp, still = !on) else Icon(if (on) item.iconOn else item.icon, null, Modifier.size(25.dp), tint = tint)
                     Text(item.label, color = tint, fontSize = 11.5.sp * grow, lineHeight = 14.sp * grow, fontWeight = if (on) FontWeight.SemiBold else FontWeight.Medium, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
             }

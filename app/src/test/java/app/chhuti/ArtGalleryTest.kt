@@ -21,7 +21,7 @@ open class ArtGalleryTest : ScreenTest() {
     protected open val look = "light"
     @Before fun onlyWhenAsked() = assumeTrue(System.getenv("CHHUTI_SCREENS") == "1")
 
-    private fun page(body: @Composable ColumnScope.() -> Unit) = ui.setContent { ChhutiTheme { Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).padding(16.dp), Arrangement.spacedBy(16.dp), content = body) } }
+    private fun page(body: @Composable ColumnScope.() -> Unit) = ui.setContent { ChhutiTheme(pure = pure) { Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).padding(16.dp), Arrangement.spacedBy(16.dp), content = body) } }
     protected fun photo(id: String) = app.assets.open("destinations/covers/$id.webp").use(BitmapFactory::decodeStream)!!
     private fun guide(id: String) = content.atlas.guide(id)!!
     private fun name(id: String) = guide(id).let { if (look == "bn") it.nameBn else it.name }
@@ -90,4 +90,5 @@ open class ArtGalleryTest : ScreenTest() {
 }
 
 @Config(qualifiers = "w411dp-h891dp-night-420dpi") class DarkArtGalleryTest : ArtGalleryTest() { override val look = "dark" }
+@Config(qualifiers = "w411dp-h891dp-night-420dpi") class BlackArtGalleryTest : ArtGalleryTest() { override val look = "black"; override val pure = true }
 @Config(qualifiers = "bn-w411dp-h891dp-420dpi") class BengaliArtGalleryTest : ArtGalleryTest() { override val look = "bn" }

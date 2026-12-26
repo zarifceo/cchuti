@@ -39,7 +39,7 @@ private val dark = darkColorScheme(
     primary = Color(0xFFFF9478), onPrimary = Color(0xFF4F1205),
     primaryContainer = Color(0xFF722412), onPrimaryContainer = Color(0xFFFFDBD2),
     secondary = Color(0xFF7DD6CA), onSecondary = Color(0xFF00382F),
-    secondaryContainer = Color(0xFF0F453F), onSecondaryContainer = Color(0xFFC2F0E7),
+    secondaryContainer = Color(0xFF28413D), onSecondaryContainer = Color(0xFFC2F0E7),
     tertiary = Color(0xFFF4C56F), onTertiary = Color(0xFF412B00),
     tertiaryContainer = Color(0xFF503A0E), onTertiaryContainer = Color(0xFFFFE3B1),
     background = Color(0xFF121314), onBackground = Color(0xFFECEDEE),
@@ -82,6 +82,9 @@ private val shapes = Shapes(
     extraSmall = RoundedCornerShape(10.dp), small = RoundedCornerShape(14.dp), medium = RoundedCornerShape(22.dp),
     large = RoundedCornerShape(28.dp), extraLarge = RoundedCornerShape(36.dp),
 )
+
+/** The ground of the look that [choice] and [pure] stand for, for the window behind the first frame. */
+internal fun groundFor(night: Boolean, pure: Boolean): Color = (if (!night) light else if (pure) black else dark).background
 
 internal val LocalDark = staticCompositionLocalOf { false }
 

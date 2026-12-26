@@ -2,6 +2,7 @@
 <resources>
     <string name="base_home">হোম</string>
     <string name="base_discover">ঘুরে দেখুন</string>
+    <string name="base_astra">অ্যাস্ট্রা</string>
     <string name="base_book">বুকিং</string>
     <string name="base_community">কমিউনিটি</string>
     <string name="base_black">পুরোপুরি কালো</string>

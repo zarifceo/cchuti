@@ -194,7 +194,7 @@ internal fun creditsOf(shown: List<Shown>, bundled: Set<String>, covers: Map<Str
 @Composable internal fun PlaceLine(place: Place, onClick: () -> Unit) {
     val atlas = stage().atlas
     val point = remember(place) { atlas.point(place) }
-    SearchLine(place.label(), if (place.guide != null && point == null) atlas.countryOf(place)?.label() ?: place.area else place.area, onClick) { PlacePhoto(place, it, 330) }
+    SearchLine(place.label(), if (place.guide != null && point == null) atlas.countryOf(place)?.label() ?: place.area else place.areaLabel(), onClick) { PlacePhoto(place, it, 330) }
 }
 
 @Composable private fun SearchLine(title: String, detail: String, onClick: () -> Unit, picture: @Composable (Modifier) -> Unit) {
@@ -265,7 +265,7 @@ internal fun TripBook.toggleSaved(place: Place) = edit { state ->
                 items(places.chunked(columns)) { row ->
                     Row(Modifier.padding(horizontal = 20.dp, vertical = 6.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                         row.forEach { place ->
-                            PhotoCard(place.label(), Modifier.weight(1f).height(tall(178.dp)), place.area.takeIf { it.isNotBlank() && it != place.name }, picture = { PlacePhoto(place, it) }, top = {
+                            PhotoCard(place.label(), Modifier.weight(1f).height(tall(178.dp)), place.areaLabel().takeIf { it.isNotBlank() && it != place.name }, picture = { PlacePhoto(place, it) }, top = {
                                 RoundButton(Icons.Rounded.Bookmark, t(R.string.remove_saved, place.label()), Modifier.align(Alignment.TopEnd).padding(6.dp), front = MaterialTheme.colorScheme.primary) {
                                     stage.book.toggleSaved(place); stage.say(removed, undo) { stage.book.toggleSaved(place) }
                                 }

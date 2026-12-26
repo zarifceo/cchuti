@@ -275,5 +275,6 @@ open class TripGalleryTest : TripTest() {
     }
 }
 @Config(qualifiers = "w411dp-h891dp-night-420dpi") class DarkTripGalleryTest : TripGalleryTest() { override val look = "dark" }
+@Config(qualifiers = "w411dp-h891dp-night-420dpi") class BlackTripGalleryTest : TripGalleryTest() { override val look = "black"; override val pure = true }
 @Config(qualifiers = "bn-w360dp-h780dp-420dpi", fontScale = 1.3f) class BengaliTripGalleryTest : TripGalleryTest() { override val look = "bn" }
 @Config(qualifiers = "w320dp-h640dp-320dpi", fontScale = 2f) class LargeTextTripGalleryTest : TripGalleryTest() { override val look = "large" }

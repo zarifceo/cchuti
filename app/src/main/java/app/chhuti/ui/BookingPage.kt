@@ -127,9 +127,10 @@ internal fun airMinutes(km: Double) = ((km / 820 * 60 + 35) / 15).roundToInt().c
     val from = remember(wanted.from, atlas) { wanted.from?.let(atlas::spot) }
     Column(modifier.fillMaxWidth().lift(shape, 20.dp).clip(shape).background(scheme.surfaceContainerLowest).onSizeChanged { all = it.height }) {
         Column(Modifier.fillMaxWidth().onSizeChanged { top = it.height }) {
-            Row(Modifier.fillMaxWidth().background(scheme.secondary).padding(horizontal = 20.dp, vertical = 9.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(9.dp)) {
-                Icon(needIcon(need), null, Modifier.size(19.dp), tint = scheme.onSecondary)
-                Text(t(needName(need)), Modifier.weight(1f), color = scheme.onSecondary, style = MaterialTheme.typography.labelLarge)
+            val (strip, words) = if (LocalDark.current) scheme.secondaryContainer to scheme.onSecondaryContainer else scheme.secondary to scheme.onSecondary
+            Row(Modifier.fillMaxWidth().background(strip).padding(horizontal = 20.dp, vertical = 9.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(9.dp)) {
+                Icon(needIcon(need), null, Modifier.size(19.dp), tint = words)
+                Text(t(needName(need)), Modifier.weight(1f), color = words, style = MaterialTheme.typography.labelLarge)
             }
             if (need == Need.FLIGHT) Row(Modifier.padding(start = 14.dp, top = 12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Chip(t(R.string.shop_return), wanted.end != null, single = true) { if (wanted.end == null) change(wanted.copy(end = plus(wanted.start, 4))) }

@@ -61,10 +61,11 @@ import kotlin.math.*
 @Composable internal fun globeColors(): GlobeColors = MaterialTheme.colorScheme.let { c ->
     // The scheme's own hues, as strong as a map needs them.
     val gold = c.tertiary.tuned(0.72f, 0.95f)
+    // At night the ball is grey like everything around it, so only the places somebody has been to have a colour.
     if (LocalDark.current) GlobeColors(
-        sea = c.secondary.tuned(0.62f, 0.38f), deep = c.secondary.tuned(0.72f, 0.15f), land = c.secondary.tuned(0.42f, 0.50f),
-        border = c.secondary.tuned(0.62f, 0.24f), visited = c.primary, visitedBorder = lerp(c.primaryContainer, c.primary, 0.35f), grid = c.secondary.copy(alpha = 0.13f), glow = c.secondary,
-        arc = gold, plane = Color.White, pin = gold, rim = c.secondary, text = Color.White, halo = c.background, night = Color(0xFF020809))
+        sea = Color(0xFF33373A), deep = Color(0xFF141516), land = Color(0xFF5E6467),
+        border = Color(0xFF33373A), visited = c.primary, visitedBorder = lerp(c.primaryContainer, c.primary, 0.35f), grid = Color.White.copy(alpha = 0.07f), glow = Color(0xFF9DA3A6),
+        arc = gold, plane = Color.White, pin = gold, rim = Color(0xFFC9CED1), text = Color.White, halo = c.background, night = Color(0xFF050606))
     else GlobeColors(
         sea = c.secondary.tuned(0.36f, 0.80f), deep = c.secondary.tuned(0.80f, 0.42f), land = c.surfaceContainerLow,
         border = lerp(c.outlineVariant, c.outline, 0.45f), visited = c.primary, visitedBorder = c.primaryContainer, grid = Color.White.copy(alpha = 0.17f), glow = c.secondary.tuned(0.36f, 0.78f),

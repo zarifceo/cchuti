@@ -85,7 +85,8 @@ import java.time.temporal.ChronoUnit
         }
         item("left") {
             Column(Modifier.fillMaxWidth().padding(horizontal = 24.dp).padding(top = 22.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                Hint(left?.let { t(R.string.astra_left, it.actions, it.plans, it.scans, resetClock()) } ?: t(R.string.astra_left_unknown, resetClock()), align = TextAlign.Center)
+                // Without an account there is nobody to ask, so no promise about how often.
+                if (stage.desk.astra != null) Hint(left?.let { t(R.string.astra_left, it.actions, it.plans, it.scans, resetClock()) } ?: t(R.string.astra_left_unknown, resetClock()), align = TextAlign.Center)
                 TextButton({ about = true }, Modifier.heightIn(min = 48.dp)) { Text(t(R.string.astra_what_sent)) }
             }
         }

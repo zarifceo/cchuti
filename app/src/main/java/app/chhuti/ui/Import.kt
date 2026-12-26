@@ -83,7 +83,7 @@ private fun Uri.isPaper() = lastPathSegment.orEmpty().startsWith("paper-")
 
 @Composable private fun RowScope.Source(icon: ImageVector, label: String, enabled: Boolean, onClick: () -> Unit) =
     Surface(onClick, Modifier.weight(1f).fillMaxHeight().lift(MaterialTheme.shapes.medium).alpha(if (enabled) 1f else 0.5f), enabled, MaterialTheme.shapes.medium, MaterialTheme.colorScheme.surfaceContainerLowest) {
-        Column(Modifier.padding(vertical = 18.dp, horizontal = 6.dp), Arrangement.spacedBy(8.dp, Alignment.CenterVertically), Alignment.CenterHorizontally) { Icon(icon, null, Modifier.size(30.dp), tint = MaterialTheme.colorScheme.secondary); Text(label, style = MaterialTheme.typography.labelMedium, textAlign = androidx.compose.ui.text.style.TextAlign.Center) }
+        Column(Modifier.padding(vertical = 18.dp, horizontal = 6.dp), Arrangement.spacedBy(8.dp, Alignment.CenterVertically), Alignment.CenterHorizontally) { Icon(icon, null, Modifier.size(30.dp), tint = MaterialTheme.colorScheme.secondary); Text(label, style = MaterialTheme.typography.labelMedium.fitted(1.5f), textAlign = androidx.compose.ui.text.style.TextAlign.Center) }
     }
 
 /** A small look at a chosen photo or the first page of a PDF. */

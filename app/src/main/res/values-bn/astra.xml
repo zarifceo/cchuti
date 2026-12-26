@@ -245,10 +245,10 @@
     <string name="astra_day_words">দিনের শিরোনাম আর নোট</string>
     <string name="astra_pack">ব্যাগের তালিকায়</string>
     <string name="astra_note">আপনার আইডিয়ায়</string>
-    <string name="astra_say_fill">দিন %1$d ভরে দাও</string>
-    <string name="astra_say_lighter">দিন %1$d হালকা করো</string>
-    <string name="astra_say_rain">দিন %1$d-এ বৃষ্টি হলে কী করব?</string>
-    <string name="astra_say_halal">দিন %1$d-এর কাছে হালাল খাবার</string>
+    <string name="astra_say_fill">%1$d নম্বর দিনটা সাজিয়ে দাও</string>
+    <string name="astra_say_lighter">%1$d নম্বর দিনটা হালকা করো</string>
+    <string name="astra_say_rain">%1$d নম্বর দিনে বৃষ্টি হলে কী করব?</string>
+    <string name="astra_say_halal">%1$d নম্বর দিনের কাছাকাছি হালাল খাবার</string>
     <string name="astra_say_pack">কী কী সঙ্গে নেব?</string>
     <string name="astra_ask_hint">কী বদলাতে চান বলুন</string>
     <string name="astra_open_plan">নিজেই বদলাই</string>
@@ -297,7 +297,7 @@
     <string name="astra_make_bill">খরচে যোগ করুন</string>
     <string name="astra_other_photo">অন্য ছবি দিন</string>
     <string name="astra_transfer">ট্রান্সফার</string>
-    <string name="astra_insurance">বীমা</string>
+    <string name="astra_insurance">বিমা</string>
     <string name="astra_new_trip">নতুন ট্রিপ</string>
     <plurals name="astra_saved">
         <item quantity="one">%1$dটি যোগ হয়েছে</item>
