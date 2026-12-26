@@ -357,8 +357,8 @@ private val reasons = listOf("spam" to R.string.people_r_spam, "rude" to R.strin
 @Composable internal fun FollowButton(circle: Circle, id: String, followed: Boolean, modifier: Modifier = Modifier) {
     val stage = stage()
     val task = rememberTask()
-    val context = androidx.compose.ui.platform.LocalContext.current
-    task.trouble?.let { word -> LaunchedEffect(word) { stage.say(context.getString(word)); task.trouble = null } }
+    val words = androidx.compose.ui.platform.LocalResources.current
+    task.trouble?.let { word -> LaunchedEffect(word) { stage.say(words.getString(word)); task.trouble = null } }
     fun tap() {
         if (circle.known && circle.mine == null) { stage.nav.open(Page.EditPerson); return }
         task.run {

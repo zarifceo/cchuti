@@ -21,6 +21,7 @@ import java.time.LocalDate
 
 /** What goes wrong when people are quick, change their minds, share odd files or lend somebody their phone. */
 @Config(qualifiers = "w411dp-h891dp-420dpi")
+@android.annotation.SuppressLint("StateFlowValueCalledInComposition")
 class AstraAttacksTest : ScreenTest() {
     private val astra = AstraStandIn()
     private val bangkok get() = content.atlas.guide("bangkok")!!

@@ -459,8 +459,8 @@ internal fun statusIcon(status: String) = if (status == "review" || status == "w
 /** Like, comments and save. */
 @Composable internal fun Acts(circle: Circle, post: Post, modifier: Modifier = Modifier, front: Color = MaterialTheme.colorScheme.onSurfaceVariant, comments: () -> Unit = {}) {
     val stage = stage()
-    val context = androidx.compose.ui.platform.LocalContext.current
-    val sorry = { word: Int -> stage.say(context.getString(word)) }
+    val words = androidx.compose.ui.platform.LocalResources.current
+    val sorry = { word: Int -> stage.say(words.getString(word)) }
     if (post.status != "live") { Hint(t(statusWord(post.status)), modifier.padding(14.dp), front); return }
     Row(modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         Mark(post.liked, post.likes, t(R.string.people_like), Icons.Rounded.Favorite, Icons.Outlined.FavoriteBorder, MaterialTheme.colorScheme.primary, front) { circle.like(post, sorry) }

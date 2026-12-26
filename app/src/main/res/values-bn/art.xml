@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="ImpliedQuantity">
     <string name="art_globe">পৃথিবীর গোলক</string>
     <plurals name="art_countries"><item quantity="one">%sটি দেশ ঘোরা হয়েছে</item><item quantity="other">%sটি দেশ ঘোরা হয়েছে</item></plurals>
     <string name="art_places">জায়গা: %s</string>

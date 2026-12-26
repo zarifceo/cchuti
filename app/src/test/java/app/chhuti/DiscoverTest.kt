@@ -158,7 +158,7 @@ class DiscoverTest : ScreenTest() {
     @Test fun aFareIsForgottenWithItsDays() {
         lateinit var home: Home
         var span = ""
-        page { span = dates(soon(), soon(44)); home = stage.home; remember { home.settings.wish = Wish(soon(), soon(44), fares = mapOf("thailand" to 40_000)) }; WherePage() }
+        page { span = dates(soon(), soon(44)); home = stage.home; remember { home.settings.wish = Wish(soon(), soon(44), fares = mapOf("thailand" to 40_000)); 0 }; WherePage() }
         ui.waitForIdle(); press(span); press(many(7)); press(R.string.update_places)
         await { ui.runOnIdle { home.settings.wish!!.days == 7 } }
         assertTrue(home.settings.wish!!.fares.isEmpty())

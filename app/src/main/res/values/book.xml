@@ -9,18 +9,9 @@
     <string name="book_need_esim">eSIM</string>
     <string name="book_need_insurance">Travel insurance</string>
 
-    <string name="book_carry_route">Route</string>
-    <string name="book_carry_place">Place</string>
-    <string name="book_carry_country">Country</string>
-    <string name="book_carry_dates">Dates</string>
-    <string name="book_carry_adults">Adults</string>
-    <string name="book_carry_children">Children</string>
     <string name="book_filled_in">Already filled in: %1$s</string>
     <string name="book_check_there">Check the route, dates and people on their page.</string>
     <string name="book_only_page">Opens their page. Enter your trip there.</string>
-    <string name="book_leaving">You book and pay on their site. Chhuti sells nothing and doesn\'t know the prices.</string>
-    <string name="book_paid_links">Chhuti may earn a commission from some of these links. You pay the same.</string>
-    <string name="book_rule_of_thumb">A sensible day to book by, not a deadline.</string>
     <string name="book_required">Asked for by the entry rules</string>
     <string name="book_required_schengen">A Schengen visa needs medical cover for the whole stay. Ask the embassy which insurers it accepts before you pay.</string>
     <string name="book_ages_needed">Add the children\'s ages to search for everyone.</string>

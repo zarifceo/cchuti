@@ -298,8 +298,8 @@ private class Tile(val icon: ImageVector, val title: String, val line: String, v
 
 @Composable internal fun PrivacyPage(back: () -> Unit) {
     Page(t(R.string.privacy), back) {
-        for ((title, text) in listOf(R.string.privacy_short to R.string.privacy_short_text, R.string.privacy_account to R.string.privacy_account_text, R.string.privacy_phone to R.string.privacy_phone_text,
-            R.string.privacy_shared to R.string.privacy_shared_text, R.string.privacy_backups to R.string.privacy_backups_text, R.string.privacy_services to R.string.privacy_services_text,
+        for ((title, text) in listOf(R.string.privacy_short to R.string.privacy_short_text, R.string.privacy_guest to R.string.privacy_guest_text, R.string.privacy_account to R.string.privacy_account_text, R.string.privacy_phone to R.string.privacy_phone_text,
+            R.string.privacy_shared to R.string.privacy_shared_text, R.string.privacy_backups to R.string.privacy_backups_text, R.string.privacy_astra to R.string.privacy_astra_text, R.string.privacy_people to R.string.privacy_people_text, R.string.privacy_services to R.string.privacy_services_text,
             R.string.privacy_links to R.string.privacy_links_text, R.string.privacy_reminders to R.string.privacy_reminders_text, R.string.privacy_delete to R.string.privacy_delete_text)) {
             Section(t(title))
             Text(t(text))

@@ -183,7 +183,7 @@ internal class GlobeState(lat: Double = 18.0, lon: Double = 88.0, zoom: Float = 
         if (pin != null && onPin != null) onPin(pin) else if (onCountry != null) painter.countryAt(spot.x, spot.y)?.let(onCountry)
     }
     val locale = locale()
-    val words = context.resources
+    val words = androidx.compose.ui.platform.LocalResources.current
     val names = remember(visited, locale) { visited.map { countryName(it, locale) }.sorted() }
     val flights = arcs.count { it.flight }
     val summary = listOfNotNull(t(R.string.art_globe),
@@ -191,7 +191,7 @@ internal class GlobeState(lat: Double = 18.0, lon: Double = 88.0, zoom: Float = 
         pins.map { it.label }.filter { it.isNotBlank() }.takeIf { it.isNotEmpty() }?.let { t(R.string.art_places, it.joinToString(", ")) },
         flights.takeIf { it > 0 }?.let { words.getQuantityString(R.plurals.art_flights, it, num(it)) }).joinToString(". ")
     val actions = buildList {
-        fun act(id: Int, vararg args: Any, run: () -> Unit) { add(CustomAccessibilityAction(context.getString(id, *args)) { run(); true }) }
+        fun act(id: Int, vararg args: Any, run: () -> Unit) { add(CustomAccessibilityAction(words.getString(id, *args)) { run(); true }) }
         if (onPin != null) pins.filter { it.label.isNotBlank() }.take(12).forEach { pin -> act(R.string.art_open, pin.label) { onPin(pin) } }
         if (onCountry != null) visited.take(12).forEach { iso -> act(R.string.art_open, countryName(iso, locale)) { onCountry(iso) } }
         act(R.string.art_east) { state.flyTo(state.lat.toDouble(), state.lon + 40.0) }

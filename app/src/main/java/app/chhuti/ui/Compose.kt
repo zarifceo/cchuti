@@ -56,6 +56,7 @@ private const val MOST_PHOTOS = 8
 @Composable private fun Draft(circle: Circle, kind: String, trip: Trip?) {
     val stage = stage()
     val context = LocalContext.current
+    val words = androidx.compose.ui.platform.LocalResources.current
     val bengali = bengali()
     val scope = rememberCoroutineScope()
     val task = rememberTask()
@@ -79,7 +80,7 @@ private const val MOST_PHOTOS = 8
     val pick = rememberLauncherForActivityResult(ActivityResultContracts.PickMultipleVisualMedia(MOST_PHOTOS)) { uris ->
         val room = (MOST_PHOTOS - circle.chosen[id].orEmpty().size).coerceAtLeast(0)
         val list = uris.take(room)
-        if (uris.size > room) stage.say(context.getString(R.string.people_e_photos))
+        if (uris.size > room) stage.say(words.getString(R.string.people_e_photos))
         reading += list.size
         scope.launch { list.forEach { uri -> try { val snap = shot(context.contentResolver, uri); circle.chosen[id] = circle.chosen[id].orEmpty() + snap } catch (e: UnreadablePhoto) { task.trouble = trouble(e) } finally { reading-- } } }
     }

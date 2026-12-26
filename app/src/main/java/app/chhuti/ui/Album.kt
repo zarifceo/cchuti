@@ -23,6 +23,7 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.semantics.*
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
@@ -103,6 +104,7 @@ internal class SharedAlbum(private val album: TripAlbum, private val scope: Coro
 @Composable private fun ColumnScope.Shared(view: TripView, album: SharedAlbum) {
     val stage = stage()
     val context = LocalContext.current
+    val words = LocalResources.current
     val scope = rememberCoroutineScope()
     var looking by rememberSaveable { mutableStateOf<String?>(null) }
     var picked by remember { mutableStateOf<List<Snap>>(emptyList()) }
@@ -116,7 +118,7 @@ internal class SharedAlbum(private val album: TripAlbum, private val scope: Coro
             var lost = false
             uris.forEach { uri -> try { list += shot(context.contentResolver, uri) } catch (_: UnreadablePhoto) { lost = true }; reading-- }
             picked = list
-            if (lost) stage.say(context.getString(R.string.people_e_unreadable))
+            if (lost) stage.say(words.getString(R.string.people_e_unreadable))
         }
     }
     val photos = album.photos

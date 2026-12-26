@@ -9,18 +9,9 @@
     <string name="book_need_esim">ই-সিম</string>
     <string name="book_need_insurance">ট্রাভেল ইনস্যুরেন্স</string>
 
-    <string name="book_carry_route">রুট</string>
-    <string name="book_carry_place">জায়গা</string>
-    <string name="book_carry_country">দেশ</string>
-    <string name="book_carry_dates">তারিখ</string>
-    <string name="book_carry_adults">বড়দের সংখ্যা</string>
-    <string name="book_carry_children">বাচ্চাদের সংখ্যা</string>
     <string name="book_filled_in">আগে থেকেই বসানো থাকবে: %1$s</string>
     <string name="book_check_there">ওদের পেজে রুট, তারিখ আর লোকসংখ্যা মিলিয়ে নিন।</string>
     <string name="book_only_page">শুধু ওদের পেজ খুলবে। ট্রিপের তথ্য সেখানে দিন।</string>
-    <string name="book_leaving">বুকিং আর পেমেন্ট হবে ওদের সাইটে। ছুটি কিছু বিক্রি করে না, দামও জানে না।</string>
-    <string name="book_paid_links">এর কিছু লিংক থেকে ছুটি কমিশন পেতে পারে। আপনার খরচ একই থাকে।</string>
-    <string name="book_rule_of_thumb">এই দিনের মধ্যে বুক করা ভালো, তবে এটা শেষ তারিখ নয়।</string>
     <string name="book_required">ভিসার নিয়মে এটা লাগে</string>
     <string name="book_required_schengen">শেনজেন ভিসার জন্য পুরো সফরের চিকিৎসা বিমা লাগে। টাকা দেওয়ার আগে দূতাবাস কোন কোন কোম্পানির বিমা নেয়, জেনে নিন।</string>
     <string name="book_ages_needed">সবার জন্য খুঁজতে বাচ্চাদের বয়স দিন।</string>
