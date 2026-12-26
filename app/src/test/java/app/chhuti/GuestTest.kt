@@ -67,7 +67,6 @@ class GuestTest : ScreenTest() {
         show(desk = desk, home = home) { LooseTrips() }
         await { seen(R.string.guest_loose_text) }
         tap(R.string.loose_move)
-        await { (desk.book.view.value as? Shelf.Open)?.state?.trips.orEmpty().any { it.name == "Made as a guest" } && !device.exists() }
-        assertFalse(home.settings.guestTrips)
+        await { (desk.book.view.value as? Shelf.Open)?.state?.trips.orEmpty().any { it.name == "Made as a guest" } && !device.exists() && !home.settings.guestTrips }
     }
 }

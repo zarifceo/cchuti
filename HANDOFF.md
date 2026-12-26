@@ -1,57 +1,57 @@
 # Chhuti · ছুটি: product and engineering handoff
 
-**Start here.** Version **4.0.0**, version code **6**, package **app.chhuti**, on branch `claude/jolly-newton-v5bpw2`. `main` still holds 3.2.0. 4.0 is a release candidate, not a release: nothing is on the Play Store, and the points in section 2 need the owner.
+**Start here.** Version **5.0.0**, version code **7**, package **app.chhuti**, on branch `claude/jolly-newton-v5bpw2`. `main` still holds 3.2.0. 5.0 is a release candidate: nothing is on the Play Store, and the points in section 2 need the owner.
 
-Read this file, then [Supabase setup](docs/supabase.md), [release checks](docs/release.md) and, for content, [adding a country](docs/adding-a-country.md). Keep section 4 honest: it lists what was tested and what was not.
+Read this file, then [Supabase setup](docs/supabase.md), [Astra](docs/astra.md), [booking links](docs/booking.md), [release checks](docs/release.md) and, for content, [adding a country](docs/adding-a-country.md). Keep section 4 honest: it lists what was tested and what was not.
 
 ## 1. Product and what the owner expects
 
-An ambitious, polished planner for real travellers from Bangladesh that competes with Wanderlog and Stippl by answering **"Where can our group go with these passports, dates and budget?"** and carrying the answer through booking, travel and memories. Accounts are required in production. Saved trips must work with a poor connection. The owner prefers autonomous progress and few routine questions. Write original interface and assets. Never claim parity by counting features.
+The travel app for groups from Bangladesh: one place that answers **"Where can our group go with these passports, dates and budget?"**, plans the days with an AI guide, leads to every booking, keeps the group together on the way and turns the trip into a story afterwards. The owner found 4.0 too plain and asked for guidance by AI, everything in one app, pictures everywhere, more social life and a premium look. They prefer autonomous progress and few routine questions. Write original interface and assets. Never claim parity by counting features.
 
 Rules that stay in force:
 
-- Never commit, print or ship a service-role key, database password, Google server key or signing key. Do not ask for secrets in chat.
+- Never commit, print or ship the model key, a service-role key, database password, Google server key or signing key. Do not ask for secrets in chat.
 - Never take entry rules from a guide, a blog or a model. Official pages only, and unknowns stay visible.
 - Do not download public map tiles in bulk.
 - Get the owner's agreement before publishing or taking on paid services.
 - Keep the package name and signing lineage. Export or back up before any uninstall.
+- Decided by the owner: the suggested 45 days for Türkiye's visa are fine, and Srinagar stays visible with its warning.
 
 ## 2. What only the owner can do
 
 | Needed | Why | Without it |
 |---|---|---|
-| **A custom SMTP sender** in Supabase Auth | Supabase's own sender only reaches members of the project's organisation | **Nobody else can create an account** |
+| **A custom SMTP sender** in Supabase Auth | Supabase's own sender only reaches members of the project's organisation | **Nobody else can create an account.** They can use the app without one, but not Astra, sharing, chat or Community. |
 | Auth settings and email templates: `supabase config push`, or copy `supabase/config.jsonc` and `supabase/templates/` in the dashboard | The app asks for a six-digit code, so the emails must contain it | Sign-up and recovery cannot be finished |
-| Publisher's upload key, Play Console account | Signing and distribution | The builds here carry a debug certificate made on this machine. **It cannot update a 3.2 test APK signed elsewhere**, and uninstalling that one deletes its trips. Upload a backup first, or build with the original debug key. |
+| Two physical Android phones for the list in [release checks](docs/release.md). The owner has them. | Only an emulator was available | See "Not tested" in section 4 |
+| Publisher's upload key, Play Console account | Signing and distribution | The builds here carry a debug certificate made on this machine. **It cannot update a 3.2 test APK signed elsewhere**, and uninstalling that one deletes its trips. Upload a backup first. |
 | Operator's name, address and contact email, a reviewed privacy page and a page about deleting accounts, both online | Play requires them | No store listing |
-| A way to reach the operator in `CHHUTI_USER_AGENT` | FOSSGIS and Wikimedia ask for it | They may block the app |
-| Agreements or own servers for map tiles, routing and search | The public ones are for light use | Outages as use grows |
-| Two physical Android phones for the list in [release checks](docs/release.md) | Only an emulator was available | Touch, camera cut-outs, makers' battery rules and real networks are unproven |
+| **Somebody who looks at reports** in Community, and rules for it | Play asks for this where people post. The AI check blocks and hides, but a person must decide disputes. There is no operator screen yet, only SQL ([Astra](docs/astra.md)). | Hidden and overlong posts wait forever |
+| Partner accounts with flight and hotel sellers | Live prices, checkout and commission | Booking opens the seller's page with the search filled in |
+| A Firebase project | Push messages | News about shared trips and chat arrives while the app is open or through the background check |
+| A spending limit at the model's provider | A second lock beside our $3 a day | Only our own limit |
+| Agreements or own servers for map tiles, routing and search, and an address in `CHHUTI_USER_AGENT` | The public ones are for light use and ask how to reach the operator | Outages or a block as use grows |
 | Leaked-password protection in Supabase, if the plan has it | Weak passwords | A standing security notice |
-| Optional: Google Places key with billing, a model key for an AI companion | Paid features, both off | Free photos and Maps links, and the rule-based planner |
 
-Decisions that need the owner's agreement:
-
-- **Türkiye:** no official processing time exists. The 45 days we suggest are our judgement.
-- **Srinagar:** the UK advises against all travel. The guide is readable, marked and never suggested. Hiding it is one line (`state`).
-- **Merging:** merge the branch into `main`. No pull request was opened.
+No pull request was opened. Merge the branch into `main` when 5.0 is accepted.
 
 ## 3. What exists
 
-| Area | In 4.0 | Limits |
+| Area | In 5.0 | Limits |
 |---|---|---|
-| Where to go | Ranks 39 countries for passports, dates, people, budget and interests. Uses entry rules, deadlines with office holidays, usual weather, price levels, distance, UK advice and known closures. Comparison and reasons on every card. Fares are typed in by the traveller and included. | Rules, not AI. No live fares or hotel prices. 21 countries show "not checked". |
-| Entry rules | 18 countries, English and Bengali, evidence for each sentence in `docs/evidence/`: Bhutan, China, India, Indonesia, Japan, Malaysia, Maldives, Nepal, Philippines, Qatar, Saudi Arabia, Singapore, South Korea, Sri Lanka, Thailand, Türkiye, UAE, Vietnam | Ordinary Bangladeshi passport only. Cambodia and Oman are held in `docs/evidence/held/` because their official pages could not be read. |
-| Guides | 84 guides, 620 places with OpenStreetMap ids, 15 routes, all in Bengali too. All 31 planned additions are done. | Tips avoid prices and hours on purpose. Halal lines and plug types are mostly from non-official sources. |
-| Trips | Cities by date, days with stops, move by hand or let it find the best order, conflict warnings, ideas, notes, journal, history on the phone, 30-day bin | |
-| Routing | Car and foot over OSRM, public transport as a marked estimate, times shown as "set" or "about" | No timetables, ferries or traffic |
-| Sharing | Owner, editor, viewer. Codes with expiry and use limits. Three-way merge by item, clashes are shown for a choice. Votes, comments, activity, restoring a version, handing over, ending. | Updates arrive on opening, every 15 seconds while a trip is open and through a background check. No push messages. |
-| Money | 31 currencies with their own minor units, rate kept per bill, equal, exact or weighted shares, excluded people, planned against paid, settlement, reminder text | No bKash or Nagad link and no receipt scanning |
-| Prepare | Papers per country, packing by trip, bookings in local time, calendar drafts, reminders, PDF and text | |
-| Accounts | Sign-up and recovery by code, encrypted session, opens offline, private backups, deletion | Backups are made by hand |
-| Look | Light and dark, English and Bengali, large text, TalkBack labels, own covers with credits | 19 of 99 covers are credited photos so far. Six are artwork from 3.2, the rest a drawn landscape. Commons limits how fast anyone may download. |
+| **Astra, the AI guide** | Eight short questions lead to places that fit, then to a whole plan by day. Inside a trip: changes shown before and after, accepted or undone; a check of the whole trip with repairs; tips for a place; phrases. Reads menus, signs, receipts and booking papers. Writes the story of a trip. English and Bengali, typed or spoken. | Needs an account. No live prices or opening hours. 60 requests a person and day, 12 of them plans. Without Astra the ready plans and the planner still work. |
+| **Booking** | Flights, stays, trains and buses, transfers, activities, eSIM and insurance. Each trip knows what is still missing and by when. Seller pages open with route, dates and people filled in as far as each seller allows. Hotels on the map. Tickets kept with the trip and in Money. | No prices or payment inside the app. Not every link could be watched to the end, see [booking links](docs/booking.md). |
+| **Community** | Profiles, trips, moments and tips, likes, comments, follows, saving, taking over a plan, "travelling now", reporting and blocking. Everything is checked by AI before others see it. | Profile names and pictures are not checked beforehand. Empty at the start, so our own journeys fill the page. |
+| **Group** | Shared trips with roles, codes, votes, clash choice and history from 4.0, now with chat and a shared album | No push messages |
+| **Before, during and after** | Home shows the next step before a trip, today's plan and next stop during it, and the story, globe, stamps and figures afterwards. Cards to share as pictures. | |
+| **Without an account** | Everything on the phone works. The trips can move into an account later. | |
+| **Look** | New design, new logo, light, grey dark and true black, English and Bengali. Real photos with credits: 94 of 99 covers in the app, 680 of guides and places and 186 of 234 dishes from Wikimedia. | 5 covers come from the web and 63 places have only a symbol. Bengali was not read by a native speaker. |
+| Where to go | Ranks 39 countries for passports, dates, people, budget and interests, with reasons on each card | No live fares. 21 countries show "not checked". |
+| Entry rules | 18 countries, English and Bengali, with evidence for each sentence in `docs/evidence/` | Ordinary Bangladeshi passport only. Cambodia and Oman are held in `docs/evidence/held/`. |
+| Guides | 84 guides, 620 places with OpenStreetMap ids, 15 routes, all in Bengali too | Tips avoid prices and hours on purpose |
+| Trips, routing, money, papers | As in 4.0: order of stops, conflict warnings, street routes, 31 currencies, exact shares, settlement, papers by country, packing, reminders, PDF | Public transport is an estimate. No bKash or Nagad link. |
 
-Limits on the server: 40 members, 60 shared trips an owner, 10 open codes, 20 uses a code, 20 attempts to join an hour, 40 kept versions.
+Limits on the server: 40 members, 60 shared trips an owner, 10 open codes, 20 uses a code, 20 attempts to join an hour, 40 kept versions. The limits for Astra stand in [its document](docs/astra.md), those for Community and chat in their migrations.
 
 ## 4. What was tested, and what was not
 
@@ -59,26 +59,22 @@ Last run on 26 December 2026.
 
 | Check | Result |
 |---|---|
-| Unit and screen tests, with the local backend | 167 tests, 0 failed, 6 skipped (they need the internet or an extra switch) |
-| **The whole group journey** (`GroupTest`): two people on the app's real screens and a real local backend share, join by code, edit the same stop while one is offline, choose a version, vote, split a bill in baht without one person, settle to the taka. A removed member loses access. | Passed |
-| Backend rules on a local stack (`local-stack.test.mjs`) | 32 passed |
-| Hosted project: sharing, and accounts including deletion | 7 and 9 passed |
-| Database suite on PostgreSQL 16, lint, builds | Passed in CI |
-| Content checks | Every file passes |
-| Screens in light, dark, Bengali and large text on a small display | Looked at, no cut-off text found |
-| **Upgrade from 3.2 on an Android emulator**, release build | Trips and sign-in survived. Done before the last round of fixes, the storage tests ran again after it. |
-| **Release build on the emulator with the hosted project** | Sign-in, planner, new trip, street route on the map, plan, money. No crash. |
-| PDF on the emulator (`PdfTest`) | Passed |
+| Unit and screen tests, with the local backend | @@TESTS@@ |
+| Reviews of every area by separate readers | Their findings are fixed and have tests. What stayed open is in section 6. |
+| Content checks, lint, database and backend tests, builds | Passed |
+| **Update from 4.0 on an emulator**, release build | Still signed in, trip unchanged |
+| **Release build on the emulator with the hosted project** | Without an account: eight questions, ready plan, saved trip, street route on the map, Book, Money. Signed in: Astra's answers, accepting a change, check of the whole trip, dark and true black. No crash. |
+| **Astra with the real model** | 46 questions in both languages answered. Costs and times are in [Astra](docs/astra.md). |
+| **Community on the hosted project** | Posting, comments, chat, album, removal and deletion. The real model let good posts through, also a harsh Bengali one and one with a photo, and stopped a scam, harassment and a post with instructions to the checker. |
 
 **Not tested:**
 
-- Any physical phone.
-- Account creation and recovery through a real inbox. The local stack's mailbox was used, because no SMTP sender exists yet.
+- Any physical phone: camera, choosing pictures and PDFs, speech, sharing to other apps, reminders overnight, smoothness, TalkBack used by a person.
+- Links to sellers, on a phone and with their real result pages. Google Flights, GoZayaan, ShareTrip, NOVOAIR and Booking.com first.
+- Account creation and recovery through a real inbox, because no SMTP sender exists yet.
 - A bundle signed with the publisher's key, or any update through Play.
-- The Google listing against Google. Only its simulated tests ran.
-- Reminders arriving on a real phone overnight, and TalkBack used by a person.
-- Many people at once, and slow or failing public map servers over days.
-- `tools/update-data.mjs` from start to finish in one run.
+- Many people at once, and slow or failing public servers over days.
+- The Google listing against Google.
 
 ## 5. How it is built
 
@@ -86,29 +82,44 @@ Kotlin and Jetpack Compose. Logic without Android screens is in `app/src/main/ja
 
 | Concern | Files |
 |---|---|
-| Data on the phone | `Models.kt`, `TripStore.kt` (one file for each account, written atomically, damaged files kept), `Upgrade.kt` (1.0, 2.0, 3.2 → 4.0), `TripBook.kt` (every change goes through here) |
-| Account and server | `Supabase.kt`, `SessionKeeper.kt`, `PhoneVault.kt`, `Sharing.kt`, `Merge.kt` |
-| Planner | `WhereToGo.kt`, `VisaEngine.kt`, `Content.kt`, `Destinations.kt` |
-| Trip logic | `Planning.kt`, `Routing.kt`, `Money.kt`, `Rates.kt`, `Packing.kt`, `Reminders.kt`, `Dates.kt` |
-| Services | `Search.kt`, `Nearby.kt`, `Weather.kt`, `Photos.kt`, `Web.kt` |
-| Screens | `Main.kt` and `Stage.kt` (start, navigation), `Explore.kt`, `Where.kt`, `Trips.kt`, `TripPage.kt`, `Plan.kt`, `Map.kt` and `StreetMap.kt`, `Money.kt`, `Prepare.kt`, `Together.kt`, `Tools.kt`, `Profile.kt`, `SignIn.kt`, `ExportTrip.kt` |
+| Data on the phone | `Models.kt`, `TripStore.kt` (one file for each account, written atomically, damaged files kept), `Upgrade.kt`, `TripBook.kt` (every change goes through here), `OwnPhotos.kt` |
+| Account and server | `Supabase.kt`, `SessionKeeper.kt`, `PhoneVault.kt`, `Home.kt` (accounts and guest), `Sharing.kt`, `Merge.kt` |
+| Astra | `Astra.kt` (what is asked, sent and applied), `AstraDesk.kt`, `Shots.kt`; screens `AstraTab.kt`, `Dream.kt`, `AstraTrip.kt`, `AstraParts.kt`, `Reader.kt`, `Import.kt`, `Phrases.kt`; server `supabase/functions/astra/` |
+| Booking | `Booking.kt` (needs, sellers, links), `StayFinder.kt`; screens `BookTab.kt`, `BookingPage.kt`, `TripBookings.kt` |
+| Community and chat | `Community.kt`, `Chat.kt`; screens `CommunityTab.kt`, `PostPage.kt`, `PersonPage.kt`, `Compose.kt`, `Circle.kt`, `ChatPage.kt`, `Album.kt` |
+| Pictures | `Pictures.kt`, `Photos.kt`, `ui/Cover.kt`, `destinations/covers`, `credits.json`, `photos.json`, `food.json` |
+| Planner and trip logic | `WhereToGo.kt`, `VisaEngine.kt`, `Content.kt`, `Destinations.kt`, `Planning.kt`, `Ahead.kt`, `Routing.kt`, `Money.kt`, `Rates.kt`, `Packing.kt`, `Reminders.kt` |
+| Memories | `World.kt`, `TripStats.kt`; screens `Globe.kt`, `Stamps.kt`, `RecapPage.kt`, `Stories.kt`, `ShareCards.kt` |
+| Start and navigation | `Main.kt`, `Stage.kt`, `HomeTab.kt`, `Discover.kt`, `Guest.kt`, `SignIn.kt`, `Theme.kt`, `Look.kt` |
 | Content | `countries/`, `countries/bn/`, `destinations/`, `data/`, `docs/evidence/` |
-| Backend | `supabase/migrations/` (six), `supabase/functions/place-details/`, `supabase/tests/` |
+| Backend | `supabase/migrations/` (nine), `supabase/functions/` (`astra`, `tidy`, `place-details`), `supabase/tests/` |
 
 Decisions worth knowing:
 
-- **Saved data outlives the app version.** Files stay in `noBackupFilesDir/trips-<project>-<user>.json` and `device.json`. The original `filesDir/chhuti-state.json` is only imported after the screen lock. Unknown fields are ignored. New fields need defaults.
+- **Saved data outlives the app version.** Files stay in `noBackupFilesDir/trips-<project>-<user>.json` and `device.json`. The original `filesDir/chhuti-state.json` is only imported after the screen lock. Unknown fields are ignored. New fields need defaults, and names of released fields never change.
+- **The phone never talks to the model.** The server function sets the most a request can cost aside before it asks, checks every answer, and drops invented places, promises about visas and claims that nobody needs to ask about food.
+- **Nothing Astra says changes a trip** until the person accepts it, and it can be undone.
+- **A published trip is rebuilt from a short list of allowed fields.** Names, notes, costs and bookings are never in it. Places that sound private start left out.
 - **Guides are matched when shown.** Trips store places, so a renamed or missing guide never breaks a trip.
-- **Ticked papers carry their country**, so one trip through two countries keeps both lists.
 - **The journal, star ratings and ticked papers never enter a shared trip.** `Sharing.kt` cuts them out, and the server refuses the fields.
-- **An unknown fee is never shown as free.** Totals say that not every fee is confirmed.
-- **Deleting an account** also removes that person's comments and votes from other people's trips and their history.
-- **Climate** is measured: mean temperature 2016–2025 from ERA5 and ERA5-Land, the day and night range from CRU CL 2.0, rainy days as the average of ERA5 days with 3 mm or more and CRU wet days. The station record wins where they differ by more than 3 °C. Malé and Maafushi use NOAA station 43555099999. Against WMO normals the error is about 0.8 °C by day, 0.9 °C by night and 1.7 rainy days.
-- The old installer `docs/handoff/Chhuti-3.2-setup.sql` lacks the last three migrations. Use `supabase/migrations/`.
+- **An unknown fee is never shown as free.**
+- **No location permission.** The map library asks for it, and the manifest removes it.
+- **Climate** is measured: mean temperature 2016–2025 from ERA5 and ERA5-Land, the day and night range from CRU CL 2.0, rainy days as the average of ERA5 days with 3 mm or more and CRU wet days. The station record wins where they differ by more than 3 °C. Malé and Maafushi use NOAA station 43555099999.
 
-**Hosted project.** `cchuti` in Singapore, on the free plan, has all six migrations. The Edge Function for Google listings is not deployed. It holds no accounts: the two test accounts were deleted. The other project in the account has nothing to do with Chhuti.
+**Hosted project.** `cchuti` in Singapore, on the free plan, has all nine migrations and the functions `astra` and `tidy`. The model key is in its Vault. The migrations were applied through the dashboard's interface, so its history shows other version numbers than the files: run `supabase migration repair` before the first `supabase db push`. `place-details` is not deployed. The other project in the account has nothing to do with Chhuti.
 
-## 6. Content that needs a second look
+## 6. Known weaknesses
+
+**In the app**
+
+- Private places with unusual names are only caught by the person who posts. Bios and profile pictures are only checked after a report.
+- Discarding a post while offline does not repeat the deletion later. Unsent chat messages are lost when the app is closed.
+- In a new plan Astra does not know the group's names yet, so a name typed into the wish is sent.
+- Astra sees at most the first 31 days of a trip. Its own weaknesses are listed in [its document](docs/astra.md).
+- Two people editing the same booking or day note at the same moment: the later form wins.
+- At twice the text size a few lines end in "…".
+
+**Content that needs a second look**
 
 Rules change. The app warns after 60 days. These are known to be open:
 
@@ -124,42 +135,20 @@ Rules change. The app warns after 60 days. These are known to be open:
 
 ## 7. Roadmap
 
-Do these first: the owner's list in section 2, the physical phones, and the browser checks in section 6.
+First the owner's list in section 2, the two phones, and the browser checks in section 6.
 
-### 4.1 · Close the gaps in 4.0
-
-Push messages for shared trips. Automatic backups. Shared packing by person. Notification choices. Rules for more of the 21 unchecked countries. The long-term goal is 50 countries and 200 destinations. The 11 countries beyond the present 39 were never chosen.
-
-### 4.2 · AI companion
-
-Turn a wish into an editable plan ("make it cheaper", "add a beach day"), show each change and allow undo. Ground it in the data the planner already has, keep the model key on the server, and say what is sent. The demo brief works with rules today: four friends leave Dhaka in December with ৳250,000 for six days of beaches, nightlife and good food.
-
-### 4.3 · Routing, bookings and money
-
-Timetables and last departures, opening hours, several days at once, rain alternatives. Partner links before any checkout. Receipt scanning with review, contributions, spreadsheets, and bKash or Nagad only where officially supported. **Accept when** a late arrival leads to a workable alternative and imported bookings stay distinguishable from typed ones.
-
-### 4.4 · Travel mode, offline access, visas and documents
-
-- **Travel mode.** Adapt the home screen before, during and after a trip. Show today's schedule, next stop, departure countdown, weather, hotel address, reservations, tickets, boarding passes, remaining daily budget and emergency help. Allow manual override.
-- **Offline packs.** Download itineraries, contacts, translations, essential phrases, confirmed booking details and licensed maps with visible sync timestamps and expiry. Agree on secure access for authenticated users restarting offline. Do not bulk-download public map tiles.
-- **Visa intelligence.** Expand beyond one passport and five destinations. Track visa-free entry, eVisa, visa on arrival, prior applications, transit visas, passport expiry, requirements by traveller and leg, deadlines, costs, embassy contacts, application links and progress. Keep official source dates, jurisdiction, uncertainty and re-verification prompts visible.
-- **Organizer.** Consent-based reservation imports, QR codes and boarding passes, weather-based packing, medication reminders, plug and adapter guidance, local SIM options, emergency contacts, government travel advisories, vaccination and entry information. Design encryption, deletion, backups and access controls before accepting passport scans. Exclude sensitive records from public exports, AI prompts and collaboration by default.
-- **Acceptance.** On arrival without data, the traveller can reopen the permitted offline pack, see the hotel address and next booking and identify when each item was updated.
-
-### 4.5 · Memories and community
-
-Build on private stop ratings and reflections. Add photos per stop, interactive journals, automatic recaps, visited-city and country statistics, a personal travel passport, opt-in itinerary publishing, follows, saving, remixing, local recommendations and personalized discovery. Provide reporting, blocking, moderation, deletion, image rights checks and location privacy. Verify a published copy excludes private notes, personal names, costs, confirmation details and precise sensitive locations unless deliberately shared.
-
-### 5.0 · Public release
-
-Finish section 2, exercise recovery from a backup, test on phones, decide on crash reports and consent, set billing ceilings, complete the store listing and roll out in stages.
+- **5.1 · From the test phones.** What the two phones show, push messages, an operator screen for reports, automatic backups, checks of profiles, the last photos, Bengali read by a native speaker.
+- **5.2 · Real prices.** One flight and one hotel partner with an official interface, commission stated openly, then checkout. Fare alerts. bKash or Nagad only where officially supported. **Accept when** a price shown in the app is the price on the seller's page.
+- **5.3 · On the way.** Timetables and last departures, opening hours, rain alternatives, offline packs with licensed maps and visible age, flight status. **Accept when** somebody who lands without data can open the hotel address, the next booking and the phrases.
+- **5.4 · Papers.** Rules for the 21 unchecked countries and for a second passport, transit visas, progress of an application, an encrypted place for documents. Design encryption, deletion and access before accepting passport scans, and keep them out of Astra and sharing.
+- **6.0 · Public release and growth.** Billing ceilings, crash reports with consent, store listing, staged rollout. The long-term goal is 50 countries and 200 destinations.
 
 ## 8. Build and check
 
 ```sh
-./gradlew testDebugUnitTest assembleDebug lintDebug
+./gradlew testDebugUnitTest assembleDebug lintRelease
 node tools/content.mjs countries/*.json countries/bn/*.json destinations/*.json
-node --test supabase/tests/places.test.mjs
+node --test supabase/tests/places.test.mjs supabase/tests/astra.test.mjs
 ```
 
 [Supabase setup](docs/supabase.md) explains the local stack and [release checks](docs/release.md) the signed build, the pictures of every screen and the list for real phones. CI runs the tests, lint, both builds and all database tests on every push.
@@ -170,4 +159,5 @@ node --test supabase/tests/places.test.mjs
 | 3.0 `413487e` | Multi-city trips, foreign expenses, PDF |
 | 3.1 `5daaefc` | Nearby places |
 | 3.2 `4f7fedb` | Travel tools, photos, journal |
-| 4.0 | This version: planner, 39 countries, shared trips, routing, exact money, offline sign-in, Bengali, dark mode |
+| 4.0 | Planner, 39 countries, shared trips, routing, exact money, offline sign-in, Bengali, dark mode |
+| 5.0 | This version: Astra, booking, Community, chat and album, real photos, new design, use without an account |

@@ -2,7 +2,7 @@
 
 ## Build
 
-JDK 21, Android SDK 36 and Build Tools 35.0.0. Finish [Supabase setup](supabase.md) first: a build without a project shows a setup page meant for the project's owner only.
+JDK 21, Android SDK 36 and Build Tools 35.0.0. Finish [Supabase setup](supabase.md) first. Without a project there is no sign-in, Astra, sharing or Community.
 
 | Variable | Needed | Meaning |
 |---|---|---|
@@ -42,7 +42,12 @@ adb shell am instrument -w -e class app.chhuti.PdfTest app.chhuti.test/androidx.
 3. On two phones: share, edit both, take one offline and back, make somebody a viewer, remove them.
 4. Open the app in flight mode, more than an hour after the last use.
 5. Drag the map, follow the route, open directions, share the PDF, add a booking to the calendar, wait for a reminder.
-6. Walk through once with TalkBack and once in Bengali.
+6. Ask Astra for a plan, by typing and by voice, in Bengali and English. Photograph a menu and a receipt. Give it a ticket as PDF.
+7. In Book, open every seller for a real trip and compare route, dates and people with what the app shows. Google Flights, GoZayaan, ShareTrip, NOVOAIR and Booking.com first.
+8. Publish a trip and a photo, read it on the other phone, comment, report, block. Write in the trip's chat and add photos to the album.
+9. Start without an account, plan a trip, then sign in and move it.
+10. Look at dark and true black on an AMOLED screen, scroll fast through Discover and Community.
+11. Walk through once with TalkBack and once in Bengali.
 
 ## Publication
 
@@ -50,7 +55,7 @@ adb shell am instrument -w -e class app.chhuti.PdfTest app.chhuti.test/androidx.
 - Put the operator's name, address and contact email into [privacy](privacy.md), have it reviewed and publish it, together with a page on how to delete an account.
 - Agree capacity with the providers of map tiles, routing and search. The public servers are fine for testing, not for many users.
 - Read the official pages behind each country again. The app itself warns when a rule is older than 60 days.
-- Fill in Play's data safety form from the table in [privacy](privacy.md). Test internally first, then roll out in stages.
+- Declare content made by users and the use of AI, name who handles reports, and fill in Play's data safety form from the table in [privacy](privacy.md). Test internally first, then roll out in stages.
 
 ## Store copy draft
 
@@ -62,4 +67,6 @@ Tell Chhuti who is travelling, when and with how much. It compares entry rules f
 
 Then plan together. Everyone sees the same days and the same map, votes on places and splits bills in any currency, down to the last taka. It works offline and catches up later.
 
-In Bengali and English. An account is required. Always check entry rules with the authorities before you pay for anything.
+Ask Astra, the guide in the app, for a plan by day, a menu in your language or a check of your whole trip. See what still has to be booked and open the seller with your dates filled in. Afterwards, share your trip with other travellers from Bangladesh.
+
+In Bengali and English. You can start without an account. Always check entry rules with the authorities before you pay for anything.
