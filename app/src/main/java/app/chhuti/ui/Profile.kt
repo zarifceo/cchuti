@@ -100,7 +100,8 @@ internal fun android.app.Activity.speak(home: Home, tag: String) {
         Column(Modifier.offset(y = (-14).dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
             if (been != null && been.stats.trips > 0) {
                 val places = remember(state) { state.trips.sumOf { trip -> trip.stops.count { it.date.isNotEmpty() && it.date <= Dates.format(LocalDate.now()) } } }
-                Card(Modifier.padding(horizontal = 20.dp), world, padding = 18.dp) {
+                val opens = t(R.string.home_world)
+                Card(Modifier.padding(horizontal = 20.dp).semantics { contentDescription = opens }, world, padding = 18.dp) {
                     Numbers(numbers = arrayOf(num(been.stats.trips) to unit(R.plurals.home_n_trips, been.stats.trips), num(been.stats.countries.size) to unit(R.plurals.home_n_countries, been.stats.countries.size), num(been.stats.days) to unit(R.plurals.home_n_days, been.stats.days), num(places) to unit(R.plurals.home_n_places, places)))
                 }
                 if (been.stamps.isNotEmpty()) Column {

@@ -175,7 +175,7 @@ private enum class Asked(@StringRes val title: Int) { WHEN(R.string.disc_step_wh
                                 val good = remember(month, stage.content) { stage.atlas.guides.filter { month in it.bestMonths && it.state == null }.sortedWith(compareBy({ it.country != HOME_COUNTRY && stage.content.country(it.country)?.visa?.status != "open" }, { !stage.content.hasPhoto(it) })).distinctBy { it.country }.take(8) }
                                 if (good.isNotEmpty()) {
                                     Section(t(R.string.good_in, monthName(month)))
-                                    LazyRow(horizontalArrangement = Arrangement.spacedBy(10.dp), contentPadding = PaddingValues(vertical = 6.dp)) { items(good, key = { it.id }) { GuideCard(it, Modifier.width(140.dp), 168.dp) } }
+                                    LazyRow(horizontalArrangement = Arrangement.spacedBy(10.dp), contentPadding = PaddingValues(vertical = 6.dp)) { items(good, key = { it.id }) { GuideCard(it, Modifier.width(wide(140.dp)), 168.dp) } }
                                 }
                             }
                         }

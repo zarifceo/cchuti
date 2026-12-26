@@ -160,7 +160,7 @@ import java.io.IOException
     val stage = stage()
     Row(modifier.fillMaxWidth().clip(MaterialTheme.shapes.medium).clickable(role = Role.Button) { stage.nav.open(Page.World) }.padding(vertical = 4.dp), Arrangement.spacedBy(14.dp), Alignment.CenterVertically) {
         view.visits.distinctBy { it.country }.take(3).forEach { visit -> stage.atlas.country(visit.country)?.let { TripStamp(it.label(), shortDate(visit.first)) } }
-        Text(t(R.string.trip_world), Modifier.weight(1f), color = MaterialTheme.colorScheme.secondary, style = MaterialTheme.typography.labelLarge)
+        Text(t(R.string.trip_world), Modifier.weight(1f), color = MaterialTheme.colorScheme.secondary, style = MaterialTheme.typography.labelLarge.fitted(1.5f))
         Icon(Icons.Rounded.ChevronRight, null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }

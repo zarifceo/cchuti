@@ -241,8 +241,8 @@ private fun packName(item: Pack) = when (item) {
         results.forEach { result ->
             val rules = result.country
             Card(onClick = { stage.nav.open(Page.OfCountry(rules.id, view.id)) }) {
-                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                    Strong(flag(rules.iso) + "  " + rules.label(), Modifier.weight(1f))
+                FlowRow(Modifier.fillMaxWidth(), Arrangement.SpaceBetween, Arrangement.spacedBy(6.dp), itemVerticalAlignment = Alignment.CenterVertically) {
+                    Strong(flag(rules.iso) + "  " + rules.label(), Modifier.padding(end = 10.dp))
                     val (back, front) = tones(fitTone(result.fit))
                     Tag(t(fitName(result.fit)), back = back, front = front)
                 }

@@ -235,7 +235,7 @@ internal fun TripView.abroad(): List<String> = visits.map { it.country }.distinc
     val country = view.abroad().firstOrNull()
     // Wider than the page's margins, so the last one is cut and shows that there is more.
     Row(Modifier.horizontalScroll(rememberScrollState()), Arrangement.spacedBy(6.dp)) {
-        Tool.entries.forEach { tool -> Door(toolIcon(tool), t(toolName(tool)), Modifier.width(80.dp)) { pick(tool) } }
+        Tool.entries.forEach { tool -> Door(toolIcon(tool), t(toolName(tool)), Modifier.width(wide(84.dp))) { pick(tool) } }
         Door(Icons.Rounded.DocumentScanner, t(R.string.trip_reader), Modifier.width(80.dp), scheme.primaryContainer, scheme.onPrimaryContainer) { stage.nav.open(Page.Reader(country)) }
         if (country != null) Door(Icons.Rounded.RecordVoiceOver, t(R.string.trip_phrases), Modifier.width(80.dp), scheme.primaryContainer, scheme.onPrimaryContainer) { stage.nav.open(Page.Phrases(country)) }
     }

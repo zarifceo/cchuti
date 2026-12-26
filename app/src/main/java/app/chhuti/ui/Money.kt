@@ -200,9 +200,15 @@ private val receiptShape = GenericShape { size, _ ->
         balances.forEach { person ->
             Row(Modifier.semantics(mergeDescendants = true) {}, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 Avatar(person.traveller.name)
-                Column(Modifier.weight(1f)) { Text(person.traveller.name, style = MaterialTheme.typography.titleSmall); Hint(t(R.string.paid_share, taka(person.paid), taka(person.share))) }
-                Text(when { person.net > 0 -> t(R.string.gets_back, taka(person.net)); person.net < 0 -> t(R.string.owes, taka(-person.net)); else -> t(R.string.even) }, style = MaterialTheme.typography.labelLarge,
-                    color = if (person.net < 0) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.secondary)
+                // What it comes to stands beside the name when both fit, and the smaller line always has the whole width.
+                Column(Modifier.weight(1f)) {
+                    FlowRow(Modifier.fillMaxWidth(), Arrangement.SpaceBetween) {
+                        Text(person.traveller.name, Modifier.padding(end = 12.dp), style = MaterialTheme.typography.titleSmall)
+                        Text(when { person.net > 0 -> t(R.string.gets_back, taka(person.net)); person.net < 0 -> t(R.string.owes, taka(-person.net)); else -> t(R.string.even) }, style = MaterialTheme.typography.labelLarge,
+                            color = if (person.net < 0) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.secondary)
+                    }
+                    Hint(t(R.string.paid_share, taka(person.paid), taka(person.share)))
+                }
             }
         }
     }
@@ -285,10 +291,9 @@ private val receiptShape = GenericShape { size, _ ->
         if (old != null && view.canEdit) IconButton({ stage.nav.back(); view.edit(removed) { it.copy(costs = it.costs.filterNot { cost -> cost.id == billId }) } }) { Icon(Icons.Rounded.DeleteOutline, t(R.string.delete_bill)) }
     }, bottom = if (!view.canEdit) null else ({ BigButton(t(R.string.save_bill), onClick = ::save) })) {
         if (!view.canEdit && old != null) { BillFacts(view, old); Talk(view, billId); return@Page }
-        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            Input(t(R.string.amount), amount, Modifier.weight(1f), typing = Typing.NUMBER, limit = 16, error = if (tried) amountProblem else null) { amount = it }
-            PickField(t(R.string.currency), currency, Modifier.weight(0.72f).padding(top = 8.dp), icon = Icons.Rounded.Payments) { choosing = true }
-        }
+        val sum = @Composable { m: Modifier -> Input(t(R.string.amount), amount, m, typing = Typing.NUMBER, limit = 16, error = if (tried) amountProblem else null) { amount = it } }
+        val unit = @Composable { m: Modifier -> PickField(t(R.string.currency), currency, m.padding(top = 8.dp), icon = Icons.Rounded.Payments) { choosing = true } }
+        if (snug()) { sum(Modifier); unit(Modifier) } else Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) { sum(Modifier.weight(1f)); unit(Modifier.weight(0.72f)) }
         if (currency != "BDT") {
             Input(t(R.string.rate_of, currency), rate, typing = Typing.NUMBER, limit = 14, error = if (tried) rateProblem else null, help = money?.let { "= " + taka(it) }) { rate = it }
             RateSource(currency) { rate = it }

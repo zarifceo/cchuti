@@ -39,6 +39,16 @@ internal fun Atlas.nameOf(place: Place, bengali: Boolean): String = if (!bengali
     return remember(this, atlas) { atlas.nameOf(this, true) }
 }
 
+/** Where a place is. In Bengali the city or country is named as in our guides when it is one of them. */
+@Composable internal fun Place.areaLabel(): String {
+    if (!bengali()) return area
+    val atlas = stage().atlas
+    return remember(this, atlas) {
+        val city = atlas.pointFor(this)?.let { point -> atlas.guides.find { guide -> guide.places.any { it === point } } }
+        if (city != null) city.nameBn else if (atlas.guideFor(this)?.place?.sameAs(this) == true) atlas.countryOf(this)?.nameBn ?: area else area
+    }
+}
+
 /** The same wording outside of screens: in exports and notifications. */
 internal class Words(val context: Context) {
     val locale: Locale = context.resources.configuration.locales[0]
