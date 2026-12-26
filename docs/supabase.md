@@ -87,7 +87,7 @@ Apply `202612270001_astra.sql`, give the function a key, and deploy it with `sup
 - As the Edge Function secret `ANTHROPIC_API_KEY`: `supabase secrets set ANTHROPIC_API_KEY=…`, or the dashboard. This one wins.
 - In Vault, for when function secrets can't be saved: `select vault.create_secret('…', 'ANTHROPIC_API_KEY');` in the SQL editor. Only the service role can read it back, through `chhuti_astra_key()`. A changed key is picked up within five minutes.
 
-One row holds the limits: 60 requests a person and UTC day, of which 12 plans and 25 with files, 8 a minute, and $3 a day for everybody together.
+One row holds the limits: 60 requests a person and UTC day, of which 12 plans and 25 with files, 8 a minute, and $3 a day for everybody together. A failed answer is given back to the person. When it did cost money that happens ten times a day (`give_backs`), so that nobody can empty the day's budget with questions made to fail.
 
 ```sql
 update chhuti_private.astra_settings set enabled = false;          -- stop at once

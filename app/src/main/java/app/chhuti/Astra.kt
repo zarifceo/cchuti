@@ -77,10 +77,9 @@ internal sealed interface AstraOp {
     @Serializable @SerialName("todo_booking") data class TodoBooking(val kind: String, val name: String, val date: String = "") : AstraOp
 }
 
-/** Leaves out operations a newer server knows and this version doesn't. */
+/** Leaves out operations this version doesn't know or can't read. One odd change must not cost the whole answer. */
 internal object AstraOps : JsonTransformingSerializer<List<AstraOp>>(ListSerializer(AstraOp.serializer())) {
-    private val known = setOf("add_stop", "move_stop", "set_minutes", "remove_stop", "day", "pack", "idea", "todo_booking")
-    override fun transformDeserialize(element: JsonElement) = JsonArray((element as? JsonArray).orEmpty().filter { (it as? JsonObject)?.valueOfField("type") in known })
+    override fun transformDeserialize(element: JsonElement) = JsonArray((element as? JsonArray).orEmpty().filter { runCatching { astraJson.decodeFromJsonElement(AstraOp.serializer(), it) }.isSuccess })
 }
 
 @Serializable internal data class PlannedStop(val id: String, val time: String, val minutes: Int, val why: String = "")
@@ -159,7 +158,7 @@ internal class Astra(private val today: () -> LocalDate = LocalDate::now, privat
         val answer = call(JsonObject(astraJson.encodeToJsonElement(sends, input).jsonObject +
             mapOf("action" to JsonPrimitive(action), "locale" to JsonPrimitive(if (bengali) "bn" else "en"), "today" to JsonPrimitive(Dates.format(today())))))
         Said(astraJson.decodeFromJsonElement(returns, answer["result"] ?: throw IOException("Unexpected answer")),
-            (answer["left"] as? JsonObject)?.let { astraJson.decodeFromJsonElement(AstraLeft.serializer(), it) })
+            (answer["left"] as? JsonObject)?.let { runCatching { astraJson.decodeFromJsonElement(AstraLeft.serializer(), it) }.getOrNull() })
     } catch (_: SignedOut) { throw AstraProblem(AstraError.SIGNED_OUT) }
         catch (e: ServiceError) { throw AstraProblem(AstraError.of(e), e.detail) }
         // A hotel's login page answers too, but not with this.
@@ -205,13 +204,21 @@ internal fun Trip.candidates(atlas: Atlas, bengali: Boolean, extra: List<Place> 
     return Candidates(bengali, known + others)
 }
 
-private val bookingCode = Regex("(?i:\\b(pnr|ref|reference|booking|confirmation|code)\\b[ .:#-]*[A-Z0-9-]*[0-9][A-Z0-9-]*)|\\b(?=[A-Z0-9]*[A-Z])(?=[A-Z0-9]*[0-9])(?![A-Z0-9]{2}[0-9]{1,4}\\b)[A-Z0-9]{6,}\\b")
+private val privateText = Regex(listOf(
+    // After a word that announces a code: anything with a digit, or capitals alone. Many airline codes have no digit.
+    "(?i:\\b(pnr|ref|reference|booking|confirmation|code)\\b[ .:#-]*)((?i:[A-Z0-9-]*[0-9][A-Z0-9-]*)|[A-Z]{5,8}\\b)", "(?i:\\bpnr\\b[ .:#-]*[A-Z]{5,8}\\b)",
+    // Alone: capitals and digits together, but not a flight number.
+    "\\b(?=[A-Z0-9]*[A-Z])(?=[A-Z0-9]*[0-9])(?![A-Z0-9]{2}[0-9]{1,4}\\b)[A-Z0-9]{6,}\\b",
+    "[^\\s@]+@[^\\s@]+\\.[^\\s@]+",
+    // Phone and card numbers, but not a date.
+    "(?<!\\p{Nd})(?!\\p{Nd}{4}-\\p{Nd}{2}-\\p{Nd}{2})\\+?\\p{Nd}(?:[ ()-]*\\p{Nd}){8,}",
+).joinToString("|"))
 
-/** Text a traveller typed, without the names of the people on the trip and without anything that looks like a booking code. */
+/** Text a traveller typed, without the names of the people on the trip and without anything that looks like a booking code, a phone number or an address for mail. */
 private fun Trip.discreet(text: String): String =
     travellers.flatMap { listOf(it.name.trim()) + it.name.split(' ').filter { word -> word.length > 2 } }.filter { it.length > 1 }.distinct().sortedByDescending { it.length }
         .fold(text) { rest, name -> rest.replace(Regex("(?i)(?<![\\p{L}\\p{N}])${Regex.escape(name)}(?![\\p{L}\\p{N}])"), "") }
-        .replace(bookingCode, "").replace(Regex(" {2,}"), " ").trim(' ', ',', '·', '-')
+        .replace(privateText, "").replace(Regex(" {2,}"), " ").trim(' ', ',', '·', '-')
 
 private val Trip.groupSize get() = AstraPeople(travellers.count { it.kind != "Child" }, travellers.count { it.kind == "Child" })
 
@@ -330,7 +337,8 @@ internal fun Trip.apply(plan: AstraPlan, places: Candidates, newWords: Boolean =
             val place = places[new.id] ?: return@mapNotNull null
             val old = stops.find { it.id !in used && it.place.sameAs(place) }
             val time = new.time.takeIf(Dates::isTime).orEmpty()
-            (old?.copy(date = day.date, time = time, minutes = new.minutes, by = "", why = new.why) ?: Stop(place, day.date, time, new.minutes, why = new.why)).also { used += it.id }
+            val minutes = new.minutes.coerceIn(15, 600)
+            (old?.copy(date = day.date, time = time, minutes = minutes, by = "", why = new.why) ?: Stop(place, day.date, time, minutes, why = new.why)).also { used += it.id }
         }
     }.distinctBy { it.place.guide ?: it.id }
     val kept = stops.filter { it.id !in used }.mapNotNull { stop ->

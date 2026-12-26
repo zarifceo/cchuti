@@ -11,7 +11,9 @@ create table chhuti_private.astra_settings (
     plans integer not null default 12 check (plans >= 0),
     scans integer not null default 25 check (scans >= 0),
     reviews integer not null default 60 check (reviews >= 0),
-    per_minute integer not null default 8 check (per_minute >= 0)
+    per_minute integer not null default 8 check (per_minute >= 0),
+    -- Failed answers that did cost money are given back this often a day. More looks like failing on purpose.
+    give_backs integer not null default 10 check (give_backs >= 0)
 );
 insert into chhuti_private.astra_settings default values;
 
@@ -98,8 +100,17 @@ create function public.chhuti_astra_settle(id uuid, give_back boolean, cost bigi
 language plpgsql security definer set search_path = ''
 as $$
 #variable_conflict use_variable
-declare who uuid;
+declare
+    who uuid;
+    given integer;
 begin
+    -- The same lock as in reserve, so that failures arriving together can't all be the last one given back.
+    perform pg_advisory_xact_lock(hashtextextended('chhuti_astra', 0));
+    if give_back and cost > 0 then
+        select count(*) into given from chhuti_private.astra_usage u join chhuti_private.astra_usage mine on mine.person = u.person and mine.day = u.day
+            where mine.id = id and not u.counted and u.cost > 0;
+        give_back := given < (select s.give_backs from chhuti_private.astra_settings s);
+    end if;
     update chhuti_private.astra_usage u set settled = true, counted = not give_back, cost = greatest(0, cost),
         input_tokens = input, output_tokens = output, cache_read_tokens = cache_read, cache_write_tokens = cache_write
         where u.id = id and not u.settled returning u.person into who;

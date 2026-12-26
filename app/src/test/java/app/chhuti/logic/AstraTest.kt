@@ -49,6 +49,23 @@ class AstraTest {
         assertFalse(story.toString().contains("gate"))
     }
 
+    @Test fun codesAndNumbersPeopleTypeStayOnThePhone() {
+        fun sent(name: String) = trip.copy(bookings = listOf(Booking("Flight", name, "2027-04-01", ""))).forAstra(atlas, false).bookings.single().name
+        for ((typed, secret) in mapOf("BG 388 PNR XKQPLM" to "XKQPLM", "Biman, booking ref: QWERTY" to "QWERTY", "Hotel Sakura +880 1712-345678" to "345678", "Hotel ০১৭১২৩৪৫৬৭৮" to "৩৪৫", "Guide mina@example.com" to "mina", "Pnr xkq7lm" to "xkq7lm"))
+            assertFalse(sent(typed), secret in sent(typed))
+        for (kept in listOf("BG 388", "Shinkansen Tokyo to Kyoto", "Booking a boat tour", "Hotel Code Shibuya", "Tour on 2027-04-02 09:30", "HAWAII cafe"))
+            assertEquals(kept, sent(kept))
+    }
+
+    @Test fun oneOddChangeDoesNotCostTheWholeAnswer() = runBlocking<Unit> {
+        val said = astra("""{"result":{"reply":"Yes","ops":[{"type":"add_stop","date":"2027-04-01"},{"type":"set_minutes","stop":"a","minutes":"long"},7,{"type":"pack","item":"Umbrella"}]},"left":{"actions":"many"}}""")
+            .guide(false, trip.guideRequest(atlas, places, "Rain?"))
+        assertEquals(listOf(AstraOp.Pack("Umbrella")), said.result.ops)
+        assertNull(said.left)
+        val plan = AstraPlan(days = listOf(PlannedDay("2027-04-01", stops = listOf(PlannedStop("tokyo/senso-ji", "09:00", -40)))))
+        assertEquals(15, trip.apply(plan, places).after.stops.first { it.id == "a" }.minutes)
+    }
+
     @Test fun requestsHaveTheAgreedShape() = runBlocking<Unit> {
         val said = astra("""{"result":{"title":"Quiet Tokyo","intro":"","days":[],"tips":[],"packing":[]},"left":{"actions":59,"plans":11,"scans":25}}""") { body ->
             assertEquals(setOf("action", "locale", "today", "trip", "brief", "places"), body.keys)

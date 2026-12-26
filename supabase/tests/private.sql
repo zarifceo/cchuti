@@ -120,3 +120,32 @@ begin
     assert (select count(*) from chhuti_private.astra_usage) = 23, (select count(*) from chhuti_private.astra_usage)::text;
 end $$;
 rollback;
+
+-- Astra: a person who makes answers fail on purpose can't ask forever.
+begin;
+insert into auth.users(id) values ('11111111-1111-4111-8111-111111111111');
+set local role service_role;
+do $$
+declare me uuid := '11111111-1111-4111-8111-111111111111'; made jsonb; left_now jsonb;
+begin
+    -- An outage costs nothing, so it is always given back.
+    for i in 1..8 loop
+        made := public.chhuti_astra_reserve(me, 'place', false, 10);
+        left_now := public.chhuti_astra_settle((made->>'id')::uuid, true, 0, 0, 0, 0, 0);
+    end loop;
+    assert (left_now->>'actions')::integer = 60, left_now::text;
+end $$;
+reset role;
+update chhuti_private.astra_settings set per_minute = 100;
+set local role service_role;
+do $$
+declare me uuid := '11111111-1111-4111-8111-111111111111'; made jsonb; left_now jsonb;
+begin
+    for i in 1..14 loop
+        made := public.chhuti_astra_reserve(me, 'plan', false, 10);
+        left_now := public.chhuti_astra_settle((made->>'id')::uuid, true, 9000, 1, 1, 0, 0);
+    end loop;
+    assert left_now = '{"actions":56,"plans":8,"scans":25}', left_now::text;
+end $$;
+reset role;
+rollback;

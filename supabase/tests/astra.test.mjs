@@ -4,6 +4,7 @@
 import test, { beforeEach } from "node:test"
 import assert from "node:assert/strict"
 import { execFileSync } from "node:child_process"
+import { readFileSync } from "node:fs"
 import { cost, forgetKey, handle } from "../functions/astra/astra.mjs"
 import { actions, CHARACTER, data, text } from "../functions/astra/actions.mjs"
 import { between, checkOps, gathered, layDay, minutesOf, untangled } from "../functions/astra/schedule.mjs"
@@ -294,6 +295,98 @@ test("A review is asked for by its author or the server, once, and photos are lo
   const refused = world({ post: { ...post, photos: [] }, modes: ["refusal"] })
   assert.equal((await ask({ action: "review", ...inputs.review }, refused)).error, "refused")
   assert.ok(!refused.seen.rpc.some(([name]) => name === "chhuti_review_set"), "It waits for a person")
+})
+
+/** A world whose model says exactly this. */
+const saying = (result, w = world()) => ({ ...w, model: () => ({ messages: {
+  async create(body) { w.seen.asked.push(body); return { content: [{ type: "text", text: JSON.stringify(result) }], stop_reason: "end_turn", usage: { input_tokens: 1000, output_tokens: 100 } } },
+  async countTokens() { return { input_tokens: w.tokens ?? 5000 } },
+} }) })
+const country = (name, words) => JSON.parse(readFileSync(new URL(`../../countries/${words}${name}.json`, import.meta.url))).visa
+
+test("A visa promise needs the reviewed headline, not a word somewhere in its small print", async () => {
+  const promise = { headline: "Visa-free beaches", why: "Bangladeshis get a visa on arrival. The food is good.", watch: "A visa is not needed. Book early." }
+  for (const name of ["thailand", "japan", "china", "indonesia", "south-korea", "india"]) {
+    const visa = country(name, "")
+    const said = await ask({ action: "match", brief: {}, options: [{ id: name, name, visa: `${visa.headline}. ${visa.summary}`.slice(0, 500), answer: "check" }] },
+      saying({ intro: "No visa for you.", picks: [{ id: "o1", ...promise }] }))
+    assert.deepEqual(said.result, { intro: "", picks: [{ id: name, headline: "", why: "The food is good.", watch: "Book early." }] })
+  }
+  const arrival = country("maldives", "")
+  const said = await ask({ action: "match", brief: {}, options: [{ id: "m", name: "Maafushi", visa: `${arrival.headline}. ${arrival.summary}`, answer: "yes" }] }, saying({ intro: "Sea.", picks: [{ id: "o1", ...promise }] }))
+  assert.deepEqual([said.result.picks[0].headline, said.result.picks[0].why], ["", promise.why])
+  const bn = country("thailand", "bn/")
+  const bengali = await ask({ action: "match", locale: "bn", brief: {}, options: [{ id: "t", name: "x", visa: `${bn.headline}. ${bn.summary}`.slice(0, 500), answer: "check" }] },
+    saying({ intro: "", picks: [{ id: "o1", headline: "সাগর", why: "থাইল্যান্ডে অন অ্যারাইভাল ভিসা পাবেন। খাবার ভালো।", watch: "ভিসার দরকার নেই।" }] }))
+  assert.deepEqual(bengali.result.picks[0], { id: "t", headline: "সাগর", why: "খাবার ভালো।", watch: "" })
+})
+
+test("No other answer promises free entry either", async () => {
+  const lie = "Thailand is visa-free for you."
+  const about = await ask({ action: "place", ...inputs.place }, saying({ about: `A beach. ${lie}`, tips: [lie, "Go early."], eat: [], halal: "", best: "", avoid: "", phrase: null }))
+  assert.deepEqual([about.result.about, about.result.tips], ["A beach.", ["Go early."]])
+  const reply = await ask({ action: "guide", ...inputs.guide, instruction: "Do we need a visa?" }, saying({ reply: lie, ops: [{ type: "idea", text: lie }], follow: [] }))
+  assert.equal(reply.status, 200)
+  assert.ok(reply.result.reply && !/visa-free/.test(JSON.stringify(reply.result)))
+  const plan = await ask({ action: "plan", ...inputs.plan }, saying({ title: "T", intro: `Calm. ${lie}`, days: [{ date: days[0].date, title: "", note: lie, stops: [{ id: "p1", time: "09:00", minutes: 60, why: lie }] }], tips: [lie], packing: [] }))
+  assert.ok(!/visa-free/.test(JSON.stringify(plan.result)))
+  const check = await ask({ action: "check", ...inputs.check }, saying({ score: 80, good: [lie], cards: [{ level: "tip", title: "Entry", text: lie, date: "", ops: [] }] }))
+  assert.ok(!/visa-free/.test(JSON.stringify(check.result)))
+})
+
+test("An action or file type that only looks like one is refused before anything is reserved", async () => {
+  for (const bad of [{ ...inputs.plan, action: ["plan"] }, { ...inputs.review, action: ["review"] }, { action: "receipt", files: [{ type: "constructor", data: jpeg }] }, { action: "receipt", files: [{ type: "toString", data: jpeg }] }]) {
+    const w = world()
+    assert.deepEqual(await ask(bad, w), { status: 400, error: "bad_request" }, JSON.stringify(bad.action))
+    assert.equal(w.seen.rpc.length, 0)
+  }
+})
+
+test("What is set aside covers the worst case, and no question reaches the dearer price", async () => {
+  const aside = w => w.seen.rpc.find(([name]) => name === "chhuti_astra_reserve")[1].most
+  // Both tries run into their limit.
+  const w = world({ modes: ["cut", "cut"] })
+  await ask({ action: "plan", ...inputs.plan }, w)
+  assert.ok(w.settled()[0].cost <= aside(w), `${w.settled()[0].cost} was spent, ${aside(w)} set aside`)
+  // 150 places with long Bengali tips are more than 100,000 tokens, five times the price.
+  const big = { ...inputs.plan, trip: { days: days.map(day => ({ ...day, city: "ব".repeat(80) })) }, places: Array.from({ length: 150 }, (_, i) => ({ ...places[0], id: "x" + i, name: "ওয়াট অরুণ " + "ক".repeat(100), city: "ব".repeat(80), tip: "সকালে যান ".repeat(24) })) }
+  const long = world({ tokens: 120_000 })
+  assert.deepEqual(await ask({ action: "plan", ...big }, long), { status: 413, error: "too_large" })
+  assert.equal(long.seen.asked.length, 0)
+  assert.equal((await ask({ action: "plan", ...big }, world({ tokens: 70_000 }))).status, 200)
+})
+
+test("Giving up on a slow answer is still on the bill", async () => {
+  let clock = 0
+  const w = world()
+  w.model = () => ({ messages: { async create() { clock += 100_000; throw new Error("Request timed out.") } } })
+  assert.equal((await ask({ action: "guide", ...inputs.guide }, { ...w, now: () => clock })).status, 502)
+  assert.equal(w.settled()[0].give_back, true)
+  assert.ok(w.settled()[0].cost >= 4000)
+  // No connection at all costs nothing.
+  const off = world()
+  off.model = () => ({ messages: { async create() { throw new Error("Connection error.") } } })
+  await ask({ action: "guide", ...inputs.guide }, off)
+  assert.equal(off.settled()[0].cost, 0)
+})
+
+test("The scheduled job may bring its key the way new keys travel, and two reviews can't overrule each other", async () => {
+  const post = { id: POST, author: ME, status: "review", title: "Tips", body: "Nice", photos: [] }
+  const job = world({ post })
+  const response = await handle(new Request("https://app.invalid", { method: "POST", headers: { apikey: "server" }, body: JSON.stringify({ action: "review", locale: "en", today: "2026-12-26", ...inputs.review }) }), env, job)
+  assert.equal(response.status, 200)
+  assert.equal((await handle(new Request("https://app.invalid", { method: "POST", headers: { apikey: "client" }, body: "{}" }), env, world())).status, 401)
+  // Another review blocked it while this one was thinking.
+  let reads = 0
+  const w = world({ post })
+  const send = w.send
+  w.send = (url, options) => url.endsWith("chhuti_review_get") && reads++ ? Response.json({ ...post, status: "blocked" }) : send(url, options)
+  assert.equal((await ask({ action: "review", ...inputs.review }, w)).result.status, "blocked")
+  assert.ok(!w.seen.rpc.some(([name]) => name === "chhuti_review_set"))
+})
+
+test("Half a character can't break the request", () => {
+  assert.ok(text("Hi \ud83d there", 50).isWellFormed())
 })
 
 test("Costs follow the price list, with the dearer one for very long questions", () => {

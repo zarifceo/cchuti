@@ -9,6 +9,8 @@ const AGAIN = 20_000
 const BODY = 6_200_000
 /** A long PDF costs more than a day of planning. Confirmations have a few pages. */
 const FILE_TOKENS = 60_000
+/** Above 100,000 tokens everything costs five times as much. */
+const LONG_TOKENS = 95_000
 const KEY_MINUTES = 5
 
 const status = {
@@ -47,6 +49,9 @@ async function readBody(req) {
   try { return JSON.parse(new TextDecoder().decode(bytes)) } catch { throw new Stop("bad_request") }
 }
 
+/** At least as many tokens as the text can have. Bengali and Thai take far more of them than English does. */
+const tokensOf = words => { const wide = words.match(/[^\x00-\x7f]/g)?.length ?? 0; return (words.length - wide) / 2 + wide * 1.5 }
+
 const add = (sum, usage) => { for (const key of Object.keys(sum)) sum[key] += usage?.[key] ?? 0 }
 
 export async function handle(req, env, { send = fetch, model, now = Date.now } = {}) {
@@ -70,9 +75,9 @@ export async function handle(req, env, { send = fetch, model, now = Date.now } =
 
   async function caller() {
     const token = req.headers.get("authorization")?.match(/^Bearer (.+)$/)?.[1]
-    if (!token) throw new Stop("signed_out")
-    // The scheduled review comes with the server's own key and belongs to nobody.
+    // The scheduled review comes with the server's own key and belongs to nobody. Newer keys travel in "apikey" alone.
     if (token === env.service || req.headers.get("apikey") === env.service) return null
+    if (!token) throw new Stop("signed_out")
     const answer = await send(env.project + "/auth/v1/user", { headers: { Authorization: "Bearer " + token, apikey: env.anon }, signal: AbortSignal.timeout(10_000) })
     if (answer.status >= 500) throw new Stop("ai_unavailable")
     const id = answer.ok ? (await answer.json()).id : null
@@ -89,10 +94,14 @@ export async function handle(req, env, { send = fetch, model, now = Date.now } =
     return key
   }
 
+  async function reviewItem(ctx) {
+    const found = await server("chhuti_review_get", { kind: ctx.kind, id: ctx.id })
+    return Array.isArray(found) ? found[0] : found
+  }
+
   /** What a review is about, and whether this person may ask for it. */
   async function reviewed(ctx, person) {
-    const found = await server("chhuti_review_get", { kind: ctx.kind, id: ctx.id })
-    const item = Array.isArray(found) ? found[0] : found
+    const item = await reviewItem(ctx)
     if (!item || person && item.author !== person) throw new Stop("bad_request")
     if (item.status !== "review") return item.status
     const { author: _author, status: _status, id: _id, photos, ...content } = item
@@ -115,12 +124,13 @@ export async function handle(req, env, { send = fetch, model, now = Date.now } =
     if (!env.project || !env.anon || !env.service) throw new Stop("not_configured")
     const person = await caller()
     const input = await readBody(req)
-    if (!input || typeof input !== "object" || !Object.hasOwn(actions, input.action)) throw new Stop("bad_request")
+    if (!input || typeof input !== "object" || typeof input.action !== "string" || !Object.hasOwn(actions, input.action)) throw new Stop("bad_request")
     name = input.action
     const action = actions[name]
     if (person === null && name !== "review") throw new Stop("signed_out")
     if (!["en", "bn"].includes(input.locale) || !/^20\d\d-\d\d-\d\d$/.test(input.today ?? "")) throw new Stop("bad_request")
     const ctx = action.read(input)
+    ctx.locale = input.locale
     if (name === "review") {
       const settled = await reviewed(ctx, person)
       if (settled) return reply({ result: { status: settled, reason: "" }, left: null })
@@ -135,12 +145,18 @@ export async function handle(req, env, { send = fetch, model, now = Date.now } =
       messages: [{ role: "user", content: [...files, { type: "text", text: words }] }],
     }
     const pdf = files.some(file => file.type === "document")
-    const most = Math.ceil((words.length / 1.5 + 6000 + files.length * 5000 + (pdf ? FILE_TOKENS : 0)) * 0.125 + action.room * 0.5)
+    const longest = pdf ? FILE_TOKENS : LONG_TOKENS
+    const guess = tokensOf(words) + 6000 + files.length * 5000
+    const again = room => Math.min(20_000, room * 1.5)
+    /** The most one try can cost, and both together. */
+    const once = room => Math.ceil((pdf ? longest : Math.min(guess, longest)) * 0.125 + room * 0.5)
+    const most = once(action.room) + once(again(action.room))
     // Pictures of a post don't use up the person's file scans.
     const place = await server("chhuti_astra_reserve", { person, action: name, files: name !== "review" && files.length > 0, most })
 
     const used = { input_tokens: 0, output_tokens: 0, cache_read_input_tokens: 0, cache_creation_input_tokens: 0 }
     let spent = 0
+    let waiting = 0
     async function settle(giveBack) {
       try {
         return await server("chhuti_astra_settle", { id: place.id, give_back: giveBack, cost: spent, input: used.input_tokens, output: used.output_tokens, cache_read: used.cache_read_input_tokens, cache_write: used.cache_creation_input_tokens })
@@ -150,15 +166,17 @@ export async function handle(req, env, { send = fetch, model, now = Date.now } =
     try {
       const client = model(key)
       const options = () => ({ timeout: Math.max(1000, left()), signal: AbortSignal.timeout(Math.max(1000, left())) })
-      if (pdf) {
+      if (pdf || guess > longest) {
         const { input_tokens } = await client.messages.countTokens(request, options())
-        if (input_tokens > FILE_TOKENS) throw new Stop("too_large")
+        if (input_tokens > longest) throw new Stop("too_large")
       }
       let result
-      for (let attempt = 1, room = action.room; ; attempt++, room = Math.min(20_000, room * 1.5)) {
+      for (let attempt = 1, room = action.room; ; attempt++, room = again(room)) {
+        waiting = once(room)
         const answer = await client.messages.create({
           ...request, max_tokens: room, output_config: { effort: action.effort, format: { type: "json_schema", schema: action.shape } },
         }, options())
+        waiting = 0
         add(used, answer.usage)
         spent += cost(answer.usage)
         if (answer.stop_reason === "refusal") throw new Stop("refused")
@@ -175,9 +193,16 @@ export async function handle(req, env, { send = fetch, model, now = Date.now } =
           if (attempt > 1 || left() < AGAIN) throw new Stop("ai_unavailable")
         }
       }
-      if (name === "review") await server("chhuti_review_set", { kind: ctx.kind, id: ctx.id, status: result.status, reason: result.reason })
+      // Two reviews of one post may run at once. The first to finish decides.
+      if (name === "review") {
+        const status = (await reviewItem(ctx))?.status
+        if (status !== "review") result = { status: status ?? result.status, reason: "" }
+        else await server("chhuti_review_set", { kind: ctx.kind, id: ctx.id, status: result.status, reason: result.reason })
+      }
       return reply({ result, left: await settle(false) })
     } catch (e) {
+      // Whoever hangs up on the model still pays for what it was writing.
+      if (waiting && e?.status === undefined && left() < 1000) spent += waiting
       // A refusal is an answer, so it counts. Everything else is given back.
       await settle(!(e instanceof Stop && e.code === "refused"))
       if (e instanceof Stop) throw e

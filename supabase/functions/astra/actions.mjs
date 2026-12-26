@@ -13,7 +13,7 @@ const need = condition => { if (!condition) throw new BadRequest() }
 /** Plain text of a bounded length, cut between words. */
 export function text(value, most) {
   if (typeof value !== "string" && typeof value !== "number") return ""
-  const plain = String(value).replace(/[\u0000-\u0009\u000b-\u001f\u007f\u200e\u200f\u202a-\u202e\u2066-\u2069]/g, " ").replace(/[ ]{2,}/g, " ").replace(/\n{3,}/g, "\n\n").trim()
+  const plain = String(value).toWellFormed().replace(/[\u0000-\u0009\u000b-\u001f\u007f\u200e\u200f\u202a-\u202e\u2066-\u2069]/g, " ").replace(/[ ]{2,}/g, " ").replace(/\n{3,}/g, "\n\n").trim()
   if (plain.length <= most) return plain
   const cut = plain.slice(0, most - 1).replace(/[\ud800-\udbff]$/, "")
   const space = cut.lastIndexOf(" ")
@@ -139,7 +139,7 @@ export function readFiles(value) {
   if (value != null && Array.isArray(value) && value.length > 3) throw new TooLarge()
   let total = 0
   return list(value, 3).map(file => {
-    need(FILES[file.type] && typeof file.data === "string" && file.data.length % 4 === 0)
+    need(Object.hasOwn(FILES, file.type) && typeof file.data === "string" && file.data.length % 4 === 0)
     total += file.data.length / 4 * 3
     if (total > FILE_BYTES + 6) throw new TooLarge()
     need(file.data.length > 0 && /^[A-Za-z0-9+/]+={0,2}$/.test(file.data) && FILES[file.type](atob(file.data.slice(0, 1400))))
@@ -151,6 +151,25 @@ const readText = (value, most) => { if (value == null) return ""; need(typeof va
 
 // Answers
 
+// Reviewed files alone say who needs a visa, so a sentence that promises an easy entry is taken out of every answer.
+// Only a match may repeat what the reviewed headline of that country says. Its small print can't vouch for anything: there
+// "visa-free" mostly stands in "is not on the visa-free list".
+const promises = {
+  free: /visa[- ]?free|without (a |any )?visa|no (visa|need for a visa)|(don['’]?t|do not|doesn['’]?t|does not|never|won['’]?t|will not) (need|require) (a |any )?visa|visas? (is|are)(n['’]?t| not) (needed|required|necessary)|ভিসা ?(-| )?(ফ্রি|মুক্ত|ছাড়া|ছাড়া|লাগে না|লাগবে না|নেওয়া লাগে না|নিতে হয় না|নিতে হবে না)|ভিসার? ?(কোনো )?(দরকার|প্রয়োজন|প্রয়োজন) (নেই|হয় না|হয় না|হবে না|পড়ে না)/i,
+  arrival: /visas? ?(-| )?on[- ]?arrival|on[- ]arrival visa|visa (when|once) you (land|arrive)|visa at the airport|অন[- ]?(অ্যারাইভাল|এরাইভাল)|পৌঁছে(ই|) [^.।]{0,25}ভিসা/i,
+}
+const sentences = value => value.split(/(?<=[.!?।])\s+/)
+const honest = (value, rule = "") => {
+  const [headline] = sentences(rule)
+  const wrong = Object.values(promises).filter(promise => !promise.test(headline))
+  if (!wrong.some(promise => promise.test(value))) return value
+  return sentences(value).filter(part => !wrong.some(promise => promise.test(part))).join(" ")
+}
+/** Text of an answer that was given no entry rules at all. */
+const said = (value, most) => honest(text(value, most))
+const saids = (value, count, most) => texts(value, count, most).map(item => honest(item)).filter(Boolean)
+const RULES_ELSEWHERE = { en: "Entry rules are checked by people, not by me. You find them with the country in this app.", bn: "ভিসা ও প্রবেশের নিয়ম আমি বলি না, সেগুলো মানুষ যাচাই করে। অ্যাপে দেশের পাতায় দেখে নিন।" }
+
 const cap = { easy: 4, balanced: 5, full: 7 }
 
 function finishPlan(raw, { days, places, brief, arrive, leave }) {
@@ -159,13 +178,13 @@ function finishPlan(raw, { days, places, brief, arrive, leave }) {
   for (const day of Array.isArray(raw.days) ? raw.days : []) {
     const target = byDate.get(day?.date)
     if (!target) continue
-    target.title ||= text(day.title, 60)
-    target.note ||= text(day.note, 300)
+    target.title ||= said(day.title, 60)
+    target.note ||= said(day.note, 300)
     for (const stop of Array.isArray(day.stops) ? day.stops : []) {
       const place = places.get(stop?.id)
       if (!place || used.has(stop.id)) continue
       used.add(stop.id)
-      target.stops.push({ place, time: stop.time, minutes: bounded(stop.minutes, 15, 480, place.minutes), why: text(stop.why, 240) })
+      target.stops.push({ place, time: stop.time, minutes: bounded(stop.minutes, 15, 480, place.minutes), why: said(stop.why, 240) })
     }
   }
   const most = cap[brief.pace]
@@ -178,12 +197,8 @@ function finishPlan(raw, { days, places, brief, arrive, leave }) {
     return { date: day.date, title: day.title, note: day.note, stops: layDay(day.stops, from, until).map(stop => ({ id: stop.place.id, time: stop.time, minutes: stop.minutes, why: stop.why })) }
   })
   if (places.size && !result.some(day => day.stops.length)) throw new Unusable()
-  return { title: text(raw.title, 80), intro: text(raw.intro, 500), days: result, tips: texts(raw.tips, 6, 240), packing: texts(raw.packing, 12, 60) }
+  return { title: said(raw.title, 80), intro: said(raw.intro, 500), days: result, tips: saids(raw.tips, 6, 240), packing: texts(raw.packing, 12, 60) }
 }
-
-// Reviewed files alone say who needs a visa. A line that promises free entry must find the same promise in what it was given.
-const freeEntry = /visa[- ]?free|without (a |any )?visa|no (visa|need for a visa)|(don['’]?t|do not|doesn['’]?t) need (a |any )?visa|visa[- ]?on[- ]?arrival|ভিসা ?(-| )?(ফ্রি|মুক্ত|ছাড়া|ছাড়া|লাগে না|লাগবে না|দরকার নেই|প্রয়োজন নেই|প্রয়োজন নেই)|অন[- ]?অ্যারাইভাল/i
-const honest = (value, given) => freeEntry.test(value) && !freeEntry.test(given) ? value.split(/(?<=[.!?।])\s+/).filter(part => !freeEntry.test(part)).join(" ") : value
 
 const day = value => isDate(value) ? value : ""
 const hour = value => isTime(value) ? value : ""
@@ -194,8 +209,8 @@ const plain = value => value.toLowerCase().replace(/[^\p{L}\p{N}]/gu, "")
 
 function finishImport(raw, { words, files }) {
   // A booking code is worthless when one letter is wrong. From text it can be compared with the original.
-  const said = plain(words)
-  const sure = code => code && (files.length > 0 || said.includes(plain(code))) ? code : ""
+  const original = plain(words)
+  const sure = code => code && (files.length > 0 || original.includes(plain(code))) ? code : ""
   return {
     bookings: objects(raw.bookings, 30).map(b => ({
       kind: oneOf(b.kind, BOOKINGS, "Other"), name: text(b.name, 120), date: day(b.date), time: hour(b.time), address: text(b.address, 240), details: text(b.details, 500), code: sure(text(b.code, 40)),
@@ -266,7 +281,6 @@ export const actions = {
     },
     ask: c => [data("brief", c.brief), data("options", [...c.options].map(([id, o]) => known({ ...o, id })))],
     finish(raw, c) {
-      const given = [...c.options.values()].map(option => option.visa).join(" ")
       const picks = []
       for (const item of objects(raw.picks, 12)) {
         const option = c.options.get(item.id)
@@ -274,7 +288,7 @@ export const actions = {
         picks.push({ id: option.id, headline: honest(text(item.headline, 80), option.visa), why: honest(text(item.why, 400), option.visa), watch: honest(text(item.watch, 300), option.visa) })
       }
       if (!picks.length && [...c.options.values()].some(option => option.answer !== "no")) throw new Unusable()
-      return { intro: honest(text(raw.intro, 400), given), picks }
+      return { intro: said(raw.intro, 400), picks }
     },
   },
 
@@ -300,7 +314,7 @@ export const actions = {
     finish(raw, c) {
       const reply = text(raw.reply, 700)
       if (!reply) throw new Unusable()
-      return { reply, ops: checkOps(raw.ops, { ...c, kinds: BOOKINGS }, text), follow: texts(raw.follow, 3, 60) }
+      return { reply: honest(reply) || RULES_ELSEWHERE[c.locale], ops: checkOps(raw.ops, { ...c, kinds: BOOKINGS }, said), follow: texts(raw.follow, 3, 60) }
     },
   },
 
@@ -316,10 +330,10 @@ export const actions = {
     read: input => ({ ...readTrip(input.trip), places: readPlaces(input.places), facts: readFacts(input.facts) }),
     ask: c => [data("trip", c.shown), data("places", showPlaces(c.places)), data("facts", c.facts)],
     finish: (raw, c) => ({
-      score: bounded(raw.score, 0, 100, 50), good: texts(raw.good, 4, 160),
+      score: bounded(raw.score, 0, 100, 50), good: saids(raw.good, 4, 160),
       cards: objects(raw.cards, 8).map(card => ({
-        level: oneOf(card.level, ["stop", "warn", "tip"], "tip"), title: text(card.title, 80), text: text(card.text, 400), date: c.dates.has(card.date) ? card.date : "",
-        ops: checkOps(card.ops, { ...c, kinds: BOOKINGS }, text, 6),
+        level: oneOf(card.level, ["stop", "warn", "tip"], "tip"), title: said(card.title, 80), text: said(card.text, 400), date: c.dates.has(card.date) ? card.date : "",
+        ops: checkOps(card.ops, { ...c, kinds: BOOKINGS }, said, 6),
       })).filter(card => card.title || card.text),
     }),
   },
@@ -378,10 +392,10 @@ export const actions = {
     },
     ask: c => [data("place", c.shown)],
     finish(raw) {
-      const about = text(raw.about, 600)
+      const about = said(raw.about, 600)
       if (!about) throw new Unusable()
       const phrase = raw.phrase && { text: text(raw.phrase.text, 120), say: text(raw.phrase.say, 160), meaning: text(raw.phrase.meaning, 160) }
-      return { about, tips: texts(raw.tips, 5, 240), eat: texts(raw.eat, 4, 120), halal: text(raw.halal, 300), best: text(raw.best, 200), avoid: text(raw.avoid, 240), phrase: phrase?.text && phrase.meaning ? phrase : null }
+      return { about, tips: saids(raw.tips, 5, 240), eat: texts(raw.eat, 4, 120), halal: text(raw.halal, 300), best: said(raw.best, 200), avoid: said(raw.avoid, 240), phrase: phrase?.text && phrase.meaning ? phrase : null }
     },
   },
 
