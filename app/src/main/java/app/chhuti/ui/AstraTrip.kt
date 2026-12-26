@@ -28,6 +28,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import app.chhuti.*
 import app.chhuti.R
+import java.time.LocalDate
 import kotlinx.coroutines.flow.first
 
 // Astra on a trip that is there. One proposal at a time, always as a before and after that the person accepts or refuses.
@@ -314,7 +315,7 @@ private fun Stage.carryOut(trip: String, ops: List<AstraOp>, places: Candidates,
     val stage = stage()
     val trip = view.trip
     val open = trip.days.filter { day -> trip.stops.none { it.date == day.date } }
-    val toBook = remember(trip) { trip.toBook(stage.atlas, stage.home.settings.wish?.airport ?: "DAC", stage.content::country) }
+    val toBook = remember(trip) { trip.toBook(stage.atlas, stage.home.settings.wish?.airport ?: "DAC", stage.content::country).filter { it.open(Dates.format(LocalDate.now())) } }
     Section(t(R.string.astra_own_look))
     Card(gap = 2.dp) {
         Line(if (open.isEmpty()) t(R.string.astra_own_full) else many(R.plurals.astra_hi_open, open.size), icon = Icons.AutoMirrored.Rounded.EventNote) { stage.nav.open(Page.OfTrip(trip.id, "plan")) }

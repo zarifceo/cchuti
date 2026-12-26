@@ -40,7 +40,7 @@ data class Shot(val f: String, val a: String, val l: String, val w: Int? = null)
 
     companion object {
         val widths = listOf(330, 500, 960, 1280)
-        private const val commons = "https://upload.wikimedia.org/wikipedia/commons"
+        private const val commons = "https://thumb.wikimedia.org/wikipedia/commons"
         private val ccName = Regex("""CC BY(-SA)? (\d\.\d)( [a-z]{2,4})?""")
 
         private fun encoded(name: String) = buildString {

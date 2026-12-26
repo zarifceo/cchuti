@@ -70,4 +70,9 @@ internal class PictureCache(private val folder: File, private val limit: Long = 
 }
 
 /** Only free pictures from Wikimedia and this app's own storage are ever loaded. */
-internal suspend fun photoBytes(url: String): ByteArray = fetchBytes(url) { type, host -> type.startsWith("image/") && (host.endsWith(".wikimedia.org") || host == BuildConfig.PROJECT_URL.substringAfter("://").substringBefore('/').substringBefore(':')) }
+internal suspend fun photoBytes(url: String, fetch: suspend (String) -> ByteArray = ::allowedPhoto): ByteArray = try { fetch(url) } catch (e: IOException) {
+    // Wikimedia serves the same small pictures from two addresses, and one may be busy while the other answers.
+    if (url.startsWith(THUMBS)) fetch("https://upload.wikimedia.org/" + url.removePrefix(THUMBS)) else throw e
+}
+private const val THUMBS = "https://thumb.wikimedia.org/"
+private suspend fun allowedPhoto(url: String): ByteArray = fetchBytes(url) { type, host -> type.startsWith("image/") && (host.endsWith(".wikimedia.org") || host == BuildConfig.PROJECT_URL.substringAfter("://").substringBefore('/').substringBefore(':')) }

@@ -15,7 +15,7 @@ class PicturesTest {
 
     @Test fun addressesFollowCommons() {
         val taj = Shot("Taj Mahal (Edited).jpeg", "Yann Forget", "CC BY-SA 4.0")
-        assertEquals("https://upload.wikimedia.org/wikipedia/commons/thumb/1/1d/Taj_Mahal_%28Edited%29.jpeg/960px-Taj_Mahal_%28Edited%29.jpeg", taj.url(700))
+        assertEquals("https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Taj_Mahal_%28Edited%29.jpeg/960px-Taj_Mahal_%28Edited%29.jpeg", taj.url(700))
         assertEquals("https://commons.wikimedia.org/wiki/File:Taj_Mahal_%28Edited%29.jpeg", taj.page)
         // Only Wikimedia's own sizes are asked for, whatever the screen wants.
         assertEquals(listOf("330px", "330px", "500px", "960px", "1280px", "1280px"), listOf(1, 330, 331, 501, 961, 5000).map { taj.url(it).substringAfterLast('/').substringBefore('-') })
@@ -54,6 +54,13 @@ class PicturesTest {
     }
 
     /** The oddest names we ship must really open. Slow on purpose: Wikimedia is a shared service. */
+    @Test fun aBusyAddressIsNotTheEnd() = kotlinx.coroutines.runBlocking {
+        val asked = mutableListOf<String>()
+        val bytes = photoBytes("https://thumb.wikimedia.org/a/b.jpg") { asked += it; if ("thumb" in it) throw java.io.IOException("HTTP 429") else byteArrayOf(7) }
+        assertEquals(1, bytes.size)
+        assertEquals(listOf("https://thumb.wikimedia.org/a/b.jpg", "https://upload.wikimedia.org/a/b.jpg"), asked)
+    }
+
     @Test fun oddNamesOpenOnWikimedia() {
         assumeTrue(System.getenv("CHHUTI_ONLINE_TESTS") == "1")
         val shots = gallery.photos.values + gallery.dishes.values.flatten().mapNotNull { it.photo }

@@ -24,8 +24,8 @@ android {
         }
         buildConfigField("String", "PROJECT_URL", "\"$projectUrl\"")
         buildConfigField("String", "PUBLIC_KEY", "\"$publicKey\"")
-        versionCode = 6
-        versionName = "4.0.0"
+        versionCode = 7
+        versionName = "5.0.0"
         // Services the app talks to directly. Each can be replaced by a paid or self-hosted one without a code change.
         fun setting(name: String, normal: String) = providers.environmentVariable(name).orNull?.trim()?.trimEnd('/')?.ifEmpty { null } ?: normal
         fun service(name: String, normal: String) = setting(name, normal).also { require(it.matches(Regex("https://[^\\s\"\\\\]+"))) { "$name needs an https address." } }

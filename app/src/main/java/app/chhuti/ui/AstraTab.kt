@@ -114,7 +114,7 @@ import java.time.temporal.ChronoUnit
         }
         next != null -> {
             val open = next.days.count { day -> next.stops.none { it.date == day.date } }
-            val toBook = remember(next, atlas) { next.toBook(atlas).size }
+            val toBook = remember(next, atlas) { next.toBook(atlas).count { it.open(Dates.format(today)) } }
             many(R.plurals.astra_hi_soon, next.days(), next.days(), city) to when { open > 0 -> many(R.plurals.astra_hi_open, open); toBook > 0 -> many(R.plurals.astra_hi_book, toBook); else -> t(R.string.astra_hi_ready) }
         }
         last != null && ChronoUnit.DAYS.between(Dates.parse(last.endDate), today) < 30 -> t(R.string.astra_hi_back, last.basePlace()?.label() ?: last.name) to t(R.string.astra_hi_back_line)
