@@ -210,6 +210,16 @@ function spread(days, c) {
   return days
 }
 
+const OUTSIDE = ["island", "nature", "viewpoint", "waterfall", "lake"]
+/** Half a day on a boat or in the hills belongs into the daylight, so it goes first on its day. A day that begins too late for it goes without. */
+function byDaylight(stops, from = 0) {
+  const long = stops.find(stop => OUTSIDE.includes(stop.place.kind) && stop.minutes >= 180 && (minutesOf(stop.time) ?? 0) + stop.minutes > 17 * 60)
+  if (!long) return stops
+  const rest = stops.filter(stop => stop !== long)
+  if (from + long.minutes > 17 * 60) return rest
+  return [{ ...long, time: clock(Math.min(8 * 60 + 30, ...rest.map(stop => minutesOf(stop.time) ?? 1439))) }, ...rest]
+}
+
 /** The order of days and stops, made possible in time and space. The words are written afterwards, for the hours that stand. */
 function finishLayout(raw, c) {
   const { days, places, brief, arrive, leave, anchors, starts } = c
@@ -225,8 +235,10 @@ function finishLayout(raw, c) {
   }
   const most = cap[brief.pace]
   const last = days.length - 1
-  const result = spread(gathered([...byDate.values()].map(day => ({ ...day, stops: day.stops.slice(0, most) })), [...places.values()], most, anchors), c).map((day, i) =>
-    ({ ...day, stops: layDay(day.stops, i === 0 && arrive !== null ? landed(c) : starts[i] ?? undefined, i === last && leave !== null ? leaving(c) : undefined) }))
+  const result = spread(gathered([...byDate.values()].map(day => ({ ...day, stops: day.stops.slice(0, most) })), [...places.values()], most, anchors), c).map((day, i) => {
+    const from = i === 0 && arrive !== null ? landed(c) : starts[i] ?? undefined
+    return { ...day, stops: layDay(byDaylight(day.stops, from), from, i === last && leave !== null ? leaving(c) : undefined) }
+  })
   if (!result.some(day => day.stops.length)) throw new Unusable()
   return { days: result, unmet: text(raw.unmet, 300), left: [...places].filter(([id]) => !result.some(day => day.stops.some(stop => stop.id === id))).map(([, place]) => place.name).slice(0, 12) }
 }
@@ -327,21 +339,21 @@ const filesOrText = ({ files, words }) => need(files.length || words)
  */
 export const actions = {
   plan: {
-    // Thinking took twenty seconds here. Settling what stays out and what each day is about first gives as good a layout in three.
+    // Thinking took twenty seconds here. Explaining each day in a sentence before its stops gives as good a layout in three.
     effort: "low", think: false, room: 8000,
     rules: `Lay out the days of this trip with the places in "places". Decide only which place comes on which day at which hour. Somebody else writes the words.
 - Every stop is one of the places, named by its id. Each place at most once. Give every day of the trip, in order.
 - "must", "avoid" and "note" in the brief come first, and the people decide what is possible.
-- skip: the ids of places that are wrong for these people. With small children, older people or bad knees that is every place whose tip speaks of many steps or a climb. With "avoid" it is what they are tired of, beyond one or two of the best. wish: the ids that give what they asked for. These have to be in the plan.
-- idea, for each day: its part of the city and what the day is about, in English, up to 20 words.
+- wish: what has to happen, with the ids that give it. skip: the ids that are wrong for these people. With small children, older people or bad knees that is every place whose tip speaks of many steps or a climb. With "avoid" it is what they are tired of, beyond one or two of the best.
+- idea, for each day: one English sentence of up to 25 words that explains the day: the part of the city, its places in the order of the way, and why at these hours.
 - unmet: what they wished for that these places can't give, in one English sentence, or empty.
 - Stops a day: easy 2 to 3, balanced 3 to 4, full 5 to 6, as long as good places in reach are left. A day has fewer only when it starts after 11:00 or ends early, or when one place fills it. A city with more days than places gets one or two a day, so that no day is empty while another has three.
 - "from" and "until" on a day are the first and last possible hours. Use an arrival day for one or two easy things near by.
 - Places with the same "area" are neighbours. "where" is the distance and direction from the middle of the city. Give a day to one area, or to areas in the same direction, in the order of the way. Never put opposite directions into half a day.
 - "minutes" is a usual visit. Leave 20 to 60 minutes for the way, more for far places, and an hour for lunch between 12:30 and 14:30. With children or older people leave two hours free after lunch.
-- The hour fits the place. Read the tips and follow the hours they name. Beaches and viewpoints in the morning or before sunset, climbs right after sunrise, parks in the late afternoon, museums, palaces and malls in the hot hours, street food after dark. A weekend market is for Saturday or Sunday.
+- The hour fits the place. Read the tips and follow the hours they name. Beaches and viewpoints in the morning or before sunset, climbs right after sunrise, parks in the late afternoon, museums, palaces and malls in the hot hours, street food after dark. A boat trip or half a day in nature starts in the morning and ends before dark. A night market or walking street is for the evening, a weekend market for Saturday or Sunday. What can't have its hour or its day stays out.
 - Mosques between the prayers for sightseers. On Friday nothing between 12:00 and 14:00. In Ramadan nothing from an hour before sunset until an hour after it, no food places in the daytime, and a slower start.`,
-    shape: obj({ skip: arr(str), wish: arr(str), days: arr(obj({ date: str, idea: str, stops: arr(obj({ id: str, time: str, minutes: int })) })), unmet: str }),
+    shape: obj({ wish: str, skip: arr(str), days: arr(obj({ date: str, idea: str, stops: arr(obj({ id: str, time: str, minutes: int })) })), unmet: str }),
     read(input) {
       const trip = object(input.trip)
       const places = readPlaces(input.places)

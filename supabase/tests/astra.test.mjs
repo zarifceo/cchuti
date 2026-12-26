@@ -264,7 +264,7 @@ test("A free day gets something from a full one, and phrases are in the language
 })
 
 test("Places the model set aside stay out, and prices that don't match their column are dropped", async () => {
-  const layout = { wish: [], skip: ["p2"], days: [{ date: days[0].date, idea: "", stops: [{ id: "p1", time: "09:00", minutes: 60 }, { id: "p2", time: "11:00", minutes: 60 }] }], unmet: "" }
+  const layout = { wish: "", skip: ["p2"], days: [{ date: days[0].date, idea: "", stops: [{ id: "p1", time: "09:00", minutes: 60 }, { id: "p2", time: "11:00", minutes: 60 }] }], unmet: "" }
   const w = world()
   const usual = w.model
   w.model = () => { const client = usual(); let first = true; return { messages: { ...client.messages, create: async (...all) => {
@@ -279,6 +279,20 @@ test("Places the model set aside stay out, and prices that don't match their col
   assert.deepEqual(await read(["60", "280", "35"]), ["ข้าวมันไก่ 60", "ปลากะพง ฿280", "ชาเย็น 35 บาท"])
   assert.deepEqual(await read(["60", "90", "35"]), ["ข้าวมันไก่", "ปลากะพง", "ชาเย็น"])
   assert.equal((await read([])).join().includes("60"), true)
+})
+
+test("A long boat trip never runs into the dark", () => {
+  const spot = (id, name, kind, minutes, lat, lon) => ({ id, name, kind, city: "Krabi", lat, lon, minutes, tip: "" })
+  const krabi = [spot("rail", "Railay", "beach", 150, 8.0117, 98.8378), spot("hong", "Hong Island", "island", 240, 8.0733, 98.6817), spot("market", "Walking Street", "market", 90, 8.064, 98.9162)]
+  const plan = (first, stops) => {
+    const c = actions.plan.read({ trip: { days: [{ date: "2027-02-10", city: "Krabi" }], ...first }, brief: { pace: "balanced" }, places: krabi })
+    return actions.plan.finish({ days: [{ date: "2027-02-10", stops: stops.map(([id, time]) => ({ id, time, minutes: krabi[+id[1] - 1].minutes })) }] }, c).days[0].stops.map(stop => [stop.place.id, stop.time])
+  }
+  const day = plan({}, [["p1", "08:30"], ["p2", "15:00"], ["p3", "19:00"]])
+  assert.deepEqual(day.map(([id]) => id), ["hong", "rail", "market"])
+  assert.deepEqual([day[0][1], day[2][1]], ["08:30", "19:00"])
+  assert.deepEqual(plan({}, [["p2", "09:00"], ["p1", "15:00"]])[0], ["hong", "09:00"])
+  assert.deepEqual(plan({ arrive: "13:00" }, [["p2", "15:00"], ["p3", "19:00"]]), [["market", "19:00"]])
 })
 
 test("What can be reckoned is told, not left to the model", async () => {
