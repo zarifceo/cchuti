@@ -34,6 +34,7 @@ import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.unit.dp
 import app.chhuti.*
 import app.chhuti.R
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.ByteArrayOutputStream
@@ -223,17 +224,25 @@ internal fun voiceFor(text: String, iso: String?): Locale {
 
 private const val MOST_BYTES = 4 * 1024 * 1024
 
+/** Looks into the file, because other apps often name the wrong type or none, and can fail in any way. */
+internal fun ContentResolver.isPdf(uri: Uri): Boolean = try { openInputStream(uri)?.use { input ->
+    val head = ByteArray(1024)
+    var size = 0
+    while (size < head.size) { val n = input.read(head, size, head.size - size); if (n < 0) break; size += n }
+    "%PDF-" in String(head, 0, size, Charsets.ISO_8859_1)
+} == true } catch (_: IOException) { false } catch (_: RuntimeException) { false }
+
 /** Photos are made small and lose what the camera wrote about time and place. A PDF goes as it is. */
 internal suspend fun ContentResolver.forAstra(files: List<Uri>): List<AstraFile> = withContext(Dispatchers.IO) {
     var room = MOST_BYTES
     files.take(3).map { uri ->
-        val pdf = (runCatching { getType(uri) }.getOrNull() ?: "").equals("application/pdf", true)
-        val bytes = if (!pdf) try { shot(this@forAstra, uri).jpeg } catch (_: UnreadablePhoto) { throw AstraProblem(AstraError.BAD_REQUEST) }
+        val pdf = isPdf(uri)
+        val bytes = if (!pdf) try { shot(this@forAstra, uri).jpeg } catch (_: UnreadablePhoto) { throw AstraProblem(AstraError.BAD_REQUEST) } catch (e: CancellationException) { throw e } catch (_: RuntimeException) { throw AstraProblem(AstraError.BAD_REQUEST) }
             else try { (openInputStream(uri) ?: throw IOException()).use { input ->
                 val out = ByteArrayOutputStream(); val part = ByteArray(16_384)
                 while (true) { val n = input.read(part); if (n < 0) break; out.write(part, 0, n); if (out.size() > room) throw AstraProblem(AstraError.TOO_LARGE) }
                 out.toByteArray()
-            } } catch (_: IOException) { throw AstraProblem(AstraError.BAD_REQUEST) } catch (_: SecurityException) { throw AstraProblem(AstraError.BAD_REQUEST) }
+            } } catch (_: IOException) { throw AstraProblem(AstraError.BAD_REQUEST) } catch (_: RuntimeException) { throw AstraProblem(AstraError.BAD_REQUEST) }
         room -= bytes.size
         if (room < 0) throw AstraProblem(AstraError.TOO_LARGE)
         AstraFile(if (pdf) "application/pdf" else "image/jpeg", Base64.getEncoder().encodeToString(bytes))

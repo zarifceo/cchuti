@@ -67,7 +67,7 @@ class AstraScreensTest : ScreenTest() {
         astra.trouble = IOException("offline")
         val desk = desk()
         lateinit var stage: Stage
-        show(desk = desk) { stage = it; it.home.settings.astraAgreed = true; it.astra.agree(); DreamPage(Page.Dream(place = bangkok.place)) }
+        show(desk = desk) { stage = it; it.astra.agree(); DreamPage(Page.Dream(place = bangkok.place)) }
         press(R.string.theme_food); next(); next(); next(); next(); next()
         press(R.string.astra_make_plan)
         await { shows(word(R.string.astra_off_title)) || shows(word(R.string.astra_q_way, "Bangkok")) }

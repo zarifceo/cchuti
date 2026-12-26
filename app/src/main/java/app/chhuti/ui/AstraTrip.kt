@@ -28,6 +28,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import app.chhuti.*
 import app.chhuti.R
+import kotlinx.coroutines.flow.first
 
 // Astra on a trip that is there. One proposal at a time, always as a before and after that the person accepts or refuses.
 
@@ -169,12 +170,24 @@ private fun needFor(kind: String) = when (kind) { "Flight" -> Need.FLIGHT; "Stay
     val saved = stage.book.state?.saved.orEmpty()
     val accepted = t(R.string.astra_accepted)
     val takenBack = t(R.string.astra_taken_back)
+    val undo = t(R.string.undo)
+    /** Only once, wherever it is tapped: here or on the message at the foot. */
+    fun takeBack(id: String, after: Trip) {
+        val turn = talk.turns.value.find { it.id == id }?.takeIf { it.after === after } ?: return
+        stage.book.editTrip(trip.id) { it.undo(turn.before!!, after) }
+        talk.settle(turn.settled())
+        stage.say(takenBack)
+    }
     fun send(text: String) = gate.pass { desk.ask(trip, text, stage.content, bengali, "trip", saved) { stage.home.forecastFor(it, trip.startDate) } }
     fun check() = gate.pass { desk.check(trip, stage.content, bengali, saved) { stage.home.forecastFor(it, trip.startDate) } }
     LaunchedEffect(Unit) {
         if (sent) return@LaunchedEffect
         sent = true
-        if (ask == CHECK_TRIP) { if (checking != Work.Busy && checked?.stamp != trip.planStamp()) check() } else if (ask.isNotBlank() && asking != Work.Busy) send(ask)
+        if (ask == CHECK_TRIP) { if (checking != Work.Busy && checked?.stamp != trip.planStamp()) check() } else if (ask.isNotBlank() && (asking != Work.Busy || asked != ask)) {
+            // The question before gets its answer first. Starting over would lose it.
+            talk.asking.state.first { it != Work.Busy }
+            send(ask)
+        }
     }
     val now = turns.lastOrNull()
     // The answer belongs at the top of the page, not somewhere below what was read before.
@@ -192,11 +205,11 @@ private fun needFor(kind: String) = when (kind) { "Flight" -> Need.FLIGHT; "Stay
                         now != null -> {
                             Asked(now.asked)
                             val after = now.after
-                            if (after != null) Settled(now) { view.edit(takenBack) { it.undo(now.before!!, after) }; talk.settle(now.settled()) }
+                            if (after != null) Settled(now) { takeBack(now.id, after) }
                             else ProposalCard(trip, now, view.canEdit, { talk.settle(now.settled(refused = true)) }) { ops ->
-                                val change = trip.apply(ops, now.places)
-                                view.edit(accepted) { it.saving(change.before, change.after) }
-                                talk.settle(now.settled(before = change.before, after = change.after))
+                                // A second tap can arrive before the page shows the first.
+                                if (talk.turns.value.any { it.id == now.id && it.open }) stage.carryOut(trip.id, ops, now.places, accepted, undo) { takeBack(now.id, it.after) }
+                                    ?.let { talk.settle(now.settled(before = it.before, after = it.after)) }
                             }
                         }
                         !lookFirst -> Column(Modifier.fillMaxWidth().padding(vertical = 14.dp), Arrangement.spacedBy(14.dp), Alignment.CenterHorizontally) {
@@ -219,6 +232,14 @@ private fun needFor(kind: String) = when (kind) { "Flight" -> Need.FLIGHT; "Stay
     }
 }
 
+/** Carries out [ops] on the trip as it is by now, and offers to take them back. [back] then puts the page right. */
+private fun Stage.carryOut(trip: String, ops: List<AstraOp>, places: Candidates, said: String, undo: String, back: (TripChange) -> Unit): TripChange? {
+    val change = book.trip(trip)?.apply(ops, places) ?: return null
+    book.editTrip(trip) { it.saving(change.before, change.after) }
+    say(said, undo) { back(change) }
+    return change
+}
+
 @Composable private fun Asked(text: String) = Text(text, Modifier.semantics { heading() }, style = MaterialTheme.typography.headlineSmall, maxLines = 4, overflow = TextOverflow.Ellipsis)
 
 @Composable private fun Settled(turn: Proposal, undo: () -> Unit) = Surface(Modifier.fillMaxWidth(), MaterialTheme.shapes.large, MaterialTheme.colorScheme.secondaryContainer, MaterialTheme.colorScheme.onSecondaryContainer) {
@@ -234,6 +255,13 @@ private fun needFor(kind: String) = when (kind) { "Flight" -> Need.FLIGHT; "Stay
     val stage = stage()
     val trip = view.trip
     val fixed = t(R.string.astra_fixed)
+    val undo = t(R.string.undo)
+    /** A repair is what the look asked for, so it doesn't make the look old. What others did since does. */
+    fun mark(look: Checked, card: Int, done: Boolean, wasFresh: Boolean) {
+        val now = talk.checked.value?.takeIf { it.result === look.result } ?: return
+        talk.checked.value = Checked(now.result, now.places, if (wasFresh) stage.book.trip(trip.id)?.planStamp() ?: now.stamp else now.stamp, if (done) now.fixed + card else now.fixed - card)
+    }
+    fun fresh() = stage.book.trip(trip.id)?.planStamp() == talk.checked.value?.stamp
     val problem = checking.problem
     when {
         checking == Work.Busy -> Thinking(listOf(t(R.string.astra_check_1), t(R.string.astra_check_2), t(R.string.astra_check_3)))
@@ -256,15 +284,20 @@ private fun needFor(kind: String) = when (kind) { "Flight" -> Need.FLIGHT; "Stay
                 Card(Modifier.alpha(if (done) 0.65f else 1f), gap = 10.dp) {
                     Row(horizontalArrangement = Arrangement.spacedBy(13.dp)) {
                         Box(Modifier.size(42.dp).background(back, MaterialTheme.shapes.small), Alignment.Center) { Icon(if (done) Icons.Rounded.Check else icon, t(when (card.level) { "stop" -> R.string.astra_level_stop; "warn" -> R.string.astra_level_warn; else -> R.string.astra_level_tip }), Modifier.size(22.dp), tint = front) }
-                        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) { if (card.date.isNotEmpty()) Hint(shortDate(card.date)); Strong(card.title); Text(card.text, color = MaterialTheme.colorScheme.onSurfaceVariant) }
+                        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) { if (Dates.parseOrNull(card.date) != null) Hint(shortDate(card.date)); Strong(card.title); Text(card.text, color = MaterialTheme.colorScheme.onSurfaceVariant) }
                     }
                     val change = remember(trip, card) { trip.apply(card.ops, checked.places) }
                     val bits = remember(trip, card) { bits(trip, card.ops, checked.places) }
                     if (!done) bits.filter { it.booking == null }.forEach { Change(it, on = true, choose = false) {} }
                     if (!done && view.canEdit && !change.copy(toBook = emptyList()).isEmpty) SoftButton(t(R.string.astra_fix), Modifier.fillMaxWidth(), icon = Icons.Rounded.AutoFixHigh) {
-                        view.edit(fixed) { it.saving(change.before, change.after) }
-                        // A repair is what the look asked for, so it doesn't make the look old.
-                        talk.checked.value = Checked(checked.result, checked.places, stage.book.trip(trip.id)?.planStamp() ?: checked.stamp, checked.fixed + i)
+                        if (i in talk.checked.value?.fixed.orEmpty()) return@SoftButton
+                        val before = fresh()
+                        stage.carryOut(trip.id, card.ops, checked.places, fixed, undo) { done ->
+                            val now = fresh()
+                            stage.book.editTrip(trip.id) { it.undo(done.before, done.after) }
+                            mark(checked, i, false, now)
+                        }
+                        mark(checked, i, true, before)
                     }
                     if (!done) change.toBook.forEach { SoftButton(it.name, Modifier.fillMaxWidth(), icon = Icons.Rounded.ConfirmationNumber) { stage.nav.open(Page.Booking(needFor(it.kind).name, trip.id)) } }
                 }

@@ -79,6 +79,7 @@ internal data class Draft(
 /** One request about a trip and what came of it. [before] and [after] are set once it was accepted. */
 internal class Proposal(val id: String, val asked: String, val reply: String, val ops: List<AstraOp>, val places: Candidates, val follow: List<String>, val refused: Boolean = false, val before: Trip? = null, val after: Trip? = null) {
     val open get() = ops.isNotEmpty() && !refused && after == null
+    fun sparing(locked: Set<String>) = Proposal(id, asked, reply, ops.sparing(locked), places, follow, refused, before, after)
     fun settled(refused: Boolean = false, before: Trip? = null, after: Trip? = null) = Proposal(id, asked, reply, ops, places, follow, refused, before, after)
 }
 
@@ -107,7 +108,7 @@ private data class Remembered(val left: AstraLeft? = null, val day: String = "",
 internal class AstraDesk(private val api: Astra?, private val settings: Settings, private val file: File, context: CoroutineContext = Dispatchers.Default) {
     private val scope = CoroutineScope(SupervisorJob() + context)
     private val memory = MutableStateFlow(Remembered())
-    private val agreement = MutableStateFlow(settings.astraAgreed)
+    private val agreement = MutableStateFlow(settings.astraAgreed == file.name)
     private val opening = scope.launch(Dispatchers.IO) {
         val old = runCatching { astraJson.decodeFromString(Remembered.serializer(), file.readText()) }.getOrNull() ?: return@launch
         // Something may have been learned while the file was read.
@@ -115,7 +116,7 @@ internal class AstraDesk(private val api: Astra?, private val settings: Settings
     }
 
     init {
-        scope.launch(Dispatchers.IO) { opening.join(); memory.drop(1).debounce(300).collect(::write) }
+        scope.launch(Dispatchers.IO) { opening.join(); memory.dropWhile { it == Remembered() }.debounce(300).collect(::write) }
     }
 
     @Synchronized private fun write(state: Remembered) {
@@ -129,7 +130,7 @@ internal class AstraDesk(private val api: Astra?, private val settings: Settings
     /** False on a phone without an account, where nobody can be asked. */
     val possible get() = api != null
     val agreed: StateFlow<Boolean> = agreement
-    fun agree() { settings.astraAgreed = true; agreement.value = true }
+    fun agree() { settings.astraAgreed = file.name; agreement.value = true }
 
     private fun today() = Dates.format(LocalDate.now(ZoneOffset.UTC))
     /** Null until something was asked today. */
@@ -218,6 +219,7 @@ internal class AstraDesk(private val api: Astra?, private val settings: Settings
     val importing = Task<Brought>(scope)
     fun import(text: String, files: suspend () -> List<AstraFile>, trip: Trip?, atlas: Atlas, bengali: Boolean, fetch: Fetch) = importing.start {
         val found = ask { import(bengali, ImportRequest(text.trim().take(30_000), files(), trip?.let { ImportDates(it.startDate, it.endDate) })) }
+            .let { all -> all.copy(bookings = all.bookings.map { it.copy(date = it.date.orNoDate()) }, costs = all.costs.map { it.copy(date = it.date.orNoDate()) }) }
         val base = trip?.basePlace()
         var reachable = true
         Brought(found, found.places.take(12).map { place ->
@@ -229,7 +231,7 @@ internal class AstraDesk(private val api: Astra?, private val settings: Settings
     }
 
     val receipt = Task<AstraReceipt>(scope)
-    fun receipt(bengali: Boolean, files: suspend () -> List<AstraFile>) = receipt.start { ask { receipt(bengali, ReceiptRequest(files())) } }
+    fun receipt(bengali: Boolean, files: suspend () -> List<AstraFile>) = receipt.start { ask { receipt(bengali, ReceiptRequest(files())) }.let { it.copy(date = it.date.orNoDate()) } }
 
     private var bill: Pair<String, CostItem>? = null
     /** Lays a bill ready for the form of the trip's next new bill. */
@@ -257,7 +259,9 @@ internal class AstraDesk(private val api: Astra?, private val settings: Settings
     fun aboutTask(place: Place) = task("place ${place.key()}")
     fun loadAbout(place: Place, atlas: Atlas, bengali: Boolean) = aboutTask(place).start {
         val point = atlas.pointFor(place)
-        val answer = ask { place(bengali, PlaceRequest(PlaceQuestion(point?.name ?: place.name, atlas.guideFor(place)?.name ?: place.area, atlas.countryOf(place)?.name.orEmpty(), point?.kind.orEmpty(), point?.tip.orEmpty()))) }
+        val guide = atlas.guideFor(place)
+        val checked = guide?.let { listOfNotNull(it.halal, it.food).joinToString(" ").take(600) }.orEmpty()
+        val answer = ask { place(bengali, PlaceRequest(PlaceQuestion(point?.name ?: place.name, guide?.name ?: place.area, atlas.countryOf(place)?.name.orEmpty(), point?.kind.orEmpty(), point?.tip.orEmpty(), checked))) }
         memory.update { it.copy(places = it.places.keeping(key(place.key(), bengali), answer, 80)) }
     }
 
@@ -339,6 +343,12 @@ internal fun FoundBooking.toBooking(kindName: String): Booking {
 
 private fun alike(a: String, b: String) = plain(a).let { x -> plain(b).let { y -> x.isNotEmpty() && y.isNotEmpty() && (x == y || x in y || y in x) } }
 private fun numbers(name: String) = Regex("[A-Z0-9]{2} ?[0-9]{2,4}\\b").findAll(name.uppercase()).map { it.value.replace(" ", "") }.toSet()
+
+private fun String.orNoDate() = takeIf { Dates.parseOrNull(it) != null }.orEmpty()
+
+/** A ticket and its confirmation often come together and say the same twice. Two codes are two bookings. */
+internal fun FoundBooking.repeats(other: FoundBooking) = kind == other.kind && date == other.date && time == other.time && (code == other.code || code.isEmpty() || other.code.isEmpty()) &&
+    (alike(name, other.name) || numbers(name).any { it in numbers(other.name) })
 
 /** The booking this trip already has for the same thing, however it was written down. */
 internal fun Trip.twin(found: FoundBooking): Booking? = bookings.find { old ->

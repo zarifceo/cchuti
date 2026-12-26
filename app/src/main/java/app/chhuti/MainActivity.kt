@@ -39,7 +39,7 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         // After an update the screens start afresh, because the old version may have remembered them in another shape.
         super.onCreate(savedInstanceState?.takeIf { it.getLong(INSTALLED) == installed })
-        opened.value = if (savedInstanceState == null) intent.opened() else savedInstanceState.getStringArray(OPENED)?.let { Opened(it.getOrNull(0), it.getOrNull(1), it.getOrNull(2), it.drop(3).filterNotNull()) }
+        opened.value = if (savedInstanceState == null) intent.openedSafely() else savedInstanceState.getStringArray(OPENED)?.let { Opened(it.getOrNull(0), it.getOrNull(1), it.getOrNull(2), it.drop(3).filterNotNull()) }
         Reminders.schedule(this)
         setContent {
             val theme by home.settings.theme.collectAsState()
@@ -53,7 +53,7 @@ class MainActivity : ComponentActivity() {
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         setIntent(intent)
-        intent.opened()?.let { opened.value = it }
+        intent.openedSafely()?.let { opened.value = it }
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
@@ -61,6 +61,9 @@ class MainActivity : ComponentActivity() {
         outState.putLong(INSTALLED, installed)
         opened.value?.let { outState.putStringArray(OPENED, arrayOf(it.invite, it.trip, it.text, *it.files.toTypedArray())) }
     }
+
+    /** Reading extras of a kind this app doesn't know throws. */
+    private fun Intent.openedSafely(): Opened? = try { opened() } catch (_: RuntimeException) { null }
 
     private fun Intent.opened(): Opened? {
         // Coming back through the list of recent apps repeats the intent the app was first opened with.
@@ -74,7 +77,8 @@ class MainActivity : ComponentActivity() {
     private fun Intent.shared(): Opened? {
         val files = (if (action == Intent.ACTION_SEND) listOfNotNull(IntentCompat.getParcelableExtra(this, Intent.EXTRA_STREAM, Uri::class.java))
             else IntentCompat.getParcelableArrayListExtra(this, Intent.EXTRA_STREAM, Uri::class.java).orEmpty())
-            .filter { it.scheme == "content" && it.authority?.substringAfterLast('@')?.startsWith(packageName) == false }.map { it.toString() }.take(3)
+            // Nobody checks what another app puts into such a list.
+            .let { list: List<*> -> list.filterIsInstance<Uri>() }.filter { it.scheme == "content" && it.authority?.substringAfterLast('@')?.startsWith(packageName) == false }.map { it.toString() }.take(3)
         val text = getCharSequenceExtra(Intent.EXTRA_TEXT)?.toString()?.trim()?.take(30_000)?.ifEmpty { null }
         return if (files.isEmpty() && text == null) null else Opened(text = text, files = files)
     }

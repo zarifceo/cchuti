@@ -57,6 +57,24 @@ class AstraTest {
             assertEquals(kept, sent(kept))
     }
 
+    @Test fun namesStayOnThePhoneHoweverTheyAreWritten() {
+        val group = trip.copy(name = "Mitu's birthday", travellers = trip.travellers + listOf(Traveller("4", "মিতু", "Child"), Traveller("5", "Me", "Adult"), Traveller("6", "Traveller 6", "Adult")),
+            days = trip.days.mapIndexed { i, day -> day.copy(title = listOf("মিতুর জন্মদিন", "Karimer bari", "Traveller's rest for Me")[i]) },
+            stops = trip.stops.map { it.copy(reflection = if (it.id == "b") "Karim Uddin and মিতুকে lost the key, PNR X7K2PQ" else it.reflection) })
+        val titles = group.forAstra(atlas, true).days.map { it.title }
+        assertEquals("জন্মদিন", titles[0]); assertEquals("bari", titles[1]); assertEquals("Traveller's rest for Me", titles[2])
+        val asked = group.guideRequest(atlas, places, "Show me less for Karim, his booking X7K2PQ is on 2027-04-01. মিতুর জন্য পার্ক", listOf(AstraTurn("me", "Rahima is tired"), AstraTurn("astra", "Rest, then")))
+        assertTrue(asked.instruction, asked.instruction.startsWith("Show me less for one of us"))
+        assertTrue(asked.instruction, "2027-04-01" in asked.instruction && "পার্ক" in asked.instruction)
+        val told = group.recapRequest(atlas, false).toString()
+        assertTrue(told, "lost the key" in told)
+        val planned = group.planRequest(atlas, places, AstraBrief(note = "Karim can't walk far, mail karim@example.com")).brief.note
+        assertTrue(planned, "can't walk far" in planned)
+        for (text in listOf(asked.toString(), told, planned)) for (secret in listOf("Karim", "karim", "Rahima", "Mitu", "মিতু", "X7K2PQ", "birthday")) assertFalse("$secret in $text", secret in text)
+        // Numbers in ordinary wishes are no codes.
+        for (wish in listOf("Add a booking for 2 rooms", "Move the booking 14:00 to later")) assertEquals(wish, trip.guideRequest(atlas, places, wish).instruction)
+    }
+
     @Test fun oneOddChangeDoesNotCostTheWholeAnswer() = runBlocking<Unit> {
         val said = astra("""{"result":{"reply":"Yes","ops":[{"type":"add_stop","date":"2027-04-01"},{"type":"set_minutes","stop":"a","minutes":"long"},7,{"type":"pack","item":"Umbrella"}]},"left":{"actions":"many"}}""")
             .guide(false, trip.guideRequest(atlas, places, "Rain?"))

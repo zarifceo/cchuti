@@ -7,7 +7,7 @@ import { execFileSync } from "node:child_process"
 import { readFileSync } from "node:fs"
 import { cost, forgetKey, handle } from "../functions/astra/astra.mjs"
 import { actions, CHARACTER, data, text } from "../functions/astra/actions.mjs"
-import { between, checkOps, gathered, layDay, minutesOf, untangled } from "../functions/astra/schedule.mjs"
+import { arrivals, between, checkOps, gathered, layDay, minutesOf, season, untangled } from "../functions/astra/schedule.mjs"
 import { answer, frames } from "./model.mjs"
 import { connect } from "./client.mjs"
 
@@ -87,12 +87,14 @@ test("Every action answers in both languages with a request the service accepts"
     const said = await ask({ action, locale, ...input }, w)
     assert.equal(said.status, 200, JSON.stringify(said))
     assert.deepEqual(said.left, { actions: 59, plans: 12, scans: 25 })
-    assert.equal(w.seen.asked.length, 1)
-    assert.equal(w.seen.asked[0].output_config.effort, ["plan", "check", "guide"].includes(action) ? "medium" : "low")
+    // A plan of three days: the layout, the opening, and two groups of days.
+    const asked = action === "plan" ? 4 : 1
+    assert.equal(w.seen.asked.length, asked)
+    assert.ok(w.seen.asked.every(one => one.output_config.effort === "low"))
     const [bill] = w.settled()
     assert.equal(bill.give_back, false)
     // 1200 fresh and 1500 cached tokens in, 900 out.
-    assert.equal(bill.cost, 585)
+    assert.equal(bill.cost, 585 * asked)
     if (!["import", "receipt", "review"].includes(action)) assert.equal(/[\u0980-\u09ff]/.test(JSON.stringify(said.result)), locale === "bn" || action === "read", action)
   })
 })
@@ -225,6 +227,85 @@ test("Changes to a trip name real things only", async () => {
   const said = await ask({ action: "guide", ...inputs.guide }, world({ modes: ["sloppy"] }))
   // Wat Arun is already in the trip, so it isn't added again, and it can't share a day with a beach 650 km away.
   assert.deepEqual(said.result.ops, [{ type: "pack", item: "A light umbrella" }])
+})
+
+test("One part of a plan that fails leaves the others standing", async () => {
+  const w = world({ modes: ["", "error529"] })
+  const said = await ask({ action: "plan", ...inputs.plan }, w)
+  assert.equal(said.status, 200)
+  assert.equal(said.result.title, "")
+  assert.ok(said.result.days.every(day => day.title && day.stops.every(stop => stop.why)))
+  assert.equal(w.settled()[0].give_back, false)
+  const none = world({ modes: ["", "error529", "error529", "error529"] })
+  assert.deepEqual(await ask({ action: "plan", ...inputs.plan }, none), { status: 502, error: "ai_unavailable" })
+  assert.equal(none.settled()[0].give_back, true)
+  // The words are written for the hours that stand after the check.
+  const written = w.seen.asked.map(frames).filter(one => one.plan && one.people).flatMap(one => one.plan)
+  assert.deepEqual(written.flatMap(day => day.stops.map(stop => stop.time)), said.result.days.flatMap(day => day.stops.map(stop => stop.time)))
+})
+
+test("A free day gets something from a full one, and phrases are in the language of the country", async () => {
+  const layout = { days: [{ date: days[0].date, stops: ["p1", "p2", "p3"].map((id, i) => ({ id, time: ["09:00", "11:00", "15:00"][i], minutes: 60 })) }, { date: days[1].date, stops: [] }], unmet: "" }
+  const w = world()
+  const usual = w.model
+  w.model = () => { const client = usual(); let first = true; return { messages: { ...client.messages, create: async (...all) => {
+    const answer = await client.messages.create(...all)
+    if (first) { first = false; answer.content = [{ type: "text", text: JSON.stringify(layout) }] }
+    return answer
+  } } } }
+  const said = await ask({ action: "plan", ...inputs.plan, trip: { days: days.slice(0, 2) } }, w)
+  assert.deepEqual(said.result.days.map(day => day.stops.length), [2, 1])
+  assert.ok(w.seen.asked.slice(1).every(one => !one.thinking) && w.seen.asked[0].thinking.type === "disabled")
+  const own = { language: "Bengali", phrases: [{ for: "ধন্যবাদ", text: "ধন্যবাদ", say: "" }] }
+  assert.equal((await ask({ action: "phrases", country: "Saudi Arabia" }, saying(own))).error, "ai_unavailable")
+  const p = world()
+  await ask({ action: "phrases", locale: "bn", country: "Thailand" }, p)
+  assert.match(p.seen.asked[0].messages[0].content.at(-1).text, /Bengali.*, except "text"/)
+})
+
+test("Places the model set aside stay out, and prices that don't match their column are dropped", async () => {
+  const layout = { wish: [], skip: ["p2"], days: [{ date: days[0].date, idea: "", stops: [{ id: "p1", time: "09:00", minutes: 60 }, { id: "p2", time: "11:00", minutes: 60 }] }], unmet: "" }
+  const w = world()
+  const usual = w.model
+  w.model = () => { const client = usual(); let first = true; return { messages: { ...client.messages, create: async (...all) => {
+    const answer = await client.messages.create(...all)
+    if (first) { first = false; answer.content = [{ type: "text", text: JSON.stringify(layout) }] }
+    return answer
+  } } } }
+  const plan = await ask({ action: "plan", ...inputs.plan }, w)
+  assert.deepEqual(plan.result.days.flatMap(day => day.stops.map(stop => stop.id)), [places[0].id])
+  const menu = prices => ({ language: "Thai", prices, summary: "", halal: null, lines: ["ข้าวมันไก่ 60", "ปลากะพง ฿280", "ชาเย็น 35 บาท"].map(text => ({ text, translation: "x", note: "" })) })
+  const read = async prices => (await ask({ action: "read", text: "x" }, saying(menu(prices)))).result.lines.map(line => line.text)
+  assert.deepEqual(await read(["60", "280", "35"]), ["ข้าวมันไก่ 60", "ปลากะพง ฿280", "ชาเย็น 35 บาท"])
+  assert.deepEqual(await read(["60", "90", "35"]), ["ข้าวมันไก่", "ปลากะพง", "ชาเย็น"])
+  assert.equal((await read([])).join().includes("60"), true)
+})
+
+test("What can be reckoned is told, not left to the model", async () => {
+  const w = world()
+  await ask({ action: "plan", ...inputs.plan, trip: { ...inputs.plan.trip, arrive: "12:40", leave: "20:00" } }, w)
+  const { trip, places: shown } = frames(w.seen.asked[0])
+  assert.deepEqual(trip.days.map(({ weekday, calendar, from, until }) => ({ weekday, calendar, from, until })), [
+    { weekday: "Monday", calendar: "Ramadan, expected", from: "14:10", until: undefined }, { weekday: "Tuesday", calendar: "Ramadan, expected", from: undefined, until: undefined },
+    { weekday: "Wednesday", calendar: "Ramadan, expected", from: "15:00", until: "17:00" }])
+  assert.equal(shown[0].area, shown[1].area)
+  assert.notEqual(shown[0].area, shown[2].area)
+  assert.ok(shown.every(one => one.lat === undefined && one.where))
+  const c = world()
+  await ask({ action: "check", ...inputs.check, trip: { ...tripNow, stops: [tripNow.stops[0], { ...tripNow.stops[0], id: "x", name: "Wat Pho", time: "09:30" }] } }, c)
+  const [first] = frames(c.seen.asked[0]).trip.days
+  assert.deepEqual([first.stops[0].ends, first.stops[1].freeBefore, first.stops[1].wayBefore], ["10:00", -30, 5])
+  assert.deepEqual([season("2027-02-07"), season("2027-03-09"), season("2027-05-16")], ["", "Eid al-Fitr, expected", "Hajj and Eid al-Adha, expected"])
+  assert.deepEqual(arrivals([places[0], places[1], places[4], null]), [null, null, 15 * 60, null])
+})
+
+test("A total beside its own parts isn't counted twice, and long answers end with a sentence", async () => {
+  const cost = (label, amount) => ({ label, amount, currency: "BDT", date: "", category: "Transport" })
+  const said = await ask({ action: "import", text: "x" }, saying({ bookings: [], places: [], costs: [cost("Fare", 118400), cost("Taxes", 29600), cost("Total", 148000)], unclear: [] }))
+  assert.deepEqual(said.result.costs.map(one => one.label), ["Total"])
+  const about = await ask({ action: "place", ...inputs.place }, saying({ about: "Sand and cliffs. " + "Ask before you order here. ".repeat(40), tips: [], eat: [], halal: "", best: "", avoid: "", phrase: { text: "নামাজের জায়গা কোথায়?", say: "", meaning: "Where can I pray?" } }))
+  assert.ok(about.result.about.length <= 600 && about.result.about.endsWith("here."))
+  assert.equal(about.result.phrase, null)
 })
 
 const stop = (id, time, minutes = 60, date = "2027-02-08") => ({ id, name: id, date, time, minutes, lat: 13.74, lon: 100.49 })
@@ -383,6 +464,50 @@ test("The scheduled job may bring its key the way new keys travel, and two revie
   w.send = (url, options) => url.endsWith("chhuti_review_get") && reads++ ? Response.json({ ...post, status: "blocked" }) : send(url, options)
   assert.equal((await ask({ action: "review", ...inputs.review }, w)).result.status, "blocked")
   assert.ok(!w.seen.rpc.some(([name]) => name === "chhuti_review_set"))
+})
+
+test("What reports have hidden is reviewed again by the scheduled job only", async () => {
+  const post = { id: POST, author: ME, status: "hidden", title: "Tips", body: "Nice", photos: [], reports: ["spam", "rude", "spam"] }
+  const review = { action: "review", ...inputs.review }
+  const job = world({ post })
+  assert.equal((await ask(review, job, { token: "server" })).result.status, "live")
+  assert.deepEqual(frames(job.seen.asked[0]).post.reports, post.reports)
+  assert.equal(job.seen.rpc.find(([name]) => name === "chhuti_review_set")[1].status, "live")
+  // Its author can't ask until it comes out right.
+  const author = world({ post })
+  assert.deepEqual(await ask(review, author), { status: 200, result: { status: "hidden", reason: "" }, left: null })
+  assert.equal(author.seen.asked.length, 0)
+  // Three reports arrive while the author's own review is still thinking.
+  let reads = 0
+  const w = world({ post: { ...post, status: "review" } })
+  const send = w.send
+  w.send = (url, options) => url.endsWith("chhuti_review_get") && reads++ ? Response.json(post) : send(url, options)
+  assert.equal((await ask(review, w)).result.status, "hidden")
+  assert.ok(!w.seen.rpc.some(([name]) => name === "chhuti_review_set"))
+})
+
+test("A post too long for one review waits for a person, whole and without a bill", async t => {
+  const warn = console.warn
+  console.warn = () => {}
+  t.after(() => { console.warn = warn })
+  const review = { action: "review", ...inputs.review }
+  const post = { id: POST, author: ME, status: "review", title: "Around the world", body: "Nice", photos: [] }
+  const trip = (count, word) => Array.from({ length: count }, (_, i) => `${word} ${i}`)
+  for (const long of [{ words: trip(4000, "Somewhere quiet") }, { words: trip(2000, "নিরিবিলি একটা জায়গা") }, { photos: Array(9).fill(`${ME}/a.jpg`) }]) for (const status of ["review", "hidden"]) {
+    const w = world({ post: { ...post, ...long, status } })
+    assert.deepEqual(await ask(review, w, { token: "server" }), { status: 200, result: { status, reason: "" }, left: null })
+    assert.deepEqual([w.seen.asked.length, w.seen.photos, w.seen.rpc.map(([name]) => name)], [0, 0, ["chhuti_review_get"]])
+  }
+  // Thirty full days in Bengali with the longest story still go through, down to the last word.
+  const words = [...trip(180, "নিরিবিলি একটা জায়গা, কক্সবাজার"), "শেষ কথা"]
+  const w = world({ post: { ...post, body: "ক".repeat(4000), words } })
+  assert.equal((await ask(review, w)).result.status, "live")
+  assert.deepEqual(frames(w.seen.asked[0]).post.words, words)
+})
+
+test("No question asks for the model's reasoning in the answer, which it declines", () => {
+  for (const [name, action] of Object.entries(actions)) for (const part of [action, ...(action.parts ? action.parts.split({ days: [{}] }, { days: [{}] }) : [])])
+    assert.doesNotMatch(part.rules, /for yourself|think (aloud|step)|your (reasoning|thoughts|thinking)|scratch/i, name)
 })
 
 test("Half a character can't break the request", () => {

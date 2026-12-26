@@ -1,5 +1,5 @@
 // One request from a phone to one checked answer. Who asks, whether they may, the question, the check, the bill.
-import { actions, BadRequest, CHARACTER, readFiles, TooLarge, Unusable } from "./actions.mjs"
+import { actions, BadRequest, CHARACTER, PART_ROOM, readFiles, TooLarge, Unusable } from "./actions.mjs"
 
 export const MODEL = "claude-haiku-5-5"
 /** The phone waits 120 seconds, the platform 150. */
@@ -11,6 +11,9 @@ const BODY = 6_200_000
 const FILE_TOKENS = 60_000
 /** Above 100,000 tokens everything costs five times as much. */
 const LONG_TOKENS = 95_000
+/** A post of thirty busy days needs about half of this. More waits for a person, so that nobody's post eats up the day's budget. */
+const REVIEW_TOKENS = 30_000
+const REVIEW_PHOTOS = 8
 const KEY_MINUTES = 5
 
 const status = {
@@ -99,14 +102,23 @@ export async function handle(req, env, { send = fetch, model, now = Date.now } =
     return Array.isArray(found) ? found[0] : found
   }
 
-  /** What a review is about, and whether this person may ask for it. */
+  /** New posts wait for anybody's review. What reports have hidden is only looked at again by the scheduled one, not whenever its author asks. */
+  const waits = (item, person) => item?.status === "review" || person === null && item?.status === "hidden"
+
+  /** What a review is about, and whether this person may ask for it. Answers with the state when there is nothing to decide here. */
   async function reviewed(ctx, person) {
     const item = await reviewItem(ctx)
     if (!item || person && item.author !== person) throw new Stop("bad_request")
-    if (item.status !== "review") return item.status
+    if (!waits(item, person)) return item.status
     const { author: _author, status: _status, id: _id, photos, ...content } = item
+    const pictures = Array.isArray(photos) ? photos : []
+    // Never decided by its first half. It stays as it is until a person has read it, and costs nothing.
+    if (tokensOf(JSON.stringify(content)) > REVIEW_TOKENS || pictures.length > REVIEW_PHOTOS) {
+      console.warn("astra review", ctx.kind, ctx.id, "is too long and waits for a person")
+      return item.status
+    }
     ctx.item = content
-    ctx.files = await Promise.all((Array.isArray(photos) ? photos : []).slice(0, 8).map(async path => {
+    ctx.files = await Promise.all(pictures.map(async path => {
       if (typeof path !== "string" || !/^[\w/-]+\.(jpe?g|png|webp)$/i.test(path)) throw new Stop("bad_request")
       const photo = await send(`${env.project}/storage/v1/object/public/community/${path}`, { signal: AbortSignal.timeout(10_000) })
       if (!photo.ok) throw new Stop("ai_unavailable")
@@ -138,25 +150,28 @@ export async function handle(req, env, { send = fetch, model, now = Date.now } =
     const key = await modelKey()
 
     const files = ctx.files ?? []
-    const words = [`Today is ${input.today}. Write every text in ${(ctx.language ?? input.locale) === "bn" ? "Bengali, as spoken in Bangladesh" : "English"}.`, ...action.ask(ctx)].join("\n\n")
-    const request = {
+    const language = (ctx.language ?? input.locale) === "bn" ? "Bengali, as spoken in Bangladesh" : "English"
+    /** One question. The character is the same in all of them, so it is cached on its own. The language stands last, where it is remembered best. */
+    const question = (part, about, files = []) => ({
       model: MODEL,
-      system: [{ type: "text", text: `${CHARACTER}\n\n# The task\n${action.rules}`, cache_control: { type: "ephemeral" } }],
-      messages: [{ role: "user", content: [...files, { type: "text", text: words }] }],
-    }
+      system: [{ type: "text", text: CHARACTER, cache_control: { type: "ephemeral" } }, { type: "text", text: `# The task\n${part.rules}`, cache_control: { type: "ephemeral" } }],
+      messages: [{ role: "user", content: [...files, { type: "text", text: [`Today is ${input.today}.`, ...part.ask(about), `Write every text in ${language}${part.except ? `, except ${part.except}` : ""}.`].join("\n\n") }] }],
+    })
+    const request = question(action, ctx, files)
+    const words = request.messages[0].content.at(-1).text
     const pdf = files.some(file => file.type === "document")
     const longest = pdf ? FILE_TOKENS : LONG_TOKENS
     const guess = tokensOf(words) + 6000 + files.length * 5000
     const again = room => Math.min(20_000, room * 1.5)
     /** The most one try can cost, and both together. */
     const once = room => Math.ceil((pdf ? longest : Math.min(guess, longest)) * 0.125 + room * 0.5)
-    const most = once(action.room) + once(again(action.room))
+    const tries = room => once(room) + once(again(room))
+    const most = tries(action.room) + (action.parts ? action.parts.count(ctx) * tries(PART_ROOM) : 0)
     // Pictures of a post don't use up the person's file scans.
     const place = await server("chhuti_astra_reserve", { person, action: name, files: name !== "review" && files.length > 0, most })
 
     const used = { input_tokens: 0, output_tokens: 0, cache_read_input_tokens: 0, cache_creation_input_tokens: 0 }
     let spent = 0
-    let waiting = 0
     async function settle(giveBack) {
       try {
         return await server("chhuti_astra_settle", { id: place.id, give_back: giveBack, cost: spent, input: used.input_tokens, output: used.output_tokens, cache_read: used.cache_read_input_tokens, cache_write: used.cache_creation_input_tokens })
@@ -170,39 +185,54 @@ export async function handle(req, env, { send = fetch, model, now = Date.now } =
         const { input_tokens } = await client.messages.countTokens(request, options())
         if (input_tokens > longest) throw new Stop("too_large")
       }
-      let result
-      for (let attempt = 1, room = action.room; ; attempt++, room = again(room)) {
-        waiting = once(room)
-        const answer = await client.messages.create({
-          ...request, max_tokens: room, output_config: { effort: action.effort, format: { type: "json_schema", schema: action.shape } },
-        }, options())
-        waiting = 0
-        add(used, answer.usage)
-        spent += cost(answer.usage)
-        if (answer.stop_reason === "refusal") throw new Stop("refused")
-        try {
-          // "max_tokens" and "schema_enforcement_failed" both leave half an answer that must not be read.
-          if (answer.stop_reason !== "end_turn") throw new Unusable(answer.stop_reason)
-          const raw = JSON.parse(answer.content.findLast(block => block.type === "text")?.text ?? "")
-          if (!raw || typeof raw !== "object") throw new Unusable("shape")
-          result = action.finish(raw, ctx)
-          break
-        } catch (e) {
-          if (!(e instanceof Unusable || e instanceof SyntaxError)) throw e
-          console.error("astra", name, "unusable", e instanceof SyntaxError ? "json" : e.message || "empty")
-          if (attempt > 1 || left() < AGAIN) throw new Stop("ai_unavailable")
+      /** Asks until the answer is usable, twice at most. */
+      async function answered(part, asked, about) {
+        for (let attempt = 1, room = part.room; ; attempt++, room = again(room)) {
+          const asking = now()
+          const answer = await client.messages.create({
+            ...asked, ...(part.think === false ? { thinking: { type: "disabled" } } : {}), max_tokens: room, output_config: { effort: part.effort, format: { type: "json_schema", schema: part.shape } },
+          }, options()).catch(e => {
+            // Whoever hangs up on the model still pays for what it was writing.
+            if (e?.status === undefined && left() < 1000) spent += once(room)
+            throw e
+          })
+          add(used, answer.usage)
+          spent += cost(answer.usage)
+          console.log("astra", name, part === action ? "" : "words", ((now() - asking) / 1000).toFixed(1) + " s", answer.usage?.output_tokens, "tokens")
+          if (answer.stop_reason === "refusal") {
+            // Only the kind. A kind that keeps coming back on ordinary trips is a mistake in our own question.
+            console.error("astra", name, "refused", answer.stop_details?.category ?? "no category")
+            throw new Stop("refused")
+          }
+          try {
+            // "max_tokens" and "schema_enforcement_failed" both leave half an answer that must not be read.
+            if (answer.stop_reason !== "end_turn") throw new Unusable(answer.stop_reason)
+            const raw = JSON.parse(answer.content.findLast(block => block.type === "text")?.text ?? "")
+            if (!raw || typeof raw !== "object") throw new Unusable("shape")
+            return part.finish(raw, about)
+          } catch (e) {
+            if (!(e instanceof Unusable || e instanceof SyntaxError)) throw e
+            console.error("astra", name, "unusable", e instanceof SyntaxError ? "json" : e.message || "empty")
+            if (attempt > 1 || left() < AGAIN) throw new Stop("ai_unavailable")
+          }
         }
+      }
+      let result = await answered(action, request, ctx)
+      if (action.parts) {
+        const parts = await Promise.allSettled(action.parts.split(ctx, result).map(part => answered(part, question(part, part.ctx), part.ctx)))
+        // A plan without one day's words still leads through the city. Without any it is only a list.
+        if (parts.every(part => part.status === "rejected")) throw parts[0].reason
+        for (const part of parts) if (part.status === "rejected") console.error("astra", name, "without some words", part.reason?.status ?? part.reason?.message)
+        result = action.parts.join(result, parts.map(part => part.status === "fulfilled" ? part.value : null))
       }
       // Two reviews of one post may run at once. The first to finish decides.
       if (name === "review") {
-        const status = (await reviewItem(ctx))?.status
-        if (status !== "review") result = { status: status ?? result.status, reason: "" }
+        const item = await reviewItem(ctx)
+        if (!waits(item, person)) result = { status: item?.status ?? result.status, reason: "" }
         else await server("chhuti_review_set", { kind: ctx.kind, id: ctx.id, status: result.status, reason: result.reason })
       }
       return reply({ result, left: await settle(false) })
     } catch (e) {
-      // Whoever hangs up on the model still pays for what it was writing.
-      if (waiting && e?.status === undefined && left() < 1000) spent += waiting
       // A refusal is an answer, so it counts. Everything else is given back.
       await settle(!(e instanceof Stop && e.code === "refused"))
       if (e instanceof Stop) throw e

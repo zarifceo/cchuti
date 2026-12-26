@@ -72,6 +72,15 @@ internal fun newDraft(start: Page.Dream, atlas: Atlas, known: Wish?, last: Trip?
         from = Dates.format(first), to = Dates.format(first.plusDays(length - 1L)), length = length, airport = known?.airport ?: "DAC", themes = found, words = start.words, place = start.place)
 }
 
+/** A draft that waited too long can't begin in the past. The answers and the plan stay, on days that are still to come. */
+internal fun Draft.inTime(today: LocalDate): Draft {
+    if (from.isEmpty() || Dates.parse(from) >= today) return this
+    val first = startIn(YearMonth.from(today.plusDays(40)), today) ?: today.plusDays(40)
+    val last = first.plusDays(days - 1L)
+    val moved = copy(from = Dates.format(first), to = Dates.format(last), length = days, trip = trip?.movedTo(Dates.format(first), Dates.format(last)))
+    return if (trip != null) moved.copy(planned = if (planned == planKey) moved.planKey else planned) else moved.copy(asks = if (WHEN in asks) asks else listOf(WHEN) + asks, step = WHEN)
+}
+
 /** Ready-made journeys through this city that fit into the days. */
 private fun Draft.journeys(atlas: Atlas): List<GuideRoute> = atlas.guideFor(place)?.let { guide -> atlas.routes.filter { guide.id in it.guides && it.guides.size > 1 && it.guides.size * 2 <= days + 1 } }.orEmpty()
 
@@ -93,6 +102,7 @@ private fun Draft.journeys(atlas: Atlas): List<GuideRoute> = atlas.guideFor(plac
     LaunchedEffect(Unit) {
         if (begun) return@LaunchedEffect
         desk.opened()
+        desk.draft { it.inTime(today) }
         val old = desk.draftNow
         if (old == null || start != Page.Dream() && old.trip == null && desk.planning.state.value != Work.Busy) fresh(start) else if (start != Page.Dream()) choosing = true
         begun = true
@@ -547,7 +557,7 @@ private fun whereStep(draft: Draft, results: List<Suggestion>?, alone: Boolean, 
     val seen = remember { mutableSetOf<String>() }
     var open by rememberSaveable { mutableStateOf<String?>(null) }
     /** Every change here can be taken back, so nothing asks first. */
-    fun put(next: Trip?, said: String) { if (next == null) return; desk.draft { it.copy(trip = next.repaired()) }; stage.say(said, undo) { desk.draft { now -> now.copy(trip = trip) } } }
+    fun put(next: Trip?, said: String) { if (next == null) return; desk.draft { it.copy(trip = next.repaired()) }; stage.say(said, undo) { desk.draft { now -> if (now.trip?.id == trip.id) now.copy(trip = trip) else now } } }
     val said = mapOf("lighter" to t(R.string.astra_did_lighter), "swap" to t(R.string.astra_did_swap), "none" to t(R.string.astra_no_swap), "gone" to t(R.string.astra_did_remove), "kept" to t(R.string.astra_did_keep), "taken" to t(R.string.astra_accepted))
     val empty = trip.stops.isEmpty()
 
@@ -605,7 +615,7 @@ private fun whereStep(draft: Draft, results: List<Suggestion>?, alone: Boolean, 
                 Column(Modifier.padding(horizontal = 20.dp).padding(top = 28.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
                     Section(t(R.string.astra_else))
                     turns.lastOrNull { it.open || it.ops.isEmpty() }?.takeIf { asking != Work.Busy && !it.refused }?.let { turn ->
-                        ProposalCard(trip, turn, true, { talk.settle(turn.settled(refused = true)) }) { ops ->
+                        ProposalCard(trip, remember(turn, draft.locked) { turn.sparing(draft.locked) }, true, { talk.settle(turn.settled(refused = true)) }) { ops ->
                             val change = trip.apply(ops.sparing(draft.locked), turn.places)
                             put(change.after, said.getValue("taken")); talk.settle(turn.settled(before = trip, after = change.after))
                         }

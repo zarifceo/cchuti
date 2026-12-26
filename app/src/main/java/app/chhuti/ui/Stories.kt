@@ -66,6 +66,9 @@ import app.chhuti.R
     val problem = work.problem
     val chooser = t(R.string.astra_share_story)
     val context = androidx.compose.ui.platform.LocalContext.current
+    val empty = remember(view.trip) { view.trip.recapRequest(stage.atlas, bengali).trip.stops.isEmpty() }
+    // Without a single place there is nothing to tell.
+    if (told == null && empty) return
     fun load() = gate.pass { desk.loadStory(view.trip, stage.atlas, bengali) }
     Box(Modifier.padding(horizontal = 20.dp, vertical = 10.dp)) {
         when {

@@ -78,6 +78,7 @@ internal class Nav(private val stack: MutableState<List<Entry>>, private val cur
     val tab get() = Tab.entries[current.value]
     val deep get() = stack.value.size > 1
     val ids get() = stack.value.map { it.id }
+    fun holds(page: Page) = stack.value.any { it.page == page }
     /** Never used twice, so that a new page can't inherit what a closed one of the same kind remembered. */
     private fun next(page: Page) = Entry(++count.value, page)
 

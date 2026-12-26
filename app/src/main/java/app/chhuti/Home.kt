@@ -1,5 +1,6 @@
 package app.chhuti
 
+import app.chhuti.ui.dropPapers
 import app.chhuti.ui.forgetPeople
 import android.app.Application
 import android.content.Context
@@ -36,10 +37,10 @@ internal class Settings(context: Context) {
     var wish: Wish?
         get() = prefs.getString("wish", null)?.let { runCatching { tripJson.decodeFromString<Wish>(it) }.getOrNull() }
         set(value) = prefs.edit { putString("wish", value?.let { tripJson.encodeToString(it) }) }
-    /** Whether this person has read what Astra is told, and wants that. */
-    var astraAgreed: Boolean
-        get() = prefs.getBoolean("astra", false)
-        set(value) = prefs.edit { putBoolean("astra", value) }
+    /** Who has read what Astra is told, and wants that. Somebody else on this phone is asked again. */
+    var astraAgreed: String
+        get() = prefs.getString("astraFor", "").orEmpty()
+        set(value) = prefs.edit { putString("astraFor", value) }
     /** What this person is called in shared trips. */
     var name: String
         get() = prefs.getString("name", "").orEmpty()
@@ -103,6 +104,9 @@ internal class Home(private val app: Application, val fetch: Fetch = ::fetchData
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
     /** For work that goes on when the page it was started from closes. */
     fun carryOn(work: suspend () -> Unit) { scope.launch { work() } }
+
+    // A photo of a paper can stay behind when the phone ends the app. Younger ones may still be on their way from the camera.
+    init { scope.launch(Dispatchers.IO) { app.dropPapers(before = System.currentTimeMillis() - 3_600_000) } }
 
     private val contents = HashMap<Boolean, Deferred<Content>>()
     fun content(bengali: Boolean): Deferred<Content> = synchronized(contents) {
@@ -174,7 +178,8 @@ internal class Home(private val app: Application, val fetch: Fetch = ::fetchData
 
     private suspend fun forgetAstra() {
         synchronized(this) { guide?.second.also { guide = null } }?.forget()
-        settings.astraAgreed = false
+        settings.astraAgreed = ""
+        app.dropPapers()
     }
 
     /** The trips of whoever uses this phone now, for work without a screen. Null while signed out. */

@@ -50,13 +50,13 @@ internal data class AstraBrief(val pace: String = "balanced", val interests: Lis
 @Serializable internal data class ImportDates(val from: String, val to: String)
 @Serializable internal class ImportRequest(val text: String = "", val files: List<AstraFile> = emptyList(), val trip: ImportDates? = null)
 @Serializable internal class ReceiptRequest(val files: List<AstraFile>)
-@Serializable internal data class PlaceQuestion(val name: String, val city: String = "", val country: String = "", val kind: String = "", val tip: String = "")
+@Serializable internal data class PlaceQuestion(val name: String, val city: String = "", val country: String = "", val kind: String = "", val tip: String = "", val note: String = "")
 @Serializable internal data class PlaceRequest(val place: PlaceQuestion)
 /** [to] is "en" or "bn", whatever language the app itself is in. */
 @Serializable internal class ReadRequest(val files: List<AstraFile> = emptyList(), val text: String = "", val to: String)
 @Serializable internal data class PhrasesRequest(val country: String, val language: String = "")
 @Serializable internal data class RecapStop(val name: String, val date: String = "", val stars: Int = 0, val words: String = "")
-@Serializable internal data class RecapTrip(val name: String, val days: List<AstraDay>, val stops: List<RecapStop>)
+@Serializable internal data class RecapTrip(val days: List<AstraDay>, val stops: List<RecapStop>)
 @Serializable internal data class RecapRequest(val trip: RecapTrip)
 /** [kind] is "post" or "comment". */
 @Serializable internal data class ReviewRequest(val kind: String, val id: String)
@@ -206,7 +206,7 @@ internal fun Trip.candidates(atlas: Atlas, bengali: Boolean, extra: List<Place> 
 
 private val privateText = Regex(listOf(
     // After a word that announces a code: anything with a digit, or capitals alone. Many airline codes have no digit.
-    "(?i:\\b(pnr|ref|reference|booking|confirmation|code)\\b[ .:#-]*)((?i:[A-Z0-9-]*[0-9][A-Z0-9-]*)|[A-Z]{5,8}\\b)", "(?i:\\bpnr\\b[ .:#-]*[A-Z]{5,8}\\b)",
+    "(?i:\\b(pnr|ref|reference|booking|confirmation|code)\\b[ .:#-]*)((?!\\p{Nd}{4}-\\p{Nd}{2}-\\p{Nd}{2})(?i:(?=[A-Z0-9-]{4})[A-Z0-9-]*[0-9][A-Z0-9-]*)|[A-Z]{5,8}\\b)", "(?i:\\bpnr\\b[ .:#-]*[A-Z]{5,8}\\b)",
     // Alone: capitals and digits together, but not a flight number.
     "\\b(?=[A-Z0-9]*[A-Z])(?=[A-Z0-9]*[0-9])(?![A-Z0-9]{2}[0-9]{1,4}\\b)[A-Z0-9]{6,}\\b",
     "[^\\s@]+@[^\\s@]+\\.[^\\s@]+",
@@ -214,11 +214,26 @@ private val privateText = Regex(listOf(
     "(?<!\\p{Nd})(?!\\p{Nd}{4}-\\p{Nd}{2}-\\p{Nd}{2})\\+?\\p{Nd}(?:[ ()-]*\\p{Nd}){8,}",
 ).joinToString("|"))
 
-/** Text a traveller typed, without the names of the people on the trip and without anything that looks like a booking code, a phone number or an address for mail. */
-private fun Trip.discreet(text: String): String =
-    travellers.flatMap { listOf(it.name.trim()) + it.name.split(' ').filter { word -> word.length > 2 } }.filter { it.length > 1 }.distinct().sortedByDescending { it.length }
-        .fold(text) { rest, name -> rest.replace(Regex("(?i)(?<![\\p{L}\\p{N}])${Regex.escape(name)}(?![\\p{L}\\p{N}])"), "") }
-        .replace(privateText, "").replace(Regex(" {2,}"), " ").trim(' ', ',', '·', '-')
+/** What the app itself calls people who gave no name. */
+private val nameless = Regex("(?i)(me|traveller|আমি|ভ্রমণকারী)( \\p{Nd}+)?")
+/** Bengali endings are written onto a name: মিতুর, করিমকে, Karimer. After short names in Latin letters they would make other words. */
+private const val BENGALI_ENDING = "(?:েরা|েদের|ের|দের|রা|র|কে|তে|য়|য়|ে|ও|ই)*"
+private const val LATIN_ENDING = "(?:er|r|ke|der)?"
+
+private fun String.withoutCodes() = replace(privateText, "").replace(Regex(" {2,}"), " ").trim(' ', ',', '·', '-')
+
+/**
+ * Text a traveller typed, without the names of the people on the trip and without anything that looks like a booking code, a
+ * phone number or an address for mail. Where the sentence matters, [someone] stands for a name.
+ */
+private fun Trip.discreet(text: String, someone: String = ""): String =
+    travellers.flatMap { listOf(it.name.trim()) + it.name.split(' ').filter { word -> word.length > 2 } }.filter { it.length > 1 && !nameless.matches(it) }.distinct().sortedByDescending { it.length }
+        // Codes and addresses first, or half of karim@example.com would stay.
+        .fold(text.replace(privateText, "")) { rest, name ->
+            val ending = if (name.any { it in '\u0980'..'\u09ff' }) BENGALI_ENDING else if (name.length > 3) LATIN_ENDING else ""
+            rest.replace(Regex("(?i)(?<![\\p{L}\\p{M}\\p{N}])${Regex.escape(name)}$ending(?![\\p{L}\\p{N}])"), someone)
+        }.withoutCodes()
+private const val SOMEONE = "one of us"
 
 private val Trip.groupSize get() = AstraPeople(travellers.count { it.kind != "Child" }, travellers.count { it.kind == "Child" })
 
@@ -257,17 +272,17 @@ internal fun Trip.astraFacts(atlas: Atlas, climate: Map<String, MonthlyWeather>,
 }
 
 internal fun Trip.planRequest(atlas: Atlas, places: Candidates, brief: AstraBrief, facts: AstraFacts = AstraFacts(), arrive: String = "", leave: String = "") =
-    PlanRequest(forAstra(atlas, places.bengali).copy(stops = emptyList(), bookings = emptyList(), money = AstraMoney(), arrive = arrive, leave = leave), brief, places.sent, facts)
+    PlanRequest(forAstra(atlas, places.bengali).copy(stops = emptyList(), bookings = emptyList(), money = AstraMoney(), arrive = arrive, leave = leave), brief.copy(must = discreet(brief.must, SOMEONE), avoid = discreet(brief.avoid, SOMEONE), note = discreet(brief.note, SOMEONE)), places.sent, facts)
 
 internal fun Trip.guideRequest(atlas: Atlas, places: Candidates, instruction: String, history: List<AstraTurn> = emptyList(), facts: AstraFacts = AstraFacts(), screen: String = "") =
-    GuideRequest(instruction.trim().take(1000), forAstra(atlas, places.bengali), places.sent.filter { sent -> stops.none { it.place.sameAs(places[sent.id]!!) } }, history.takeLast(8).map { it.copy(text = it.text.take(600)) }, facts, screen)
+    GuideRequest(discreet(instruction, SOMEONE).take(1000).ifEmpty { "?" }, forAstra(atlas, places.bengali), places.sent.filter { sent -> stops.none { it.place.sameAs(places[sent.id]!!) } }, history.takeLast(8).map { it.copy(text = discreet(it.text, SOMEONE).take(600)) }, facts, screen)
 
 internal fun Trip.checkRequest(atlas: Atlas, places: Candidates, facts: AstraFacts = AstraFacts()) =
     CheckRequest(forAstra(atlas, places.bengali), facts, places.sent.filter { sent -> stops.none { it.place.sameAs(places[sent.id]!!) } })
 
 /** The planner has done the reckoning. Astra only gets its results, and the entry rule in the words of the reviewed file. */
 internal fun Wish.matchRequest(found: List<Suggestion>, bengali: Boolean, brief: AstraBrief = AstraBrief()) = MatchRequest(
-    brief.copy(interests = (brief.interests + themes).distinct(), note = listOf("$adults adults, $children children, $days days, $from to $to.", if (budget > 0) "Budget $budget taka for everybody." else "", brief.note).filter { it.isNotBlank() }.joinToString(" ")),
+    brief.copy(interests = (brief.interests + themes).distinct(), note = listOf("$adults adults, $children children, $days days, $from to $to.", if (budget > 0) "Budget $budget taka for everybody." else "", brief.note.withoutCodes()).filter { it.isNotBlank() }.joinToString(" ")),
     found.take(12).map { option ->
         val rule = option.visa?.country?.visa
         MatchOption(option.country.id, if (bengali) option.guide.nameBn else option.guide.name, if (bengali) option.country.nameBn else option.country.name,
@@ -276,9 +291,9 @@ internal fun Wish.matchRequest(found: List<Suggestion>, bengali: Boolean, brief:
     },
 )
 
-/** Sends the private journal, so only call it when the person asks for their story. */
-internal fun Trip.recapRequest(atlas: Atlas, bengali: Boolean) = RecapRequest(RecapTrip(name, days.take(60).map { AstraDay(it.date, atlas.cityName(it.city ?: basePlace(), bengali), it.title) },
-    stops.filter { it.date.isNotEmpty() || it.stars > 0 || it.reflection.isNotBlank() }.take(250).map { RecapStop(it.place.name, it.date, it.stars, it.reflection.take(600)) }))
+/** Sends the private journal without anybody's name, so only call it when the person asks for their story. */
+internal fun Trip.recapRequest(atlas: Atlas, bengali: Boolean) = RecapRequest(RecapTrip(days.take(60).map { AstraDay(it.date, atlas.cityName(it.city ?: basePlace(), bengali), discreet(it.title)) },
+    stops.filter { it.date.isNotEmpty() || it.stars > 0 || it.reflection.isNotBlank() }.take(250).map { RecapStop(if (atlas.pointFor(it.place) != null) it.place.name else discreet(it.place.name).ifEmpty { "?" }, it.date, it.stars, discreet(it.reflection, SOMEONE).take(600)) }))
 
 // What an answer would change
 
