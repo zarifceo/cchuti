@@ -6,6 +6,7 @@ import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.*
 import androidx.compose.ui.platform.ViewRootForTest
 import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.test.core.app.ApplicationProvider
@@ -66,7 +67,10 @@ abstract class ScreenTest {
         val lists = ui.onAllNodes(hasScrollToNodeAction())
         for (i in lists.fetchSemanticsNodes().indices) if (!shows(text)) runCatching { lists[i].performScrollToNode(hasAnyDescendant(hasText(text) or hasContentDescription(text)) or hasText(text) or hasContentDescription(text)) }
         sees(text)
-        ui.onAllNodes((hasText(text) or hasContentDescription(text)) and hasClickAction()).onLast().run { runCatching { performScrollTo() }; performSemanticsAction(SemanticsActions.OnClick) }
+        val target = ui.onAllNodes((hasText(text) or hasContentDescription(text)) and hasClickAction())
+        // The action below would reach a greyed-out button too, which no finger can.
+        await { target.fetchSemanticsNodes().lastOrNull()?.config?.contains(SemanticsProperties.Disabled) == false }
+        target.onLast().run { runCatching { performScrollTo() }; performSemanticsAction(SemanticsActions.OnClick) }
         ui.waitForIdle()
     }
     protected fun press(id: Int, vararg values: Any) = press(word(id, *values))

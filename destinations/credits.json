@@ -1,10 +1,10 @@
 {
   "abu-dhabi": {
-    "title": "Abu Dhabi corniche from Marina Mall",
-    "artist": "Luca",
-    "license": "CC BY 2.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Abu_Dhabi_corniche_from_Marina_Mall.jpg"
+    "title": "Abu Dhabi Skyline fron Corniche Rd",
+    "artist": "FritzDaCat",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Abu_Dhabi_Skyline_fron_Corniche_Rd.JPG"
   },
   "agra": {
     "title": "Taj Mahal (Edited)",
@@ -230,12 +230,26 @@
     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
     "source": "https://commons.wikimedia.org/wiki/File:Zhujiang_New_Town_at_night,_Guangzhou_(5929153722).jpg"
   },
+  "hanoi": {
+    "title": "Huc Bridge (26395870158)",
+    "artist": "Mig Gilbert from Brighton",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Huc_Bridge_(26395870158).jpg"
+  },
   "hill-tracts": {
     "title": "Sajek Valley 20161205",
     "artist": "G.B. G.Son",
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Sajek_Valley_20161205.jpg"
+  },
+  "ho-chi-minh-city": {
+    "title": "Ho Chi Minh City Hall, 2023 (01)",
+    "artist": "Bahnfrend",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Ho_Chi_Minh_City_Hall,_2023_(01).jpg"
   },
   "hunza": {
     "title": "In the middle of Attabad Lake, Hunza Valley, Pakistan. Passu cones in the background",
@@ -304,7 +318,7 @@
     "title": "Railay beach, Krabi province, Thailand 2018 2",
     "artist": "Karelj",
     "license": "Public domain",
-    "licenseUrl": "",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Railay_beach,_Krabi_province,_Thailand_2018_2.jpg",
     "source": "https://commons.wikimedia.org/wiki/File:Railay_beach,_Krabi_province,_Thailand_2018_2.jpg"
   },
   "kuakata": {
@@ -356,6 +370,13 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Tower_Bridge_from_Shad_Thames.jpg"
   },
+  "luang-prabang": {
+    "title": "Kuang Si Falls and a turquoise water pool in Luang Prabang province Laos",
+    "artist": "Basile Morin",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Kuang_Si_Falls_and_a_turquoise_water_pool_in_Luang_Prabang_province_Laos.jpg"
+  },
   "maafushi": {
     "title": "Maafushi-Beach-Maldives",
     "artist": "Nicolai Edgar Andersen",
@@ -371,11 +392,11 @@
     "source": "https://commons.wikimedia.org/wiki/File:Courtyard_of_Al-Masjid_al-Nabawi_-_panoramio.jpg"
   },
   "makkah-and-madinah": {
-    "title": "Courtyard of Al-Masjid al-Nabawi - panoramio",
-    "artist": "Tevfik Teker",
-    "license": "CC BY 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Courtyard_of_Al-Masjid_al-Nabawi_-_panoramio.jpg"
+    "title": "Al-Masjid An-Nabawi (Bird's Eye View)",
+    "artist": "Konevi",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Al-Masjid_An-Nabawi_(Bird%27s_Eye_View).jpg"
   },
   "makkah": {
     "title": "Courtyard of the Great Mosque of Mecca, Saudi Arabia (2)",
@@ -500,7 +521,7 @@
     "title": "Saint Martin's Island",
     "artist": "Niaz morshed Shovon",
     "license": "Public domain",
-    "licenseUrl": "",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Saint_Martin%27s_Island.JPG",
     "source": "https://commons.wikimedia.org/wiki/File:Saint_Martin%27s_Island.JPG"
   },
   "sajek": {
@@ -525,11 +546,11 @@
     "source": "https://commons.wikimedia.org/wiki/File:Bukchon-ro_11-gil_street_with_hanok_houses_at_blue_hour_in_Bukchon_Hanok_Village_Seoul.jpg"
   },
   "shanghai": {
-    "title": "Pudong skyline at dusk",
-    "artist": "Lloyd Tudor",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Pudong_skyline_at_dusk.jpg"
+    "title": "Shanghai - Skyline Sunset 0057",
+    "artist": "Stefan Fussan",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Shanghai_-_Skyline_Sunset_0057.jpg"
   },
   "siem-reap": {
     "title": "20171126 Angkor Wat 4712 DxO",
@@ -654,7 +675,7 @@
     "title": "Borobudur-Nothwest-view",
     "artist": "Gunawan Kartapranata",
     "license": "Public domain",
-    "licenseUrl": "",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Borobudur-Nothwest-view.jpg",
     "source": "https://commons.wikimedia.org/wiki/File:Borobudur-Nothwest-view.jpg"
   }
 }
