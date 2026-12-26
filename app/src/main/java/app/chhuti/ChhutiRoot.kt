@@ -872,7 +872,7 @@ private fun AboutScreen(catalog: CountryCatalog, onBack: () -> Unit) {
             Spacer(Modifier.height(10.dp))
         }
         Text(
-            "Trips stay on this phone unless you export or back them up. Worldwide search sends the query and optional coordinates to Photon. The map requests tiles from OpenStreetMap. Links open in another app. No analytics.",
+            "Trips stay on this phone unless you export or back them up. Worldwide search sends the query and optional coordinates to Photon. Nearby searches send a category, radius and coordinates to Overpass. The map requests tiles from OpenStreetMap. Links open in another app. No analytics.",
             color = ChhutiMuted,
         )
     }

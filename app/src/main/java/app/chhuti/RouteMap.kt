@@ -63,7 +63,7 @@ private fun MapView.numberIcon(index: Int): BitmapDrawable {
 }
 
 @Composable
-fun ColumnScope.RouteMap(route: List<Stop>, base: Place?, edit: (Stop) -> Unit, add: (Place) -> Unit, search: () -> Unit) {
+fun ColumnScope.RouteMap(route: List<Stop>, base: Place?, edit: (Stop) -> Unit, add: (Place) -> Unit, search: () -> Unit, explore: () -> Unit) {
     val ctx = LocalContext.current
     val onAdd by rememberUpdatedState(add)
     val onEdit by rememberUpdatedState(edit)
@@ -75,7 +75,7 @@ fun ColumnScope.RouteMap(route: List<Stop>, base: Place?, edit: (Stop) -> Unit, 
         key(route, base, reset) {
             AndroidView(modifier = Modifier.fillMaxSize(), factory = { context ->
                 Configuration.getInstance().apply {
-                    userAgentValue = "Chhuti/2.0 (app.chhuti; https://github.com/zarifceo/cchuti)"
+                    userAgentValue = "Chhuti/3.1 (app.chhuti; https://github.com/zarifceo/cchuti)"
                     osmdroidBasePath = File(context.cacheDir,"map")
                     osmdroidTileCache = File(osmdroidBasePath,"tiles").apply { mkdirs() }
                 }
@@ -121,6 +121,7 @@ fun ColumnScope.RouteMap(route: List<Stop>, base: Place?, edit: (Stop) -> Unit, 
     }
     Column(Modifier.padding(15.dp),verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Caption("Long press to drop a pin. Lines show direct distances. Street tiles need internet.")
+        DiscoverButton(explore)
         PrimaryButton("Find a place") { search() }
     }
     if (overview) Sheet("Map stops", { overview = false }) {

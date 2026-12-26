@@ -52,6 +52,7 @@ fun TripHomeScreen(trip: Trip, country: CountryFile?, onBack: () -> Unit, onEdit
     val route = trip.stops.filter { it.date == date }
     var editing by rememberSaveable { mutableStateOf<Stop?>(null) }
     var search by rememberSaveable { mutableStateOf(false) }
+    var explore by rememberSaveable { mutableStateOf(false) }
     var optimize by remember { mutableStateOf<List<Stop>?>(null) }
     val base = current?.city ?: trip.basePlace()
     val select: (Place) -> Unit = { place ->
@@ -91,7 +92,7 @@ fun TripHomeScreen(trip: Trip, country: CountryFile?, onBack: () -> Unit, onEdit
             }
             if (tab == 1) {
                 val pins = if (all) trip.stops.filter { it.date.isNotEmpty() }.sortedBy { it.date } else route
-                RouteMap(pins, base, { editing = it }, select, { search = true })
+                RouteMap(pins, base, { editing = it }, select, { search = true }, { explore = true })
             } else key(tab, date) {
                 Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(18.dp),
                     verticalArrangement = Arrangement.spacedBy(14.dp)) {
@@ -137,6 +138,7 @@ fun TripHomeScreen(trip: Trip, country: CountryFile?, onBack: () -> Unit, onEdit
                                     onChange(trip.replaceDay(date, route.withOrder(order)))
                                 }
                             }
+                            DiscoverButton { explore = true }
                             PrimaryButton(if (saved) "Save a place" else "Add a stop") { search = true }
                             if (!saved && route.size in 2..5) {
                                 OutlinedButton({ context.openOfficialPage(route.directions()) }, modifier = Modifier.fillMaxWidth()) {
@@ -163,6 +165,14 @@ fun TripHomeScreen(trip: Trip, country: CountryFile?, onBack: () -> Unit, onEdit
                     }
                 }
             }
+        }
+    }
+    if (explore) {
+        val anchors = if (tab == 1 && all) trip.days.mapNotNull { it.city ?: trip.basePlace() } + trip.stops.map { it.place }
+            else listOfNotNull(base) + route.map { it.place }
+        NearbySheet(anchors, { explore = false }, "Choose place") {
+            explore = false
+            select(it)
         }
     }
     if (search) PlaceSearch(route.lastOrNull()?.place ?: base, { search = false }, select)

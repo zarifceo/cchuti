@@ -27,6 +27,8 @@ The first build downloads dependencies and Robolectric SDKs. The Compose tests m
 
 Starter guides cover Krabi, Kathmandu, Kuala Lumpur, Malé, Tokyo, Kyoto, Osaka, Paris, Istanbul and Singapore. The official visa source notes cover Malaysia, Maldives, Nepal, Singapore and Thailand for an ordinary Bangladeshi passport. They are dated snapshots. Always verify current rules with the relevant authority. See [adding a country](docs/adding-a-country.md).
 
+Use Explore nearby from Explore, Itinerary or Map. Choose a city or stop and a category. The public [Overpass API](https://overpass-api.de/) returns a sample of up to 100 mapped features. Chhuti shows up to 25 in range sorted by direct distance. Coverage and recorded hours vary. Activities are venues, with no ticket inventory or event listings. Arrange provider capacity before scaling.
+
 Geocoding uses Photon by komoot. Map data and tiles are from [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). Public endpoints are suitable for light development traffic. Review [Photon hosting](https://github.com/komoot/photon) and the [tile policy](https://operations.osmfoundation.org/policies/tiles/) before scaling. Guide covers include generated destination imagery for illustration.
 
 [Privacy](docs/privacy.md) · [Font license](docs/fonts-OFL.txt) · [MIT license](LICENSE)

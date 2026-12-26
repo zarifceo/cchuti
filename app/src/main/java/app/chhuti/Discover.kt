@@ -205,6 +205,7 @@ internal fun HomeScreen(trips: List<Trip>, catalog: CountryCatalog, onOpen: (Str
                onNew: (Place?) -> Unit, onAbout: () -> Unit, onProfile: () -> Unit, onDelete: (String) -> Unit) {
     var tab by rememberSaveable { mutableIntStateOf(if (trips.isEmpty()) 0 else 1) }
     var search by rememberSaveable { mutableStateOf(false) }
+    var explore by rememberSaveable { mutableStateOf(false) }
     var guide by rememberSaveable { mutableIntStateOf(-1) }
     var deleting by remember { mutableStateOf<Trip?>(null) }
     BackHandler(tab != 0) { tab = 0 }
@@ -236,6 +237,7 @@ internal fun HomeScreen(trips: List<Trip>, catalog: CountryCatalog, onOpen: (Str
                         Icon(Icons.Outlined.Search,null,tint = pine)
                         Text("Search cities, islands, landmarks", color = ChhutiMuted, fontSize = 15.sp)
                     }
+                    DiscoverButton { explore = true }
                     Box(Modifier.fillMaxWidth().height(222.dp).clip(rounded).clickable { guide = 0 }) {
                         Poster(0,Modifier.matchParentSize())
                         Box(Modifier.matchParentSize().background(Brush.verticalGradient(
@@ -286,6 +288,10 @@ internal fun HomeScreen(trips: List<Trip>, catalog: CountryCatalog, onOpen: (Str
                 }
             }
         }
+    }
+    if (explore) NearbySheet(guides.map { it.city }, { explore = false }, "Plan here") {
+        explore = false
+        onNew(it)
     }
     if (search) PlaceSearch(null, { search = false }) { search = false; onNew(it) }
     guides.getOrNull(guide)?.let { g ->

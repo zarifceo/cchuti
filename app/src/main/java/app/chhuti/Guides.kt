@@ -71,7 +71,7 @@ suspend fun findPlaces(text: String, near: Place?): List<Place> = withContext(Di
     val query = URLEncoder.encode(text.trim(), "UTF-8")
     val connection = URL("https://photon.komoot.io/api/?q=$query&lang=en&limit=10$bias").openConnection() as HttpURLConnection
     try {
-        connection.setRequestProperty("User-Agent", "Chhuti/2.0 (https://github.com/zarifceo/cchuti)")
+        connection.setRequestProperty("User-Agent", "Chhuti/3.1 (https://github.com/zarifceo/cchuti)")
         connection.connectTimeout = 6000
         connection.readTimeout = 8000
         connection.inputStream.bufferedReader().use { photonResults(it.readText()) }
