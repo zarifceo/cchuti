@@ -138,7 +138,7 @@ const near = await shapes("50m")
 const tiny = near.features.map(f => ({ iso: isoOf(f.properties), at: [f.properties.LABEL_X, f.properties.LABEL_Y] })).filter(p => p.iso !== "--")
 const files = {
   "world.bin": build(await shapes("110m"), { tolerance: 0.015, scale: 100, smallest: 0 }, tiny.filter((p, i) => tiny.findIndex(q => q.iso === p.iso) === i)),
-  "region.bin": build(near, { tolerance: 0.028, scale: 100, smallest: 0.012, skip: ["AQ"] }),
+  "region.bin": build(near, { tolerance: 0.028, scale: 100, smallest: 0.001, skip: ["AQ"] }),
 }
 const size = Object.values(files).reduce((sum, file) => sum + file.length, 0)
 if (size > LIMIT) throw new Error(`${size} bytes is more than the ${LIMIT} the app has room for`)

@@ -9,16 +9,15 @@
     <string name="art_west">Turn west</string>
     <string name="art_closer">Closer</string>
     <string name="art_further">Further away</string>
-    <string name="art_diary">CHHUTI · TRAVEL DIARY</string>
     <string name="art_stamp">Stamp: %1$s, %2$s, %3$s</string>
     <string name="art_sticker">Sticker: %s</string>
     <string name="art_from">From</string>
     <string name="art_to">To</string>
     <string name="art_when">When</string>
-    <string name="art_days">Days</string>
-    <string name="art_travellers">Travellers</string>
-    <string name="art_stops">Places</string>
-    <string name="art_cities">Cities</string>
+    <plurals name="art_days"><item quantity="one">Day</item><item quantity="other">Days</item></plurals>
+    <plurals name="art_travellers"><item quantity="one">Traveller</item><item quantity="other">Travellers</item></plurals>
+    <plurals name="art_stops"><item quantity="one">Place</item><item quantity="other">Places</item></plurals>
+    <plurals name="art_cities"><item quantity="one">City</item><item quantity="other">Cities</item></plurals>
     <string name="art_distance">Distance</string>
     <string name="art_km">%s km</string>
     <string name="art_pass">TRIP PASS</string>
