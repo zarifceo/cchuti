@@ -145,6 +145,31 @@ class TripPartsTest : TripTest() {
         await { now().stops.first { it.id == "idea" }.date == now().days[0].date }
     }
 
+    @Test fun notesAndBookingsAreKept() {
+        openTrip(trip(LocalDate.now().plusDays(60)).copy(memo = "", costs = emptyList(), bookings = emptyList()))
+        press(R.string.write); enter(R.string.notes, "Meet at Tokyo Station"); press(R.string.save_changes)
+        await { now().memo == "Meet at Tokyo Station" }
+        part(R.string.part_prepare)
+        press(R.string.add); enter(R.string.booking_label, "Beach hotel"); press(R.string.save_booking)
+        await { now().bookings.singleOrNull()?.name == "Beach hotel" }
+        part(R.string.trip_part_book); sees("Beach hotel")
+        press("Beach hotel"); press(R.string.remove_booking)
+        await { now().bookings.isEmpty() }
+    }
+
+    @Test fun aHeldStopIsDraggedToAnotherPlace() {
+        openTrip(trip(LocalDate.now().plusDays(60)).let { t -> t.copy(bookings = emptyList(), stops = t.stops.map { it.copy(notes = "") }) })
+        part(R.string.part_plan)
+        val day = now().days[0].date
+        fun order() = now().stops.filter { it.date == day }.map { it.id }
+        val names = now().stops.filter { it.date == day }.map { it.place.name }
+        val list = ui.onAllNodes(hasScrollToNodeAction()).onLast()
+        list.performScrollToNode(hasText(names[1]))
+        ui.onNode(hasText(names[0]) and hasClickAction()).performTouchInput { down(center); advanceEventTime(700); repeat(10) { moveBy(androidx.compose.ui.geometry.Offset(0f, 45f)) }; up() }
+        await { order().first() == "s1" }
+        assertEquals("A set time stays with its stop", "11:00", now().stops.first { it.id == "s1" }.time)
+    }
+
     @Test fun picturesArePickedKeptPrivatelyAndRemoved() {
         openTrip(trip(LocalDate.now().minusDays(9)))
         part(R.string.trip_part_memories)

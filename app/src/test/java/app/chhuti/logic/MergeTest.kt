@@ -120,6 +120,9 @@ class MergeTest {
         assertEquals(mine.photos, merged.photos)
         // Nobody can put one here through the group either.
         assertEquals(mine.photos, mine.withShared(JsonObject(mine.sharedDoc() + ("photos" to JsonArray(emptyList())))).photos)
+        val removed = mine.copy(photos = emptyList())
+        assertEquals(mine.photos, removed.undo(mine, removed).photos)
+        assertEquals("A picture added since then stays", listOf("new"), mine.copy(photos = listOf(DayPhoto("new"))).undo(mine, mine.copy(name = "x")).photos.map { it.id })
         assertTrue(mine.restoredCopy().photos.isEmpty())
         assertTrue(mine.privateCopy("Copy").photos.isEmpty())
     }
