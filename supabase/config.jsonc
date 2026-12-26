@@ -98,6 +98,8 @@
     // The function checks the session with Auth itself, which also works with asymmetric signing keys.
     "place-details": { "enabled": true, "verify_jwt": false, "entrypoint": "./functions/place-details/index.ts" },
     // Every call costs money, so the gateway already turns away whoever has no session. The function asks Auth as well.
-    "astra": { "enabled": true, "verify_jwt": true, "entrypoint": "./functions/astra/index.ts" }
+    "astra": { "enabled": true, "verify_jwt": true, "entrypoint": "./functions/astra/index.ts" },
+    // Takes no input and only removes leftover photos, so it answers without a session.
+    "tidy": { "enabled": true, "verify_jwt": false, "entrypoint": "./functions/tidy/index.ts" }
   }
 }
