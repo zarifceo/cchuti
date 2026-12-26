@@ -41,6 +41,14 @@ internal class Settings(context: Context) {
     var astraAgreed: String
         get() = prefs.getString("astraFor", "").orEmpty()
         set(value) = prefs.edit { putString("astraFor", value) }
+    private val guestChoice = MutableStateFlow(prefs.getBoolean("guest", false))
+    /** Whether somebody chose to use the app without an account for now. */
+    val guest: StateFlow<Boolean> = guestChoice
+    fun guest(on: Boolean) { prefs.edit { putBoolean("guest", on) }; guestChoice.value = on }
+    /** Whether the trips without an account were started by such a guest. Older ones only open after the phone's own lock. */
+    var guestTrips: Boolean
+        get() = prefs.getBoolean("guestTrips", false)
+        set(value) = prefs.edit { putBoolean("guestTrips", value) }
     /** What this person is called in shared trips. */
     var name: String
         get() = prefs.getString("name", "").orEmpty()
@@ -185,7 +193,7 @@ internal class Home(private val app: Application, val fetch: Fetch = ::fetchData
     /** The trips of whoever uses this phone now, for work without a screen. Null while signed out. */
     suspend fun currentDesk(): Desk? {
         val backend = backend.value ?: return deviceDesk()
-        return when (val status = backend.keeper.status.first { it != SignIn.Checking }) { is SignIn.In -> desk(backend, status.who); else -> null }
+        return when (val status = backend.keeper.status.first { it != SignIn.Checking }) { is SignIn.In -> desk(backend, status.who); SignIn.Out -> if (settings.guest.value) deviceDesk() else null; else -> null }
     }
 
     /**
@@ -238,6 +246,16 @@ internal class Home(private val app: Application, val fetch: Fetch = ::fetchData
     /** Files on this phone whose trips don't belong to any account yet. */
     fun looseTrips(): List<File> = listOf(firstVersionFile, deviceFile).filter { it.exists() && it.length() > 0 }
 
+    val oldestTrips get() = firstVersionFile.exists() && firstVersionFile.length() > 0
+
+    /** Whether trips from before guests existed lie on this phone. Whoever wants to go on without an account must unlock the phone first. */
+    val guestMustUnlock get() = !settings.guestTrips && deviceFile.exists() && deviceFile.length() > 0
+
+    fun startAsGuest(unlocked: Boolean = false) {
+        if (!guestMustUnlock) settings.guestTrips = true else if (!unlocked) return
+        settings.guest(true)
+    }
+
     /** Moves those trips to the signed-in account. The old file is only removed once the trips are safely in the new one. */
     suspend fun adoptLooseTrips(desk: Desk): Int = withContext(Dispatchers.IO) {
         var moved = 0
@@ -253,6 +271,7 @@ internal class Home(private val app: Application, val fetch: Fetch = ::fetchData
             if (file == deviceFile) OwnPhotos(photoFolder(null)).moveTo(photoFolder(desk.who?.user))
             moved += old.trips.size
             TripStore(file).erase()
+            if (file == deviceFile) settings.guestTrips = false
         }
         moved
     }

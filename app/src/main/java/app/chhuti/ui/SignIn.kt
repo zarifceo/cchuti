@@ -277,8 +277,12 @@ private val slides = listOf("pokhara" to R.string.home_promise_passport, "kyoto"
 }
 
 @Composable private fun Welcome(home: Home, model: SignInModel, privacy: () -> Unit) = Front(home) {
+    var message by remember { mutableStateOf<Int?>(null) }
+    val unlock = rememberScreenLock(t(R.string.unlock_title), t(R.string.unlock_text)) { right -> if (right == true) home.startAsGuest(true) else message = if (right == null) R.string.no_screen_lock else null }
     BigButton(t(R.string.create_account)) { model.go(Step.CREATE) }
     ClearButton(t(R.string.sign_in)) { model.go(Step.SIGN_IN) }
+    message?.let { Banner(t(it), tone = Tone.WARN) }
+    TextButton({ if (home.guestMustUnlock) unlock() else home.startAsGuest() }, Modifier.align(Alignment.CenterHorizontally).heightIn(min = 48.dp), colors = ButtonDefaults.textButtonColors(contentColor = Color.White)) { Text(t(R.string.guest_start), style = MaterialTheme.typography.titleSmall) }
     FlowRow(Modifier.fillMaxWidth(), Arrangement.Center) {
         TextButton(privacy, colors = ButtonDefaults.textButtonColors(contentColor = Color.White)) { Text(t(R.string.privacy)) }
         if (home.canConfigure) TextButton(home::forgetProject, colors = ButtonDefaults.textButtonColors(contentColor = Color.White)) { Text(t(R.string.change_project)) }

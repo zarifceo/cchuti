@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guest_start">আগে একটু ঘুরে দেখি</string>
+    <string name="guest_door">অ্যাকাউন্ট খুলুন বা সাইন ইন করুন</string>
+    <string name="guest_needs_title">এর জন্য অ্যাকাউন্ট লাগবে</string>
+    <string name="guest_needs_text">অ্যাকাউন্ট খুলতে টাকা লাগে না। এই ফোনের ট্রিপগুলোও সঙ্গে নিতে পারবেন।</string>
+    <string name="guest_offer_title">বন্ধুদের আর অ্যাস্ট্রার সঙ্গে প্ল্যান করুন</string>
+    <string name="guest_offer_text">ফ্রি অ্যাকাউন্ট থাকলে ট্রিপ শেয়ার, চ্যাট আর কমিউনিটিতে পোস্ট করা যায়, অ্যাস্ট্রাও প্ল্যান সাজিয়ে দেয়। তার আগে ট্রিপগুলো শুধু এই ফোনেই থাকে।</string>
+    <string name="guest_loose_text">এগুলো সাইন ইনের আগে বানানো। আপনার অ্যাকাউন্টে আনবেন? নিজে শেয়ার না করা পর্যন্ত আর কেউ দেখবে না।</string>
+</resources>

@@ -37,18 +37,20 @@ import java.util.UUID
     var busy by remember { mutableStateOf(false) }
     if (files.isEmpty()) return
     val moved = t(R.string.loose_done)
-    val ask = rememberScreenLock(t(R.string.loose_title), stage.desk.who?.email.orEmpty()) { right ->
-        if (right != true) { problem = if (right == null) R.string.no_screen_lock else null; return@rememberScreenLock }
+    fun move() {
         busy = true
         scope.launch {
             try { stage.home.adoptLooseTrips(stage.desk); stage.say(moved) } catch (_: Exception) { problem = R.string.loose_failed } finally { busy = false; files = stage.home.looseTrips() }
         }
     }
+    val ask = rememberScreenLock(t(R.string.loose_title), stage.desk.who?.email.orEmpty()) { right -> if (right == true) move() else problem = if (right == null) R.string.no_screen_lock else null }
+    // Trips made as a guest were never behind a lock. A file from an older version still is.
+    val open = remember(files) { stage.home.settings.guestTrips && files.size == 1 && !stage.home.oldestTrips }
     Card(color = MaterialTheme.colorScheme.secondaryContainer) {
         Strong(t(R.string.loose_title))
-        Text(t(R.string.loose_text), style = MaterialTheme.typography.bodySmall)
+        Text(t(if (open) R.string.guest_loose_text else R.string.loose_text), style = MaterialTheme.typography.bodySmall)
         problem?.let { Text(t(it), Modifier.semantics { liveRegion = LiveRegionMode.Polite }, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall) }
-        SoftButton(t(R.string.loose_move), busy = busy, onClick = ask)
+        SoftButton(t(R.string.loose_move), busy = busy, onClick = { if (open) move() else ask() })
     }
 }
 

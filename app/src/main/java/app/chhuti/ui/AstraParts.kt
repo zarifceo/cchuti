@@ -102,6 +102,7 @@ private val AstraProblem.passing get() = error in setOf(AstraError.OFFLINE, Astr
 @Composable internal fun Trouble(problem: AstraProblem, modifier: Modifier = Modifier, retry: (() -> Unit)? = null, other: String? = null, onOther: () -> Unit = {}) {
     val (title, text) = words(problem)
     val nav = stage().nav
+    val door = LocalAccountDoor.current
     Card(modifier.semantics { liveRegion = LiveRegionMode.Polite }, padding = 20.dp, gap = 10.dp) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             Icon(if (problem.error == AstraError.OFFLINE) Icons.Rounded.CloudOff else if (problem.error in setOf(AstraError.DAILY_LIMIT, AstraError.BUDGET_REACHED)) Icons.Rounded.Bedtime else Icons.Rounded.ErrorOutline, null, Modifier.size(26.dp), tint = MaterialTheme.colorScheme.tertiary)
@@ -109,7 +110,7 @@ private val AstraProblem.passing get() = error in setOf(AstraError.OFFLINE, Astr
         }
         Text(text, color = MaterialTheme.colorScheme.onSurfaceVariant)
         if (other != null) BigButton(other, onClick = onOther)
-        if (problem.error == AstraError.SIGNED_OUT) SoftButton(t(R.string.astra_to_profile), Modifier.fillMaxWidth()) { nav.open(Page.Profile) }
+        if (problem.error == AstraError.SIGNED_OUT) SoftButton(t(R.string.astra_to_profile), Modifier.fillMaxWidth()) { if (door != null) door(null) else nav.open(Page.Profile) }
         else if (retry != null && problem.passing) SoftButton(t(R.string.try_again), Modifier.fillMaxWidth(), icon = Icons.Rounded.Refresh, onClick = retry)
     }
 }

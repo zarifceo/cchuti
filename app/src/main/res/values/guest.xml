@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guest_start">Look around first</string>
+    <string name="guest_door">Create account or sign in</string>
+    <string name="guest_needs_title">This needs an account</string>
+    <string name="guest_needs_text">It’s free. The trips on this phone can come with you.</string>
+    <string name="guest_offer_title">Plan with friends and Astra</string>
+    <string name="guest_offer_text">With a free account you can share trips, chat, post to Community and let Astra plan with you. Until then your trips stay only on this phone.</string>
+    <string name="guest_loose_text">You made these before signing in. Move them into your account? They stay private until you share them.</string>
+</resources>

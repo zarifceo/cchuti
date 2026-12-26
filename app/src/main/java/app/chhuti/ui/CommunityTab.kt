@@ -119,7 +119,7 @@ private val wide = Modifier.padding(horizontal = 20.dp)
                 Sky(height = 300.dp)
                 Column(Modifier.statusBarsPadding().padding(20.dp, 14.dp), Arrangement.spacedBy(18.dp)) {
                     Title(t(R.string.base_community), line = t(R.string.people_line))
-                    Card(padding = 20.dp) {
+                    if (LocalAccountDoor.current != null) AccountOffer() else Card(padding = 20.dp) {
                         Icon(Icons.Rounded.Groups, null, Modifier.size(32.dp), tint = MaterialTheme.colorScheme.secondary)
                         Text(t(R.string.people_no_account), style = MaterialTheme.typography.titleLarge)
                         Text(t(R.string.people_no_account_text), color = MaterialTheme.colorScheme.onSurfaceVariant)

@@ -91,7 +91,8 @@ internal class SharedAlbum(private val album: TripAlbum, private val scope: Coro
     Column(modifier, Arrangement.spacedBy(10.dp)) {
         if (circle == null || !view.shared) {
             Section(t(R.string.people_album))
-            if (stage.desk.cloud == null) Hint(t(R.string.people_album_no_account))
+            if (stage.desk.cloud == null && LocalAccountDoor.current != null) AccountNote(R.string.people_album_no_account)
+            else if (stage.desk.cloud == null) Hint(t(R.string.people_album_no_account))
             else Card(onClick = { stage.nav.open(Page.Together(view.id)) }, color = MaterialTheme.colorScheme.secondaryContainer) {
                 Row(Modifier, Arrangement.spacedBy(14.dp), Alignment.CenterVertically) { Icon(Icons.Rounded.PhotoLibrary, null, Modifier.size(30.dp)); Column(Modifier.weight(1f)) { Strong(t(R.string.people_album_together)); Text(t(R.string.people_album_together_text), style = MaterialTheme.typography.bodySmall) }; Icon(Icons.Rounded.ChevronRight, null) }
             }

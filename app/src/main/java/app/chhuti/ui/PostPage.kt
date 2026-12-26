@@ -51,7 +51,7 @@ private class Talked(private val circle: Circle, private val post: String) {
 @Composable internal fun PostPage(id: String) {
     val stage = stage()
     val circle = circle()
-    if (circle == null) { Page(t(R.string.base_community), stage.nav::back) { Banner(t(R.string.people_no_account_text)) }; return }
+    if (circle == null) { Page(t(R.string.base_community), stage.nav::back) { AccountNote(R.string.people_no_account_text) }; return }
     val scope = rememberCoroutineScope()
     val post = circle.posts[id]
     var trouble by remember { mutableStateOf<Int?>(null) }

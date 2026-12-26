@@ -110,7 +110,8 @@ private fun rows(state: ChatState, read: Long, zone: ZoneId): List<ChatRow> = bu
     val circle = circle()
     if (circle == null || !view.shared) {
         Page(t(R.string.people_chat), stage.nav::back) {
-            if (stage.desk.cloud == null) Empty(Icons.Rounded.Forum, t(R.string.people_chat_none), t(R.string.people_chat_no_account))
+            if (stage.desk.cloud == null && LocalAccountDoor.current != null) AccountNote(R.string.people_chat_no_account)
+            else if (stage.desk.cloud == null) Empty(Icons.Rounded.Forum, t(R.string.people_chat_none), t(R.string.people_chat_no_account))
             else Empty(Icons.Rounded.Forum, t(R.string.people_chat_none), t(R.string.people_chat_share_first), t(R.string.plan_together)) { stage.nav.open(Page.Together(view.id)) }
         }
         return

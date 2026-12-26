@@ -112,6 +112,7 @@ internal fun android.app.Activity.speak(home: Home, tag: String) {
             Tiles(listOfNotNull(
                 Tile(Icons.Rounded.Public, t(R.string.home_world), t(R.string.home_world_line), scheme.secondaryContainer, scheme.onSecondaryContainer, world),
                 if (who != null) Tile(Icons.Rounded.Groups, t(R.string.home_community), t(R.string.home_community_line), scheme.primaryContainer, scheme.onPrimaryContainer) { stage.nav.open(Page.EditPerson) } else null))
+            AccountOffer(Modifier.padding(horizontal = 20.dp))
             if (who != null) Box(Modifier.padding(horizontal = 20.dp)) { LooseTrips() }
 
             Section(t(R.string.home_your_way), Modifier.padding(start = 20.dp, end = 20.dp, top = 8.dp))

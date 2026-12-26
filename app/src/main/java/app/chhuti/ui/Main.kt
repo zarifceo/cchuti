@@ -52,9 +52,11 @@ import java.io.File
     }
     when (val sign = server.keeper.status.collectAsState().value) {
         SignIn.Checking -> Splash()
-        SignIn.Out -> SignInFlow(home, server)
+        SignIn.Out -> if (!home.settings.guest.collectAsState().value) SignInFlow(home, server) else if (ready == null) Splash() else key("guest") {
+            CompositionLocalProvider(LocalAccountDoor provides { invite -> if (invite != null) opened.value = Opened(invite = invite); home.settings.guest(false) }) { Planner(home, remember { home.deviceDesk() }, ready, opened) }
+        }
         SignIn.NeedsConnection -> ConnectOnce(server)
-        is SignIn.In -> if (ready == null) Splash() else key(sign.who.user) { Planner(home, remember { home.desk(server, sign.who) }, ready, opened) }
+        is SignIn.In -> { LaunchedEffect(sign) { home.settings.guest(false) }; if (ready == null) Splash() else key(sign.who.user) { Planner(home, remember { home.desk(server, sign.who) }, ready, opened) } }
     }
 }
 

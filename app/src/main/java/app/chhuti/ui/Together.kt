@@ -211,7 +211,7 @@ private val TripView.unsent get() = link != null && (link.revision == 0 || link.
     val stage = stage()
     val link = view.link
     Page(t(R.string.plan_together), stage.nav::back) {
-        if (stage.desk.cloud == null) { Banner(t(R.string.needs_account)); return@Page }
+        if (stage.desk.cloud == null) { AccountNote(R.string.needs_account); return@Page }
         if (link == null) StartSharing(view) else if (link.ended.isNotEmpty()) ShareNotices(view) else Group(view, link, stage.desk.cloud!!)
     }
 }
@@ -516,7 +516,7 @@ private val shownFields = setOf("name", "startDate", "endDate", "destination", "
             }
         }
     })) {
-        if (cloud == null) { Banner(t(R.string.needs_account)); return@Page }
+        if (cloud == null) { AccountNote(R.string.needs_account, clean.ifEmpty { null }); return@Page }
         Empty(Icons.Rounded.GroupAdd, t(R.string.join_head), t(R.string.join_text))
         Input(t(R.string.invite_code), code, limit = 16, typing = Typing.INVITE) { code = it.uppercase() }
         Input(t(R.string.your_name_here), name, typing = Typing.NAME, limit = 60) { name = it }

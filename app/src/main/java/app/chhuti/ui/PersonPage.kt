@@ -34,7 +34,7 @@ private val wide = Modifier.padding(horizontal = 20.dp)
 @Composable internal fun PersonPage(id: String) {
     val stage = stage()
     val circle = circle()
-    if (circle == null) { Page(t(R.string.base_community), stage.nav::back) { Banner(t(R.string.people_no_account_text)) }; return }
+    if (circle == null) { Page(t(R.string.base_community), stage.nav::back) { AccountNote(R.string.people_no_account_text) }; return }
     val scope = rememberCoroutineScope()
     val person = circle.people[id]
     val feed = circle.feed(FeedQuery(author = id))
@@ -183,7 +183,7 @@ private val handleRule = Regex("[a-z0-9_]{3,20}")
 @Composable internal fun EditPersonPage() {
     val stage = stage()
     val circle = circle()
-    if (circle == null) { Page(t(R.string.people_make_profile), stage.nav::back) { Banner(t(R.string.people_no_account_text)) }; return }
+    if (circle == null) { Page(t(R.string.people_make_profile), stage.nav::back) { AccountNote(R.string.people_no_account_text) }; return }
     val load = rememberTask()
     LaunchedEffect(circle) { load.run { circle.loadMe() } }
     if (!circle.known) {

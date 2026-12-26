@@ -33,7 +33,7 @@ private const val MOST_PHOTOS = 8
 @Composable internal fun ComposePage(page: Page.Compose) {
     val stage = stage()
     val circle = circle()
-    if (circle == null) { Page(t(R.string.people_share_title), stage.nav::back) { Banner(t(R.string.people_no_account_text)) }; return }
+    if (circle == null) { Page(t(R.string.people_share_title), stage.nav::back) { AccountNote(R.string.people_no_account_text) }; return }
     val task = rememberTask()
     LaunchedEffect(circle) { if (!circle.known) task.run { circle.loadMe() } }
     var chosen by rememberSaveable { mutableStateOf(page.trip) }

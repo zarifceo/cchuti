@@ -46,6 +46,7 @@ import java.time.temporal.ChronoUnit
     val abroad = remember(next, last, stage) { listOfNotNull(next, last).firstNotNullOfOrNull { trip -> stage.atlas.country(trip.mainCountry(stage.atlas))?.takeIf { it.id != HOME_COUNTRY } } }
     val name = stage.home.settings.name.trim().substringBefore(' ')
 
+    val guest = LocalAccountDoor.current != null
     LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = LocalRoom.current)) {
         item("head") {
             Box {
@@ -83,6 +84,7 @@ import java.time.temporal.ChronoUnit
                 PhotoCard(last.name, Modifier.fillMaxWidth().heightIn(min = 180.dp), t(R.string.astra_story_line), MaterialTheme.shapes.large, true, picture = { Cover(last, stage.atlas, it) }) { nav.open(Page.Recap(last.id)) }
             }
         }
+        if (guest) item("account") { AccountOffer(Modifier.padding(horizontal = 20.dp).padding(top = 22.dp)) }
         item("left") {
             Column(Modifier.fillMaxWidth().padding(horizontal = 24.dp).padding(top = 22.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                 // Without an account there is nobody to ask, so no promise about how often.
