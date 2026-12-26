@@ -37,7 +37,7 @@ abstract class ScreenTest {
     internal fun open(trips: List<Trip>) { TripStore(file).save(AppState(trips)); open(Desk(TripBook(TripStore(file), { it.upgraded() }))) }
 
     /** One page or piece alone, with everything it can reach. */
-    internal fun show(trips: List<Trip> = emptyList(), desk: Desk? = null, home: Home = Home(app) { url -> answer(url) }, body: @Composable (Stage) -> Unit) {
+    internal fun show(trips: List<Trip> = emptyList(), desk: Desk? = null, home: Home = Home(app) { url -> answer(url) }, black: Boolean = false, body: @Composable (Stage) -> Unit) {
         if (desk == null) TripStore(file).save(AppState(trips))
         val used = desk ?: Desk(TripBook(TripStore(file), { it.upgraded() }))
         ui.setContent {
@@ -45,7 +45,7 @@ abstract class ScreenTest {
             val nav = rememberNav()
             val scope = rememberCoroutineScope()
             val stage = remember { Stage(home, used, content, nav, SnackbarHostState(), scope, "Undo") }
-            ChhutiTheme { if (shelf is Shelf.Open) CompositionLocalProvider(LocalStage provides stage) { body(stage) } }
+            ChhutiTheme(pure = black) { if (shelf is Shelf.Open) CompositionLocalProvider(LocalStage provides stage) { body(stage) } }
         }
         await { used.book.view.value is Shelf.Open }
     }

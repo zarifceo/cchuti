@@ -20,6 +20,10 @@ internal class Settings(context: Context) {
     /** "light", "dark", or empty to follow the phone. */
     val theme: StateFlow<String> = themeChoice
     fun theme(value: String) { prefs.edit { putString("theme", value) }; themeChoice.value = value }
+    private val blackChoice = MutableStateFlow(prefs.getBoolean("black", false))
+    /** Whether the dark look uses true black instead of grey. */
+    val black: StateFlow<Boolean> = blackChoice
+    fun black(on: Boolean) { prefs.edit { putBoolean("black", on) }; blackChoice.value = on }
     var reminders: Boolean
         get() = prefs.getBoolean("reminders", false)
         set(value) = prefs.edit { putBoolean("reminders", value) }

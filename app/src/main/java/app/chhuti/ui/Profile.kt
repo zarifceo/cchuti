@@ -62,7 +62,6 @@ internal fun android.app.Activity.speak(home: Home, tag: String) {
     var deleting by rememberSaveable { mutableStateOf(false) }
     var going by remember { mutableStateOf(false) }
     var unsaved by remember { mutableStateOf(false) }
-    val theme by home.settings.theme.collectAsState()
     val shownName = name.ifBlank { who?.email?.substringBefore('@') ?: t(R.string.traveller) }
 
     Column(Modifier.fillMaxSize().statusBarsPadding().verticalScroll(rememberScrollState()).padding(start = 20.dp, end = 20.dp, top = 14.dp, bottom = 28.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
@@ -82,8 +81,7 @@ internal fun android.app.Activity.speak(home: Home, tag: String) {
             Hint(t(R.string.language))
             Chips(listOf("en", "bn"), if (bengali()) "bn" else "en", label = { if (it == "bn") "বাংলা" else "English" }) { activity?.speak(home, it) }
             Hint(t(R.string.appearance))
-            Chips(listOf("", "light", "dark"), theme, icon = { when (it) { "light" -> Icons.Rounded.LightMode; "dark" -> Icons.Rounded.DarkMode; else -> Icons.Rounded.PhoneAndroid } },
-                label = { t(when (it) { "light" -> R.string.theme_light; "dark" -> R.string.theme_dark; else -> R.string.theme_phone }) }, onPick = home.settings::theme)
+            AppearanceChoice(home.settings)
             ReminderSwitch()
         }
         Rows(Modifier,

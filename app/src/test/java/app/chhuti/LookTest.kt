@@ -22,8 +22,10 @@ open class LookTest : ScreenTest() {
     protected open val look = "light"
     @Before fun onlyWhenAsked() = assumeTrue(System.getenv("CHHUTI_SCREENS") == "1")
 
+    protected open val black = false
+
     @Test fun pieces() {
-        show {
+        show(black = black) {
             Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
                 Sky()
                 Column(Modifier.padding(20.dp).padding(top = 40.dp), Arrangement.spacedBy(16.dp)) {
@@ -46,3 +48,4 @@ open class LookTest : ScreenTest() {
     }
 }
 @Config(qualifiers = "w411dp-h1500dp-night-420dpi") class DarkLookTest : LookTest() { override val look = "dark" }
+@Config(qualifiers = "w411dp-h1500dp-night-420dpi") class BlackLookTest : LookTest() { override val look = "black"; override val black = true }

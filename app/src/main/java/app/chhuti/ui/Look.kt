@@ -44,11 +44,12 @@ internal val LocalRoom = compositionLocalOf { 28.dp }
 /** The colours of the sky outside at [hour], from top to bottom. The last one is always the screen's own ground. */
 @Composable internal fun skyColors(hour: Int = remember { LocalTime.now().hour }): List<Color> {
     val ground = MaterialTheme.colorScheme.background
+    // At night only a breath of colour, so grey stays grey and black stays black.
     return if (LocalDark.current) when (hour) {
-        in 5..8 -> listOf(Color(0xFF1C3A55), Color(0xFF4A3346), ground)
-        in 9..16 -> listOf(Color(0xFF123F55), Color(0xFF10303D), ground)
-        in 17..19 -> listOf(Color(0xFF3A2A52), Color(0xFF55303A), ground)
-        else -> listOf(Color(0xFF14264A), Color(0xFF102433), ground)
+        in 5..8 -> listOf(Color(0xFF3A2C28), ground, ground)
+        in 9..16 -> listOf(Color(0xFF22303A), ground, ground)
+        in 17..19 -> listOf(Color(0xFF3B2A2A), ground, ground)
+        else -> listOf(Color(0xFF24262F), ground, ground)
     } else when (hour) {
         in 5..8 -> listOf(Color(0xFFFFD3B5), Color(0xFFFFE9D9), ground)
         in 9..16 -> listOf(Color(0xFFA9DDF2), Color(0xFFDDF2F7), ground)
@@ -60,7 +61,7 @@ internal val LocalRoom = compositionLocalOf { 28.dp }
 /** A sky that fades into the page. Sits behind the top of a tab. */
 @Composable internal fun Sky(modifier: Modifier = Modifier, height: Dp = 340.dp) {
     val colors = skyColors()
-    val glow = if (LocalDark.current) Color(0x22FFFFFF) else Color(0x8CFFFFFF)
+    val glow = if (LocalDark.current) Color(0x10FFFFFF) else Color(0x8CFFFFFF)
     Canvas(modifier.fillMaxWidth().height(height)) {
         drawRect(Brush.verticalGradient(colors))
         drawCircle(Brush.radialGradient(listOf(glow, Color.Transparent), Offset(size.width * 0.86f, size.height * 0.16f), size.width * 0.5f), size.width * 0.5f, Offset(size.width * 0.86f, size.height * 0.16f))
@@ -236,7 +237,7 @@ internal class BarItem(val icon: ImageVector, val iconOn: ImageVector, val label
 /** Floats over the page. The orb in the middle is Astra. */
 @Composable internal fun FloatingBar(items: List<BarItem>, selected: Int, modifier: Modifier = Modifier, onPick: (Int) -> Unit) {
     val scheme = MaterialTheme.colorScheme
-    val back = if (LocalDark.current) Color(0xF21B2B34) else Color(0xF7FFFFFF)
+    val back = if (LocalDark.current) scheme.surfaceContainer.copy(alpha = 0.96f) else Color(0xF7FFFFFF)
     // Five labels share one line, so they only grow as far as they fit.
     val grow = (1.25f / LocalConfiguration.current.fontScale).coerceAtMost(1f)
     Box(modifier.fillMaxWidth().navigationBarsPadding().padding(horizontal = 14.dp, vertical = 10.dp), Alignment.BottomCenter) {

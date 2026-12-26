@@ -5,4 +5,6 @@
     <string name="base_astra" translatable="false">Astra</string>
     <string name="base_book">Book</string>
     <string name="base_community">Community</string>
+    <string name="base_black">True black</string>
+    <string name="base_black_text">For dark mode. Turns the background fully black, which saves battery on AMOLED screens.</string>
 </resources>

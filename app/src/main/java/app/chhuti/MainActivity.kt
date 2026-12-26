@@ -38,9 +38,10 @@ class MainActivity : ComponentActivity() {
         Reminders.schedule(this)
         setContent {
             val theme by home.settings.theme.collectAsState()
+            val black by home.settings.black.collectAsState()
             val dark = when (theme) { "light" -> false; "dark" -> true; else -> isSystemInDarkTheme() }
             LaunchedEffect(dark) { SystemBarStyle.auto(Color.TRANSPARENT, Color.TRANSPARENT) { dark }.let { enableEdgeToEdge(it, it) } }
-            ChhutiTheme(theme) { App(home, opened) }
+            ChhutiTheme(theme, black) { App(home, opened) }
         }
     }
 
