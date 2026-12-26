@@ -64,7 +64,7 @@ internal val LocalMapCanvas = staticCompositionLocalOf<MapCanvas> { { picture, p
     var adding by rememberSaveable { mutableStateOf(false) }
     var around by rememberSaveable { mutableStateOf(false) }
     val cards = rememberLazyListState()
-    val events = remember { MapEvents({ picked = it }, { spot = it }) }
+    val events = remember(date) { MapEvents({ picked = it }, { spot = it }) }
     LaunchedEffect(picked, route) { route.indexOfFirst { it.id == picked }.takeIf { it >= 0 }?.let { cards.animateScrollToItem(it) } }
     val said = t(R.string.map_of, if (date == null) t(R.string.all_days) else shortDate(date), many(R.plurals.stops, route.size))
 

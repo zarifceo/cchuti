@@ -5,6 +5,7 @@ import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import java.io.File
+import java.util.UUID
 import kotlin.coroutines.CoroutineContext
 
 /** What the screens see while trips open, once they are open, or when no copy on disk can be read. */
@@ -87,7 +88,9 @@ internal class TripBook(
 
     fun undelete(id: String) = edit { state ->
         val found = state.deleted.find { it.trip.id == id } ?: return@edit state
-        state.copy(trips = state.trips + found.trip, deleted = state.deleted - found)
+        // A shared trip can have been downloaded again since.
+        val trip = if (state.trips.none { it.id == id }) found.trip else found.trip.copy(id = UUID.randomUUID().toString())
+        state.copy(trips = state.trips + trip, deleted = state.deleted - found)
     }
 
     fun retry() { scope.launch { write() } }

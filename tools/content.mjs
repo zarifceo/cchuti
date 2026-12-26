@@ -36,7 +36,9 @@ function checker() {
 const count = n => Number.isInteger(n) && n >= 0
 const money = (fee, name, { need, text }) => {
   text(fee?.label, `${name} label`)
-  need(typeof fee?.amount === "number" && fee.amount >= 0, `${name} amount must be a number`)
+  // null: there is a fee, but nobody publishes it.
+  need(fee?.amount === null ? fee.confirmed === false : typeof fee?.amount === "number" && fee.amount >= 0, `${name} amount must be a number, or null for an unpublished fee`)
+  need(fee?.childAmount == null || (typeof fee.childAmount === "number" && fee.childAmount >= 0), `${name} childAmount must be a number`)
   need(/^[A-Z]{3}$/.test(fee?.currency ?? ""), `${name} currency must be a three-letter code`)
   need(typeof fee?.confirmed === "boolean", `${name} needs confirmed`)
   need(typeof fee?.note === "string", `${name} needs a note`)
@@ -72,6 +74,8 @@ export function checkCountry(data, id) {
   maybe(v.applyLeadCalendarDays, "visa.applyLeadCalendarDays", count)
   maybe(v.applyEarliestCalendarDays, "visa.applyEarliestCalendarDays", count)
   maybe(v.passportMonths, "visa.passportMonths", n => count(n) && n <= 24)
+  maybe(v.passportFromDeparture, "visa.passportFromDeparture", b => typeof b === "boolean" && v.passportMonths != null)
+  maybe(v.entries, "visa.entries", n => count(n) && n >= 1)
   for (const form of data.arrival ?? []) {
     text(form.name, "arrival name"); https(form.url, "arrival url")
     maybe(form.openDays, "arrival openDays", count)
@@ -115,7 +119,8 @@ export function checkDestination(data, id) {
     need(g.bestMonths?.length > 0 && g.bestMonths.every(m => m >= 1 && m <= 12), `${at} bestMonths are invalid`)
     // "closed": officials keep visitors out for now. "advised_against": a government advises against all travel there. Both need a note saying who, since when and where to ask.
     maybe(g.state, `${at} state`, v => ["closed", "advised_against"].includes(v))
-    if (g.state || g.note) { text(g.note, `${at} note`); need(bengali.test(g.noteBn ?? ""), `${at} noteBn must be Bengali`) }
+    for (const s of g.shut ?? []) need(day.test(s.from ?? "") && day.test(s.to ?? "") && s.from <= s.to, `${at} shut dates are invalid`)
+    if (g.state || g.note || g.shut) { text(g.note, `${at} note`); need(bengali.test(g.noteBn ?? ""), `${at} noteBn must be Bengali`) }
     need(g.places?.length >= 4 && g.places.length <= 14, `${at} needs 4 to 14 places`)
     const ids = (g.places ?? []).map(p => p.id)
     need(new Set(ids).size === ids.length, `${at} place ids repeat`)

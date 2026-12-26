@@ -202,4 +202,17 @@ class TripStoreTest {
             }
         }
     }
+
+    @Test fun aRestoredTripNeverSharesAnId() = runBlocking<Unit> {
+        val book = TripBook(TripStore(file), { it.upgraded() }, Dispatchers.Unconfined)
+        book.opened()
+        book.put(trip("old"))
+        book.delete("a")
+        book.put(trip("downloaded again"))
+        book.undelete("a")
+        assertEquals(setOf("old", "downloaded again"), book.state!!.trips.map { it.name }.toSet())
+        assertEquals(2, book.state!!.trips.map { it.id }.toSet().size)
+        assertEquals("downloaded again", book.trip("a")?.name)
+        book.close()
+    }
 }

@@ -16,7 +16,7 @@ object Dates {
 
     fun parse(value: String): LocalDate = LocalDate.parse(value, iso)
 
-    fun parseOrNull(value: String): LocalDate? = runCatching { parse(value) }.getOrNull()
+    fun parseOrNull(value: String): LocalDate? = runCatching { parse(value) }.getOrNull()?.takeIf { it.year in 1900..2200 }
 
     fun format(date: LocalDate): String = date.format(iso)
 

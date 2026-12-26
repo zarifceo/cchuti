@@ -143,7 +143,7 @@ internal fun Facts.code(): String? = Regex("\\b[A-Z]{3}\\b").findAll(currency).m
     Column {
         if (value != null) TextButton({ use(value) }, contentPadding = PaddingValues(horizontal = 4.dp)) { Text(t(R.string.use_reference, num(value))) }
         else TextButton({ busy = true; failed = false; scope.launch { try { home.rates.refresh() } catch (_: IOException) { failed = true } finally { busy = false } } }, enabled = !busy, contentPadding = PaddingValues(horizontal = 4.dp)) { Text(t(if (busy) R.string.loading else R.string.load_reference)) }
-        if (failed) Hint(t(R.string.rate_failed), color = MaterialTheme.colorScheme.error)
+        if (failed) Hint(t(R.string.rate_failed), color = MaterialTheme.colorScheme.error, live = true)
         table?.day?.let { Hint(t(R.string.reference_note, longDate(Dates.format(it)))) }
         WebLink("Rates By Exchange Rate API", "https://www.exchangerate-api.com")
     }

@@ -5,6 +5,7 @@ import kotlinx.coroutines.sync.withLock
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonObject
 import java.io.IOException
+import java.time.DateTimeException
 import java.util.UUID
 import java.util.concurrent.ConcurrentHashMap
 
@@ -58,7 +59,7 @@ internal class TripSync(private val book: TripBook, private val cloud: SharedTri
             val remote = if (head.revision == link.revision && link.base != null) Remote(link.revision, head.updatedBy, head.members, link.base)
                 else cloud.remote(tripId, withDoc = true) ?: return@repeat
             val raw = remote.doc ?: return@repeat
-            val theirs = try { Merge.canonical(raw) } catch (_: IllegalArgumentException) { return Outcome.NEEDS_UPDATE }
+            val theirs = try { Merge.canonical(raw) } catch (_: IllegalArgumentException) { return Outcome.NEEDS_UPDATE } catch (_: DateTimeException) { return Outcome.NEEDS_UPDATE }
             // The answer to my last upload got lost but the upload itself arrived. That is not somebody else's edit.
             val arrived = link.sent != null && remote.updatedBy == cloud.me && raw.same(link.sent)
             val base = if (arrived) theirs else Merge.canonical(link.base ?: raw)
@@ -119,23 +120,38 @@ internal class TripSync(private val book: TripBook, private val cloud: SharedTri
     /** Brings trips shared with this account onto a phone that doesn't have them yet. Returns the ones it added. */
     suspend fun discover(): List<String> {
         val skip = book.opened().let { state -> state.trips.map { it.id } + state.hidden }.toSet()
-        return cloud.mine().keys.filter { it !in skip && adopt(it) }
+        val added = mutableListOf<String>()
+        var failure: IOException? = null
+        // One trip that can't be read shouldn't hide the ones after it.
+        for (id in cloud.mine().keys - skip) try { if (adopt(id)) added += id } catch (e: IOException) { failure = failure ?: e }
+        if (added.isEmpty()) failure?.let { throw it }
+        return added
     }
 
     /** Downloads a shared trip this phone doesn't have yet, for example right after joining it. */
     suspend fun adopt(tripId: String): Boolean {
-        if (book.trip(tripId) != null) return sync(tripId) == Outcome.DONE
+        if (book.trip(tripId) != null && book.link(tripId)?.ended?.isEmpty() == true) return sync(tripId) == Outcome.DONE
         val remote = cloud.remote(tripId, withDoc = true) ?: return false
         val me = remote.members.find { it.id == cloud.me } ?: return false
-        val trip = try { tripJson.decodeFromJsonElement(Trip.serializer(), remote.doc ?: return false).repaired() }
-            catch (_: IllegalArgumentException) { return false }
+        val doc = remote.doc ?: return false
+        val trip = try { arrived(tripId, doc, clock()) } catch (_: IllegalArgumentException) { return false } catch (_: DateTimeException) { return false }
         val link = ShareLink(remote.revision, remote.doc, role = me.role, members = remote.members, syncedAt = clock(), name = me.name)
         book.edit { state ->
-            if (state.trips.any { it.id == tripId }) state
-            else state.copy(trips = state.trips + trip.copy(id = tripId, updatedAt = clock()), links = state.links + (tripId to link), hidden = state.hidden - tripId)
+            val old = state.trips.find { it.id == tripId }
+            val last = state.links[tripId]
+            when {
+                old == null -> state.copy(trips = state.trips + trip, links = state.links + (tripId to link), hidden = state.hidden - tripId)
+                last != null && last.ended.isEmpty() -> state
+                // Invited again after the sharing had ended. The copy from before steps aside, unless nothing was changed in it since.
+                last?.base != null && untouched(old, last.base) -> state.copy(trips = state.trips.map { if (it.id == tripId) old.withShared(doc).copy(updatedAt = clock()) else it }, links = state.links + (tripId to link))
+                else -> state.keepOwnCopy(tripId).let { it.copy(trips = it.trips + trip, links = it.links + (tripId to link), hidden = it.hidden - tripId) }
+            }
         }
         return true
     }
+
+    private fun untouched(trip: Trip, base: JsonObject) =
+        try { Merge.canonical(base).let { Merge.carry(trip.repaired().sharedDoc(), it).same(it) } } catch (_: IllegalArgumentException) { false } catch (_: DateTimeException) { false }
 
     private companion object { const val ROUNDS = 7 }
 }

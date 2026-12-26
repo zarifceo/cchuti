@@ -139,14 +139,15 @@ private fun airportName(code: String) = when (code) { "CGP" -> R.string.city_cha
 }
 
 @Composable private fun visaLine(item: Suggestion): Pair<String, Tone> {
+    if (item.visa?.fit == Fit.NOT_CHECKED) return t(R.string.fit_not_checked) to Tone.WARN
     val visa = item.visa ?: return (if (item.answer == Answer.YES) t(R.string.home_country) else t(R.string.no_rules_yet)) to (if (item.answer == Answer.YES) Tone.GOOD else Tone.WARN)
     val by = visa.applyBy?.let { " " + applyText(visa, it) }.orEmpty()
-    val tone = when { visa.fit == Fit.TIGHT || visa.fit == Fit.LIMITED || visa.country.visa.kind !in setOf("visa_free", "on_arrival", "eta", "evisa") -> Tone.WARN; visa.fit == Fit.CAN_GO || visa.fit == Fit.NEEDS_RATE -> Tone.GOOD; else -> Tone.ERROR }
+    val tone = when { visa.fit == Fit.TIGHT || visa.fit == Fit.LIMITED || visa.country.visa.kind !in setOf("visa_free", "on_arrival", "eta", "evisa") -> Tone.WARN; visa.fit == Fit.CAN_GO || visa.fit == Fit.NEEDS_RATE -> Tone.GOOD; visa.fit == Fit.NOT_CHECKED -> Tone.WARN; else -> Tone.ERROR }
     return t(visaName(visa.country.visa.kind)) + "." + by to tone
 }
 
 @Composable private fun seasonLine(item: Suggestion, wish: Wish): Pair<String, Tone> {
-    val month = Dates.parse(wish.from).monthValue
+    val month = mainMonth(Dates.parse(wish.from), Dates.parse(wish.to))
     val weather = stage().content.climate[item.guide.id]?.let { " " + t(R.string.usual_weather, it.high[month - 1], many(R.plurals.rainy_days, it.rain[month - 1])) }.orEmpty()
     return t(when (item.season) { Season.GOOD -> R.string.season_good; Season.MIXED -> R.string.season_mixed; Season.POOR -> R.string.season_poor }, monthName(month)) + weather to
         when (item.season) { Season.GOOD -> Tone.GOOD; Season.MIXED -> Tone.INFO; Season.POOR -> Tone.WARN }
@@ -154,7 +155,8 @@ private fun airportName(code: String) = when (code) { "CGP" -> R.string.city_cha
 
 @Composable private fun moneyLine(item: Suggestion): Pair<String, Tone>? {
     val daily = item.daily ?: return null
-    val text = t(if (item.fare == null) R.string.daily_before_fare else R.string.daily_after_fare, taka(daily)) + item.worth?.takeIf { item.prices != 1.0 }?.let { " " + t(R.string.feels_like, taka(it)) }.orEmpty()
+    val text = t(if (item.fare == null) R.string.daily_before_fare else R.string.daily_after_fare, taka(daily)) + item.worth?.takeIf { item.prices != 1.0 }?.let { " " + t(R.string.feels_like, taka(it)) }.orEmpty() +
+        item.visa?.cost?.let { feeDoubt(it) }?.let { " $it" }.orEmpty()
     return text to when { daily <= 0 -> Tone.ERROR; (item.worth ?: daily) >= 3000 -> Tone.GOOD; (item.worth ?: daily) >= 1500 -> Tone.INFO; else -> Tone.WARN }
 }
 
@@ -163,10 +165,10 @@ private fun airportName(code: String) = when (code) { "CGP" -> R.string.city_cha
     val context = LocalContext.current
     var pricing by rememberSaveable { mutableStateOf(false) }
     Card(padding = 0.dp, gap = 0.dp) {
-        Box(Modifier.fillMaxWidth().height(150.dp).clickable(role = Role.Button) { stage.nav.open(Page.OfGuide(item.guide.id)) }) {
+        Box(Modifier.fillMaxWidth().heightIn(min = 150.dp).clickable(role = Role.Button) { stage.nav.open(Page.OfGuide(item.guide.id)) }) {
             Cover(item.guide, Modifier.matchParentSize())
             Box(Modifier.matchParentSize().background(shade))
-            Column(Modifier.align(Alignment.BottomStart).padding(14.dp)) {
+            Column(Modifier.align(Alignment.BottomStart).caption().padding(start = 14.dp, end = 14.dp, bottom = 14.dp)) {
                 Text(item.guide.label(), color = Color.White, style = MaterialTheme.typography.headlineSmall)
                 Text(flag(item.country.iso) + "  " + item.country.label(), color = Color.White, style = MaterialTheme.typography.labelLarge)
             }
@@ -180,7 +182,7 @@ private fun airportName(code: String) = when (code) { "CGP" -> R.string.city_cha
             if (item.far) Reason(t(R.string.far_away, distance(item.km)), Tone.WARN)
             if (item.also.isNotEmpty()) Hint(t(R.string.also_there, item.also.map { it.label() }.joinToString(", ")))
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                Button({ stage.nav.open(Page.NewTrip(item.guide.place, null, wish.from, wish.to, wish.adults, wish.children, wish.budget)) }, Modifier.heightIn(min = 48.dp), shape = MaterialTheme.shapes.medium) { Text(t(R.string.plan_this)) }
+                Button({ stage.nav.open(Page.NewTrip(item.guide.place, null, wish.from, wish.to, wish.adults, wish.children, wish.budget, wish.otherPassports)) }, Modifier.heightIn(min = 48.dp), shape = MaterialTheme.shapes.medium) { Text(t(R.string.plan_this)) }
                 if (item.visa != null) SoftButton(t(R.string.entry_rules)) { stage.nav.open(Page.OfCountry(item.country.id)) }
                 if (item.country.id != HOME_COUNTRY) SoftButton(if (item.fare == null) t(R.string.fares) else t(R.string.fare_each, taka(item.fare)), icon = Icons.Rounded.Flight) { pricing = true }
                 Chip(t(R.string.compare), on, enabled = on || more) { toggle(item.country.id) }
@@ -196,15 +198,21 @@ private fun airportName(code: String) = when (code) { "CGP" -> R.string.city_cha
     }
 }
 
+@Composable private fun feeText(cost: VisaCost): String = when {
+    cost.charges.isEmpty() -> "–"
+    cost.unknown -> t(R.string.not_published)
+    else -> (cost.taka?.let { if (it == 0L) t(R.string.free) else taka(it) } ?: cost.charges.filter { it.taka == null }.map { num(plainAmount(it.each ?: 0.0)) + " " + it.currency }.joinToString()) + if (cost.confirmed) "" else " (" + t(R.string.not_confirmed) + ")"
+}
+
 /** Two or three places side by side, one question per row. */
 @Composable private fun CompareSheet(items: List<Suggestion>, wish: Wish, close: () -> Unit) = Sheet(t(R.string.compare), close) {
     val stage = stage()
     val context = LocalContext.current
     val names = items.map { it.guide.label() + ", " + it.country.label() }
-    val month = Dates.parse(wish.from).monthValue
+    val month = mainMonth(Dates.parse(wish.from), Dates.parse(wish.to))
     val rows = buildList {
         add(t(R.string.for_bd_passports) to items.map { visaLine(it).first })
-        add(t(R.string.visa_fees) to items.map { item -> if (item.visa == null) (if (item.country.id == HOME_COUNTRY) t(R.string.free) else "–") else item.visa.cost.taka?.let { if (it == 0L) t(R.string.free) else taka(it) } ?: item.visa.cost.charges.filter { it.taka == null }.joinToString { "${plainAmount(it.each)} ${it.currency}" } })
+        add(t(R.string.visa_fees) to items.map { item -> if (item.visa == null) (if (item.country.id == HOME_COUNTRY) t(R.string.free) else "–") else feeText(item.visa.cost) })
         add(monthName(month) to items.map { item -> stage.content.climate[item.guide.id]?.let { "${num(it.low[month - 1])}–${num(it.high[month - 1])}° · " + many(R.plurals.rainy_days, it.rain[month - 1]) } ?: seasonLine(item, wish).first })
         if (items.any { it.fare != null }) add(t(R.string.fare_person) to items.map { it.fare?.let { fare -> taka(fare) } ?: "–" })
         if (items.any { it.daily != null }) add(t(R.string.left_daily) to items.map { it.daily?.let { left -> taka(left) } ?: "–" })

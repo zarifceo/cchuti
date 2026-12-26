@@ -117,6 +117,39 @@ class UpgradeTest {
         for (bad in listOf(trip.copy(name = " "), trip.copy(startDate = "soon"), trip.copy(costs = listOf(trip.costs[0].copy(amountBdt = 0)))))
             assertThrows(IllegalArgumentException::class.java) { bad.restoredCopy() }
     }
+
+    /** Written by version 3.2 itself on a phone, with a bill in yen that leaves one child out. */
+    @Test fun aTripPlannedInVersion32OpensUnchanged() {
+        val file = File(folder.root, "phone.json").also { File("src/test/resources/saved-by-3.2.json").copyTo(it) }
+        val trip = TripStore(file).load().upgraded().trips.single { it.name == "Japan by rail" }
+        assertEquals("2027-02-09" to "2027-02-14", trip.startDate to trip.endDate)
+        assertEquals(12, trip.stops.size)
+        assertEquals("Meet at gate fou", trip.memo)
+        val bill = trip.costs.single()
+        assertEquals(listOf("Railpass", "JPY", 12_300L), listOf(bill.label, bill.currency, bill.amountBdt))
+        val parts = bill.parts(trip.travellers)
+        assertEquals(3, parts.size)
+        assertEquals(12_300L, parts.values.sum())
+        assertTrue(trip.travellers.single { it.id !in parts }.name.startsWith("Child"))
+    }
+
+    @Test fun oldTicksGetTheirCountry() {
+        val trip = open("1.0").trips.first { it.id == "malaysia-trip" }
+        val named = trip.namedTicks(testAtlas)
+        assertEquals(listOf("malaysia/passport", "malaysia/photo"), named.checkedDocuments)
+        assertEquals(named, named.namedTicks(testAtlas))
+    }
+
+    @Test fun valuesThatWouldBreakAScreenAreRepaired() {
+        val people = listOf(Traveller("a", "A", "Adult"))
+        val wild = Place("Nowhere", "", 900.0, -900.0)
+        val trip = Trip("t", "T", "2027-02-08", "2027-02-09", 0, people, destination = wild, days = listOf(DayPlan("2027-02-08", city = wild)),
+            costs = listOf(CostItem("c", "C", 10, "Food", "a", date = "99999-01-01")), payments = listOf(Payment("p", "a", "a", 1, "soon"))).repaired()
+        for (place in listOf(trip.destination!!, trip.days.first().city!!)) assertTrue(place.lat in -90.0..90.0 && place.lon in -180.0..180.0)
+        assertEquals("", trip.costs.single().date)
+        assertTrue(trip.payments.all { it.date.isEmpty() })
+        assertNull(Dates.parseOrNull("+999999999-12-31"))
+    }
 }
 
 @kotlinx.serialization.Serializable private class OldState(val trips: List<OldTrip>)

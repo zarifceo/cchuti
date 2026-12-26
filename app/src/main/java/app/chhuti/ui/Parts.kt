@@ -9,6 +9,7 @@ import androidx.annotation.PluralsRes
 import androidx.annotation.StringRes
 import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
@@ -95,8 +96,8 @@ internal fun Context.shareText(text: String, title: String) =
         if (action != null) TextButton(onAction, contentPadding = PaddingValues(horizontal = 10.dp)) { Text(action) }
     }
 }
-@Composable internal fun Hint(text: String, modifier: Modifier = Modifier, color: Color = MaterialTheme.colorScheme.onSurfaceVariant, align: TextAlign? = null) =
-    Text(text, modifier, color = color, style = MaterialTheme.typography.bodySmall, textAlign = align)
+@Composable internal fun Hint(text: String, modifier: Modifier = Modifier, color: Color = MaterialTheme.colorScheme.onSurfaceVariant, align: TextAlign? = null, live: Boolean = false) =
+    Text(text, if (live) modifier.semantics { liveRegion = LiveRegionMode.Polite } else modifier, color = color, style = MaterialTheme.typography.bodySmall, textAlign = align)
 @Composable internal fun Strong(text: String, modifier: Modifier = Modifier, lines: Int = 3) =
     Text(text, modifier, style = MaterialTheme.typography.titleMedium, maxLines = lines, overflow = TextOverflow.Ellipsis)
 
@@ -163,10 +164,10 @@ internal enum class Tone { INFO, WARN, ERROR, GOOD }
     }
 }
 
-/** A tappable line with an icon, used for menus and lists. */
+/** A tappable line with an icon, used for menus and lists. In a list of choices [selected] says whether this is the current one. */
 @Composable internal fun Line(title: String, modifier: Modifier = Modifier, detail: String? = null, icon: ImageVector? = null, tint: Color = MaterialTheme.colorScheme.secondary,
-                              end: (@Composable () -> Unit)? = null, onClick: (() -> Unit)? = null) {
-    Row(modifier.fillMaxWidth().clip(MaterialTheme.shapes.small).then(if (onClick != null) Modifier.clickable(role = Role.Button, onClick = onClick) else Modifier)
+                              end: (@Composable () -> Unit)? = null, selected: Boolean? = null, onClick: (() -> Unit)? = null) {
+    Row(modifier.fillMaxWidth().clip(MaterialTheme.shapes.small).then(if (onClick == null) Modifier else if (selected != null) Modifier.selectable(selected, role = Role.RadioButton, onClick = onClick) else Modifier.clickable(role = Role.Button, onClick = onClick))
         .heightIn(min = 52.dp).padding(vertical = 8.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
         if (icon != null) Icon(icon, null, Modifier.size(23.dp), tint = tint)
         Column(Modifier.weight(1f)) {
@@ -327,8 +328,11 @@ internal enum class Typing { TEXT, NAME, NUMBER, EMAIL, PASSWORD, NEW_PASSWORD, 
 // On top of the screen
 
 @OptIn(ExperimentalMaterial3Api::class)
-@Composable internal fun Sheet(title: String, close: () -> Unit, body: @Composable ColumnScope.() -> Unit) {
-    ModalBottomSheet(close, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true), containerColor = MaterialTheme.colorScheme.surface) {
+@Composable internal fun Sheet(title: String, close: () -> Unit, locked: () -> Boolean = { false }, body: @Composable ColumnScope.() -> Unit) {
+    // While it is locked the sheet doesn't slide away at all, because by the time [close] is asked it would already be gone.
+    val held by rememberUpdatedState(locked)
+    val state = rememberModalBottomSheetState(skipPartiallyExpanded = true, confirmValueChange = remember { { it != SheetValue.Hidden || !held() } })
+    ModalBottomSheet(close, sheetState = state, containerColor = MaterialTheme.colorScheme.surface) {
         Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).imePadding().padding(start = 20.dp, end = 20.dp, bottom = 28.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(title, Modifier.weight(1f).semantics { heading() }, style = MaterialTheme.typography.headlineSmall)
@@ -342,7 +346,7 @@ internal enum class Typing { TEXT, NAME, NUMBER, EMAIL, PASSWORD, NEW_PASSWORD, 
 @Composable internal fun Ask(title: String, text: String, yes: String, danger: Boolean = false, no: String = t(R.string.cancel), enabled: Boolean = true, dismiss: () -> Unit, extra: @Composable () -> Unit = {}, confirm: () -> Unit) {
     AlertDialog(dismiss, confirmButton = {
         TextButton(confirm, enabled = enabled, colors = if (danger) ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.error) else ButtonDefaults.textButtonColors()) { Text(yes) }
-    }, dismissButton = { TextButton(dismiss) { Text(no) } }, title = { Text(title) }, text = { Column(verticalArrangement = Arrangement.spacedBy(10.dp)) { Text(text); extra() } })
+    }, dismissButton = { TextButton(dismiss) { Text(no) } }, title = { Text(title) }, text = { Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(10.dp)) { Text(text); extra() } })
 }
 
 private fun LocalDate.millis() = atStartOfDay(ZoneOffset.UTC).toInstant().toEpochMilli()
@@ -358,8 +362,10 @@ private fun Long.date() = Instant.ofEpochMilli(this).atZone(ZoneOffset.UTC).toLo
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
-@Composable internal fun RangePicker(start: LocalDate, end: LocalDate, close: () -> Unit, pick: (LocalDate, LocalDate) -> Unit) {
-    val state = rememberDateRangePickerState(start.millis(), end.millis(), start.millis())
+@Composable internal fun RangePicker(start: LocalDate, end: LocalDate, close: () -> Unit, from: LocalDate? = null, to: LocalDate? = null, pick: (LocalDate, LocalDate) -> Unit) {
+    val state = rememberDateRangePickerState(start.millis(), end.millis(), start.millis(), selectableDates = object : SelectableDates {
+        override fun isSelectableDate(utcTimeMillis: Long) = utcTimeMillis.date().let { (from == null || it >= from) && (to == null || it <= to) }
+    })
     DatePickerDialog(close, confirmButton = {
         TextButton({ state.selectedStartDateMillis?.let { first -> pick(first.date(), (state.selectedEndDateMillis ?: first).date()) }; close() }, enabled = state.selectedStartDateMillis != null) { Text(t(R.string.choose)) }
     }, dismissButton = { TextButton(close) { Text(t(R.string.cancel)) } }) {
@@ -394,12 +400,15 @@ internal fun clockText(minutes: Int, context: Context, locale: Locale): String {
     }
 }
 
+/** The bar on top grows with the text in it. */
+@Composable internal fun barHeight(): Dp = 64.dp * LocalConfiguration.current.fontScale.coerceIn(1f, 2f)
+
 /** The same frame for bodies that scroll by themselves. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable internal fun PageFrame(title: String, back: () -> Unit, modifier: Modifier = Modifier, actions: @Composable RowScope.() -> Unit = {}, bottom: (@Composable () -> Unit)? = null, body: @Composable (PaddingValues) -> Unit) {
     val bar = TopAppBarDefaults.pinnedScrollBehavior()
     Scaffold(modifier.imePadding(), topBar = {
-        TopAppBar({ Text(title, Modifier.semantics { heading() }, maxLines = 1, overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.titleLarge) },
+        TopAppBar({ Text(title, Modifier.semantics { heading() }, maxLines = 2, overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.titleLarge) }, expandedHeight = barHeight(),
             navigationIcon = { IconButton(back) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, t(R.string.back)) } }, actions = actions, scrollBehavior = bar,
             colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.surface, scrolledContainerColor = MaterialTheme.colorScheme.surface))
     }, bottomBar = {

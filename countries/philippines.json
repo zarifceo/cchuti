@@ -18,7 +18,7 @@
     "stayConfirmed": false,
     "fee": {
       "label": "Tourist visa fee",
-      "amount": 0,
+      "amount": null,
       "currency": "BDT",
       "perPerson": true,
       "confirmed": false,
@@ -34,7 +34,8 @@
     "applyLeadNote": "No official advice was found on how many days before travel to apply. The embassy may ask for an interview or original documents, so allow well over 12 working days.",
     "applyUrl": "https://evisa.gov.ph/",
     "applyHow": "Before you pay for anything, ask the Philippine Embassy in Dhaka which route to use. The e-visa site gives its address as House 10, Road 14, Dhaka 1212, and its phone number as +880 1915 477731. For the e-visa, create an account on evisa.gov.ph, fill in the form, upload the documents and choose the embassy in Dhaka. The site says an application not paid within 48 hours must be started again.",
-    "passportMonths": 6
+    "passportMonths": 6,
+    "passportFromDeparture": true
   },
   "arrival": [
     {

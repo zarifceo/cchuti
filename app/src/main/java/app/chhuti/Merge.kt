@@ -199,21 +199,27 @@ private fun JsonElement?.blank(): Boolean = when (this) {
 /** Fields that stay on the phone: the private journal and each person's own document checklist. */
 internal fun Trip.sharedDoc(): JsonObject {
     val all = tripJson.encodeToJsonElement(Trip.serializer(), this).jsonObject
-    return JsonObject(all.filterKeys { it !in setOf("checkedDocuments", "updatedAt", "sgdToBdt") } +
+    return JsonObject(all.filterKeys { it !in setOf("checkedDocuments", "updatedAt", "sgdToBdt", "kept") } +
         ("stops" to JsonArray(all.getValue("stops").jsonArray.map { JsonObject(it.jsonObject.filterKeys { key -> key != "stars" && key != "reflection" }) })))
 }
 
 /** This phone's copy after a sync: the shared document plus what only this phone knows. */
 internal fun Trip.withShared(doc: JsonObject): Trip {
-    val journal = stops.associateBy { it.id }
-    val shared = tripJson.decodeFromJsonElement(Trip.serializer(), JsonObject(doc - "checkedDocuments")).repaired()
+    // Somebody else may take a place out of the plan, but not what this person wrote about it. It waits until the place returns.
+    val written = kept + stops.filter { it.stars > 0 || it.reflection.isNotBlank() }.associate { it.id to KeptNote(it.place.name, it.stars, it.reflection, it.date) }
+    val shared = tripJson.decodeFromJsonElement(Trip.serializer(), doc).repaired()
     return shared.copy(
         id = id,
         checkedDocuments = checkedDocuments,
         updatedAt = updatedAt,
-        stops = shared.stops.map { it.copy(stars = journal[it.id]?.stars ?: 0, reflection = journal[it.id]?.reflection.orEmpty()) },
+        stops = shared.stops.map { it.copy(stars = written[it.id]?.stars ?: 0, reflection = written[it.id]?.reflection.orEmpty()) },
+        kept = written - shared.stops.map { it.id }.toSet(),
     )
 }
+
+/** A trip that arrives from the server for the first time. Nothing in it can claim to be private to this phone. */
+internal fun arrived(id: String, doc: JsonObject, now: Long): Trip =
+    Trip(id, "", "", "", 0, emptyList()).withShared(doc).copy(updatedAt = now)
 
 /** A short list of what an upload changed, for the trip's history. The app turns it into words in the reader's language. */
 internal fun describe(before: JsonObject, after: JsonObject): JsonArray = buildJsonArray {

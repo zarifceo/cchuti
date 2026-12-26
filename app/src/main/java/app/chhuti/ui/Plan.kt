@@ -7,6 +7,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.DirectionsWalk
@@ -17,6 +18,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.*
 import androidx.compose.ui.text.font.FontWeight
@@ -79,16 +81,17 @@ internal const val UNPLANNED = -1
     var adding by rememberSaveable { mutableStateOf(false) }
     var around by rememberSaveable { mutableStateOf(false) }
     var ordering by rememberSaveable { mutableStateOf(false) }
-    var writing by rememberSaveable { mutableStateOf(false) }
+    var writing by rememberSaveable { mutableStateOf<String?>(null) }
     var travelling by rememberSaveable { mutableStateOf<String?>(null) }
     val legs = if (index == UNPLANNED) emptyList() else rememberLegs(route)
     val plan = timeline(route, legs.toList())
+    val large = LocalConfiguration.current.fontScale > 1.3f
     Column(Modifier.fillMaxSize()) {
         DayChips(trip, index, pick = pick)
         LazyColumn(Modifier.weight(1f), contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 6.dp, bottom = 32.dp)) {
             item {
                 if (index == UNPLANNED) { Section(t(R.string.unplanned)); Hint(t(R.string.unplanned_text), Modifier.padding(bottom = 8.dp)) }
-                else DayHead(view, index) { writing = true }
+                else DayHead(view, index) { writing = date }
             }
             if (view.canEdit) item {
                 FlowRow(Modifier.padding(vertical = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -105,14 +108,20 @@ internal const val UNPLANNED = -1
             else itemsIndexed(plan, key = { _, item -> item.stop.id }) { i, item ->
                 Column(Modifier.animateItem()) {
                     if (item.leg != null) LegRow(item, if (view.canEdit) ({ travelling = item.stop.id }) else null)
-                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    // Large text leaves no room for a time beside the card, so it goes above.
+                    if (large) Row(Modifier.padding(top = 10.dp, bottom = 4.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Text(clock(item.arrive), style = MaterialTheme.typography.titleSmall)
+                        Hint(t(if (item.fixed) R.string.time_set else R.string.time_guess))
+                    }
+                    if (large) StopCard(view, item.stop, Modifier, i, route)
+                    else Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                         Column(Modifier.width(66.dp).padding(top = 12.dp), horizontalAlignment = Alignment.End) {
                             Text(clock(item.arrive), style = MaterialTheme.typography.titleSmall, fontWeight = if (item.fixed) FontWeight.Bold else FontWeight.Normal, color = if (item.fixed) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.End)
                             Hint(t(if (item.fixed) R.string.time_set else R.string.time_guess), align = TextAlign.End)
                         }
                         StopCard(view, item.stop, Modifier.weight(1f), i, route)
                     }
-                    if (item.late > 0) Banner(t(R.string.late_by, duration(item.late), item.stop.place.label()), Modifier.padding(start = 76.dp, top = 6.dp), Tone.WARN)
+                    if (item.late > 0) Banner(t(R.string.late_by, duration(item.late), item.stop.place.label()), Modifier.padding(start = if (large) 0.dp else 76.dp, top = 6.dp), Tone.WARN)
                 }
             }
             if (plan.isNotEmpty() && index != UNPLANNED) item {
@@ -134,7 +143,7 @@ internal const val UNPLANNED = -1
     }
     if (around && city != null) NearbySheet((listOf(city) + route.map { it.place }).distinct(), route.lastOrNull()?.place ?: city, trip.id, date) { around = false }
     if (ordering) OrderSheet(view, date, route) { ordering = false }
-    if (writing) DaySheet(view, index) { writing = false }
+    writing?.let { on -> if (trip.days.any { it.date == on }) DaySheet(view, on) { writing = null } else LaunchedEffect(on) { writing = null } }
     travelling?.let { id -> plan.find { it.stop.id == id }?.let { TravelSheet(view, it) { travelling = null } } ?: run { travelling = null } }
 }
 
@@ -166,7 +175,7 @@ internal const val UNPLANNED = -1
     val leg = item.leg ?: return
     val words = duration(leg.minutes) + " · " + distance(leg.km) + if (leg.routed) "" else " · " + t(R.string.estimate)
     val icon = when (leg.mode) { "walk" -> Icons.AutoMirrored.Rounded.DirectionsWalk; "flight" -> Icons.Rounded.Flight; else -> Icons.Rounded.DirectionsCar }
-    Row(Modifier.fillMaxWidth().padding(start = 64.dp).clip(MaterialTheme.shapes.small).then(if (change != null && leg.mode != "flight") Modifier.clickable(role = Role.Button, onClick = change) else Modifier).heightIn(min = 44.dp),
+    Row(Modifier.fillMaxWidth().padding(start = if (LocalConfiguration.current.fontScale > 1.3f) 0.dp else 64.dp).clip(MaterialTheme.shapes.small).then(if (change != null && leg.mode != "flight") Modifier.clickable(role = Role.Button, onClick = change) else Modifier).heightIn(min = 44.dp),
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(9.dp)) {
         Box(Modifier.padding(start = 20.dp).width(2.dp).height(38.dp).background(MaterialTheme.colorScheme.outlineVariant))
         Icon(icon, t(when (leg.mode) { "walk" -> R.string.by_walk; "flight" -> R.string.by_flight; else -> R.string.by_car }), Modifier.size(18.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -194,7 +203,7 @@ internal const val UNPLANNED = -1
                 IconButton({ menu = true }) { Icon(Icons.Rounded.MoreVert, t(R.string.more_for, stop.place.label())) }
                 DropdownMenu(menu, { menu = false }) {
                     @Composable fun item(text: Int, action: () -> Unit) = DropdownMenuItem({ Text(t(text)) }, { menu = false; action() })
-                    fun swap(with: Int) = view.edit { trip -> trip.replaceDay(stop.date, trip.stops.filter { it.date == stop.date }.let { day -> if (day.map { it.id } == route?.map { it.id }) day.inOrder(day.indices.toMutableList().apply { this[at] = with; this[with] = at }) else day }).let { it.copy(stops = it.stops.ordered()) } }
+                    fun swap(with: Int) = view.edit { trip -> trip.replaceDay(stop.date, trip.stops.filter { it.date == stop.date }.let { day -> if (day.map { it.id } == route?.map { it.id }) day.swapped(at, with) else day }).let { it.copy(stops = it.stops.ordered()) } }
                     if (route != null && at > 0) item(R.string.move_earlier) { swap(at - 1) }
                     if (route != null && at < route.lastIndex) item(R.string.move_later) { swap(at + 1) }
                     item(if (route == null) R.string.put_on_day else R.string.move_day) { moving = true }
@@ -205,21 +214,21 @@ internal const val UNPLANNED = -1
         }
         if (stop.notes.isNotBlank()) Hint(stop.notes.take(160))
         if (view.shared && stop.votes.isNotEmpty()) Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            stop.votes.values.count { it > 0 }.takeIf { it > 0 }?.let { Tag(num(it), icon = Icons.Rounded.ThumbUp) }
-            stop.votes.values.count { it < 0 }.takeIf { it > 0 }?.let { Tag(num(it), icon = Icons.Rounded.ThumbDown) }
+            stop.votes.values.count { it > 0 }.takeIf { it > 0 }?.let { n -> val said = t(R.string.vote_yes, n); Tag(num(n), Modifier.clearAndSetSemantics { contentDescription = said }, Icons.Rounded.ThumbUp) }
+            stop.votes.values.count { it < 0 }.takeIf { it > 0 }?.let { n -> val said = t(R.string.vote_no, n); Tag(num(n), Modifier.clearAndSetSemantics { contentDescription = said }, Icons.Rounded.ThumbDown) }
         }
-        if (stop.stars > 0) Text("★".repeat(stop.stars), Modifier.clearAndSetSemantics { }, color = MaterialTheme.colorScheme.tertiary)
+        if (stop.stars > 0) { val said = many(R.plurals.stars, stop.stars); Text("★".repeat(stop.stars), Modifier.clearAndSetSemantics { contentDescription = said }, color = MaterialTheme.colorScheme.tertiary) }
     }
     if (moving) DaySheetPick(view.trip, stop.date, { moving = false }) { date -> moving = false; view.edit(moved) { trip -> (trip.stops.find { it.id == stop.id })?.let { trip.putStop(it.copy(date = date, time = "")) } ?: trip } }
 }
 
 @Composable private fun DaySheetPick(trip: Trip, now: String, close: () -> Unit, pick: (String) -> Unit) = Sheet(t(R.string.which_day), close) {
-    trip.days.forEachIndexed { i, day -> Line(t(R.string.day_number, i + 1) + " · " + shortDate(day.date), detail = day.title.ifBlank { null } ?: trip.cityOn(day.date)?.label(), end = { if (day.date == now) Icon(Icons.Rounded.Check, null) else Hint(many(R.plurals.stops, trip.stops.count { it.date == day.date })) }) { pick(day.date) } }
+    trip.days.forEachIndexed { i, day -> Line(t(R.string.day_number, i + 1) + " · " + shortDate(day.date), detail = day.title.ifBlank { null } ?: trip.cityOn(day.date)?.label(), end = { if (day.date == now) Icon(Icons.Rounded.Check, null) else Hint(many(R.plurals.stops, trip.stops.count { it.date == day.date })) }, selected = day.date == now) { pick(day.date) } }
 }
 
-@Composable private fun DaySheet(view: TripView, index: Int, close: () -> Unit) = Sheet(t(R.string.day_number, index + 1) + " · " + shortDate(view.trip.days[index].date), close) {
+@Composable private fun DaySheet(view: TripView, date: String, close: () -> Unit) = Sheet(t(R.string.day_number, view.trip.days.indexOfFirst { it.date == date } + 1) + " · " + shortDate(date), close) {
     val opened = remember { view.trip }
-    val day = opened.days[index]
+    val day = opened.days.first { it.date == date }
     var title by rememberSaveable { mutableStateOf(day.title) }
     var notes by rememberSaveable { mutableStateOf(day.notes) }
     Input(t(R.string.day_title), title, limit = 120) { title = it }
@@ -250,13 +259,16 @@ internal const val UNPLANNED = -1
     val router = stage().home.router
     var locked by rememberSaveable { mutableStateOf(listOf<String>()) }
     val walk = route.zipWithNext { a, b -> b.modeFrom(a) }.all { it == "walk" }
-    val table by produceState<Pair<List<List<Double>>, Boolean>?>(null, route.map { it.place }) {
-        val places = route.map { it.place }
-        value = try { (if (places.size <= Router.MAX_TABLE) router.matrix(places, if (walk) "walk" else "car") else throw IOException("Too many")) to true }
+    val stops = route.map { it.place }
+    // Kept together with its places: the day can change under the open sheet, and an older table has other rows.
+    val table by produceState<Triple<List<Place>, List<List<Double>>, Boolean>?>(null, stops) {
+        val places = stops
+        val (minutes, real) = try { (if (places.size <= Router.MAX_TABLE) router.matrix(places, if (walk) "walk" else "car") else throw IOException("Too many")) to true }
             catch (_: IOException) { places.map { from -> places.map { to -> if (from === to) 0.0 else guess(if (walk) "walk" else "car", from, to).minutes.toDouble() } } to false }
+        value = Triple(places, minutes, real)
     }
     val done = t(R.string.order_changed)
-    val (minutes, real) = table ?: run { LinearProgressIndicator(Modifier.fillMaxWidth()); return@Sheet }
+    val (_, minutes, real) = table?.takeIf { it.first == stops } ?: run { LinearProgressIndicator(Modifier.fillMaxWidth()); return@Sheet }
     val kept = route.indices.filter { route[it].id in locked }.toSet()
     val order = remember(minutes, kept) { bestOrder(minutes, kept) }
     fun length(list: List<Int>) = list.zipWithNext { a, b -> minutes[a][b] }.sum().toInt()
@@ -282,6 +294,25 @@ internal const val UNPLANNED = -1
     }
 }
 
+/** Text that is saved while it is typed. */
+internal class LiveText(private val typed: MutableState<String>, private val stored: MutableState<String>) {
+    val text get() = typed.value
+    fun type(value: String, stored: Boolean = true) { typed.value = value; if (stored) this.stored.value = value }
+    fun follow(value: String) { if (value != stored.value) { typed.value = value; stored.value = value } }
+}
+
+/**
+ * Follows the stored text when another phone changes it, so that the next letter typed here doesn't undo that.
+ * [current] reads what is stored right now: what this screen was drawn with can be a letter behind.
+ */
+@Composable internal fun rememberLive(shown: String, current: () -> String?): LiveText {
+    val typed = rememberSaveable { mutableStateOf(shown) }
+    val stored = rememberSaveable { mutableStateOf(shown) }
+    val live = remember { LiveText(typed, stored) }
+    LaunchedEffect(shown) { current()?.let(live::follow) }
+    return live
+}
+
 // One stop
 
 @Composable internal fun StopPage(view: TripView, id: String) {
@@ -289,11 +320,12 @@ internal const val UNPLANNED = -1
     val context = LocalContext.current
     val trip = view.trip
     val stop = trip.stops.find { it.id == id }
-    if (stop == null) { LaunchedEffect(Unit) { stage.nav.back() }; return }
+    if (stop == null) { LaunchedEffect(Unit) { if (stage.nav.top.page == Page.OfStop(trip.id, id)) stage.nav.back() }; return }
     val place = stop.place
     val point = stage.atlas.pointFor(place)
-    var name by rememberSaveable { mutableStateOf(place.name) }
-    var notes by rememberSaveable { mutableStateOf(stop.notes) }
+    fun now() = stage.book.trip(trip.id)?.stops?.find { it.id == id }
+    val name = rememberLive(place.name) { now()?.place?.name }
+    val notes = rememberLive(stop.notes) { now()?.notes }
     var picking by rememberSaveable { mutableStateOf(false) }
     var around by rememberSaveable { mutableStateOf(false) }
     val removed = t(R.string.stop_removed)
@@ -323,7 +355,7 @@ internal const val UNPLANNED = -1
         }
         plan.getOrNull(at + 1)?.takeIf { at >= 0 && it.late > 0 }?.let { next -> Banner(t(R.string.late_by, duration(next.late), next.stop.place.label()), tone = Tone.WARN) }
         if (view.shared) Votes(view, stop)
-        if (view.canEdit) Input(t(R.string.notes_short), notes, lines = 3, limit = 5000, help = t(R.string.stop_notes_help)) { value -> notes = value; edit { it.copy(notes = value) } }
+        if (view.canEdit) Input(t(R.string.notes_short), notes.text, lines = 3, limit = 5000, help = t(R.string.stop_notes_help)) { value -> notes.type(value); edit { it.copy(notes = value) } }
         else if (stop.notes.isNotBlank()) Card { Text(stop.notes) }
 
         Section(t(R.string.getting_there))
@@ -336,10 +368,10 @@ internal const val UNPLANNED = -1
         }
         PlaceInfo(place)
         if (view.shared) Talk(view, stop.id)
-        Journal(stop) { change -> edit(change) }
+        Journal(stop, { now()?.reflection }) { change -> edit(change) }
         if (view.canEdit) {
             Section(t(R.string.details))
-            Input(t(R.string.place_name), name, limit = 200, error = if (name.isBlank()) t(R.string.need_place_name) else null) { value -> name = value; if (value.isNotBlank()) edit { it.copy(place = it.place.copy(name = value)) } }
+            Input(t(R.string.place_name), name.text, limit = 200, error = if (name.text.isBlank()) t(R.string.need_place_name) else null) { value -> name.type(value, stored = value.isNotBlank()); if (value.isNotBlank()) edit { it.copy(place = it.place.copy(name = value)) } }
         }
     }
     if (picking) ClockPicker(stop.time.ifEmpty { plan.getOrNull(at)?.let { Dates.clock(it.arrive) } ?: "10:00" }, { picking = false }) { time -> edit { it.copy(time = time) } }
@@ -350,16 +382,16 @@ internal const val UNPLANNED = -1
 internal fun Atlas.zoneOf(place: Place): ZoneId = runCatching { ZoneId.of((guideFor(place) ?: countryOf(place)?.guides?.minByOrNull { it.place.distance(place) })!!.zone) }.getOrDefault(ZoneId.systemDefault())
 
 /** Stars and a few private lines. They never leave the phone with a shared trip or an export. */
-@Composable private fun Journal(stop: Stop, edit: ((Stop) -> Stop) -> Unit) {
-    var text by rememberSaveable { mutableStateOf(stop.reflection) }
+@Composable private fun Journal(stop: Stop, current: () -> String?, edit: ((Stop) -> Stop) -> Unit) {
+    val text = rememberLive(stop.reflection, current)
     Section(t(R.string.journal))
     Hint(t(R.string.journal_text))
-    Row {
-        for (star in 1..5) IconButton({ edit { it.copy(stars = if (it.stars == star) 0 else star) } }) {
+    Row(Modifier.selectableGroup()) {
+        for (star in 1..5) IconButton({ edit { it.copy(stars = if (it.stars == star) 0 else star) } }, Modifier.semantics { selected = star == stop.stars; role = Role.RadioButton }) {
             Icon(if (star <= stop.stars) Icons.Rounded.Star else Icons.Rounded.StarBorder, many(R.plurals.stars, star), Modifier.size(30.dp), tint = MaterialTheme.colorScheme.tertiary)
         }
     }
-    Input(t(R.string.journal_label), text, lines = 3, limit = 5000) { value -> text = value; edit { it.copy(reflection = value) } }
+    Input(t(R.string.journal_label), text.text, lines = 3, limit = 5000) { value -> text.type(value); edit { it.copy(reflection = value) } }
 }
 
 @Composable private fun Votes(view: TripView, stop: Stop) {

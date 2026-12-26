@@ -219,9 +219,28 @@ internal class SupabaseHttp(private val url: String, private val key: String) : 
             val status = conn.responseCode
             if (status !in 200..299) throw serviceError(status, conn.errorStream?.bufferedReader()?.use { it.readText() }.orEmpty())
             val value = conn.inputStream.bufferedReader().use { it.readText() }
-            if (value.isBlank()) JsonNull else understood { Json.parseToJsonElement(value) }
+            if (value.isBlank()) JsonNull else understood { require(!value.nestedDeeper(DEEPEST)) { "Nested too deeply" }; Json.parseToJsonElement(value) }
         } finally { conn.disconnect() }
     }
 }
 
 internal fun String.urlEncoded(): String = URLEncoder.encode(this, "UTF-8")
+
+/** Far more than anything this app writes. Reading JSON calls itself for every level, so a hostile answer could end the app. */
+private const val DEEPEST = 64
+
+internal fun String.nestedDeeper(limit: Int): Boolean {
+    var depth = 0
+    var quoted = false
+    var at = 0
+    while (at < length) {
+        when (this[at]) {
+            '\\' -> if (quoted) at++
+            '"' -> quoted = !quoted
+            '{', '[' -> if (!quoted && ++depth > limit) return true
+            '}', ']' -> if (!quoted) depth--
+        }
+        at++
+    }
+    return false
+}

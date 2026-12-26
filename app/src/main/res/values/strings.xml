@@ -187,6 +187,7 @@
     <string name="sky_rain">Rain</string>
     <string name="sky_snow">Snow</string>
     <string name="sky_storm">Thunderstorm</string>
+    <string name="fit_not_checked">Rules not checked for your passports</string>
 
     <!-- 04-explore -->
     <string name="explore_title">Where to next?</string>
@@ -326,6 +327,14 @@
     <string name="advice_none">The UK government does not advise against travelling here. Its page lists the usual risks.</string>
     <string name="advice_about">Read on %1$s. It is written for British travellers and may have changed since.</string>
     <string name="advice_open">Read the current advice</string>
+    <string name="fee_unpublished">There is a fee, but the amount is not published</string>
+    <string name="fees_unpublished">The visa fee is not published, so it is not in any total.</string>
+    <string name="fees_unconfirmed">We could not confirm every fee.</string>
+    <string name="rules_other_passports">Our entry rules are for Bangladeshi passports. Ask the embassy about the passports in your group.</string>
+    <string name="for_child">%1$s for a child under 12</string>
+    <string name="shut_during">%1$s is closed to visitors from %2$s to %3$s.</string>
+    <string name="earlier_month">Earlier month</string>
+    <string name="later_month">Later month</string>
 
     <!-- 06-trips -->
     <string name="plan_a_trip">Plan a trip</string>
@@ -380,11 +389,13 @@
     <string name="need_people">Every traveller needs a name.</string>
     <string name="route_needs_days">This route needs at least %1$d days.</string>
     <string name="shorten_title">Plans fall outside these dates</string>
-    <string name="shorten_text">Stops on removed days move to the saved list. Titles and notes of those days are deleted.</string>
+    <string name="shorten_text">Stops on removed days move to “Not on a day yet”. Titles and notes of those days are deleted.</string>
     <string name="discard_title">Leave without saving?</string>
     <string name="discard_text">What you changed here will be lost.</string>
     <string name="discard">Leave</string>
     <string name="keep_editing">Keep editing</string>
+    <string name="choose_passport">Choose a passport for %1$s.</string>
+    <string name="passport_unset">Choose passport</string>
 
     <!-- 07-profile -->
     <string name="only_this_phone">Only on this phone</string>
@@ -410,7 +421,7 @@
     <string name="sign_out_line">Trips stay on this phone for your next sign-in</string>
     <string name="sign_out_text">Your trips stay on this phone and open again when you sign in. Changes to shared trips that were not sent yet will wait until then.</string>
     <string name="delete_account">Delete account</string>
-    <string name="delete_account_text">This deletes your account, your backups, your trips on this phone, and every shared trip you own, for everyone in it. Trips owned by others stay with them. This cannot be undone.</string>
+    <string name="delete_account_text">This deletes your account, your backups, your trips on this phone, and every shared trip you own, for everyone in it. In trips owned by others, your comments and votes are removed and the plans stay. This cannot be undone.</string>
     <string name="delete_word">DELETE</string>
     <string name="type_word">Type %1$s to confirm</string>
     <string name="backups_text">A backup is a private copy of one trip in your account. It also holds your journal. Restoring adds the copy as a separate trip.</string>
@@ -452,17 +463,23 @@
     <string name="privacy_phone">On this phone</string>
     <string name="privacy_phone_text">Plans, costs, notes, documents and your journal are kept in private app storage, separately for each account. Android’s own backup is switched off for them.</string>
     <string name="privacy_shared">Shared trips</string>
-    <string name="privacy_shared_text">Sharing puts the trip on the server, where everyone you invite can read it, with your name in it. Your journal, star ratings and document checklist never leave this phone this way. The server keeps earlier versions so that mistakes can be undone.</string>
+    <string name="privacy_shared_text">Sharing puts the trip on the server, where everyone you invite can read it, with your name in it. That includes each traveller’s name, passport country, whether they are a child, and the answer about a first visit to Nepal. Your journal, star ratings and document checklist never leave this phone this way. The server keeps earlier versions so that mistakes can be undone. Members can read the versions saved since they joined.</string>
     <string name="privacy_backups">Backups</string>
     <string name="privacy_backups_text">A backup is a full copy of a trip, including your journal. Only your account can open it through the app. The people who run the server could technically reach it, so keep passport numbers and passwords out of notes.</string>
     <string name="privacy_services">Outside services</string>
-    <string name="privacy_services_text">Some features ask other services and tell them only what they need: search words to Photon; coordinates to OpenFreeMap for the map, FOSSGIS for travel times, Open-Meteo for weather, Overpass for nearby places and Wikimedia for photos. ExchangeRate-API is asked for a general table of rates. Like every website, these services see your internet address. The app never asks for your location.</string>
+    <string name="privacy_services_text">Some features ask other services and tell them only what they need: search words to Photon; coordinates to OpenFreeMap for the map, FOSSGIS for travel times, Open-Meteo for weather, Overpass for nearby places and Wikimedia for photos. ExchangeRate-API is asked for a general table of rates when the app opens, at most every six hours. Like every website, these services see your internet address. The app never asks for your location.</string>
     <string name="privacy_links">Links and exports</string>
-    <string name="privacy_links_text">Google Maps, Booking.com, GetYourGuide and official pages open in your browser or their own app with the place, dates or words in the link. An export is a file you send yourself. It leaves out your journal.</string>
+    <string name="privacy_links_text">Google Maps, Google Flights, Booking.com, GetYourGuide and official pages open in your browser or their own app. The link carries the place, dates or words, for flights also the airports and the size of your group, and for hotels the number of adults and children. An export is a file you send yourself. It leaves out your journal.</string>
     <string name="privacy_reminders">Reminders</string>
     <string name="privacy_reminders_text">Reminders are worked out on this phone. For shared trips the app also asks the server now and then whether somebody changed something.</string>
     <string name="privacy_delete">Deleting</string>
-    <string name="privacy_delete_text">A deleted trip stays recoverable on this phone for 30 days. Deleting a backup removes it from the server. Deleting your account removes the account, its backups and the shared trips you own. Copies on other people’s phones and files you sent remain with them.</string>
+    <string name="privacy_delete_text">A deleted trip stays recoverable on this phone for 30 days. Deleting a backup removes it from the server. Deleting your account removes the account, its backups and the shared trips you own, and takes your comments and votes out of trips you are in. Comments in a trip you left long ago can remain. Copies on other people’s phones and files you sent remain with them.</string>
+    <string name="sign_out_unsaved">Your last changes are not saved, because the phone could not write them. If you sign out now they are lost.</string>
+    <string name="sign_out_anyway">Sign out anyway</string>
+    <string name="signing_out">Signing out…</string>
+    <string name="privacy_listings">Google place listings</string>
+    <string name="privacy_listings_text">When you open a Google listing, our server sends the name and coordinates of that place to Google Places and passes the answer on.</string>
+    <string name="files_left">Your account is deleted, but one file could not be removed from this phone. Clear the app’s storage in Android settings to remove it.</string>
 
     <!-- 08-where -->
     <string name="where_intro">Tell us who is going, when, and with how much. We compare entry rules, deadlines, weather and money for every country we cover.</string>
@@ -568,6 +585,10 @@
     <string name="add_idea">Add an idea</string>
     <string name="idea_removed">Idea removed</string>
     <string name="remove_named">Remove %1$s</string>
+    <string name="kept_journal">From places no longer in the plan</string>
+    <string name="kept_journal_text">Somebody removed these places. Your journal about them stays on this phone.</string>
+    <string name="memo_changed">Somebody changed these notes while you were writing. If you save, yours replace this:</string>
+    <string name="journal_removed">Removed from your journal</string>
 
     <!-- 10-tools -->
     <string name="tool_nearby">Nearby</string>
@@ -630,6 +651,10 @@
     <string name="website">Website</string>
     <string name="reviews">Reviews by relevance</string>
     <string name="transit">Public transport</string>
+    <plurals name="places_found">
+        <item quantity="one">%1$d place found</item>
+        <item quantity="other">%1$d places found</item>
+    </plurals>
 
     <!-- 12-plan -->
     <string name="around_what">Around</string>
@@ -818,6 +843,7 @@
     <string name="pack_shoes">Walking shoes</string>
     <string name="pack_modest">Clothes for mosques and temples</string>
     <string name="pack_snacks">Snacks and games for the children</string>
+    <string name="step_form_before">Fill in “%1$s” before you travel.</string>
 
     <!-- 15-together -->
     <string name="share_ended">You no longer share this trip</string>
@@ -917,6 +943,7 @@
     <string name="join_title">Join a trip</string>
     <string name="join_head">Got an invitation?</string>
     <string name="join_text">Enter the code a friend sent you.</string>
+    <string name="invite_history">People who join can see the trip and every version saved after they join.</string>
 
     <!-- 16-map -->
     <string name="map_of">Map: %1$s, %2$s</string>
@@ -936,7 +963,7 @@
     <string name="export_travellers">Travellers: %1$s</string>
     <string name="export_budget">Budget: %1$s</string>
     <string name="export_days">Day by day</string>
-    <string name="export_open_time">Open</string>
+    <string name="export_open_time">No set time</string>
     <string name="export_checked">Entry rules checked on %1$s. Look at the official page before you apply.</string>
     <string name="export_visa_fee">Visa fees, %1$s</string>
     <string name="export_no_rate">rate missing</string>

@@ -93,6 +93,12 @@
   "guides": [
     {
       "id": "makkah",
+      "shut": [
+        {
+          "from": "2027-04-08",
+          "to": "2027-05-21"
+        }
+      ],
       "name": "Makkah",
       "nameBn": "মক্কা",
       "lat": 21.4225,

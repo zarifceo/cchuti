@@ -194,7 +194,7 @@ test("Shared trips", async t => {
   await t.test("History groups one person's session and keeps the latest forty", async () => {
     let revision = 3
     for (let i = 0; i < 4; i++) assert.equal((await push(owner, revision, { memo: `draft ${i}` }, [{ kind: "memo", i }])).data, ++revision)
-    const rows = (await get(`chhuti_history?select=revision,author_id,changes&trip_id=eq.${id}&order=revision.desc`, viewer.token)).data
+    const rows = (await get(`chhuti_history?select=revision,author_id,changes&trip_id=eq.${id}&order=revision.desc`, owner.token)).data
     assert.equal(rows[0].revision, 7)
     assert.equal(rows[0].changes.length >= 4, true)
     assert.equal(rows.at(-1).revision, 1, "The first version is always kept while it fits")
@@ -240,6 +240,34 @@ test("Shared trips", async t => {
     for (let i = 0; i < 24; i++) answers.push((await accept(outsider, `GUESS${String(i).padStart(5, "0")}`)).data[0].role)
     assert.equal(answers.at(-1), "too_many_attempts")
   })
+  await t.test("Newcomers don't see what was taken out before they joined", async () => {
+    // The last versions become an hour old, as they would be in real life.
+    sql(`update public.chhuti_history set saved_at = saved_at - interval '1 hour' where trip_id = '${id}';`)
+    const value = (await rpc("chhuti_create_invite", editor.token, { trip: id, role: "editor" })).data
+    assert.equal((await accept(owner, value, "Rafi")).data[0].role, "editor")
+    const versions = person => get(`chhuti_history?select=revision&trip_id=eq.${id}`, person.token)
+    assert.deepEqual((await versions(owner)).data, [])
+    assert.ok((await versions(editor)).data.length > 1, "The owner sees every version")
+    const at = (await read(owner))[0].revision
+    assert.equal((await push(owner, at, { memo: "since I joined" })).data, at + 1)
+    assert.deepEqual((await versions(owner)).data.map(r => r.revision), [at + 1])
+  })
+  await t.test("A document nested deeper than any trip is refused", async () => {
+    const at = (await read(editor))[0].revision
+    const deep = levels => { let value = 1; for (let i = 0; i < levels; i++) value = { a: value }; return value }
+    refused(await push(editor, at, { extra: deep(200) }), 422, "trip_invalid")
+    assert.equal((await push(editor, at, { extra: deep(10) })).data, at + 1, "Newer versions may add a level or two")
+  })
+  await t.test("Deleting an account takes its comments and votes out of other people's trips", async () => {
+    const at = (await read(owner))[0].revision
+    const says = (by, text) => ({ id: text, by: by.id, name: "x", text, at: 1 })
+    assert.equal((await push(owner, at, {
+      comments: [says(owner, "mine"), says(editor, "yours")],
+      travellers: [{ id: "1", name: "Rafi", kind: "Adult", member: owner.id }, { id: "2", name: "Nila", kind: "Adult", member: editor.id }],
+      stops: [{ id: "s", place: { name: "P", area: "", lat: 1, lon: 1 }, votes: { [owner.id]: 1, [editor.id]: -1 } }],
+      polls: [{ id: "p", question: "?", options: [], votes: { [owner.id]: "a", [editor.id]: "b" } }],
+    })).data, at + 1)
+  })
   await t.test("Deleting an account keeps other people's trips and ends its own", async () => {
     const theirs = trip("Owner's second trip")
     assert.equal((await rpc("chhuti_share_trip", owner.token, { trip: theirs.id, doc: theirs, name: "Rafi" })).data, 1)
@@ -248,6 +276,14 @@ test("Shared trips", async t => {
     assert.equal((await rpc("chhuti_delete_account", owner.token)).data, true)
     assert.deepEqual((await get(`chhuti_trips?select=id&id=eq.${theirs.id}`, editor.token)).data, [])
     assert.equal((await read(editor)).length, 1, "The trip that was handed over must survive")
+    const [left] = await read(editor)
+    assert.equal(left.updated_by, null)
+    const kept = (await get(`chhuti_trips?select=doc&id=eq.${id}`, editor.token)).data[0].doc
+    assert.deepEqual(kept.comments.map(c => c.text), ["yours"])
+    assert.deepEqual(kept.stops[0].votes, { [editor.id]: -1 })
+    assert.deepEqual(kept.polls[0].votes, { [editor.id]: "b" })
+    assert.deepEqual(kept.travellers.map(p => [p.name, p.member ?? null]), [["Rafi", null], ["Nila", editor.id]])
+    assert.equal(sql(`select count(*) from public.chhuti_history where trip_id = '${id}' and doc::text like '%${owner.id}%';`), "0")
   })
   await t.test("Stopping removes the shared copy, history and invites", async () => {
     assert.equal((await rpc("chhuti_create_invite", editor.token, { trip: id, role: "viewer" })).status, 200)

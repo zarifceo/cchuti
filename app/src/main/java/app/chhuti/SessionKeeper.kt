@@ -21,6 +21,8 @@ internal interface Vault {
     fun write(values: Map<String, String?>)
 }
 
+internal class Leftover(val access: String?, val refresh: String?)
+
 internal sealed interface SignIn {
     data object Checking : SignIn
     data object Out : SignIn
@@ -72,8 +74,12 @@ internal class SessionKeeper(
         renew(refresh).access
     }
 
-    /** Forgets the session on this phone. Trips stay where they are. */
-    suspend fun clear() = turn.withLock { forget() }
+    /** Forgets the session on this phone and returns what is needed to end it on the server too. Trips stay where they are. */
+    suspend fun clear(): Leftover = turn.withLock {
+        val left = Leftover(session?.access?.takeIf { expires > clock() }, session?.refresh ?: withContext(Dispatchers.IO) { vault.read(refreshKey) })
+        forget()
+        left
+    }
 
     private suspend fun renew(refresh: String): Session = try {
         api.renew(refresh).also { keep(it) }

@@ -41,13 +41,16 @@ fun Trip.putStop(stop: Stop): Trip {
     return copy(stops = all.ordered())
 }
 
+internal const val DAY_START = "09:00"
+
 /**
  * The one order stops are stored and shown in: day by day, unscheduled ones last. Within a day timed stops follow the
  * clock, and a stop without a time stays behind the one it was put after.
  */
 internal fun List<Stop>.ordered(): List<Stop> =
     groupBy { it.date }.toSortedMap(compareBy({ it.isEmpty() }, { it })).values.flatMap { day ->
-        var at = ""
+        // Without anything before it, a stop starts the day at nine, so an earlier appointment comes first.
+        var at = DAY_START
         day.map { stop -> stop.time.ifEmpty { at }.also { at = it } to stop }.sortedBy { it.first }.map { it.second }
     }
 

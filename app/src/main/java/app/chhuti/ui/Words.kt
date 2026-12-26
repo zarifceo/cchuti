@@ -53,7 +53,7 @@ internal class Words(val context: Context) {
     fun step(step: EntryStep): String = Dates.format(step.date).let { day ->
         when (step.kind) {
             StepKind.PASSPORT -> this(R.string.passport_until, date(day)); StepKind.WINDOW_OPENS -> this(R.string.apply_from, date(day))
-            StepKind.APPLY -> this(R.string.apply_visa_by, date(day)); StepKind.ARRIVAL_FORM -> this(R.string.fill_form, step.name, date(day))
+            StepKind.APPLY -> this(R.string.apply_visa_by, date(day)); StepKind.ARRIVAL_FORM -> if (step.opens) this(R.string.fill_form, step.name, date(day)) else this(R.string.step_form_before, step.name)
         }
     }
 }
@@ -89,10 +89,11 @@ internal fun kindIcon(kind: String): ImageVector = when (kind) {
 @StringRes internal fun fitName(fit: Fit) = when (fit) {
     Fit.CAN_GO -> R.string.fit_can_go; Fit.TIGHT -> R.string.fit_tight; Fit.TOO_LATE -> R.string.fit_too_late; Fit.STAY_TOO_LONG -> R.string.fit_stay
     Fit.OVER_BUDGET -> R.string.fit_over; Fit.NEEDS_RATE -> R.string.fit_rate; Fit.NOT_OPEN -> R.string.fit_not_open; Fit.LIMITED -> R.string.fit_limited
+    Fit.NOT_CHECKED -> R.string.fit_not_checked
 }
 internal fun fitTone(fit: Fit) = when (fit) {
     Fit.CAN_GO -> Tone.GOOD
-    Fit.TIGHT, Fit.NEEDS_RATE, Fit.LIMITED -> Tone.WARN
+    Fit.TIGHT, Fit.NEEDS_RATE, Fit.LIMITED, Fit.NOT_CHECKED -> Tone.WARN
     else -> Tone.ERROR
 }
 

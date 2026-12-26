@@ -53,6 +53,8 @@ data class Guide(
     val noteBn: String? = null,
     /** "closed" while officials keep visitors out, "advised_against" when a government advises against all travel there. The note says more. */
     val state: String? = null,
+    /** Times when visitors on a Bangladeshi passport may not be there, although the place is open otherwise. */
+    val shut: List<Shut> = emptyList(),
     val places: List<GuidePlace>,
     /** Filled in by [Atlas] from the file the guide is in. */
     val country: String = "",
@@ -61,7 +63,12 @@ data class Guide(
     val place get() = Place(name, countryName, lat, lon, country, id)
     fun stop(point: GuidePlace) = Place(point.name, name, point.lat, point.lon, country, "$id/${point.id}")
     val stops get() = places.map(::stop)
+    /** ISO dates compare like text. */
+    fun shutDuring(from: String, to: String): Shut? = shut.find { it.from <= to && it.to >= from }
 }
+
+@Serializable
+data class Shut(val from: String, val to: String)
 
 @Serializable
 data class GuidePlace(
@@ -95,6 +102,7 @@ class Atlas(files: List<DestinationFile>) {
         file.copy(guides = file.guides.map { it.copy(country = file.id, countryName = file.name) })
     }.sortedBy { it.name }
     val guides: List<Guide> = countries.flatMap { it.guides }
+    val ids: Set<String> = countries.map { it.id }.toSet()
     private val byId = guides.associateBy { it.id }
     private val byIso = countries.associate { it.iso to it.id }
     /** Ready-made journeys that can be made now. One through a closed place comes back when the place does. */

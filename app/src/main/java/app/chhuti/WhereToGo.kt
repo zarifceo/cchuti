@@ -72,9 +72,10 @@ internal fun Guide.season(from: LocalDate, to: LocalDate): Season {
 internal fun suggest(wish: Wish, atlas: Atlas, rules: (String) -> CountryFile?, prices: Map<String, PriceLevel>, today: LocalDate, rates: Map<String, BigDecimal> = emptyMap(), advice: Map<String, TravelAdvice> = emptyMap()): List<Suggestion> {
     val from = Dates.parse(wish.from)
     val to = Dates.parse(wish.to)
-    val group = List(wish.people) { Traveller("$it", "", "Adult", if (it < wish.otherPassports) "" else "BD") }
+    val group = List(wish.people) { Traveller("$it", "", if (it < wish.adults) "Adult" else "Child", if (it < wish.otherPassports) "" else "BD") }
     val start = homeAirports[wish.airport] ?: homeAirports.getValue("DAC")
-    return atlas.countries.filter { country -> country.guides.any { it.state == null } }.map { country ->
+    fun Guide.possible() = state == null && shutDuring(wish.from, wish.to) == null
+    return atlas.countries.filter { country -> country.guides.any { it.possible() } }.map { country ->
         val home = country.id == HOME_COUNTRY
         val visa = if (home) null else rules(country.id)?.let { VisaEngine.assess(it, from, to, group, wish.budget, today, rates = rates) }
         fun suits(guide: Guide): Double {
@@ -82,7 +83,7 @@ internal fun suggest(wish: Wish, atlas: Atlas, rules: (String) -> CountryFile?, 
             val season = when (guide.season(from, to)) { Season.GOOD -> 3.0; Season.MIXED -> 1.5; Season.POOR -> 0.0 }
             return wished + season - if (wish.days < guide.days - 1) 0.5 else 0.0
         }
-        val ranked = country.guides.filter { it.state == null }.sortedByDescending(::suits)
+        val ranked = country.guides.filter { it.possible() }.sortedByDescending(::suits)
         val best = ranked.first()
         val also = ranked.drop(1).filter { other -> wish.themes.isEmpty() && other.season(from, to) != Season.POOR || other.themes.any { it in wish.themes } }.take(2)
         val km = start.distance(best.place)
@@ -94,7 +95,7 @@ internal fun suggest(wish: Wish, atlas: Atlas, rules: (String) -> CountryFile?, 
         val worth = if (daily != null && level != null && level > 0) (daily / level).roundToLong() else null
         val warning = advice[country.id]?.takeIf { it.wholeCountry }
         val answer = when (visa?.fit) {
-            null -> if (home) Answer.YES else Answer.UNKNOWN
+            null, Fit.NOT_CHECKED -> if (home) Answer.YES else Answer.UNKNOWN
             Fit.CAN_GO, Fit.TIGHT, Fit.NEEDS_RATE -> if (daily != null && daily <= 0) Answer.NO else Answer.YES
             Fit.LIMITED -> Answer.CHECK
             else -> Answer.NO
@@ -105,6 +106,10 @@ internal fun suggest(wish: Wish, atlas: Atlas, rules: (String) -> CountryFile?, 
             score = suits(best) + ease + money - (if (visa?.fit == Fit.TIGHT) 1.5 else 0.0) - (if (far) 2.0 else 0.0) - (if (warning != null) 4.0 else 0.0) - km / 4000)
     }.sortedWith(compareBy<Suggestion> { it.answer.ordinal }.thenByDescending { it.score }.thenBy { it.country.name })
 }
+
+/** The month that holds most of these days. The earlier one wins a tie. */
+internal fun mainMonth(from: LocalDate, to: LocalDate): Int =
+    Dates.eachDate(from, to).groupingBy { it.withDayOfMonth(1) }.eachCount().entries.sortedWith(compareByDescending<Map.Entry<LocalDate, Int>> { it.value }.thenBy { it.key }).first().key.monthValue
 
 /** What the UK government tells its own travellers about a country: the one official source of this kind that is open, dated data. */
 @kotlinx.serialization.Serializable

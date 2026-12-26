@@ -20,7 +20,7 @@ internal sealed interface Page {
     @Serializable data class OfGuide(val id: String) : Page
     @Serializable data class OfRoute(val id: String) : Page
     @Serializable data class OfCountry(val id: String, val trip: String? = null) : Page
-    @Serializable data class NewTrip(val place: Place? = null, val route: String? = null, val from: String = "", val to: String = "", val adults: Int = 0, val children: Int = 0, val budget: Long = 0) : Page
+    @Serializable data class NewTrip(val place: Place? = null, val route: String? = null, val from: String = "", val to: String = "", val adults: Int = 0, val children: Int = 0, val budget: Long = 0, val otherPassports: Int = 0) : Page
     @Serializable data class Joining(val code: String = "") : Page
     @Serializable data object Backups : Page
     @Serializable data object Sources : Page
@@ -42,14 +42,17 @@ internal sealed interface Page {
 internal enum class Tab { EXPLORE, TRIPS, WHERE, SAVED, PROFILE }
 
 @Stable
-internal class Nav(private val stack: MutableState<List<Entry>>, private val current: MutableState<Int>) {
+internal class Nav(private val stack: MutableState<List<Entry>>, private val current: MutableState<Int>, private val count: MutableState<Int>) {
     val top get() = stack.value.last()
     val tab get() = Tab.entries[current.value]
     val deep get() = stack.value.size > 1
+    val ids get() = stack.value.map { it.id }
+    /** Never used twice, so that a new page can't inherit what a closed one of the same kind remembered. */
+    private fun next(page: Page) = Entry(++count.value, page)
 
-    fun open(page: Page) { if (top.page != page) stack.value += Entry(top.id + 1, page) }
+    fun open(page: Page) { if (top.page != page) stack.value += next(page) }
     fun back() { if (deep) stack.value = stack.value.dropLast(1) }
-    fun replace(page: Page) { stack.value = stack.value.dropLast(1) + Entry(top.id + 1, page) }
+    fun replace(page: Page) { stack.value = stack.value.dropLast(1) + next(page) }
     fun home(tab: Tab = this.tab) { stack.value = stack.value.take(1); current.value = tab.ordinal }
     /** Closes every screen about a trip that is no longer here. */
     fun leave(trip: String) { while (deep && (top.page as? Page.InTrip)?.trip == trip) back() }
@@ -58,7 +61,8 @@ internal class Nav(private val stack: MutableState<List<Entry>>, private val cur
 @Composable internal fun rememberNav(): Nav {
     val stack = rememberSaveable(stateSaver = Saver({ tripJson.encodeToString(it) }, { tripJson.decodeFromString<List<Entry>>(it) })) { mutableStateOf(listOf(Entry(0, Page.Tabs))) }
     val tab = rememberSaveable { mutableStateOf(Tab.EXPLORE.ordinal) }
-    return remember { Nav(stack, tab) }
+    val count = rememberSaveable { mutableStateOf(0) }
+    return remember { Nav(stack, tab, count) }
 }
 
 /** What every screen can reach. */
@@ -103,9 +107,10 @@ internal class TripView(val stage: Stage, val trip: Trip, val link: ShareLink?, 
     val borders: List<CountryFile> = visits.map { it.country }.distinct().mapNotNull(content::country)
     /** Visa fees by country, null where a rate is still missing. */
     val visaFees: Map<CountryFile, VisaCost> = borders.associateWith { trip.visaCost(it, visits)!! }
-    val spent: Long = trip.costs.sumOf { it.amountBdt } + visaFees.values.sumOf { it.taka ?: 0 }
+    val spent: Long = trip.costs.sumOf { it.amountBdt } + visaFees.values.sumOf { it.known }
 
-    fun assess(rules: CountryFile): Assessment = VisaEngine.assess(rules, trip, today, rates, visits.find { it.country == rules.id })
+    fun assess(rules: CountryFile): Assessment = VisaEngine.assess(rules, trip, today, rates, visits.find { it.country == rules.id }, visits.count { it.country == rules.id }.coerceAtLeast(1))
+    fun steps(rules: CountryFile): List<EntryStep> = visits.first { it.country == rules.id }.let { VisaEngine.steps(rules, Dates.parse(it.first), Dates.parse(it.last)) }
     fun edit(change: (Trip) -> Trip) = stage.book.editTrip(id, change)
     fun edit(said: String, change: (Trip) -> Trip) = stage.change(id, said, change)
     fun nameOf(account: String?) = link?.members?.find { it.id == account }?.name

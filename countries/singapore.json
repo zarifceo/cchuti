@@ -36,7 +36,8 @@
     "applyEarliestCalendarDays": 30,
     "applyUrl": "https://dhaka.mfa.gov.sg/consular-services/visa-information/visa-application/",
     "applyHow": "In Dhaka, take your papers to one of the High Commission’s authorised visa agents, which submits the application online. The High Commission’s visa page lists them. Singapore’s foreign ministry says a citizen or permanent resident there with a Singpass account can also apply for you online. ICA does not take visa applications at its counters. If the visa is approved, the agent or contact prints the e-Visa for you.",
-    "passportMonths": 6
+    "passportMonths": 6,
+    "passportFromDeparture": true
   },
   "arrival": [
     {

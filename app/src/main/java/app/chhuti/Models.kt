@@ -42,18 +42,25 @@ data class VisaInfo(
     val statusNote: String = "",
     val extraFees: List<ExtraFee> = emptyList(),
     val passportMonths: Int? = null,
+    /** Set when those months count from leaving the country instead of arriving. */
+    val passportFromDeparture: Boolean = false,
+    /** How many separate visits one visa covers. */
+    val entries: Int = 1,
 )
 
 @Serializable
 data class FeeInfo(
     val label: String,
-    val amount: Double,
+    /** Null when there is a fee that nobody has published. A fee of 0 means free. */
+    val amount: Double?,
     val currency: String,
     val perPerson: Boolean,
     val confirmed: Boolean,
     val note: String,
     val approxBdtPerPerson: Int? = null,
     val laterFeeBdt: Int? = null,
+    /** What a child under 12 pays, when that differs. */
+    val childAmount: Double? = null,
 )
 
 @Serializable
@@ -74,8 +81,6 @@ data class ArrivalForm(
     val openDays: Int? = null,
     val confirmed: Boolean,
     val note: String = "",
-    /** Charged again for every night in the country. */
-    val perNight: Boolean = false,
 )
 
 @Serializable
@@ -145,6 +150,10 @@ data class Stop(
     val by: String = "",
     val votes: Map<String, Int> = emptyMap(),
 ) : java.io.Serializable
+
+/** The private rating and words of a place that is no longer in the plan. */
+@Serializable
+data class KeptNote(val name: String, val stars: Int = 0, val reflection: String = "", val date: String = "")
 
 @Serializable
 data class PackingItem(
@@ -245,6 +254,8 @@ data class Trip(
     val payments: List<Payment> = emptyList(),
     val polls: List<Poll> = emptyList(),
     val comments: List<Comment> = emptyList(),
+    /** Stays on this phone: journal entries by stop id, for places somebody else took out of the plan. */
+    val kept: Map<String, KeptNote> = emptyMap(),
 )
 
 @Serializable
@@ -298,4 +309,6 @@ enum class Fit {
     NEEDS_RATE,
     NOT_OPEN,
     LIMITED,
+    /** Nobody in the group travels on a passport these rules were reviewed for. */
+    NOT_CHECKED,
 }

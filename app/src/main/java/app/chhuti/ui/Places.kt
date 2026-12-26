@@ -18,6 +18,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.*
 import androidx.compose.ui.text.font.FontWeight
@@ -29,7 +30,7 @@ import java.time.LocalDate
 
 /** A wide picture with a title on it, and the back button over it. */
 @Composable internal fun Hero(title: String, line: String, back: () -> Unit, cover: @Composable (Modifier) -> Unit, actions: @Composable RowScope.() -> Unit = {}) {
-    Box(Modifier.fillMaxWidth().height(330.dp).clip(RoundedCornerShape(bottomStart = 30.dp, bottomEnd = 30.dp))) {
+    Box(Modifier.fillMaxWidth().heightIn(min = 330.dp).clip(RoundedCornerShape(bottomStart = 30.dp, bottomEnd = 30.dp))) {
         cover(Modifier.matchParentSize())
         Box(Modifier.matchParentSize().background(shade))
         Row(Modifier.statusBarsPadding().padding(horizontal = 14.dp, vertical = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -37,7 +38,7 @@ import java.time.LocalDate
             Spacer(Modifier.weight(1f))
             actions()
         }
-        Column(Modifier.align(Alignment.BottomStart).padding(20.dp)) {
+        Column(Modifier.align(Alignment.BottomStart).statusBarsPadding().caption(76.dp).padding(start = 20.dp, end = 20.dp, bottom = 20.dp)) {
             Text(title, Modifier.semantics { heading() }, color = Color.White, style = MaterialTheme.typography.displaySmall)
             Text(line, color = Color.White, style = MaterialTheme.typography.bodyLarge)
         }
@@ -190,7 +191,13 @@ internal fun stateName(state: String) = if (state == "closed") R.string.closed_n
     val wettest = weather.rain.max().coerceAtLeast(12).toFloat()
     @Composable fun said(m: Int) = t(R.string.month_weather, monthName(m), weather.high[m - 1], weather.low[m - 1], many(R.plurals.rainy_days, weather.rain[m - 1]))
     Card {
-        Text(said(month), style = MaterialTheme.typography.titleSmall)
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(said(month), Modifier.weight(1f).semantics { liveRegion = LiveRegionMode.Polite }, style = MaterialTheme.typography.titleSmall)
+            IconButton({ month = if (month == 1) 12 else month - 1 }) { Icon(Icons.Rounded.ChevronLeft, t(R.string.earlier_month)) }
+            IconButton({ month = if (month == 12) 1 else month + 1 }) { Icon(Icons.Rounded.ChevronRight, t(R.string.later_month)) }
+        }
+        val screen = LocalConfiguration.current
+        val tight = screen.screenWidthDp / screen.fontScale < 350
         Row(Modifier.fillMaxWidth()) {
             for (m in 1..12) {
                 val on = m == month
@@ -207,7 +214,7 @@ internal fun stateName(state: String) = if (state == "closed") R.string.closed_n
                         Box(Modifier.width(10.dp).height((weather.rain[m - 1] / wettest * 42).coerceAtLeast(2f).dp).background(if (on) scheme.secondary else scheme.secondary.copy(alpha = 0.45f), RoundedCornerShape(topStart = 4.dp, topEnd = 4.dp)))
                     }
                     HorizontalDivider(color = scheme.outline)
-                    Text(monthName(m, short = true).take(3), Modifier.padding(vertical = 5.dp), style = MaterialTheme.typography.labelSmall, maxLines = 1, softWrap = false, textAlign = TextAlign.Center,
+                    Text(if (tight) num(m) else monthName(m, short = true).take(3), Modifier.padding(vertical = 5.dp), style = MaterialTheme.typography.labelSmall, maxLines = 1, softWrap = false, textAlign = TextAlign.Center,
                         color = if (m in best) scheme.onSurface else scheme.onSurfaceVariant, fontWeight = if (m in best) FontWeight.Bold else FontWeight.Normal)
                 }
             }
@@ -261,8 +268,9 @@ internal fun stateName(state: String) = if (state == "closed") R.string.closed_n
         else if (view.canEdit && view.rules?.id != id) BigButton(t(R.string.choose_for_trip)) {
             val chosen = t0(context, R.string.destination_changed)
             view.edit(chosen) { it.chooseDestination(id, stage.atlas) }
-            stage.nav.leave(view.id)
+            // This page isn't one of the trip's own, so it goes first.
             stage.nav.back()
+            stage.nav.leave(view.id)
             stage.nav.open(Page.OfTrip(view.id))
         }
     }) {
@@ -347,10 +355,9 @@ private fun t0(context: android.content.Context, id: Int) = context.getString(id
     Card {
         Hint(t(R.string.cost))
         val cost = view?.trip?.visaCost(rules, view.visits)
-        if (cost?.taka != null) {
-            Strong(t(R.string.for_group, taka(cost.taka)))
-        }
+        if (cost?.taka != null && cost.charges.isNotEmpty()) Strong(t(R.string.for_group, taka(cost.taka)))
         FeeLine(fee.label, fee.amount, fee.currency, fee.confirmed)
+        fee.childAmount?.let { Hint(t(R.string.for_child, if (it == 0.0) t(R.string.free) else num(plainAmount(it)) + " " + fee.currency)) }
         fee.approxBdtPerPerson?.let { Hint(t(R.string.about_each, taka(it.toLong()))) }
         fee.laterFeeBdt?.let { Hint(t(R.string.later_fee, taka(it.toLong()))) }
         if (fee.note.isNotBlank()) Text(fee.note, style = MaterialTheme.typography.bodySmall)
@@ -368,12 +375,12 @@ private fun t0(context: android.content.Context, id: Int) = context.getString(id
     }
 }
 
-@Composable private fun FeeLine(label: String, amount: Double, currency: String, confirmed: Boolean, perNight: Boolean = false) {
+@Composable private fun FeeLine(label: String, amount: Double?, currency: String, confirmed: Boolean, perNight: Boolean = false) {
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
         Text(label, Modifier.weight(1f))
-        Text(if (amount == 0.0) t(R.string.free) else (num(plainAmount(amount)) + " " + currency).let { if (perNight) t(R.string.per_night, it) else it }, style = MaterialTheme.typography.titleSmall)
+        if (amount != null) Text(if (amount == 0.0) t(R.string.free) else (num(plainAmount(amount)) + " " + currency).let { if (perNight) t(R.string.per_night, it) else it }, style = MaterialTheme.typography.titleSmall)
     }
-    if (!confirmed) Unsure()
+    if (amount == null) Hint(t(R.string.fee_unpublished), color = MaterialTheme.colorScheme.tertiary) else if (!confirmed) Unsure()
 }
 
 internal fun plainAmount(amount: Double): String = amount.toBigDecimal().stripTrailingZeros().toPlainString()
@@ -392,11 +399,14 @@ internal fun plainAmount(amount: Double): String = amount.toBigDecimal().stripTr
     Banner(verdictText(result), modifier, fitTone(result.fit), t(fitName(result.fit)))
 }
 
+/** What a total of visa fees leaves open. */
+@Composable internal fun feeDoubt(cost: VisaCost): String? = when { cost.unknown -> t(R.string.fees_unpublished); !cost.confirmed -> t(R.string.fees_unconfirmed); else -> null }
+
 /** Published processing times are often the shortest ones, so while there is still time this asks for a week more. */
 @Composable internal fun applyText(result: Assessment, by: LocalDate): String =
     t(when { Issue.DEADLINE_PASSED in result.issues -> R.string.apply_by_passed; Issue.DEADLINE_CLOSE in result.issues -> R.string.apply_by; else -> R.string.apply_by_better }, longDate(Dates.format(by)))
 
-@Composable internal fun verdictText(result: Assessment): String = buildList {
+@Composable internal fun verdictText(result: Assessment): String = if (result.fit == Fit.NOT_CHECKED) t(R.string.rules_other_passports) else buildList {
     val visa = result.country.visa
     result.applyBy?.let { add(applyText(result, it)) }
     if (Issue.NOT_OPEN_YET in result.issues) result.applyFrom?.let { add(t(R.string.apply_from, longDate(Dates.format(it)))) }
@@ -404,6 +414,7 @@ internal fun plainAmount(amount: Double): String = amount.toBigDecimal().stripTr
     if (!VisaEngine.needsApplication(result.country)) add(t(if (visa.kind == "visa_free") R.string.no_application else R.string.at_border))
     if (Issue.STAY_TOO_LONG in result.issues) add(t(R.string.stay_exceeds, result.tripDays, visa.stayDays ?: 0))
     result.cost.taka?.let { if (it > 0) add(t(R.string.fees_total, taka(it))) }
+    feeDoubt(result.cost)?.let { add(it) }
     if (result.unreviewed.isNotEmpty()) add(t(R.string.other_passports, result.unreviewed.joinToString { it.name }))
     result.passportUntil?.let { add(t(R.string.passport_until, longDate(Dates.format(it)))) }
 }.joinToString(" ")

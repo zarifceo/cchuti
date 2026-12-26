@@ -122,7 +122,7 @@ class SessionTest {
         val vault = MemoryVault(refreshKey to "saved", "other" to "stays")
         val keeper = keeper(Server(), vault)
         keeper.open()
-        keeper.clear()
+        assertEquals("access-1", keeper.clear().access)
         assertEquals(SignIn.Out, keeper.status.value)
         assertEquals(mapOf("other" to "stays"), vault.values)
         assertThrows(SignedOut::class.java) { runBlocking { keeper.token() } }

@@ -13,6 +13,9 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import app.chhuti.*
 import app.chhuti.R
@@ -58,26 +61,25 @@ import java.time.temporal.ChronoUnit
     val stage = stage()
     val context = LocalContext.current
     val trip = view.trip
-    val visit = view.visits.first { it.country == rules.id }
-    val prefix = if (view.borders.first().id == rules.id) "" else rules.id + "/"
     fun toggle(key: String) = view.edit { it.copy(checkedDocuments = if (key in it.checkedDocuments) it.checkedDocuments - key else it.checkedDocuments + key) }
     val times = view.visits.count { it.country == rules.id }
     Section(flag(rules.iso) + " " + t(R.string.entry_to, rules.label()), action = t(R.string.all_rules)) { stage.nav.open(Page.OfCountry(rules.id, trip.id)) }
     Verdict(view, rules)
     if (times > 1) Banner(t(R.string.enters_again, rules.label(), times), tone = Tone.WARN)
+    if (!trip.rulesApply) return
     RulesOld(rules)
-    val steps = VisaEngine.steps(rules, Dates.parse(visit.first))
-    val ready = rules.documents.count { prefix + it.id in trip.checkedDocuments }
+    val steps = view.steps(rules)
+    val ready = rules.documents.count { rules.tick(it) in trip.checkedDocuments }
     Card(padding = 12.dp, gap = 0.dp) {
         steps.filter { it.kind != StepKind.WINDOW_OPENS || it.date > view.today }.sortedBy { it.date }.forEach { step ->
-            val key = prefix + step.key()
-            Ticked(stepText(step), key in trip.checkedDocuments, if (step.kind == StepKind.PASSPORT) null else whenDue(step.date, view.today), struck = true, end = {
+            val key = rules.tick(step)
+            Ticked(stepText(step), key in trip.checkedDocuments, if (step.kind == StepKind.PASSPORT || !step.opens) null else whenDue(step.date, view.today), struck = true, end = {
                 if (step.url.isNotBlank()) IconButton({ context.openPage(step.url) }) { Icon(Icons.AutoMirrored.Rounded.OpenInNew, t(R.string.open_official, step.name.ifBlank { rules.label() }), tint = MaterialTheme.colorScheme.secondary) }
             }) { toggle(key) }
         }
         if (steps.isNotEmpty()) HorizontalDivider(Modifier.padding(vertical = 6.dp), color = MaterialTheme.colorScheme.outlineVariant)
         Hint(t(R.string.documents_ready, ready, rules.documents.size), Modifier.padding(vertical = 6.dp))
-        rules.documents.forEach { document -> Ticked(document.text, prefix + document.id in trip.checkedDocuments, if (document.confirmed) null else t(R.string.not_confirmed), struck = true) { toggle(prefix + document.id) } }
+        rules.documents.forEach { document -> Ticked(document.text, rules.tick(document) in trip.checkedDocuments, if (document.confirmed) null else t(R.string.not_confirmed), struck = true) { toggle(rules.tick(document)) } }
         if (view.shared) Hint(t(R.string.documents_private), Modifier.padding(top = 6.dp))
     }
 }
@@ -133,13 +135,20 @@ import java.time.temporal.ChronoUnit
     }
     if (old != null) {
         SoftButton(t(R.string.to_calendar), Modifier.fillMaxWidth(), icon = Icons.Rounded.Event) {
-            context.start(calendarDraft(date, name, address, time, if (kind == "Stay") 60 else 120, view.trip.cityOn(date)?.let(stage.atlas::zoneOf) ?: java.time.ZoneId.systemDefault()))
+            context.start(calendarDraft(date, name, address, time, if (kind == "Stay") 60 else 120, view.trip.bookingZone(kind, date, stage.atlas)))
         }
         if (address.isNotBlank()) SoftButton(t(R.string.google_maps), Modifier.fillMaxWidth(), icon = Icons.Rounded.Map) { context.openPage("https://www.google.com/maps/search/?api=1&query=" + address.urlEncoded()) }
         if (view.canEdit) TextButton({ close(); view.edit(removed) { it.copy(bookings = it.bookings.filterNot { b -> b.id == id }) } }) { Text(t(R.string.remove_booking), color = MaterialTheme.colorScheme.error) }
     }
     if (picking == 1) DayPicker(Dates.parse(date), { picking = 0 }) { date = Dates.format(it) }
     if (picking == 2) ClockPicker(time.ifEmpty { "10:00" }, { picking = 0 }) { time = it }
+}
+
+/** Whose clock a booking's time is on. A ticket says when it leaves, which is where the group woke up that day. */
+internal fun Trip.bookingZone(kind: String, date: String, atlas: Atlas): java.time.ZoneId {
+    val leaving = kind == "Flight" || kind == "Train" || kind == "Bus"
+    if (leaving && date <= startDate) return java.time.ZoneId.of("Asia/Dhaka")
+    return cityOn(if (leaving) Dates.format(Dates.parse(date).minusDays(1)) else date)?.let(atlas::zoneOf) ?: java.time.ZoneId.systemDefault()
 }
 
 // Packing
@@ -165,9 +174,10 @@ private fun packName(item: Pack) = when (item) {
         Card(padding = 8.dp, gap = 0.dp) {
             trip.checklist.forEach { thing ->
                 val who = trip.travellers.find { it.id == thing.who }
+                val asked = t(R.string.who_carries, thing.name)
                 Ticked(thing.name, thing.done, who?.let { t(R.string.carried_by, it.name) }, enabled = view.canEdit, struck = true, end = {
                     if (view.canEdit) {
-                        if (trip.travellers.size > 1) IconButton({ carrying = thing.id }) { if (who != null) Avatar(who.name, 28.dp) else Icon(Icons.Rounded.PersonAddAlt, t(R.string.who_carries, thing.name), tint = MaterialTheme.colorScheme.onSurfaceVariant) }
+                        if (trip.travellers.size > 1) IconButton({ carrying = thing.id }, Modifier.semantics { contentDescription = asked }) { if (who != null) Avatar(who.name, 28.dp, Modifier.clearAndSetSemantics { }) else Icon(Icons.Rounded.PersonAddAlt, null, tint = MaterialTheme.colorScheme.onSurfaceVariant) }
                         IconButton({ view.edit(gone) { it.copy(checklist = it.checklist.filterNot { p -> p.id == thing.id }) } }) { Icon(Icons.Rounded.Close, t(R.string.remove_named, thing.name), tint = MaterialTheme.colorScheme.onSurfaceVariant) }
                     }
                 }) { on -> change(thing.id) { it.copy(done = on) } }
@@ -191,8 +201,8 @@ private fun packName(item: Pack) = when (item) {
     carrying?.let { id ->
         val thing = trip.checklist.find { it.id == id } ?: return@let
         Sheet(t(R.string.who_carries, thing.name), { carrying = null }) {
-            trip.travellers.forEach { person -> Line(person.name, end = { if (thing.who == person.id) Icon(Icons.Rounded.Check, null) }) { change(id) { it.copy(who = person.id) }; carrying = null } }
-            Line(t(R.string.nobody_special)) { change(id) { it.copy(who = null) }; carrying = null }
+            trip.travellers.forEach { person -> Line(person.name, end = { if (thing.who == person.id) Icon(Icons.Rounded.Check, null) }, selected = thing.who == person.id) { change(id) { it.copy(who = person.id) }; carrying = null } }
+            Line(t(R.string.nobody_special), end = { if (thing.who == null) Icon(Icons.Rounded.Check, null) }, selected = thing.who == null) { change(id) { it.copy(who = null) }; carrying = null }
         }
     }
 }
@@ -202,7 +212,7 @@ private fun packName(item: Pack) = when (item) {
 @Composable internal fun ComparePage(view: TripView) {
     val stage = stage()
     val results = remember(view) {
-        val rank = listOf(Fit.CAN_GO, Fit.TIGHT, Fit.NEEDS_RATE, Fit.LIMITED, Fit.OVER_BUDGET, Fit.STAY_TOO_LONG, Fit.TOO_LATE, Fit.NOT_OPEN)
+        val rank = listOf(Fit.CAN_GO, Fit.TIGHT, Fit.NEEDS_RATE, Fit.LIMITED, Fit.OVER_BUDGET, Fit.STAY_TOO_LONG, Fit.TOO_LATE, Fit.NOT_OPEN, Fit.NOT_CHECKED)
         view.content.catalog.countries.map { VisaEngine.assess(it, view.trip, view.today, view.rates) }.sortedWith(compareBy({ rank.indexOf(it.fit) }, { it.cost.taka ?: Long.MAX_VALUE }, { it.country.name }))
     }
     Page(t(R.string.compare_entry), stage.nav::back) {

@@ -65,7 +65,7 @@ import java.net.URL
     val google = @Composable { SoftButton(t(R.string.look_google), Modifier.fillMaxWidth(), icon = Icons.Rounded.Map) { context.openPage(center.searchNearUrl(request.words)) } }
     if (failed) { Banner(t(R.string.nearby_failed), tone = Tone.WARN); google() }
     val spots = found?.takeIf { it.first == request }?.second ?: return@Sheet
-    if (spots.isEmpty()) { Hint(t(R.string.nearby_empty)); google() }
+    if (spots.isEmpty()) { Hint(t(R.string.nearby_empty), live = true); google() } else Hint(many(R.plurals.places_found, spots.size), live = true)
     val message = t(R.string.added_to_day)
     spots.forEach { spot ->
         Card(gap = 4.dp) {
@@ -104,7 +104,7 @@ import java.net.URL
             failed = false
             scope.launch { try { photos = areaPhotos(place, stage.home.fetch) } catch (_: IOException) { failed = true } finally { busy = false } }
         }
-        if (failed) Hint(t(R.string.photos_failed), color = MaterialTheme.colorScheme.error)
+        if (failed) Hint(t(R.string.photos_failed), color = MaterialTheme.colorScheme.error, live = true)
     } else if (list.isEmpty()) Hint(t(R.string.no_photos)) else {
         LazyRow(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             items(list, key = { it.source }) { photo ->
@@ -140,7 +140,7 @@ import java.net.URL
             }
         }
         Hint(t(R.string.listing_text))
-        problem?.let { Hint(t(it), color = MaterialTheme.colorScheme.error) }
+        problem?.let { Hint(t(it), color = MaterialTheme.colorScheme.error, live = true) }
         return
     }
     fun JsonObject.items(key: String) = (get(key) as? JsonArray)?.filterIsInstance<JsonObject>().orEmpty()

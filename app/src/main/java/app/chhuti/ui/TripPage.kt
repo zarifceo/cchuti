@@ -17,6 +17,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.*
 import androidx.compose.ui.text.style.TextAlign
@@ -45,9 +46,9 @@ private fun title(part: Part) = when (part) { Part.OVERVIEW -> R.string.part_ove
     val copyName = t(R.string.copy_of, trip.name)
     val deleted = t(R.string.trip_deleted)
     val undo = t(R.string.undo)
-    Scaffold(topBar = {
+    Scaffold(Modifier.imePadding(), topBar = {
         Column(Modifier.background(MaterialTheme.colorScheme.surface)) {
-            TopAppBar({ Column { Text(trip.name, Modifier.semantics { heading() }, maxLines = 1, overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.titleLarge); Hint(dates(trip.startDate, trip.endDate)) } },
+            TopAppBar({ Text(trip.name, Modifier.semantics { heading() }, maxLines = 2, overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.titleLarge) }, expandedHeight = barHeight(),
                 navigationIcon = { IconButton({ stage.nav.back() }) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, t(R.string.back)) } },
                 actions = {
                     if (stage.desk.cloud != null) IconButton({ stage.nav.open(Page.Together(trip.id)) }) {
@@ -92,8 +93,8 @@ private fun title(part: Part) = when (part) { Part.OVERVIEW -> R.string.part_ove
     }
 }
 
-/** A separate private trip with the same plan. Votes, comments and money that changed hands belong to the original. */
-internal fun Trip.privateCopy(name: String) = copy(id = UUID.randomUUID().toString(), name = name.take(120), polls = emptyList(), comments = emptyList(),
+/** A separate private trip with the same plan. Votes, comments, bills and the journal belong to the original. */
+internal fun Trip.privateCopy(name: String) = copy(id = UUID.randomUUID().toString(), name = name.take(120), polls = emptyList(), comments = emptyList(), costs = emptyList(), payments = emptyList(), kept = emptyMap(),
     stops = stops.map { it.copy(id = UUID.randomUUID().toString(), votes = emptyMap(), stars = 0, reflection = "") }, travellers = travellers.map { it.copy(member = null) })
 
 @Composable private fun Overview(view: TripView, go: (Part, Int?) -> Unit) {
@@ -101,16 +102,20 @@ internal fun Trip.privateCopy(name: String) = copy(id = UUID.randomUUID().toStri
     val trip = view.trip
     var tool by rememberSaveable { mutableStateOf<Tool?>(null) }
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(start = 20.dp, end = 20.dp, top = 14.dp, bottom = 32.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
-        Box(Modifier.fillMaxWidth().height(200.dp).clip(MaterialTheme.shapes.large)) {
+        Box(Modifier.fillMaxWidth().heightIn(min = 200.dp).clip(MaterialTheme.shapes.large)) {
             Cover(trip, stage.atlas, Modifier.matchParentSize())
             Box(Modifier.matchParentSize().background(shade))
-            Column(Modifier.align(Alignment.BottomStart).padding(18.dp)) {
+            Column(Modifier.align(Alignment.BottomStart).caption().padding(start = 18.dp, end = 18.dp, bottom = 18.dp)) {
+                // The bar above has room for about this much of it.
+                if (trip.name.length > 40) Text(trip.name, color = Color.White, style = MaterialTheme.typography.titleMedium)
                 Text(countdown(trip, view.today), color = Color.White, style = MaterialTheme.typography.displaySmall)
                 Text((trip.stays().mapNotNull { it.city }.distinctBy { it.name }.map { it.label() }.joinToString(" → ").ifBlank { t(R.string.no_place_yet) }) + " · " + many(R.plurals.people, trip.travellers.size),
                     color = Color.White, style = MaterialTheme.typography.labelLarge, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                Text(dates(trip.startDate, trip.endDate), color = Color.White, style = MaterialTheme.typography.labelLarge)
             }
         }
         ShareNotices(view)
+        ShutNotices(view)
         when (view.phase) {
             Phase.BEFORE -> NextStep(view) { go(Part.PREPARE, null) }
             Phase.DURING -> Today(view) { go(Part.PLAN, trip.days.indexOfFirst { it.date == Dates.format(view.today) }) }
@@ -122,9 +127,38 @@ internal fun Trip.privateCopy(name: String) = copy(id = UUID.randomUUID().toStri
         Stays(view)
         if (view.shared) Polls(view)
         Notes(view)
+        KeptJournal(view)
         if (view.shared) Talk(view, "")
     }
     tool?.let { ToolSheet(it, trip) { tool = null } }
+}
+
+/** Stays in a city during days when visitors may not be there. */
+@Composable private fun ShutNotices(view: TripView) {
+    val trip = view.trip
+    if (!trip.rulesApply) return
+    trip.stays().forEach { stay ->
+        val guide = view.content.atlas.guideFor(stay.city) ?: return@forEach
+        guide.shutDuring(trip.days[stay.first].date, trip.days[stay.last].date)?.let { Banner(t(R.string.shut_during, guide.label(), longDate(it.from), longDate(it.to)), tone = Tone.ERROR, title = t(R.string.before_you_go)) }
+    }
+}
+
+/** What this phone's owner wrote about places that somebody else has since taken out of the plan. */
+@Composable private fun KeptJournal(view: TripView) {
+    if (view.trip.kept.isEmpty()) return
+    val gone = t(R.string.journal_removed)
+    Section(t(R.string.kept_journal))
+    Hint(t(R.string.kept_journal_text))
+    view.trip.kept.entries.sortedBy { it.value.date }.forEach { (id, note) ->
+        Card(gap = 4.dp) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Column(Modifier.weight(1f)) { Strong(note.name); if (note.date.isNotBlank()) Hint(shortDate(note.date)) }
+                IconButton({ view.edit(gone) { it.copy(kept = it.kept - id) } }) { Icon(Icons.Rounded.Close, t(R.string.remove_named, note.name)) }
+            }
+            if (note.stars > 0) { val said = many(R.plurals.stars, note.stars); Text("★".repeat(note.stars), Modifier.clearAndSetSemantics { contentDescription = said }, color = MaterialTheme.colorScheme.tertiary) }
+            if (note.reflection.isNotBlank()) Text(note.reflection)
+        }
+    }
 }
 
 // What comes next
@@ -135,10 +169,8 @@ internal fun Trip.privateCopy(name: String) = copy(id = UUID.randomUUID().toStri
 @Composable private fun NextStep(view: TripView, open: () -> Unit) {
     val blocking = setOf(Fit.NOT_OPEN, Fit.TOO_LATE, Fit.STAY_TOO_LONG, Fit.LIMITED)
     val blocked = view.borders.firstOrNull { view.assess(it).fit in blocking }
-    val (step, rules) = view.borders.flatMapIndexed { i, rules ->
-        val first = view.visits.first { it.country == rules.id }.first
-        VisaEngine.steps(rules, Dates.parse(first)).filter { it.kind == StepKind.APPLY || it.kind == StepKind.ARRIVAL_FORM }
-            .filter { (if (i == 0) "" else rules.id + "/") + it.key() !in view.trip.checkedDocuments }.map { it to rules }
+    val (step, rules) = view.borders.filter { view.trip.rulesApply }.flatMap { rules ->
+        view.steps(rules).filter { (it.kind == StepKind.APPLY || it.kind == StepKind.ARRIVAL_FORM) && rules.tick(it) !in view.trip.checkedDocuments }.map { it to rules }
     }.minByOrNull { it.first.date } ?: (null to null)
     val booking = view.trip.bookings.filter { it.date >= Dates.format(view.today) }.minByOrNull { it.date + it.time }
     when {
@@ -146,6 +178,7 @@ internal fun Trip.privateCopy(name: String) = copy(id = UUID.randomUUID().toStri
         step != null -> Banner(stepText(step), tone = if (step.date <= view.today.plusDays(VisaEngine.CLOSE_DAYS)) Tone.WARN else Tone.INFO, title = if (view.borders.size > 1) t(R.string.entry_to, rules!!.label()) else t(R.string.next_step), action = t(R.string.part_prepare)) { open() }
         view.borders.isEmpty() && view.trip.basePlace() != null -> NoRules(view)
         booking != null -> Banner(longDate(booking.date) + " · " + booking.name, title = t(R.string.next_booking), action = t(R.string.part_prepare)) { open() }
+        view.borders.isNotEmpty() && !view.trip.rulesApply -> Verdict(view, view.borders.first(), Modifier.clickable(onClick = open))
         view.borders.isNotEmpty() -> Banner(t(R.string.entry_ready), tone = Tone.GOOD)
     }
 }
@@ -176,13 +209,14 @@ internal fun Trip.privateCopy(name: String) = copy(id = UUID.randomUUID().toStri
 }
 
 @Composable private fun Tools(pick: (Tool) -> Unit) {
-    Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+    val screen = LocalConfiguration.current
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(10.dp), maxItemsInEachRow = if (screen.fontScale > 1.15f || screen.screenWidthDp < 360) 2 else 4) {
         Tool.entries.forEach { tool ->
             Surface({ pick(tool) }, Modifier.weight(1f).heightIn(min = 82.dp), shape = MaterialTheme.shapes.medium, color = MaterialTheme.colorScheme.surfaceContainerLowest, contentColor = MaterialTheme.colorScheme.onSurface,
                 border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)) {
                 Column(Modifier.padding(horizontal = 4.dp, vertical = 12.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     Icon(toolIcon(tool), null, tint = MaterialTheme.colorScheme.secondary)
-                    Text(t(toolName(tool)), style = MaterialTheme.typography.labelMedium, textAlign = TextAlign.Center, maxLines = 2)
+                    Text(t(toolName(tool)), style = MaterialTheme.typography.labelMedium, textAlign = TextAlign.Center)
                 }
             }
         }
@@ -223,15 +257,16 @@ internal fun Trip.privateCopy(name: String) = copy(id = UUID.randomUUID().toStri
     val trip = view.trip
     val atlas = view.content.atlas
     var city by rememberSaveable { mutableStateOf(stay?.city) }
-    var first by rememberSaveable { mutableIntStateOf(stay?.first ?: trip.days.lastIndex) }
-    var last by rememberSaveable { mutableIntStateOf(stay?.last ?: trip.days.lastIndex) }
+    // Days by their date, because the trip can get longer or shorter on another phone meanwhile.
+    var first by rememberSaveable { mutableStateOf(trip.days[stay?.first ?: trip.days.lastIndex].date) }
+    var last by rememberSaveable { mutableStateOf(trip.days[stay?.last ?: trip.days.lastIndex].date) }
     var mode by rememberSaveable { mutableStateOf(stay?.arriveBy.orEmpty().takeIf { it != "None" }.orEmpty()) }
     var places by rememberSaveable { mutableStateOf(false) }
     var searching by rememberSaveable { mutableStateOf(false) }
     var picking by rememberSaveable { mutableStateOf(false) }
     val said = t(R.string.route_changed)
     PickField(t(R.string.city), city?.label() ?: t(R.string.choose_place), icon = Icons.Rounded.LocationCity) { searching = true }
-    PickField(t(R.string.dates), dates(trip.days[first].date, trip.days[last].date)) { picking = true }
+    PickField(t(R.string.dates), dates(first, last)) { picking = true }
     Section(t(R.string.arrive_by))
     WrapChips(transports, listOf(mode), single = true, icon = ::transportIcon, label = { t(transportName(it)) }) { mode = if (mode == it) "" else it }
     val guide = atlas.guideFor(city)
@@ -240,17 +275,16 @@ internal fun Trip.privateCopy(name: String) = copy(id = UUID.randomUUID().toStri
         val place = requireNotNull(city)
         view.edit(said) { old ->
             // Where the whole trip is one stay, changing its city changes the destination too.
-            val whole = first == 0 && last == old.days.lastIndex
-            val next = old.assignCity(first, last, place, mode).let { if (whole || it.basePlace() == null) it.copy(destination = place, countryId = atlas.countryOf(place)?.id) else it }
-            if (places && guide != null) next.withPlacesFrom(guide, next.days.subList(first, last + 1).map { it.date }) else next
+            val from = old.days.indexOfFirst { it.date >= first }.let { if (it < 0) old.days.lastIndex else it }
+            val to = old.days.indexOfLast { it.date <= last }.coerceAtLeast(from)
+            val whole = from == 0 && to == old.days.lastIndex
+            val next = old.assignCity(from, to, place, mode).let { if (whole || it.basePlace() == null) it.copy(destination = place, countryId = atlas.countryOf(place)?.id) else it }
+            if (places && guide != null) next.withPlacesFrom(guide, next.days.subList(from, to + 1).map { it.date }) else next
         }
         close()
     }
     if (searching) PlaceSearch(t(R.string.city), trip.basePlace(), { searching = false }) { city = it; searching = false }
-    if (picking) RangePicker(Dates.parse(trip.days[first].date), Dates.parse(trip.days[last].date), { picking = false }) { from, to ->
-        first = trip.days.indexOfFirst { it.date == Dates.format(from) }.takeIf { it >= 0 } ?: 0
-        last = trip.days.indexOfFirst { it.date == Dates.format(to) }.takeIf { it >= first } ?: trip.days.lastIndex
-    }
+    if (picking) RangePicker(Dates.parse(first), Dates.parse(last), { picking = false }, Dates.parse(trip.startDate), Dates.parse(trip.endDate)) { from, to -> first = Dates.format(from); last = Dates.format(to) }
 }
 
 // Notes
@@ -278,9 +312,11 @@ internal fun Trip.privateCopy(name: String) = copy(id = UUID.randomUUID().toStri
         }
     }
     if (editing) Sheet(t(R.string.notes), { editing = false }) {
+        val before = rememberSaveable { trip.memo }
         var text by rememberSaveable { mutableStateOf(trip.memo) }
         Input(t(R.string.notes), text, lines = 6, limit = 10_000) { text = it }
-        BigButton(t(R.string.save_changes)) { view.edit { it.copy(memo = text.trim()) }; editing = false }
+        if (trip.memo != before) Banner(trip.memo.ifBlank { t(R.string.empty_value) }, tone = Tone.WARN, title = t(R.string.memo_changed))
+        BigButton(t(R.string.save_changes)) { if (text.trim() != before) view.edit { it.copy(memo = text.trim()) }; editing = false }
         Spacer(Modifier.height(80.dp))
     }
 }

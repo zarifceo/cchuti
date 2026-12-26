@@ -15,7 +15,7 @@ object Money {
         return (if (amount < 0) "-৳" else "৳") + grouped
     }
 
-    private val decimal = Regex("[0-9]{1,12}([.][0-9]{1,8})?")
+    private val decimal = Regex("[0-9]{1,12}([.][0-9]{1,12})?")
 
     fun parse(value: String): BigDecimal? = value.trim().asciiDigits().takeIf(decimal::matches)?.toBigDecimal()
 

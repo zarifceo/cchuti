@@ -10,8 +10,16 @@ internal enum class Nudge { WINDOW_OPEN, APPLY, ARRIVAL_FORM, LEAVING, BOOKING, 
 /** [key] is the same however often a reminder is worked out, so nobody hears about the same thing twice. */
 internal data class Reminder(val key: String, val trip: Trip, val kind: Nudge, val date: LocalDate, val name: String = "", val country: CountryFile? = null, val time: String = "")
 
-/** The tick on the preparation list that says a step is done. The first country on the route has no prefix, like in version 3. */
-internal fun EntryStep.key() = "step:" + kind.name.lowercase() + if (name.isEmpty()) "" else ":$name"
+/** The tick on the preparation list that says a step is done. */
+internal fun CountryFile.tick(step: EntryStep) = "$id/step:" + step.kind.name.lowercase() + if (step.name.isEmpty()) "" else ":${step.name}"
+internal fun CountryFile.tick(document: DocumentItem) = "$id/${document.id}"
+
+/** Earlier versions didn't write down which country a tick belonged to. It was always the first one on the route. */
+internal fun Trip.namedTicks(atlas: Atlas): Trip {
+    if (checkedDocuments.isEmpty()) return this
+    val first = visits(atlas).firstOrNull()?.country ?: countryId ?: return this
+    return copy(checkedDocuments = checkedDocuments.map { tick -> if (tick.substringBefore('/', "").let { it == first || it in atlas.ids }) tick else "$first/$tick" }.distinct())
+}
 
 /** Days before an application deadline on which to say something. */
 private val notice = listOf(21L, 8L, 1L)
@@ -21,12 +29,13 @@ internal fun remindersFor(trips: List<Trip>, atlas: Atlas, catalog: CountryCatal
     if (now.hour !in 8..20) return emptyList()
     return trips.filter { it.endDate >= Dates.format(today) }.flatMap { trip ->
         val visits = trip.visits(atlas)
-        val borders = visits.map { it.country }.distinct().mapNotNull(catalog::get)
+        val borders = if (trip.rulesApply) visits.map { it.country }.distinct().mapNotNull(catalog::get) else emptyList()
         buildList {
-            borders.forEachIndexed { i, rules ->
-                val first = Dates.parse(visits.first { it.country == rules.id }.first)
-                if (first < today) return@forEachIndexed
-                val steps = VisaEngine.steps(rules, first).filter { (if (i == 0) "" else rules.id + "/") + it.key() !in trip.checkedDocuments }
+            borders.forEach { rules ->
+                val visit = visits.first { it.country == rules.id }
+                val first = Dates.parse(visit.first)
+                if (first < today) return@forEach
+                val steps = VisaEngine.steps(rules, first, Dates.parse(visit.last)).filter { rules.tick(it) !in trip.checkedDocuments }
                 val applied = steps.none { it.kind == StepKind.APPLY }
                 for (step in steps) {
                     val left = ChronoUnit.DAYS.between(today, step.date)

@@ -25,12 +25,15 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.createSavedStateHandle
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.compose.viewModel
 import app.chhuti.*
 import app.chhuti.R
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import java.io.IOException
@@ -70,9 +73,12 @@ import java.io.IOException
 
 internal enum class Step { WELCOME, SIGN_IN, CREATE, CONFIRM, FORGOT, RESET }
 
-internal class SignInModel(private val backend: Backend) : ViewModel() {
-    var step by mutableStateOf(Step.WELCOME); private set
-    var email by mutableStateOf("")
+/** The step and the address outlive the process, because the code has to be fetched from another app. The password doesn't. */
+internal class SignInModel(private val backend: Backend, private val kept: SavedStateHandle = SavedStateHandle()) : ViewModel() {
+    private val at = mutableStateOf(Step.entries.find { it.name == kept.get<String>("step") } ?: Step.WELCOME)
+    var step: Step get() = at.value; private set(value) { at.value = value; kept["step"] = value.name }
+    private val address = mutableStateOf(kept.get<String>("email").orEmpty())
+    var email: String get() = address.value; set(value) { address.value = value; kept["email"] = value }
     var password by mutableStateOf("")
     var code by mutableStateOf("")
     var busy by mutableStateOf(false); private set
@@ -81,6 +87,7 @@ internal class SignInModel(private val backend: Backend) : ViewModel() {
     var wait by mutableIntStateOf(0); private set
     /** The recovery code works once. If saving the new password fails after that, this session finishes the job. */
     private var recovered: Session? = null
+    private var counting: Job? = null
 
     val ready get() = email.contains('@') && when (step) {
         Step.SIGN_IN -> password.isNotEmpty()
@@ -146,7 +153,8 @@ internal class SignInModel(private val backend: Backend) : ViewModel() {
 
     private fun countDown() {
         wait = 60
-        viewModelScope.launch { while (wait > 0) { delay(1000); wait-- } }
+        counting?.cancel()
+        counting = viewModelScope.launch { while (wait > 0) { delay(1000); wait-- } }
     }
 
     companion object { const val SHORTEST = 8 }
@@ -170,7 +178,7 @@ internal class SignInModel(private val backend: Backend) : ViewModel() {
     }
 }
 
-@Composable internal fun SignInFlow(home: Home, backend: Backend, model: SignInModel = viewModel(key = backend.project.url) { SignInModel(backend) }) {
+@Composable internal fun SignInFlow(home: Home, backend: Backend, model: SignInModel = viewModel(key = backend.project.url + "|" + backend.project.key) { SignInModel(backend, createSavedStateHandle()) }) {
     var reading by rememberSaveable { mutableStateOf(false) }
     if (reading) { BackHandler { reading = false }; PrivacyPage { reading = false }; return }
     if (model.step == Step.WELCOME) { Welcome(home, model) { reading = true }; return }
@@ -221,7 +229,7 @@ internal class SignInModel(private val backend: Backend) : ViewModel() {
     Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
         Slides(Modifier.fillMaxWidth().weight(1f)) {
             LanguageButton(home, Modifier.align(Alignment.TopEnd).statusBarsPadding().padding(12.dp))
-            Column(Modifier.align(Alignment.BottomStart).padding(24.dp)) {
+            Column(Modifier.align(Alignment.BottomStart).caption(72.dp).padding(start = 24.dp, end = 24.dp, bottom = 24.dp)) {
                 Text("ছুটি", color = Color.White, style = MaterialTheme.typography.displayLarge)
                 Text(t(R.string.tagline), Modifier.semantics { heading() }, color = Color.White, style = MaterialTheme.typography.headlineMedium)
             }
@@ -242,7 +250,7 @@ internal class SignInModel(private val backend: Backend) : ViewModel() {
 @Composable internal fun ConnectOnce(backend: Backend) {
     val scope = rememberCoroutineScope()
     var busy by remember { mutableStateOf(false) }
-    Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).systemBarsPadding().padding(24.dp), Arrangement.Center) {
+    Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).systemBarsPadding().verticalScroll(rememberScrollState()).padding(24.dp), Arrangement.Center) {
         Empty(Icons.Rounded.Lock, t(R.string.connect_once_title), t(R.string.connect_once_text))
         BigButton(t(R.string.try_again), busy = busy) { busy = true; scope.launch { try { backend.keeper.open() } finally { busy = false } } }
         TextButton({ scope.launch { backend.keeper.clear() } }, Modifier.align(Alignment.CenterHorizontally)) { Text(t(R.string.sign_in_instead)) }
@@ -270,7 +278,7 @@ internal class SignInModel(private val backend: Backend) : ViewModel() {
     Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
         Slides(Modifier.fillMaxWidth().weight(1f)) {
             LanguageButton(home, Modifier.align(Alignment.TopEnd).statusBarsPadding().padding(12.dp))
-            Column(Modifier.align(Alignment.BottomStart).padding(24.dp)) {
+            Column(Modifier.align(Alignment.BottomStart).caption(72.dp).padding(start = 24.dp, end = 24.dp, bottom = 24.dp)) {
                 Text("ছুটি", color = Color.White, style = MaterialTheme.typography.displayLarge)
                 Text(t(R.string.tagline), color = Color.White, style = MaterialTheme.typography.headlineMedium)
             }

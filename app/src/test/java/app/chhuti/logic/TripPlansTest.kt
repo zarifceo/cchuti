@@ -65,7 +65,7 @@ class TripPlansTest {
         val rules = CountryCatalog(listOf(parseCountryFixture("thailand")))
         val trip = base.copy(startDate = "2027-04-01", countryId = "thailand", destination = Place("Bangkok", "Thailand", 13.7, 100.5, "thailand"))
         val start = LocalDate.parse("2027-04-01")
-        val steps = VisaEngine.steps(rules.get("thailand")!!, start)
+        val steps = VisaEngine.steps(rules.get("thailand")!!, start, start.plusDays(5))
         val apply = steps.first { it.kind == StepKind.APPLY }
         fun on(day: LocalDate, trips: Trip = trip, hour: Int = 10) = remindersFor(listOf(trips), testAtlas, rules, day, LocalTime.of(hour, 0))
         assertTrue(on(apply.date.minusDays(30)).none { it.kind == Nudge.APPLY })
@@ -73,7 +73,7 @@ class TripPlansTest {
         assertEquals("Said only once in each stage", first.key, on(apply.date.minusDays(15)).single { it.kind == Nudge.APPLY }.key)
         assertNotEquals(first.key, on(apply.date.minusDays(1)).single { it.kind == Nudge.APPLY }.key)
         assertTrue(on(apply.date.plusDays(1)).none { it.kind == Nudge.APPLY })
-        assertTrue(on(apply.date.minusDays(1), trip.copy(checkedDocuments = listOf(apply.key()))).none { it.kind == Nudge.APPLY })
+        assertTrue(on(apply.date.minusDays(1), trip.copy(checkedDocuments = listOf(rules.get("thailand")!!.tick(apply)))).none { it.kind == Nudge.APPLY })
         assertTrue(on(apply.date.minusDays(1), hour = 23).isEmpty())
         assertEquals(1, on(start.minusDays(1)).count { it.kind == Nudge.LEAVING })
         assertTrue(on(start.plusDays(30)).isEmpty())

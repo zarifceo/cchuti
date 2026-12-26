@@ -10,12 +10,15 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.*
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
 import app.chhuti.*
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -80,8 +83,18 @@ private object Pictures {
     }
 }
 
-/** Darkens the foot of a cover so that white text on it stays readable whatever the picture. */
-internal val shade = Brush.verticalGradient(0f to Color.Black.copy(alpha = 0.10f), 0.38f to Color.Black.copy(alpha = 0.04f), 0.68f to Color.Black.copy(alpha = 0.48f), 1f to Color.Black.copy(alpha = 0.80f))
+/** A little depth over a whole cover. The words on it bring their own darkness, see [caption]. */
+internal val shade = Brush.verticalGradient(0f to Color.Black.copy(alpha = 0.16f), 0.4f to Color.Black.copy(alpha = 0.04f), 1f to Color.Black.copy(alpha = 0.24f))
+
+/**
+ * For the white words at the foot of a cover. The ground darkens before the first line, however tall the words get, so
+ * they stay readable on any picture. [clear] keeps them away from what sits at the top of the cover.
+ */
+internal fun Modifier.caption(clear: Dp = 32.dp): Modifier = fillMaxWidth().drawBehind {
+    val from = (clear - 32.dp).toPx()
+    val solid = ((clear - 4.dp).toPx() - from) / (size.height - from).coerceAtLeast(1f)
+    drawRect(Brush.verticalGradient(0f to Color.Transparent, solid.coerceIn(0.01f, 0.9f) to Color.Black.copy(alpha = 0.56f), 1f to Color.Black.copy(alpha = 0.74f), startY = from, endY = size.height), Offset(0f, from), Size(size.width, size.height - from))
+}.padding(top = clear)
 
 // The drawn landscapes. Everything comes from the place's name, so it always looks the same.
 

@@ -11,7 +11,7 @@ class VisaTest {
     private val none = emptyMap<String, BigDecimal>()
     private fun country(id: String) = parseCountryFixture(id)
     private fun party(size: Int, foreign: Int = 0) = List(size) { Traveller("$it", "T$it", "Adult", if (it < foreign) "NP" else "BD") }
-    private fun taka(id: String, people: Int = 4, first: Boolean = false, rates: Map<String, BigDecimal> = none) = VisaEngine.cost(country(id), people, first, rates).taka
+    private fun taka(id: String, people: Int = 4, first: Boolean = false, rates: Map<String, BigDecimal> = none) = VisaEngine.cost(country(id), people, 0, first, rates).taka
     private fun date(text: String) = LocalDate.parse(text)
 
     private fun assess(country: CountryFile, start: String = "2027-02-08", end: String = "2027-02-14", people: List<Traveller> = party(4),
@@ -26,7 +26,7 @@ class VisaTest {
         assertEquals(24_200L, taka("nepal"))
         assertNull(taka("singapore"))
         assertEquals(12_000L, taka("singapore", rates = mapOf("SGD" to BigDecimal(100))))
-        assertEquals(setOf("SGD"), VisaEngine.cost(country("singapore"), 4, false, none).missingRates)
+        assertEquals(setOf("SGD"), VisaEngine.cost(country("singapore"), 4, 0, false, none).missingRates)
     }
 
     @Test fun serviceChargesAreAddedInTheirOwnCurrency() {
@@ -34,13 +34,13 @@ class VisaTest {
         val fees = base.copy(visa = base.visa.copy(
             fee = FeeInfo("Visa", 25.0, "USD", perPerson = true, confirmed = true, note = ""),
             extraFees = listOf(ExtraFee("Centre", 1200.0, "BDT", true), ExtraFee("Bank", 1.5, "USD", false))))
-        val cost = VisaEngine.cost(fees, 3, false, mapOf("USD" to BigDecimal("122.35")))
+        val cost = VisaEngine.cost(fees, 3, 0, false, mapOf("USD" to BigDecimal("122.35")))
         assertEquals(listOf(9176L, 3600L, 551L), cost.charges.map { it.taka })
         assertEquals(13_327L, cost.taka)
         assertFalse(cost.confirmed)
-        assertNull(VisaEngine.cost(fees, 3, false, none).taka)
+        assertNull(VisaEngine.cost(fees, 3, 0, false, none).taka)
         val group = fees.copy(visa = fees.visa.copy(fee = fees.visa.fee.copy(perPerson = false, currency = "BDT"), extraFees = emptyList()))
-        assertEquals(25L, VisaEngine.cost(group, 3, false, none).taka)
+        assertEquals(25L, VisaEngine.cost(group, 3, 0, false, none).taka)
     }
 
     @Test fun applicationWindows() {
@@ -66,8 +66,8 @@ class VisaTest {
     @Test fun theEarlierDeadlineWins() {
         val base = country("thailand")
         val slow = base.copy(visa = base.visa.copy(applyLeadCalendarDays = 5, processing = ProcessingInfo(10, 15, "fri_sat", true, "")))
-        // Fifteen working days counted back from the day before departure on Saturday 20 March 2027.
-        assertEquals(date("2027-02-28"), VisaEngine.latestApplyDate(slow, date("2027-03-20")))
+        // Handed in on Thursday 25 February, the fifteenth working day after it is the day before the last one at home.
+        assertEquals(date("2027-02-25"), VisaEngine.latestApplyDate(slow, date("2027-03-20")))
         val unconfirmed = slow.copy(visa = slow.visa.copy(processing = slow.visa.processing.copy(confirmed = false)))
         assertEquals(date("2027-03-15"), VisaEngine.latestApplyDate(unconfirmed, date("2027-03-20")))
     }
@@ -105,9 +105,61 @@ class VisaTest {
         val base = country("thailand")
         val file = base.copy(visa = base.visa.copy(passportMonths = 6, applyEarliestCalendarDays = 90, applyLeadCalendarDays = 14, processing = base.visa.processing.copy(confirmed = false)),
             arrival = listOf(ArrivalForm("Digital Arrival Card", "https://example.org", 3, true)))
-        val steps = VisaEngine.steps(file, date("2027-04-20"))
+        val steps = VisaEngine.steps(file, date("2027-04-20"), date("2027-04-26"))
         assertEquals(listOf(StepKind.PASSPORT to "2027-10-20", StepKind.WINDOW_OPENS to "2027-01-20", StepKind.APPLY to "2027-04-06", StepKind.ARRIVAL_FORM to "2027-04-17"),
             steps.map { it.kind to it.date.toString() })
-        assertTrue(VisaEngine.steps(country("maldives"), date("2027-04-20")).none { it.kind == StepKind.APPLY })
+        assertTrue(VisaEngine.steps(country("maldives"), date("2027-04-20"), date("2027-04-26")).none { it.kind == StepKind.APPLY })
+    }
+
+    @Test fun anUnpublishedFeeIsNeitherFreeNorAMissingRate() {
+        val base = country("thailand")
+        val file = base.copy(visa = base.visa.copy(fee = base.visa.fee.copy(amount = null, currency = "PHP", confirmed = false, approxBdtPerPerson = null), extraFees = listOf(ExtraFee("Centre", 1000.0, "BDT", true))))
+        val cost = VisaEngine.cost(file, 2, 1, false, none)
+        assertNull(cost.taka)
+        assertTrue(cost.unknown && !cost.confirmed && cost.missingRates.isEmpty())
+        assertEquals("What can be counted still is", 3000L, cost.known)
+        val result = assess(file)
+        assertTrue(Issue.FEE_UNKNOWN in result.issues && Issue.RATE_MISSING !in result.issues)
+        assertEquals(Fit.CAN_GO, result.fit)
+    }
+
+    @Test fun childrenPayTheirOwnPrice() {
+        val base = country("thailand")
+        val file = base.copy(visa = base.visa.copy(fee = FeeInfo("ETA", 20.0, "USD", perPerson = true, confirmed = true, note = "", childAmount = 0.0), extraFees = emptyList(), entries = 2))
+        val rate = mapOf("USD" to BigDecimal(120))
+        fun taka(adults: Int, children: Int, visits: Int = 1) = VisaEngine.cost(file, adults, children, false, rate, visits = visits).taka
+        assertEquals(4800L, taka(2, 2))
+        assertEquals(0L, taka(0, 1))
+        assertEquals("Two entries fit on one visa", 4800L, taka(2, 0, visits = 2))
+        assertEquals("A third needs another", 9600L, taka(2, 0, visits = 3))
+        assertEquals(0L, VisaEngine.cost(file, 0, 0, false, none).taka)
+    }
+
+    @Test fun onlyTheFirstVisitToNepalIsFree() {
+        assertEquals(0L, VisaEngine.cost(country("nepal"), 4, 0, true, none, visits = 1).taka)
+        assertEquals(24_200L, VisaEngine.cost(country("nepal"), 4, 0, true, none, visits = 2).taka)
+        assertEquals(48_400L, VisaEngine.cost(country("nepal"), 4, 0, false, none, visits = 2).taka)
+    }
+
+    @Test fun passportValidityCountsFromTheDayTheRulesName() {
+        val base = country("thailand")
+        fun until(leaving: Boolean) = assess(base.copy(visa = base.visa.copy(passportMonths = 6, passportFromDeparture = leaving))).passportUntil
+        assertEquals(date("2027-08-08"), until(false))
+        assertEquals(date("2027-08-14"), until(true))
+    }
+
+    @Test fun aFormWithoutAnOpeningDayIsDueBeforeTheFlight() {
+        val file = country("maldives").copy(arrival = listOf(ArrivalForm("Card", "https://example.org", null, true)))
+        val step = VisaEngine.steps(file, date("2027-04-20"), date("2027-04-26")).single { it.kind == StepKind.ARRIVAL_FORM }
+        assertFalse(step.opens)
+        assertEquals(date("2027-04-17"), step.date)
+    }
+
+    @Test fun withoutABangladeshiPassportNothingIsClaimed() {
+        val people = party(2, foreign = 2)
+        assertEquals(Fit.NOT_CHECKED, assess(country("thailand"), people = people, today = "2027-02-07").fit)
+        val trip = Trip("t", "T", "2027-02-08", "2027-02-14", 0, people, countryId = "thailand")
+        assertFalse(trip.rulesApply)
+        assertTrue(trip.copy(travellers = people + Traveller("b", "B", "Adult")).rulesApply)
     }
 }

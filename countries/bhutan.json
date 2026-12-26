@@ -44,7 +44,8 @@
     "applyLeadNote": "The Department of Immigration’s general rule is to apply at least 15 days before you arrive (FAQ of June 2024), though Bangladeshis may also apply on arrival. If you go by road through India, get the Bhutan visa earlier: the High Commission of India in Dhaka asks to see it before it gives a transit visa.",
     "applyUrl": "https://immi.gov.bt/",
     "applyHow": "Apply and pay on Bhutan’s immigration portal, or let your tour operator or hotel apply for you. The Department of Immigration’s general advice is to do this at least 15 days before you arrive. You can also apply at your point of entry with a passport-size photo. The Royal Bhutanese Embassy in Dhaka does not issue visas to visitors.",
-    "passportMonths": 6
+    "passportMonths": 6,
+    "passportFromDeparture": true
   },
   "arrival": [
     {

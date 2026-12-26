@@ -126,7 +126,15 @@ class RoutingTest {
         // Moving the museum to an earlier time leaves the market behind breakfast.
         assertEquals(listOf("museum", "breakfast", "market"), ids(stop("breakfast", "09:00"), stop("market"), stop("museum", "08:00")))
         assertEquals(listOf("walk", "b", "a"), ids(stop("walk"), stop("a", "10:00"), stop("b", "09:00")))
+        // Nobody visits a museum at nine after a flight that landed at seven.
+        assertEquals(listOf("landing", "museum"), ids(stop("museum"), stop("landing", "07:00")))
         val later = stop("next day", "07:00").copy(date = "2027-04-02")
         assertEquals(listOf("a", "next day", "someday"), ids(stop("someday").copy(date = ""), later, stop("a", "10:00")))
+    }
+
+    @Test fun swappingKeepsATimeSomebodySet() {
+        fun List<Stop>.said() = map { "${it.id} ${it.time}".trim() }
+        assertEquals(listOf("walk", "dinner 19:00"), listOf(stop("dinner", "19:00"), stop("walk")).swapped(0, 1).said())
+        assertEquals(listOf("b 09:00", "a 11:00"), listOf(stop("a", "09:00"), stop("b", "11:00")).swapped(0, 1).said())
     }
 }

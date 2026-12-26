@@ -335,4 +335,34 @@ class SharingTest {
             phones.forEach { it.book.close() }
         }
     }
+
+    @Test fun somebodyInvitedAgainGetsTheTripBack() = runBlocking<Unit> {
+        val (owner, friend) = pair()
+        server.rows.getValue("t").members.remove("friend")
+        assertEquals(Outcome.ENDED, friend.sync.sync("t"))
+        owner.edit { it.copy(memo = "meanwhile") }
+        owner.sync.sync("t")
+        friend.join()
+        assertTrue(friend.sync.adopt("t"))
+        assertEquals("An untouched copy is replaced", listOf("t"), friend.book.state!!.trips.map { it.id })
+        assertEquals("meanwhile" to "", friend.trip.memo to friend.link.ended)
+        server.rows.getValue("t").members.remove("friend")
+        friend.sync.sync("t")
+        friend.edit { it.copy(memo = "my own plan") }
+        friend.join()
+        friend.cloud.offline = true
+        assertThrows(IOException::class.java) { runBlocking { friend.sync.adopt("t") } }
+        assertEquals("A failed download changes nothing", "my own plan", friend.trip.memo)
+        friend.cloud.offline = false
+        assertTrue(friend.sync.adopt("t"))
+        assertEquals("meanwhile", friend.trip.memo)
+        assertEquals("my own plan", friend.book.state!!.trips.single { it.id != "t" }.memo)
+    }
+
+    @Test fun oneBrokenTripDoesNotHideTheOthers() = runBlocking<Unit> {
+        val owner = Phone("owner")
+        for (id in listOf("broken", "t")) { owner.book.put(trip.copy(id = id)); owner.sync.share(id, "Rahim") }
+        server.rows.getValue("broken").let { it.doc = JsonObject(it.doc + ("startDate" to JsonPrimitive("+999999999-12-31"))) }
+        assertTrue("t" in Phone("owner", "tablet").sync.discover())
+    }
 }

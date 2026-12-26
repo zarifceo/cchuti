@@ -19,6 +19,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
@@ -59,6 +60,8 @@ internal fun android.app.Activity.speak(home: Home, tag: String) {
     var naming by rememberSaveable { mutableStateOf(false) }
     var leaving by rememberSaveable { mutableStateOf(false) }
     var deleting by rememberSaveable { mutableStateOf(false) }
+    var going by remember { mutableStateOf(false) }
+    var unsaved by remember { mutableStateOf(false) }
     val theme by home.settings.theme.collectAsState()
     val shownName = name.ifBlank { who?.email?.substringBefore('@') ?: t(R.string.traveller) }
 
@@ -103,7 +106,12 @@ internal fun android.app.Activity.speak(home: Home, tag: String) {
         Input(t(R.string.person_name), name, typing = Typing.NAME, limit = 60, done = { naming = false }) { name = it; home.settings.name = it.trim() }
         BigButton(t(R.string.done)) { naming = false }
     }
-    if (leaving && backend != null) Ask(t(R.string.sign_out), t(R.string.sign_out_text), t(R.string.sign_out), dismiss = { leaving = false }) { leaving = false; scope.launch { home.signOut(backend) } }
+    // When it works this page is gone, so there is only something to show while it runs or when it can't.
+    if (leaving && backend != null) Ask(t(R.string.sign_out), t(if (unsaved) R.string.sign_out_unsaved else R.string.sign_out_text), t(if (unsaved) R.string.sign_out_anyway else R.string.sign_out), danger = unsaved, enabled = !going,
+        dismiss = { if (!going) { leaving = false; unsaved = false } }, extra = { if (going) { Hint(t(R.string.signing_out), live = true); LinearProgressIndicator(Modifier.fillMaxWidth()) } }) {
+        going = true
+        scope.launch { try { unsaved = !home.signOut(backend, unsaved) } finally { going = false } }
+    }
     if (deleting && backend != null) DeleteAccount(backend) { deleting = false }
 }
 
@@ -133,7 +141,8 @@ internal fun android.app.Activity.speak(home: Home, tag: String) {
     var busy by remember { mutableStateOf(false) }
     var problem by remember { mutableStateOf<Int?>(null) }
     val word = t(R.string.delete_word)
-    Sheet(t(R.string.delete_account), { if (!busy) close() }) {
+    val context = LocalContext.current
+    Sheet(t(R.string.delete_account), { if (!busy) close() }, locked = { busy }) {
         Text(t(R.string.delete_account_text))
         Input(t(R.string.type_word, word), typed, limit = 20) { typed = it }
         problem?.let { Banner(t(it), tone = Tone.ERROR) }
@@ -142,7 +151,7 @@ internal fun android.app.Activity.speak(home: Home, tag: String) {
             problem = null
             scope.launch {
                 // Leaving this screen is part of succeeding, so there is nothing to show afterwards.
-                try { stage.home.deleteAccount(backend, stage.desk) } catch (e: CancellationException) { throw e } catch (e: Exception) { problem = problem(e) } finally { busy = false }
+                try { if (!stage.home.deleteAccount(backend, stage.desk)) android.widget.Toast.makeText(context.applicationContext, R.string.files_left, android.widget.Toast.LENGTH_LONG).show() } catch (e: CancellationException) { throw e } catch (e: Exception) { problem = problem(e) } finally { busy = false }
             }
         }, Modifier.fillMaxWidth().heightIn(min = 54.dp), enabled = !busy && typed.trim().equals(word, true), shape = MaterialTheme.shapes.medium,
             colors = ButtonDefaults.buttonColors(MaterialTheme.colorScheme.error, MaterialTheme.colorScheme.onError)) {
@@ -196,7 +205,7 @@ internal fun android.app.Activity.speak(home: Home, tag: String) {
                 Strong(copy.name)
                 Hint(moment(copy.date))
                 Row {
-                    TextButton({ run(restored) { stage.book.put(restore(it, copy.id)) } }, enabled = !busy) { Text(t(R.string.restore)) }
+                    TextButton({ run(restored) { stage.book.put(restore(it, copy.id).namedTicks(stage.atlas)) } }, enabled = !busy) { Text(t(R.string.restore)) }
                     TextButton({ removing = copy }, enabled = !busy) { Text(t(R.string.delete), color = MaterialTheme.colorScheme.error) }
                 }
             }
@@ -253,5 +262,6 @@ internal fun android.app.Activity.speak(home: Home, tag: String) {
             Section(t(title))
             Text(t(text))
         }
+        if (BuildConfig.LISTINGS) { Section(t(R.string.privacy_listings)); Text(t(R.string.privacy_listings_text)) }
     }
 }

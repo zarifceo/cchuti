@@ -6,6 +6,8 @@ import androidx.compose.animation.*
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.*
 import androidx.compose.material.icons.rounded.*
@@ -17,6 +19,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -107,7 +110,8 @@ internal data class Opened(val invite: String? = null, val trip: String? = null)
         if (shelf.recovered) Ask(t(R.string.recovered_title), t(R.string.recovered_text), t(R.string.done), no = t(R.string.close), dismiss = desk.book::dismissRecovery) { desk.book.dismissRecovery() }
     }
     // The states of closed screens would otherwise pile up.
-    LaunchedEffect(nav.top.id) { (nav.top.id + 1..nav.top.id + 8).forEach(holder::removeState) }
+    var known by rememberSaveable { mutableStateOf(listOf<Int>()) }
+    LaunchedEffect(nav.ids) { (known - nav.ids.toSet()).forEach(holder::removeState); known = nav.ids }
 }
 
 /** Fetches other people's changes while the app is open, and sends this phone's soon after they are made. */
@@ -177,10 +181,12 @@ internal data class Opened(val invite: String? = null, val trip: String? = null)
             }
         }
         NavigationBar(containerColor = MaterialTheme.colorScheme.surfaceContainerLowest, tonalElevation = 0.dp) {
+            // Five labels share one line, so they only grow as far as they fit.
+            val grow = (1.3f / LocalConfiguration.current.fontScale).coerceAtMost(1f)
             for (tab in Tab.entries) {
                 val on = tab == nav.tab
                 NavigationBarItem(on, { nav.home(tab) }, { Icon(icon(tab, on), null) }, label = {
-                    Text(t(name(tab)), fontSize = 12.sp, lineHeight = 14.sp, maxLines = 1, overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Center)
+                    Text(t(name(tab)), fontSize = 12.sp * grow, lineHeight = 14.sp * grow, maxLines = 2, overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Center)
                 }, colors = NavigationBarItemDefaults.colors(selectedIconColor = MaterialTheme.colorScheme.onPrimaryContainer, indicatorColor = MaterialTheme.colorScheme.primaryContainer,
                     selectedTextColor = MaterialTheme.colorScheme.onSurface))
             }
@@ -204,7 +210,7 @@ private fun icon(tab: Tab, on: Boolean) = when (tab) {
     val context = LocalContext.current
     var asking by rememberSaveable { mutableStateOf(false) }
     val title = t(R.string.unreadable_send)
-    Column(Modifier.fillMaxSize().systemBarsPadding().padding(24.dp), Arrangement.spacedBy(12.dp, Alignment.CenterVertically)) {
+    Column(Modifier.fillMaxSize().systemBarsPadding().verticalScroll(rememberScrollState()).padding(24.dp), Arrangement.spacedBy(12.dp, Alignment.CenterVertically)) {
         Empty(Icons.Rounded.FolderOff, t(R.string.unreadable_title), t(R.string.unreadable_text))
         BigButton(title, icon = Icons.Rounded.Share) {
             val folder = File(context.cacheDir, "exports").apply { mkdirs() }

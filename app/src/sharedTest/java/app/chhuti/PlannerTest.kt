@@ -123,7 +123,7 @@ open class PlannerTest {
         val trip = saved { it.costs.size == 2 && it.checkedDocuments.size == 2 && it.days.all { d -> d.title.isNotEmpty() } }
         assertEquals(titles, trip.days.map { it.title })
         assertEquals(titles.indices.map { "Meet at 9 on day ${it + 1}" }, trip.days.map { it.notes })
-        val fee = VisaEngine.cost(content.country("malaysia")!!, 4, false, trip.takaRates()).taka!!
+        val fee = VisaEngine.cost(content.country("malaysia")!!, 4, 0, false, trip.takaRates()).taka!!
         sees(Words(words).taka(250_000 - 165_000 - fee), part = true)
         val text = ExportTrip.render(ExportTrip.pieces(Words(words), trip, content, LocalDate.now()))
         assertTrue(Words(words).taka(165_000 + fee) in text)

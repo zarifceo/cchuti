@@ -1,0 +1,340 @@
+{
+ "trips": [
+  {
+   "id": "0764a024-9740-402f-9769-242b678cae1c",
+   "name": "Japan by rail",
+   "startDate": "2027-02-09",
+   "endDate": "2027-02-14",
+   "budgetBdt": 250000,
+   "travellers": [
+    {
+     "id": "b1d0bf48-ba3f-47d7-b13e-ddfa1019fc8f",
+     "name": "Adult 1",
+     "kind": "Adult"
+    },
+    {
+     "id": "d98a7842-6e93-4c01-9509-dda0f97e3ae4",
+     "name": "Adult 2",
+     "kind": "Adult"
+    },
+    {
+     "id": "0a434551-c4d5-40a8-9ddb-783d60994a89",
+     "name": "Child 1",
+     "kind": "Child"
+    },
+    {
+     "id": "384bf82d-8f7d-497d-a65f-f54b84e933f6",
+     "name": "Child 2",
+     "kind": "Child"
+    }
+   ],
+   "countryId": null,
+   "nepalFirstVisitThisYear": false,
+   "sgdToBdt": null,
+   "days": [
+    {
+     "date": "2027-02-09",
+     "title": "",
+     "notes": "",
+     "city": {
+      "name": "Tokyo",
+      "area": "Japan",
+      "lat": 35.6762,
+      "lon": 139.6503,
+      "country": null
+     },
+     "transport": ""
+    },
+    {
+     "date": "2027-02-10",
+     "title": "",
+     "notes": "",
+     "city": {
+      "name": "Tokyo",
+      "area": "Japan",
+      "lat": 35.6762,
+      "lon": 139.6503,
+      "country": null
+     },
+     "transport": ""
+    },
+    {
+     "date": "2027-02-11",
+     "title": "",
+     "notes": "",
+     "city": {
+      "name": "Kyoto",
+      "area": "Japan",
+      "lat": 35.0116,
+      "lon": 135.7681,
+      "country": null
+     },
+     "transport": "Train"
+    },
+    {
+     "date": "2027-02-12",
+     "title": "",
+     "notes": "",
+     "city": {
+      "name": "Kyoto",
+      "area": "Japan",
+      "lat": 35.0116,
+      "lon": 135.7681,
+      "country": null
+     },
+     "transport": ""
+    },
+    {
+     "date": "2027-02-13",
+     "title": "",
+     "notes": "",
+     "city": {
+      "name": "Osaka",
+      "area": "Japan",
+      "lat": 34.6937,
+      "lon": 135.5023,
+      "country": null
+     },
+     "transport": "Train"
+    },
+    {
+     "date": "2027-02-14",
+     "title": "",
+     "notes": "",
+     "city": {
+      "name": "Osaka",
+      "area": "Japan",
+      "lat": 34.6937,
+      "lon": 135.5023,
+      "country": null
+     },
+     "transport": ""
+    }
+   ],
+   "costs": [
+    {
+     "id": "9af6cdee-863f-4691-b906-ade6f1298196",
+     "label": "Railpass",
+     "amountBdt": 12300,
+     "category": "Transport",
+     "payerId": "b1d0bf48-ba3f-47d7-b13e-ddfa1019fc8f",
+     "currency": "JPY",
+     "original": "15000",
+     "rate": "0.82",
+     "participants": [
+      "b1d0bf48-ba3f-47d7-b13e-ddfa1019fc8f",
+      "d98a7842-6e93-4c01-9509-dda0f97e3ae4",
+      "0a434551-c4d5-40a8-9ddb-783d60994a89"
+     ]
+    }
+   ],
+   "checkedDocuments": [],
+   "updatedAt": 1798281949636,
+   "destination": {
+    "name": "Tokyo",
+    "area": "Japan",
+    "lat": 35.6762,
+    "lon": 139.6503,
+    "country": null
+   },
+   "stops": [
+    {
+     "place": {
+      "name": "Sensō-ji",
+      "area": "Tokyo",
+      "lat": 35.7148,
+      "lon": 139.7967,
+      "country": null
+     },
+     "date": "2027-02-09",
+     "time": "09:00",
+     "minutes": 120,
+     "notes": "",
+     "id": "2a4d3caf-7793-4ac2-80a3-af80f58b9a40",
+     "stars": 0,
+     "reflection": ""
+    },
+    {
+     "place": {
+      "name": "Ueno Park",
+      "area": "Tokyo",
+      "lat": 35.7156,
+      "lon": 139.7745,
+      "country": null
+     },
+     "date": "2027-02-09",
+     "time": "15:00",
+     "minutes": 120,
+     "notes": "",
+     "id": "b4cb8673-83e9-497a-bb75-3b0041e0d3a6",
+     "stars": 0,
+     "reflection": ""
+    },
+    {
+     "place": {
+      "name": "Shibuya Crossing",
+      "area": "Tokyo",
+      "lat": 35.6595,
+      "lon": 139.7005,
+      "country": null
+     },
+     "date": "2027-02-10",
+     "time": "09:00",
+     "minutes": 120,
+     "notes": "",
+     "id": "79b32bf8-bf19-4f1b-a343-5990e8d4ed0a",
+     "stars": 0,
+     "reflection": ""
+    },
+    {
+     "place": {
+      "name": "Meiji Shrine",
+      "area": "Tokyo",
+      "lat": 35.6764,
+      "lon": 139.6993,
+      "country": null
+     },
+     "date": "2027-02-10",
+     "time": "15:00",
+     "minutes": 120,
+     "notes": "",
+     "id": "e456820b-0bc3-4f29-b852-2d6d262b96de",
+     "stars": 0,
+     "reflection": ""
+    },
+    {
+     "place": {
+      "name": "Fushimi Inari",
+      "area": "Kyoto",
+      "lat": 34.9671,
+      "lon": 135.7727,
+      "country": null
+     },
+     "date": "2027-02-11",
+     "time": "09:00",
+     "minutes": 120,
+     "notes": "",
+     "id": "9e3c535c-c53e-49ac-97e3-6460dd878f5a",
+     "stars": 0,
+     "reflection": ""
+    },
+    {
+     "place": {
+      "name": "Kiyomizu-dera",
+      "area": "Kyoto",
+      "lat": 34.9949,
+      "lon": 135.785,
+      "country": null
+     },
+     "date": "2027-02-11",
+     "time": "15:00",
+     "minutes": 120,
+     "notes": "",
+     "id": "b748c793-ba13-4173-93a1-869101f670c2",
+     "stars": 0,
+     "reflection": ""
+    },
+    {
+     "place": {
+      "name": "Arashiyama Bamboo Grove",
+      "area": "Kyoto",
+      "lat": 35.017,
+      "lon": 135.6713,
+      "country": null
+     },
+     "date": "2027-02-12",
+     "time": "09:00",
+     "minutes": 120,
+     "notes": "",
+     "id": "e24f2437-3402-4e5a-b176-15a9d210c8f4",
+     "stars": 0,
+     "reflection": ""
+    },
+    {
+     "place": {
+      "name": "Kinkaku-ji",
+      "area": "Kyoto",
+      "lat": 35.0394,
+      "lon": 135.7292,
+      "country": null
+     },
+     "date": "2027-02-12",
+     "time": "15:00",
+     "minutes": 120,
+     "notes": "",
+     "id": "0e35f4e7-cdcb-4589-af33-551914a0afd7",
+     "stars": 0,
+     "reflection": ""
+    },
+    {
+     "place": {
+      "name": "Osaka Castle",
+      "area": "Osaka",
+      "lat": 34.6873,
+      "lon": 135.5262,
+      "country": null
+     },
+     "date": "2027-02-13",
+     "time": "09:00",
+     "minutes": 120,
+     "notes": "",
+     "id": "68bbafd3-b8d2-4c42-ac66-2f235b2d3408",
+     "stars": 0,
+     "reflection": ""
+    },
+    {
+     "place": {
+      "name": "Dotonbori",
+      "area": "Osaka",
+      "lat": 34.6687,
+      "lon": 135.5013,
+      "country": null
+     },
+     "date": "2027-02-13",
+     "time": "15:00",
+     "minutes": 120,
+     "notes": "",
+     "id": "d7368952-ddd8-4c72-9edd-aac4b2ffcc61",
+     "stars": 0,
+     "reflection": ""
+    },
+    {
+     "place": {
+      "name": "Kuromon Market",
+      "area": "Osaka",
+      "lat": 34.6653,
+      "lon": 135.5065,
+      "country": null
+     },
+     "date": "2027-02-14",
+     "time": "09:00",
+     "minutes": 120,
+     "notes": "",
+     "id": "09352211-be6c-4152-a2de-119fab24a7fb",
+     "stars": 0,
+     "reflection": ""
+    },
+    {
+     "place": {
+      "name": "Shinsekai",
+      "area": "Osaka",
+      "lat": 34.6525,
+      "lon": 135.5063,
+      "country": null
+     },
+     "date": "2027-02-14",
+     "time": "15:00",
+     "minutes": 120,
+     "notes": "",
+     "id": "288b6e1a-82c9-4584-94cf-289c239c7e91",
+     "stars": 0,
+     "reflection": ""
+    }
+   ],
+   "checklist": [],
+   "bookings": [],
+   "memo": "Meet at gate fou",
+   "ideas": []
+  }
+ ]
+}

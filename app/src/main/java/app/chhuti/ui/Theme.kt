@@ -18,7 +18,7 @@ import app.chhuti.R
 
 // Red leads, river green supports, turmeric points out what still needs a decision.
 private val light = lightColorScheme(
-    primary = Color(0xFFC83A25), onPrimary = Color.White,
+    primary = Color(0xFFB93320), onPrimary = Color.White,
     primaryContainer = Color(0xFFFFE4DC), onPrimaryContainer = Color(0xFF5C1609),
     secondary = Color(0xFF0A6259), onSecondary = Color.White,
     secondaryContainer = Color(0xFFDCEFEA), onSecondaryContainer = Color(0xFF083E38),

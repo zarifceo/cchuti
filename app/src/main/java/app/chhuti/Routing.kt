@@ -102,6 +102,9 @@ internal class Router(private val cache: File, private val server: String = Buil
         leg.toLeg(mode)
     }
 
+    /** Removes every saved way from this phone. */
+    suspend fun forget() = turn.withLock { known = mutableMapOf(); withContext(Dispatchers.IO) { cache.delete() }; Unit }
+
     /** Minutes between every pair of places, for putting a day in the best order. */
     suspend fun matrix(places: List<Place>, mode: String): List<List<Double>> = turn.withLock {
         require(places.size in 2..MAX_TABLE)
@@ -206,6 +209,10 @@ fun timeline(route: List<Stop>, legs: List<Leg?>, dayStart: Int = 9 * 60): List<
     }
     return result
 }
+
+/** Two neighbours change places and take over each other's time, unless only one has a time. Then somebody set that one on purpose. */
+fun List<Stop>.swapped(at: Int, with: Int): List<Stop> =
+    inOrder(indices.toMutableList().apply { this[at] = with; this[with] = at }, if (this[at].time.isEmpty() != this[with].time.isEmpty()) setOf(at, with) else emptySet())
 
 /** Puts a day in a new order, giving the time slots to the new sequence. Locked stops keep their own time. */
 fun List<Stop>.inOrder(order: List<Int>, locked: Set<Int> = emptySet()): List<Stop> {

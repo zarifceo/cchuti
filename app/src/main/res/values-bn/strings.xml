@@ -101,7 +101,7 @@
     <string name="error_gone">এটি আর নেই।</string>
     <string name="error_busy">এখন অন্যরা বদল করছেন। আবার চেষ্টা করা হবে।</string>
     <string name="error_signed_out">আপনাকে সাইন আউট করা হয়েছে। আবার সাইন ইন করুন।</string>
-    <string name="error_refused">সার্ভার রাজি হয়নি। সাইন আউট করে আবার সাইন ইন করুন।</string>
+    <string name="error_refused">সার্ভার অনুরোধটি গ্রহণ করেনি। সাইন আউট করে আবার সাইন ইন করুন।</string>
     <string name="error_server">সার্ভারে সমস্যা হয়েছে। আবার চেষ্টা করুন।</string>
 
     <!-- 02-main -->
@@ -138,7 +138,7 @@
     <string name="visa_eta">অনলাইন অনুমতি (ETA)</string>
     <string name="visa_evisa">ই-ভিসা</string>
     <string name="visa_before">আগে ভিসা নিতে হয়</string>
-    <string name="fit_can_go">আপনার ট্রিপে মানায়</string>
+    <string name="fit_can_go">এই ট্রিপে যাওয়া যায়</string>
     <string name="fit_tight">এখনই আবেদন করুন</string>
     <string name="fit_too_late">আবেদনের সময় পেরিয়ে গেছে</string>
     <string name="fit_stay">অনুমতির চেয়ে বেশি দিনের ট্রিপ</string>
@@ -186,6 +186,7 @@
     <string name="sky_rain">বৃষ্টি</string>
     <string name="sky_snow">তুষার</string>
     <string name="sky_storm">বজ্রঝড়</string>
+    <string name="fit_not_checked">আপনাদের পাসপোর্টের নিয়ম যাচাই হয়নি</string>
 
     <!-- 04-explore -->
     <string name="explore_title">এবার কোথায়?</string>
@@ -222,16 +223,16 @@
     <string name="add_to_trip">ট্রিপে যোগ করুন</string>
     <string name="added_to_trip">%1$s যোগ হয়েছে</string>
     <string name="no_open_trips">বদলানো যায় এমন কোনো সামনের ট্রিপ নেই।</string>
-    <string name="save_place">পরের জন্য রাখুন</string>
-    <string name="saved_already">রাখা আছে</string>
+    <string name="save_place">পরের জন্য সেভ করুন</string>
+    <string name="saved_already">সেভ করা আছে</string>
     <string name="google_maps">গুগল ম্যাপস</string>
     <string name="tours">ট্যুর ও টিকিট</string>
-    <string name="saved_title">রাখা জায়গা</string>
-    <string name="saved_empty_title">এখনো কিছু রাখা হয়নি</string>
-    <string name="saved_empty_text">গাইড, দর্শনীয় স্থান আর ক্যাফে এখানে রাখুন, পরে ট্রিপে যোগ করুন।</string>
-    <string name="find_place">রাখার মতো জায়গা খুঁজুন</string>
+    <string name="saved_title">সেভ করা জায়গা</string>
+    <string name="saved_empty_title">এখনো কিছু সেভ করা হয়নি</string>
+    <string name="saved_empty_text">গাইড, দর্শনীয় স্থান আর ক্যাফে এখানে সেভ করুন, পরে ট্রিপে যোগ করুন।</string>
+    <string name="find_place">সেভ করার মতো জায়গা খুঁজুন</string>
     <string name="elsewhere">অন্য কোথাও</string>
-    <string name="removed_saved">রাখা জায়গা থেকে সরানো হয়েছে</string>
+    <string name="removed_saved">সেভ করা জায়গা থেকে সরানো হয়েছে</string>
     <string name="remove_saved">%1$s সরান</string>
 
     <!-- 05-places -->
@@ -325,6 +326,14 @@
     <string name="advice_none">এই দেশে যেতে যুক্তরাজ্য সরকার নিষেধ করছে না। সাধারণ ঝুঁকিগুলোর কথা তাদের পেজে আছে।</string>
     <string name="advice_about">%1$s তারিখে দেখা। এটি ব্রিটিশ ভ্রমণকারীদের জন্য লেখা, এর মধ্যে বদলেও থাকতে পারে।</string>
     <string name="advice_open">এখনকার পরামর্শ পড়ুন</string>
+    <string name="fee_unpublished">ফি আছে, তবে কত তা প্রকাশ করা হয়নি</string>
+    <string name="fees_unpublished">ভিসা ফি প্রকাশ করা হয়নি, তাই কোনো মোট হিসাবে ধরা নেই।</string>
+    <string name="fees_unconfirmed">সব ফি নিশ্চিত করা যায়নি।</string>
+    <string name="rules_other_passports">আমাদের নিয়মগুলো বাংলাদেশি পাসপোর্টের জন্য। আপনাদের পাসপোর্টের নিয়ম দূতাবাসে জেনে নিন।</string>
+    <string name="for_child">১২ বছরের কম বয়সী শিশুর জন্য %1$s</string>
+    <string name="shut_during">%2$s থেকে %3$s পর্যন্ত %1$s ভ্রমণকারীদের জন্য বন্ধ।</string>
+    <string name="earlier_month">আগের মাস</string>
+    <string name="later_month">পরের মাস</string>
 
     <!-- 06-trips -->
     <string name="plan_a_trip">ট্রিপ প্ল্যান করুন</string>
@@ -379,11 +388,13 @@
     <string name="need_people">প্রত্যেকের একটি নাম দিন।</string>
     <string name="route_needs_days">এই রুটে কমপক্ষে %1$d দিন লাগে।</string>
     <string name="shorten_title">কিছু প্ল্যান এই তারিখের বাইরে</string>
-    <string name="shorten_text">বাদ যাওয়া দিনের জায়গাগুলো রাখা তালিকায় যাবে। ওই দিনগুলোর শিরোনাম আর নোট মুছে যাবে।</string>
+    <string name="shorten_text">বাদ যাওয়া দিনের জায়গাগুলো এই ট্রিপেই ‘এখনো দিন ঠিক হয়নি’ অংশে থাকবে। ওই দিনগুলোর শিরোনাম আর নোট মুছে যাবে।</string>
     <string name="discard_title">সেভ না করেই বেরিয়ে যাবেন?</string>
     <string name="discard_text">এখানে যা বদলেছেন তা হারিয়ে যাবে।</string>
     <string name="discard">বেরিয়ে যান</string>
     <string name="keep_editing">বদলাতে থাকি</string>
+    <string name="choose_passport">%1$s-এর পাসপোর্ট বেছে নিন।</string>
+    <string name="passport_unset">পাসপোর্ট বাছুন</string>
 
     <!-- 07-profile -->
     <string name="only_this_phone">শুধু এই ফোনে</string>
@@ -395,10 +406,10 @@
     <string name="stat_places">জায়গা</string>
     <string name="settings">সেটিংস</string>
     <string name="language">ভাষা</string>
-    <string name="appearance">রং</string>
+    <string name="appearance">থিম</string>
     <string name="theme_phone">ফোনের মতো</string>
-    <string name="theme_light">আলো</string>
-    <string name="theme_dark">অন্ধকার</string>
+    <string name="theme_light">লাইট</string>
+    <string name="theme_dark">ডার্ক</string>
     <string name="backups">ব্যাকআপ</string>
     <string name="backups_line">আপনার অ্যাকাউন্টে ব্যক্তিগত কপি</string>
     <string name="sources">তথ্যসূত্র ও কৃতজ্ঞতা</string>
@@ -409,7 +420,7 @@
     <string name="sign_out_line">পরের সাইন ইনের জন্য ট্রিপগুলো ফোনেই থাকবে</string>
     <string name="sign_out_text">ট্রিপগুলো এই ফোনেই থাকবে, আবার সাইন ইন করলে খুলবে। শেয়ার করা ট্রিপের যে বদল এখনো পাঠানো হয়নি, সেগুলোও তখন যাবে।</string>
     <string name="delete_account">অ্যাকাউন্ট মুছুন</string>
-    <string name="delete_account_text">এতে আপনার অ্যাকাউন্ট, ব্যাকআপ, এই ফোনের ট্রিপ, আর আপনার মালিকানার সব শেয়ার করা ট্রিপ সবার জন্য মুছে যাবে। অন্যদের ট্রিপ তাঁদের কাছেই থাকবে। এটি আর ফেরানো যাবে না।</string>
+    <string name="delete_account_text">এতে আপনার অ্যাকাউন্ট, ব্যাকআপ, এই ফোনের ট্রিপ, আর আপনার মালিকানার সব শেয়ার করা ট্রিপ সবার জন্য মুছে যাবে। অন্যদের ট্রিপে আপনার মন্তব্য আর ভোট মুছবে, প্ল্যান থেকে যাবে। এটি আর ফেরানো যাবে না।</string>
     <string name="delete_word">মুছুন</string>
     <string name="type_word">নিশ্চিত করতে লিখুন: %1$s</string>
     <string name="backups_text">ব্যাকআপ হলো আপনার অ্যাকাউন্টে একটি ট্রিপের ব্যক্তিগত কপি। এতে আপনার জার্নালও থাকে। ফিরিয়ে আনলে সেটি আলাদা ট্রিপ হিসেবে যোগ হয়।</string>
@@ -451,17 +462,23 @@
     <string name="privacy_phone">এই ফোনে</string>
     <string name="privacy_phone_text">প্ল্যান, খরচ, নোট, কাগজপত্রের তালিকা আর জার্নাল অ্যাপের ব্যক্তিগত জায়গায় থাকে, প্রতি অ্যাকাউন্টে আলাদা। অ্যান্ড্রয়েডের নিজস্ব ব্যাকআপ এগুলোর জন্য বন্ধ।</string>
     <string name="privacy_shared">শেয়ার করা ট্রিপ</string>
-    <string name="privacy_shared_text">শেয়ার করলে ট্রিপটি সার্ভারে যায়। যাঁদের আমন্ত্রণ দেবেন তাঁরা সবাই সেটি আর আপনার নাম দেখতে পাবেন। আপনার জার্নাল, তারা আর কাগজপত্রের তালিকা এভাবে কখনো ফোনের বাইরে যায় না। ভুল শোধরানোর জন্য সার্ভার আগের সংস্করণও রাখে।</string>
+    <string name="privacy_shared_text">শেয়ার করলে ট্রিপটি সার্ভারে যায়। যাঁদের আমন্ত্রণ দেবেন তাঁরা সবাই সেটি আর আপনার নাম দেখতে পাবেন। এর মধ্যে আছে প্রত্যেকের নাম, কোন দেশের পাসপোর্ট, শিশু কি না, আর নেপালে এ বছর প্রথমবার যাচ্ছেন কি না। আপনার জার্নাল, তারা আর কাগজপত্রের তালিকা এভাবে কখনো ফোনের বাইরে যায় না। ভুল শোধরানোর জন্য সার্ভার আগের সংস্করণও রাখে। সদস্যরা যোগ দেওয়ার পর থেকে সেভ হওয়া সংস্করণগুলো দেখতে পারেন।</string>
     <string name="privacy_backups">ব্যাকআপ</string>
     <string name="privacy_backups_text">ব্যাকআপ হলো জার্নালসহ ট্রিপের পুরো কপি। অ্যাপ দিয়ে শুধু আপনার অ্যাকাউন্টই এটি খুলতে পারে। সার্ভার যাঁরা চালান, কারিগরিভাবে তাঁরা এটি দেখতে পারেন। তাই নোটে পাসপোর্ট নম্বর বা পাসওয়ার্ড লিখবেন না।</string>
     <string name="privacy_services">বাইরের সেবা</string>
-    <string name="privacy_services_text">কিছু সুবিধার জন্য অন্য সেবাকে জিজ্ঞেস করতে হয়, আর শুধু দরকারি তথ্যই পাঠানো হয়: Photon-কে খোঁজার শব্দ; ম্যাপের জন্য OpenFreeMap, যাতায়াতের সময়ের জন্য FOSSGIS, আবহাওয়ার জন্য Open-Meteo, কাছের জায়গার জন্য Overpass আর ছবির জন্য Wikimedia-কে স্থানাঙ্ক। ExchangeRate-API থেকে সবার জন্য একই হারের তালিকা আনা হয়। যেকোনো ওয়েবসাইটের মতো এরাও আপনার ইন্টারনেট ঠিকানা দেখতে পায়। অ্যাপ কখনো আপনার অবস্থান জানতে চায় না।</string>
+    <string name="privacy_services_text">কিছু সুবিধার জন্য অন্য সেবাকে জিজ্ঞেস করতে হয়, আর শুধু দরকারি তথ্যই পাঠানো হয়: Photon-কে খোঁজার শব্দ; ম্যাপের জন্য OpenFreeMap, যাতায়াতের সময়ের জন্য FOSSGIS, আবহাওয়ার জন্য Open-Meteo, কাছের জায়গার জন্য Overpass আর ছবির জন্য Wikimedia-কে স্থানাঙ্ক। অ্যাপ খুললে, বড়জোর ছয় ঘণ্টায় একবার, ExchangeRate-API থেকে সবার জন্য একই হারের তালিকা আনা হয়। যেকোনো ওয়েবসাইটের মতো এরাও আপনার ইন্টারনেট ঠিকানা দেখতে পায়। অ্যাপ কখনো আপনার অবস্থান জানতে চায় না।</string>
     <string name="privacy_links">লিংক ও এক্সপোর্ট</string>
-    <string name="privacy_links_text">Google Maps, Booking.com, GetYourGuide আর সরকারি পেজ ব্রাউজার বা নিজস্ব অ্যাপে খোলে। লিংকে জায়গা, তারিখ বা শব্দ থাকে। এক্সপোর্ট হলো এমন ফাইল যা আপনি নিজে পাঠান। এতে জার্নাল থাকে না।</string>
+    <string name="privacy_links_text">Google Maps, Google Flights, Booking.com, GetYourGuide আর সরকারি পেজ ব্রাউজার বা নিজস্ব অ্যাপে খোলে। লিংকে জায়গা, তারিখ বা শব্দ থাকে। ফ্লাইটের লিংকে বিমানবন্দর আর কতজন যাচ্ছেন তা-ও থাকে, হোটেলের লিংকে থাকে বড় ও শিশুর সংখ্যা। এক্সপোর্ট হলো এমন ফাইল যা আপনি নিজে পাঠান। এতে জার্নাল থাকে না।</string>
     <string name="privacy_reminders">রিমাইন্ডার</string>
     <string name="privacy_reminders_text">রিমাইন্ডার এই ফোনেই হিসাব করা হয়। শেয়ার করা ট্রিপে কেউ কিছু বদলালেন কি না, অ্যাপ মাঝে মাঝে সার্ভার থেকে জেনে নেয়।</string>
     <string name="privacy_delete">মুছে ফেলা</string>
-    <string name="privacy_delete_text">মোছা ট্রিপ ৩০ দিন এই ফোনে ফিরিয়ে আনা যায়। ব্যাকআপ মুছলে সেটি সার্ভার থেকে চলে যায়। অ্যাকাউন্ট মুছলে অ্যাকাউন্ট, তার ব্যাকআপ আর আপনার মালিকানার শেয়ার করা ট্রিপ মুছে যায়। অন্যদের ফোনের কপি আর আপনার পাঠানো ফাইল তাঁদের কাছে থেকে যায়।</string>
+    <string name="privacy_delete_text">মোছা ট্রিপ ৩০ দিন এই ফোনে ফিরিয়ে আনা যায়। ব্যাকআপ মুছলে সেটি সার্ভার থেকে চলে যায়। অ্যাকাউন্ট মুছলে অ্যাকাউন্ট, তার ব্যাকআপ আর আপনার মালিকানার শেয়ার করা ট্রিপ মুছে যায়, আর যেসব ট্রিপে আছেন সেখান থেকে আপনার মন্তব্য ও ভোট সরে যায়। অনেক আগে ছেড়ে আসা ট্রিপে মন্তব্য থেকে যেতে পারে। অন্যদের ফোনের কপি আর আপনার পাঠানো ফাইল তাঁদের কাছে থেকে যায়।</string>
+    <string name="sign_out_unsaved">ফোনে শেষ বদলগুলো লেখা যায়নি, তাই সেভ হয়নি। এখন সাইন আউট করলে সেগুলো হারিয়ে যাবে।</string>
+    <string name="sign_out_anyway">তবু সাইন আউট</string>
+    <string name="signing_out">সাইন আউট হচ্ছে…</string>
+    <string name="privacy_listings">Google-এর জায়গার তথ্য</string>
+    <string name="privacy_listings_text">Google-এর তথ্য খুললে আমাদের সার্ভার ওই জায়গার নাম আর স্থানাঙ্ক Google Places-এ পাঠায়, তারপর উত্তরটি আপনাকে দেখায়।</string>
+    <string name="files_left">আপনার অ্যাকাউন্ট মুছেছে, তবে একটি ফাইল ফোন থেকে সরানো যায়নি। সরাতে অ্যান্ড্রয়েড সেটিংসে গিয়ে অ্যাপের স্টোরেজ মুছুন।</string>
 
     <!-- 08-where -->
     <string name="where_intro">কারা যাচ্ছেন, কবে, আর বাজেট কত জানান। আমাদের তালিকার প্রতিটি দেশের প্রবেশের নিয়ম, শেষ সময়, আবহাওয়া আর খরচ মিলিয়ে দেখাব।</string>
@@ -489,8 +506,8 @@
     <string name="where_check">আগে নিশ্চিত হোন</string>
     <string name="where_check_text">এখন শুধু কিছু ক্ষেত্রে ভিসা দেওয়া হচ্ছে। আশা করার আগে নিয়ম পড়ুন।</string>
     <plurals name="where_no">
-        <item quantity="one">%1$dটি দেশ মানায় না</item>
-        <item quantity="other">%1$dটি দেশ মানায় না</item>
+        <item quantity="one">%1$dটি দেশ এই ট্রিপের সঙ্গে মেলে না</item>
+        <item quantity="other">%1$dটি দেশ এই ট্রিপের সঙ্গে মেলে না</item>
     </plurals>
     <plurals name="where_unknown">
         <item quantity="one">%1$dটি দেশ এখনো যাচাই হয়নি</item>
@@ -498,7 +515,7 @@
     </plurals>
     <string name="where_method">যেভাবে সাজানো হয়: প্রথমে প্রবেশের নিয়মে দেখা হয় যাওয়া সম্ভব কি না। তারপর সহজ ভিসা, ভালো আবহাওয়া, পছন্দের মিল আর দিনে হাতে বেশি টাকা থাকলে আগে আসে, দূরত্ব বেশি হলে পিছিয়ে যায়।</string>
     <string name="fares_exceed">ভাড়া আর ভিসা ফিতেই পুরো বাজেট শেষ।</string>
-    <string name="clear">মুছুন</string>
+    <string name="clear">বাছাই বাতিল</string>
     <string name="compare">তুলনা</string>
     <string name="usual_weather">সাধারণত দিনে %1$d°, %2$s।</string>
     <string name="season_good">%1$s মাস ভালো সময়।</string>
@@ -567,6 +584,10 @@
     <string name="add_idea">আইডিয়া যোগ করুন</string>
     <string name="idea_removed">আইডিয়া সরানো হয়েছে</string>
     <string name="remove_named">%1$s সরান</string>
+    <string name="kept_journal">প্ল্যানে আর নেই এমন জায়গার কথা</string>
+    <string name="kept_journal_text">কেউ এই জায়গাগুলো সরিয়েছেন। এগুলো নিয়ে আপনার জার্নাল এই ফোনেই আছে।</string>
+    <string name="memo_changed">আপনি লেখার সময় কেউ এই নোট বদলেছেন। সেভ করলে আপনার লেখা এর জায়গায় বসবে:</string>
+    <string name="journal_removed">আপনার জার্নাল থেকে সরানো হয়েছে</string>
 
     <!-- 10-tools -->
     <string name="tool_nearby">আশপাশে</string>
@@ -629,6 +650,10 @@
     <string name="website">ওয়েবসাইট</string>
     <string name="reviews">প্রাসঙ্গিক রিভিউ</string>
     <string name="transit">গণপরিবহন</string>
+    <plurals name="places_found">
+        <item quantity="one">%1$dটি জায়গা পাওয়া গেছে</item>
+        <item quantity="other">%1$dটি জায়গা পাওয়া গেছে</item>
+    </plurals>
 
     <!-- 12-plan -->
     <string name="around_what">কোথায়</string>
@@ -638,7 +663,7 @@
     <string name="unplanned_text">দলের পছন্দের জায়গা। তৈরি হলে কোনো দিনে বসান।</string>
     <string name="unplanned_empty">কোনো আইডিয়া নেই</string>
     <string name="unplanned_empty_text">কোন দিন যাবেন না জানলে জায়গা এখানে রাখুন।</string>
-    <string name="day_empty">খোলা দিন</string>
+    <string name="day_empty">ফাঁকা দিন</string>
     <string name="day_empty_text">জায়গা যোগ করুন, বা ফাঁকাই রাখুন।</string>
     <string name="day_number">দিন %1$d</string>
     <plurals name="stops">
@@ -670,7 +695,7 @@
     <string name="unplan">এই দিন থেকে সরান</string>
     <string name="remove_stop">ট্রিপ থেকে সরান</string>
     <string name="stop_removed">জায়গা সরানো হয়েছে</string>
-    <string name="stop_moved">জায়গা বদলানো হয়েছে</string>
+    <string name="stop_moved">জায়গাটির দিন বদলানো হয়েছে</string>
     <string name="which_day">কোন দিন?</string>
     <string name="way_to">%1$s যাওয়ার পথ</string>
     <string name="car_or_taxi">গাড়ি বা ট্যাক্সি</string>
@@ -679,7 +704,7 @@
     <string name="order_changed">ক্রম বদলানো হয়েছে</string>
     <string name="order_fine">এটাই সবচেয়ে দ্রুত ক্রম।</string>
     <string name="order_saves">যাতায়াতে %1$s বাঁচবে: %2$s-এর জায়গায় %3$s।</string>
-    <string name="order_estimate">রাস্তার সেবা সাড়া দেয়নি, তাই সোজা দূরত্ব ধরে হিসাব করা।</string>
+    <string name="order_estimate">রুটের হিসাব পাওয়া যায়নি, তাই সোজাসুজি দূরত্ব ধরে হিসাব করা হয়েছে।</string>
     <string name="keep_time">%1$s-ই থাক</string>
     <string name="order_text">প্রথম জায়গা প্রথমেই থাকবে। যেগুলো রাখতে বলবেন সেগুলো ছাড়া বাকি সময় নতুন ক্রমে সরে যাবে।</string>
     <string name="use_order">এই ক্রম নিন</string>
@@ -701,7 +726,7 @@
         <item quantity="other">%1$d তারা</item>
     </plurals>
     <string name="vote_yes">যেতে চাই (%1$d)</string>
-    <string name="vote_no">না হলেও চলে (%1$d)</string>
+    <string name="vote_no">যেতে চাই না (%1$d)</string>
     <string name="wanted_by">যেতে চান: %1$s</string>
 
     <!-- 13-money -->
@@ -721,7 +746,7 @@
     <string name="bills">বিল</string>
     <string name="bills_empty">এখনো কোনো বিল নেই</string>
     <string name="bills_empty_text">যা খরচ হতে পারে লিখুন, বা কেউ এইমাত্র যা দিয়েছেন।</string>
-    <string name="paid_by">দিয়েছেন %1$s</string>
+    <string name="paid_by">টাকা দিয়েছেন: %1$s</string>
     <plurals name="for_people">
         <item quantity="one">%1$d জনের জন্য</item>
         <item quantity="other">%1$d জনের জন্য</item>
@@ -729,7 +754,7 @@
     <string name="settle_up">হিসাব মেটান</string>
     <string name="send_list">পাঠান</string>
     <string name="all_settled">সবার হিসাব মিটে গেছে।</string>
-    <string name="pays">%1$s দেবেন %2$s-কে</string>
+    <string name="pays">%1$s → %2$s (বাকি)</string>
     <string name="mark_paid">দেওয়া হয়েছে</string>
     <string name="payment_added">পরিশোধ লেখা হয়েছে</string>
     <string name="payment_removed">পরিশোধ সরানো হয়েছে</string>
@@ -739,7 +764,7 @@
     <string name="even">সমান</string>
     <string name="settle_text">কেউ দিয়েছেন এমন বিলগুলোর হিসাব। ভিসা ফি আর যে বিলে কে দিয়েছেন লেখা নেই, সেগুলো বাদ।</string>
     <string name="paybacks">নিজেদের মধ্যে লেনদেন</string>
-    <string name="paid_to">%1$s দিয়েছেন %2$s-কে</string>
+    <string name="paid_to">%1$s → %2$s (দেওয়া হয়েছে)</string>
     <string name="amount">পরিমাণ</string>
     <string name="need_amount">পরিমাণ লিখুন।</string>
     <string name="amount_range">মোট অন্তত এক টাকা আর এক লাখ কোটির নিচে হতে হবে।</string>
@@ -760,7 +785,7 @@
     <string name="split_shares">অংশ ধরে</string>
     <string name="split_exact">নির্দিষ্ট পরিমাণ</string>
     <string name="not_part">এই বিলে নেই</string>
-    <string name="part_of">%1$s-এর ভাগ, %2$s</string>
+    <string name="part_of">ভাগ: %1$s, %2$s</string>
     <string name="the_rest">বাকিটা</string>
     <string name="times">×%1$d</string>
     <string name="bill_rate">%1$s %2$s, ৳%3$s হারে</string>
@@ -793,7 +818,7 @@
     <string name="booking_removed">বুকিং সরানো হয়েছে</string>
     <string name="packing">গোছগাছ</string>
     <string name="packed">%2$dটির মধ্যে %1$dটি নেওয়া হয়েছে</string>
-    <string name="carried_by">%1$s-এর কাছে</string>
+    <string name="carried_by">কার কাছে: %1$s</string>
     <string name="who_carries">%1$s কে নেবেন?</string>
     <string name="nobody_special">নির্দিষ্ট কেউ না</string>
     <string name="item_removed">জিনিসটি সরানো হয়েছে</string>
@@ -817,6 +842,7 @@
     <string name="pack_shoes">হাঁটার জুতা</string>
     <string name="pack_modest">মসজিদ ও মন্দিরে যাওয়ার মতো পোশাক</string>
     <string name="pack_snacks">বাচ্চাদের জন্য নাশতা ও খেলনা</string>
+    <string name="step_form_before">ভ্রমণের আগে “%1$s” পূরণ করুন।</string>
 
     <!-- 15-together -->
     <string name="share_ended">এই ট্রিপ আর শেয়ার করা নেই</string>
@@ -859,7 +885,7 @@
     <string name="send_comment">মন্তব্য পাঠান</string>
     <string name="needs_account">একসঙ্গে প্ল্যান করতে অ্যাকাউন্ট লাগবে।</string>
     <string name="share_title">পুরো দলের এক প্ল্যান</string>
-    <string name="share_text">কোড দিয়ে সবাইকে ডাকুন। ইন্টারনেট ছাড়াও সবাই কাজ করতে পারবেন, ফিরে এলে সব বদল এক হবে।</string>
+    <string name="share_text">কোড দিয়ে সবাইকে আমন্ত্রণ জানান। ইন্টারনেট ছাড়াও সবাই কাজ করতে পারবেন, সংযোগ ফিরলে সবার বদল এক হয়ে যাবে।</string>
     <string name="your_name_here">এই ট্রিপে আপনার নাম</string>
     <string name="share_start">এই ট্রিপ শেয়ার করুন</string>
     <string name="share_private">আপনার জার্নাল আর কাগজপত্রের টিক এই ফোনেই থাকে। ট্রিপের বাকি সব আপনার ডাকা মানুষদের সঙ্গে শেয়ার হয়।</string>
@@ -871,7 +897,7 @@
     <string name="leave_trip">এই ট্রিপ ছাড়ুন</string>
     <string name="leave_trip_text">বাকিরা আপনাকে ছাড়াই চালিয়ে যাবেন</string>
     <string name="leave_trip_ask">আপনি আর কোনো বদল দেখবেন না। আপনার বিল আর ভোট দলের ট্রিপে থেকে যাবে।</string>
-    <string name="invite">মানুষ ডাকুন</string>
+    <string name="invite">আমন্ত্রণ জানান</string>
     <string name="invite_editor">প্ল্যান ও বিল বদলাতে পারবেন</string>
     <string name="invite_viewer">শুধু দেখতে পারবেন</string>
     <string name="invite_days">কোড চলবে</string>
@@ -916,6 +942,7 @@
     <string name="join_title">ট্রিপে যোগ দিন</string>
     <string name="join_head">আমন্ত্রণ পেয়েছেন?</string>
     <string name="join_text">বন্ধুর পাঠানো কোডটি লিখুন।</string>
+    <string name="invite_history">যাঁরা যোগ দেবেন, তাঁরা ট্রিপটি আর যোগ দেওয়ার পর সেভ হওয়া সব সংস্করণ দেখতে পারবেন।</string>
 
     <!-- 16-map -->
     <string name="map_of">ম্যাপ: %1$s, %2$s</string>
@@ -935,7 +962,7 @@
     <string name="export_travellers">যাত্রী: %1$s</string>
     <string name="export_budget">বাজেট: %1$s</string>
     <string name="export_days">দিন ধরে প্ল্যান</string>
-    <string name="export_open_time">সময় খোলা</string>
+    <string name="export_open_time">সময় ঠিক নেই</string>
     <string name="export_checked">প্রবেশের নিয়ম %1$s তারিখে যাচাই করা। আবেদনের আগে সরকারি পেজ দেখুন।</string>
     <string name="export_visa_fee">ভিসা ফি, %1$s</string>
     <string name="export_no_rate">হার নেই</string>

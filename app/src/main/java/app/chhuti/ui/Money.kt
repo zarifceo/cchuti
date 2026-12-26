@@ -31,15 +31,17 @@ import java.time.temporal.ChronoUnit
     var converting by rememberSaveable { mutableStateOf(false) }
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(start = 20.dp, end = 20.dp, top = 14.dp, bottom = 32.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
         BudgetCard(view)
-        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             if (view.canEdit) BigButton(t(R.string.add_bill), Modifier.weight(1f), icon = Icons.Rounded.Add) { stage.nav.open(Page.OfBill(trip.id)) }
-            SoftButton(t(R.string.tool_converter), Modifier.height(54.dp), icon = Icons.Rounded.CurrencyExchange) { converting = true }
+            SoftButton(t(R.string.tool_converter), Modifier.heightIn(min = 54.dp), icon = Icons.Rounded.CurrencyExchange) { converting = true }
         }
         val missing = view.visaFees.values.flatMap { it.missingRates }.distinct()
-        if (missing.isNotEmpty()) {
-            Banner(t(R.string.visa_needs_rate, missing.joinToString(", ")), tone = Tone.WARN)
-            if (view.canEdit) missing.forEach { RateField(view, it) }
-        }
+        // A rate counts from its first digit, so its field stays for as long as this page does.
+        var asked by rememberSaveable { mutableStateOf(listOf<String>()) }
+        LaunchedEffect(missing) { asked = (asked + missing).distinct() }
+        if (missing.isNotEmpty()) Banner(t(R.string.visa_needs_rate, missing.joinToString(", ")), tone = Tone.WARN)
+        if (view.canEdit) (asked + missing).distinct().forEach { RateField(view, it) }
+        view.visaFees.values.let { fees -> fees.find { it.unknown } ?: fees.find { !it.confirmed } }?.let { feeDoubt(it) }?.let { Hint(it, color = MaterialTheme.colorScheme.tertiary) }
         Settling(view)
         Spending(view)
         Bills(view)
@@ -74,7 +76,7 @@ import java.time.temporal.ChronoUnit
 
 /** Where the money goes, largest first. One colour, because length already says how much. */
 @Composable private fun Spending(view: TripView) {
-    val visa = view.visaFees.values.sumOf { it.taka ?: 0 }
+    val visa = view.visaFees.values.sumOf { it.known }
     val parts = (view.trip.costs.groupBy { if (it.category in costKinds) it.category else "Other" }.mapValues { (_, list) -> list.sumOf { it.amountBdt } } +
         if (visa > 0) mapOf("Visa" to visa) else emptyMap()).entries.sortedByDescending { it.value }
     if (parts.isEmpty()) return

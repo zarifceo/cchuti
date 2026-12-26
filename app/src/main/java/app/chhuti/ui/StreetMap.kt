@@ -147,7 +147,7 @@ private const val SIGHTS = "chhuti-sights"
         val pin = picture.pins.find { it.id == picked } ?: return@LaunchedEffect
         map?.easeCamera(CameraUpdateFactory.newLatLngZoom(LatLng(pin.place.lat, pin.place.lon), maxOf(map!!.cameraPosition.zoom, 13.0)), 450)
     }
-    DisposableEffect(map) {
+    DisposableEffect(map, picture.pins.map { it.id }) {
         val ready = map ?: return@DisposableEffect onDispose { }
         val rest = MapLibreMap.OnCameraIdleListener { if (fitted) ready.cameraPosition.let { at -> at.target?.let { camera = listOf(it.latitude, it.longitude, at.zoom) } } }
         ready.addOnCameraIdleListener(rest)

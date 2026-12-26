@@ -93,6 +93,7 @@ class WhereToGoTest {
     @Test fun otherPassportsAreSentToCheck() {
         val mixed = ask(friends.copy(otherPassports = 1)).first { it.country.id == "thailand" }
         assertTrue(Issue.OTHER_PASSPORTS in mixed.visa!!.issues)
+        assertEquals(Answer.UNKNOWN, ask(friends.copy(otherPassports = 4)).first { it.country.id == "thailand" }.answer)
     }
 
     @Test fun bengaliRulesOnlyChangeTheWords() {
@@ -108,5 +109,24 @@ class WhereToGoTest {
             assertEquals(facts(english), facts(bengali))
         }
         assertEquals("""{"a":"x"}""", inBengali("""{"a":"x"}""", null))
+    }
+
+    @Test fun makkahIsNotSuggestedAroundHajj() {
+        fun cities(from: String, to: String) = ask(friends.copy(from = from, to = to, themes = listOf("faith"))).first { it.country.id == "saudi-arabia" }.let { listOf(it.guide) + it.also }.map { it.id }
+        assertTrue("makkah" !in cities("2027-05-20", "2027-05-25"))
+        assertTrue("makkah" !in cities("2027-04-01", "2027-04-08"))
+        assertTrue("makkah" in cities("2027-03-01", "2027-03-06"))
+        val guide = atlas.guide("makkah")!!
+        assertNull(guide.shutDuring("2027-05-22", "2027-05-30"))
+    }
+
+    @Test fun theFilesSayWhatIsUnknownAndWhoPaysLess() {
+        assertTrue(VisaEngine.cost(rules.get("philippines")!!, 4, 0, false, rates).unknown)
+        assertEquals(40L, VisaEngine.cost(rules.get("sri-lanka")!!, 2, 2, false, rates).charges.sumOf { it.taka!! })
+    }
+
+    @Test fun theMonthWithMostDaysCounts() {
+        assertEquals(2, mainMonth(LocalDate.parse("2027-01-30"), LocalDate.parse("2027-02-05")))
+        assertEquals(1, mainMonth(LocalDate.parse("2027-01-30"), LocalDate.parse("2027-02-02")))
     }
 }

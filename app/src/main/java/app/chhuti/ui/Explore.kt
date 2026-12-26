@@ -158,7 +158,7 @@ private fun androidx.compose.foundation.lazy.LazyListScope.guides(list: List<Gui
         Cover(guide, Modifier.matchParentSize())
         Box(Modifier.matchParentSize().background(shade))
         guide.state?.let { Tag(t(stateName(it)), Modifier.align(Alignment.TopStart).padding(9.dp), Icons.Rounded.Block, MaterialTheme.colorScheme.errorContainer, MaterialTheme.colorScheme.onErrorContainer) }
-        Column(Modifier.align(Alignment.BottomStart).padding(13.dp)) {
+        Column(Modifier.align(Alignment.BottomStart).caption().padding(start = 13.dp, end = 13.dp, bottom = 13.dp)) {
             Text(guide.label(), color = Color.White, style = MaterialTheme.typography.titleMedium, maxLines = 2, overflow = TextOverflow.Ellipsis)
             Text(stage.atlas.country(guide.country)?.label() ?: guide.countryName, color = Color.White.copy(alpha = 0.92f), style = MaterialTheme.typography.labelMedium, maxLines = 1)
             if (rules != null) Text(t(visaName(rules.visa.kind)), color = Color.White.copy(alpha = 0.92f), style = MaterialTheme.typography.labelSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -171,7 +171,7 @@ private fun androidx.compose.foundation.lazy.LazyListScope.guides(list: List<Gui
     Box(modifier.height(180.dp).clip(MaterialTheme.shapes.medium).clickable(role = Role.Button) { stage.nav.open(Page.OfRoute(route.id)) }) {
         RouteCover(route, Modifier.matchParentSize())
         Box(Modifier.matchParentSize().background(shade))
-        Column(Modifier.align(Alignment.BottomStart).padding(14.dp)) {
+        Column(Modifier.align(Alignment.BottomStart).caption().padding(start = 14.dp, end = 14.dp, bottom = 14.dp)) {
             Text(route.label(), color = Color.White, style = MaterialTheme.typography.titleMedium, maxLines = 2, overflow = TextOverflow.Ellipsis)
             Text(many(R.plurals.days, route.days) + " · " + route.guides.mapNotNull { stage.atlas.guide(it) }.map { it.label() }.joinToString(" → "),
                 color = Color.White.copy(alpha = 0.92f), style = MaterialTheme.typography.labelMedium, maxLines = 2, overflow = TextOverflow.Ellipsis)
@@ -214,8 +214,9 @@ private fun androidx.compose.foundation.lazy.LazyListScope.guides(list: List<Gui
     if (busy) LinearProgressIndicator(Modifier.fillMaxWidth())
     if (failed) Banner(t(R.string.search_failed), tone = Tone.WARN, action = t(R.string.try_again)) { again++ }
     val found = world
+    if (found != null && found.size + known.size > 0) Hint(many(R.plurals.places_found, found.size + known.size), live = true)
     if (found != null && found.isNotEmpty()) { Hint(t(R.string.worldwide)); found.forEach { place -> PlaceLine(place) { pick(place) } } }
-    if (found != null && found.isEmpty() && known.isEmpty()) Hint(t(R.string.search_empty))
+    if (found != null && found.isEmpty() && known.isEmpty()) Hint(t(R.string.search_empty), live = true)
     if (found != null) Hint(t(R.string.search_credit))
     Spacer(Modifier.height(260.dp))
 }

@@ -14,11 +14,13 @@
     "headline": "ETA needed before you travel",
     "summary": "Bangladeshi visitors need an Electronic Travel Authorization (ETA) before they arrive in Sri Lanka. Since 25 May 2026 the tourist ETA is free for 40 countries, but Bangladesh is not on that list. Sri Lanka’s ETA site charges travellers from South Asian countries US$20 online. Children under 12 get theirs free.",
     "stayDays": 30,
+    "entries": 2,
     "stayNote": "The ETA allows up to 30 days from arrival, and you may enter twice within those 30 days. The ETA site says a stay can be extended, up to six months.",
     "stayConfirmed": true,
     "fee": {
       "label": "Tourist ETA, applied for online",
       "amount": 20,
+      "childAmount": 0,
       "currency": "USD",
       "perPerson": true,
       "confirmed": true,

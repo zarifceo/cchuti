@@ -85,10 +85,10 @@ class AtlasTest {
     }
 
     @Test fun choosingACountryKeepsOrReplacesTheBase() {
-        val tokyo = base.copy(countryId = "japan", destination = atlas.guide("tokyo")!!.place, checkedDocuments = listOf("passport"))
+        val tokyo = base.copy(countryId = "japan", destination = atlas.guide("tokyo")!!.place, checkedDocuments = listOf("japan/passport"))
         assertEquals(tokyo, tokyo.chooseDestination("japan", atlas))
         val home = tokyo.chooseDestination("bangladesh", atlas)
         assertEquals("coxs-bazar", home.destination?.guide)
-        assertTrue(home.checkedDocuments.isEmpty())
+        assertEquals("Ticks name their country, so going back finds them again", listOf("japan/passport"), home.checkedDocuments)
     }
 }

@@ -57,4 +57,10 @@ class ApiTest {
         assertFalse(Project("https://example.supabase.co", "not-a-public-key").valid)
         assertFalse(Project("https://example.supabase.co", "sb_secret_x").valid)
     }
+
+    @Test fun hostileNestingIsRefusedBeforeItIsRead() {
+        assertTrue("[".repeat(65).nestedDeeper(64))
+        assertFalse(("[".repeat(60) + "]".repeat(60)).repeat(3).nestedDeeper(64))
+        assertFalse("Brackets inside a text don't count", ("{\"note\":\"" + "[{\\\"".repeat(90) + "\"}").nestedDeeper(64))
+    }
 }

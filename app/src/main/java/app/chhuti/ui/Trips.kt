@@ -17,6 +17,8 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -37,9 +39,9 @@ import java.util.UUID
     LazyColumn(Modifier.fillMaxSize().statusBarsPadding(), contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 14.dp, bottom = 28.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
         item { Text(t(R.string.tab_trips), Modifier.semantics { heading() }, style = MaterialTheme.typography.headlineLarge) }
         item {
-            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 BigButton(t(R.string.plan_a_trip), Modifier.weight(1f), icon = Icons.Rounded.Add) { stage.nav.open(Page.NewTrip()) }
-                if (stage.desk.cloud != null) SoftButton(t(R.string.join), Modifier.height(54.dp), icon = Icons.Rounded.GroupAdd) { stage.nav.open(Page.Joining()) }
+                if (stage.desk.cloud != null) SoftButton(t(R.string.join), Modifier.heightIn(min = 54.dp), icon = Icons.Rounded.GroupAdd) { stage.nav.open(Page.Joining()) }
             }
         }
         if (stage.desk.who != null) item { LooseTrips() }
@@ -63,7 +65,7 @@ import java.util.UUID
 
 @Composable private fun TripCard(trip: Trip, link: ShareLink?, today: LocalDate) {
     val stage = stage()
-    Box(Modifier.fillMaxWidth().height(196.dp).clip(MaterialTheme.shapes.large).clickable(role = Role.Button) { stage.nav.open(Page.OfTrip(trip.id)) }) {
+    Box(Modifier.fillMaxWidth().heightIn(min = 196.dp).clip(MaterialTheme.shapes.large).clickable(role = Role.Button) { stage.nav.open(Page.OfTrip(trip.id)) }) {
         Cover(trip, stage.atlas, Modifier.matchParentSize())
         Box(Modifier.matchParentSize().background(shade))
         Row(Modifier.padding(14.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -72,7 +74,7 @@ import java.util.UUID
             Spacer(Modifier.weight(1f))
             if (link != null) Faces(link.members.map { it.name })
         }
-        Column(Modifier.align(Alignment.BottomStart).padding(16.dp)) {
+        Column(Modifier.align(Alignment.BottomStart).caption(72.dp).padding(start = 16.dp, end = 16.dp, bottom = 16.dp)) {
             Text(trip.name, color = Color.White, style = MaterialTheme.typography.headlineSmall, maxLines = 2, overflow = TextOverflow.Ellipsis)
             Text(listOfNotNull(trip.stays().mapNotNull { it.city }.distinctBy { it.name }.map { it.label() }.joinToString(" → ").ifBlank { null }, dates(trip.startDate, trip.endDate)).joinToString(" · "),
                 color = Color.White.copy(alpha = 0.94f), style = MaterialTheme.typography.labelLarge, maxLines = 2, overflow = TextOverflow.Ellipsis)
@@ -99,7 +101,7 @@ import java.util.UUID
     Card(color = MaterialTheme.colorScheme.secondaryContainer) {
         Strong(t(R.string.loose_title))
         Text(t(R.string.loose_text), style = MaterialTheme.typography.bodySmall)
-        problem?.let { Text(t(it), color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall) }
+        problem?.let { Text(t(it), Modifier.semantics { liveRegion = LiveRegionMode.Polite }, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall) }
         SoftButton(t(R.string.loose_move), busy = busy, onClick = ask)
     }
 }
@@ -125,7 +127,15 @@ import java.util.UUID
     var to by rememberSaveable { mutableStateOf(old?.endDate ?: start.to.ifEmpty { Dates.format(soon.plusDays(length - 1L)) }) }
     var datesChosen by rememberSaveable { mutableStateOf(old != null || start.from.isNotEmpty()) }
     var budget by rememberSaveable { mutableStateOf((old?.budgetBdt ?: start.budget).takeIf { it > 0 }?.toString().orEmpty()) }
-    var people by rememberSaveable { mutableStateOf(ArrayList(old?.travellers ?: (List(start.adults.coerceAtLeast(1)) { newcomer("Adult", it + 1) } + List(start.children) { newcomer("Child", start.adults.coerceAtLeast(1) + it + 1) }))) }
+    // Whoever has another passport has to say which one, because the rules here are for Bangladeshi ones.
+    val group = start.adults.coerceAtLeast(1) + start.children
+    var people by rememberSaveable { mutableStateOf(ArrayList(old?.travellers ?: List(group) { i ->
+        newcomer(if (i < group - start.children) "Adult" else "Child", i + 1).let { if (i >= group - start.otherPassports) it.copy(passport = "") else it }
+    })) }
+    // What a new trip looked like before anything was typed.
+    val blank = rememberSaveable { listOf(from, to, budget) }
+    val blankPeople = rememberSaveable { people }
+    val blankPlace = rememberSaveable { mutableStateOf(place) }
     var moving by rememberSaveable { mutableStateOf(true) }
     var tried by rememberSaveable { mutableStateOf(false) }
     var searching by rememberSaveable { mutableStateOf(false) }
@@ -145,9 +155,10 @@ import java.util.UUID
         t(R.string.need_name).takeIf { name.isBlank() && suggestedName.isBlank() },
         t(R.string.need_budget).takeIf { budget.isNotBlank() && money == null },
         t(R.string.need_people).takeIf { people.any { it.name.isBlank() } },
+        people.filter { it.passport.isBlank() }.takeIf { it.isNotEmpty() }?.let { t(R.string.choose_passport, it.joinToString { person -> person.name }) },
         t(R.string.route_needs_days, (chosenRoute?.guides?.size ?: 0) * 2).takeIf { chosenRoute != null && suggested && old == null && days < chosenRoute.guides.size },
     )
-    val changed = old == null && (name.isNotBlank() || budget.isNotBlank()) || old != null && (name != old.name || from != old.startDate || to != old.endDate || budget != (old.budgetBdt.takeIf { it > 0 }?.toString().orEmpty()) || people != old.travellers || place != old.basePlace())
+    val changed = old == null && (name.isNotBlank() || listOf(from, to, budget) != blank || people != blankPeople || place != blankPlace.value || route != start.route) || old != null && (name != old.name || from != old.startDate || to != old.endDate || budget != (old.budgetBdt.takeIf { it > 0 }?.toString().orEmpty()) || people != old.travellers || place != old.basePlace())
 
     fun save() {
         val title = name.trim().ifBlank { suggestedName }.take(120)
@@ -159,7 +170,7 @@ import java.util.UUID
         } else {
             stage.book.editTrip(old.id) { trip ->
                 val country = atlas.countryOf(place)?.id
-                val placed = if (place == old.basePlace()) old else old.copy(destination = place, countryId = country, checkedDocuments = if (country == old.countryId) old.checkedDocuments else emptyList())
+                val placed = if (place == old.basePlace()) old else old.copy(destination = place, countryId = country)
                 val saved = trip.saving(old, placed.copy(name = title, budgetBdt = money ?: 0, travellers = people))
                 when {
                     from == old.startDate && to == old.endDate -> saved
@@ -188,6 +199,7 @@ import java.util.UUID
                 if (!datesChosen) to = Dates.format(Dates.parse(from).plusDays((choice?.days ?: guide.days) - 1L))
             }
         }
+        if (guide != null && people.any { it.passport == "BD" }) guide.shutDuring(from, to)?.let { Banner(t(R.string.shut_during, guide.label(), longDate(it.from), longDate(it.to)), tone = Tone.ERROR) }
         Input(t(R.string.trip_name), name, limit = 120, help = suggestedName.takeIf { name.isBlank() && it.isNotBlank() }) { name = it }
         PickField(t(R.string.dates), dates(from, to) + " · " + many(R.plurals.days, days)) { picking = true }
         if (old != null && from != old.startDate && old.stops.any { it.date.isNotEmpty() }) Switched(t(R.string.move_plan), moving, t(R.string.move_plan_text)) { moving = it }
@@ -208,7 +220,7 @@ import java.util.UUID
                 Input(t(if (person.kind == "Child") R.string.child_name else R.string.person_name), person.name, typing = Typing.NAME, limit = 60, error = if (tried && person.name.isBlank()) t(R.string.need_people) else null) { value ->
                     people = ArrayList(people.toMutableList().apply { this[i] = person.copy(name = value) })
                 }
-                TextButton({ passportOf = person.id }) { Text(t(R.string.passport_is, countryName(person.passport))) }
+                TextButton({ passportOf = person.id }) { Text(if (person.passport.isBlank()) t(R.string.passport_unset) else t(R.string.passport_is, countryName(person.passport))) }
             }
         }
         if (tried) problems.forEach { Banner(it, tone = Tone.ERROR) }

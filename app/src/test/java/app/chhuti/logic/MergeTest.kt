@@ -178,4 +178,17 @@ class MergeTest {
             assertEquals(present.size, present.toSet().size)
         }
     }
+
+    @Test fun aJournalOutlivesAPlaceSomebodyElseRemoved() {
+        val mine = base.copy(stops = base.stops.map { if (it.id == "b") it.copy(stars = 4, reflection = "Best tea") else it })
+        val without = mine.withShared(base.copy(stops = base.stops.filter { it.id != "b" }).doc())
+        assertEquals(KeptNote("b", 4, "Best tea", "2027-02-08"), without.kept.getValue("b"))
+        assertFalse("Best tea" in without.sharedDoc().toString())
+        val back = without.withShared(base.doc())
+        assertEquals(4 to "Best tea", back.stops.first { it.id == "b" }.let { it.stars to it.reflection })
+        assertTrue(back.kept.isEmpty())
+        // Taking the place out oneself, and changing one's mind.
+        val removed = mine.copy(stops = mine.stops.filter { it.id != "b" })
+        assertEquals("Best tea", removed.undo(mine, removed).stops.first { it.id == "b" }.reflection)
+    }
 }

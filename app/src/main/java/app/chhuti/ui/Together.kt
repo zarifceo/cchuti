@@ -128,7 +128,7 @@ private val TripView.unsent get() = link != null && (link.revision == 0 || link.
     fun change(edit: (Poll) -> Poll) = view.edit { trip -> trip.copy(polls = trip.polls.map { if (it.id == poll.id) edit(it) else it }) }
     Card {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Column(Modifier.weight(1f)) { Strong(poll.question); Hint(if (poll.closed) t(R.string.vote_closed) else many(R.plurals.voted, votes.size)) }
+            Column(Modifier.weight(1f)) { Strong(poll.question, lines = Int.MAX_VALUE); Hint(if (poll.closed) t(R.string.vote_closed) else many(R.plurals.voted, votes.size)) }
             if (view.canEdit) Box {
                 IconButton({ menu = true }) { Icon(Icons.Rounded.MoreVert, t(R.string.more_for, poll.question)) }
                 DropdownMenu(menu, { menu = false }) {
@@ -305,6 +305,7 @@ internal fun spelled(code: String) = if (code.length == 10) code.take(5) + "-" +
     if (made == null) {
         WrapChips(listOf("editor", "viewer"), listOf(role), single = true, label = { t(if (it == "editor") R.string.invite_editor else R.string.invite_viewer) }) { role = it }
         Hint(t(R.string.invite_days))
+        Hint(t(R.string.invite_history))
         WrapChips(listOf(1, 7, 30), listOf(days), single = true, label = { many(R.plurals.days, it) }) { days = it }
         BigButton(t(R.string.invite_make), busy = errand.busy, enabled = view.link?.revision != 0, icon = Icons.Rounded.PersonAdd) { errand.run { code = cloud.signed { createInvite(it, view.id, role, days) }; open = null } }
         if (view.link?.revision == 0) Hint(t(R.string.waiting_to_send))
@@ -364,7 +365,7 @@ internal fun spelled(code: String) = if (code.length == 10) code.take(5) + "-" +
         }
     } else {
         for ((role, text) in listOf("editor" to R.string.invite_editor, "viewer" to R.string.invite_viewer))
-            Line(t(roleName(role)), detail = t(text), icon = if (role == "editor") Icons.Rounded.Edit else Icons.Rounded.Visibility, end = { if (member.role == role) Icon(Icons.Rounded.Check, null) }) {
+            Line(t(roleName(role)), detail = t(text), icon = if (role == "editor") Icons.Rounded.Edit else Icons.Rounded.Visibility, end = { if (member.role == role) Icon(Icons.Rounded.Check, null) }, selected = member.role == role) {
                 errand.run { cloud.signed { setRole(it, view.id, member.id, role) }; stage.desk.refresh(view.id); close() }
             }
         Line(t(R.string.make_owner), detail = t(R.string.make_owner_text), icon = Icons.Rounded.Key) { handing = true }
@@ -386,6 +387,12 @@ internal fun spelled(code: String) = if (code.length == 10) code.take(5) + "-" +
     val stage = stage()
     fun forget() = stage.book.link(view.id) { link -> link?.copy(clashes = link.clashes - clash) }
     val used = t(R.string.clash_used)
+    fun use() { view.edit(used) { it.applying(clash) }; forget() }
+    // Going back to shorter dates takes plans off their days, as it does in the trip's own form.
+    var asking by rememberSaveable { mutableStateOf(false) }
+    val (from, to) = listOf("startDate" to view.trip.startDate, "endDate" to view.trip.endDate).map { (field, now) -> clash.mine.text(field)?.takeIf { clash.path.size < 2 && Dates.parseOrNull(it) != null } ?: now }
+    val dropped = if (from <= to) view.trip.outside(from, to) else 0
+    if (asking) Ask(t(R.string.shorten_title), t(R.string.shorten_text), t(R.string.clash_use_mine), dismiss = { asking = false }) { asking = false; use() }
     Card(color = MaterialTheme.colorScheme.tertiaryContainer) {
         Strong(clashTitle(view.trip, clash))
         if (clash.theirs.isEmpty()) Text(t(R.string.clash_day_gone))
@@ -394,7 +401,7 @@ internal fun spelled(code: String) = if (code.length == 10) code.take(5) + "-" +
             if (clash.theirs.isNotEmpty()) Text(t(R.string.clash_theirs, fieldName(field), fieldText(view.trip, field, clash.theirs)), style = MaterialTheme.typography.bodySmall)
         }
         Row {
-            if (view.canEdit && (clash.theirs.isNotEmpty() || clash.path.size > 1 && view.trip.days.any { it.date == clash.path[1] })) TextButton({ view.edit(used) { it.applying(clash) }; forget() }) { Text(t(R.string.clash_use_mine)) }
+            if (view.canEdit && (clash.theirs.isNotEmpty() || clash.path.size > 1 && view.trip.days.any { it.date == clash.path[1] })) TextButton({ if (dropped > 0) asking = true else use() }) { Text(t(R.string.clash_use_mine)) }
             TextButton({ forget() }) { Text(t(if (clash.theirs.isEmpty()) R.string.done else R.string.clash_keep)) }
         }
     }

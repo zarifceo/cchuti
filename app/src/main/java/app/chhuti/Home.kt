@@ -132,10 +132,17 @@ internal class Home(private val app: Application, val fetch: Fetch = ::fetchData
     private fun file(backend: Backend, user: String) = File(app.noBackupFilesDir, "trips-${backend.project.host}-$user.json")
     private val deviceFile = File(app.noBackupFilesDir, "device.json")
 
+    private suspend fun upgrade(state: AppState): AppState {
+        val ready = state.upgraded()
+        // The guides know which country the ticks of an older file belong to. Without them everything else still opens.
+        val atlas = runCatching { content(false).await().atlas }.getOrNull() ?: return ready
+        return ready.copy(trips = ready.trips.map { it.namedTicks(atlas) }, deleted = ready.deleted.map { it.copy(trip = it.trip.namedTicks(atlas)) })
+    }
+
     @Synchronized
     private fun desk(file: File, make: (TripBook) -> Desk): Desk {
         open?.let { (at, desk) -> if (at == file) return desk else scope.launch { desk.book.flush(); desk.book.close() } }
-        return make(TripBook(TripStore(file), { it.upgraded() })).also { open = file to it }
+        return make(TripBook(TripStore(file), ::upgrade)).also { open = file to it }
     }
 
     fun desk(backend: Backend, who: Identity): Desk = desk(file(backend, who.user)) { Desk(it, who, backend.cloud) }
@@ -147,14 +154,21 @@ internal class Home(private val app: Application, val fetch: Fetch = ::fetchData
         return when (val status = backend.keeper.status.first { it != SignIn.Checking }) { is SignIn.In -> desk(backend, status.who); else -> null }
     }
 
-    /** Saves and closes the open trips. They stay on the phone for the next sign-in. */
-    suspend fun signOut(backend: Backend) {
+    /**
+     * Saves and closes the open trips, which stay on the phone for the next sign-in. Returns false and changes nothing
+     * when something could not be saved, unless [evenUnsaved]. Runs to the end even if the screen that asked goes away.
+     */
+    suspend fun signOut(backend: Backend, evenUnsaved: Boolean = false): Boolean = scope.async {
+        val saved = synchronized(this@Home) { open?.second }?.book?.flush() ?: true
+        if (!saved && !evenUnsaved) return@async false
+        val left = backend.keeper.clear()
         closeDesk()
-        val access = runCatching { backend.keeper.token() }.getOrNull()
-        backend.keeper.clear()
+        settings.name = ""
+        settings.wish = null
         // The server is told when it can be reached. The phone has already forgotten the session either way.
-        if (access != null) scope.launch { runCatching { backend.api.logout(access) } }
-    }
+        scope.launch { runCatching { (left.access ?: left.refresh?.let { backend.api.renew(it).access })?.let { backend.api.logout(it) } } }
+        true
+    }.await()
 
     suspend fun closeDesk() {
         val desk = synchronized(this) { open?.second.also { open = null } } ?: return
@@ -162,16 +176,18 @@ internal class Home(private val app: Application, val fetch: Fetch = ::fetchData
     }
 
     /** False when the account is gone but a file on this phone could not be removed. */
-    suspend fun deleteAccount(backend: Backend, desk: Desk): Boolean {
+    suspend fun deleteAccount(backend: Backend, desk: Desk): Boolean = scope.async {
         backend.cloud.signed { deleteAccount(it) }
-        return withContext(NonCancellable) {
-            val clean = desk.book.erase()
-            synchronized(this@Home) { open = null }
-            desk.book.close()
-            backend.keeper.clear()
-            clean
-        }
-    }
+        val clean = desk.book.erase()
+        synchronized(this@Home) { open = null }
+        desk.book.close()
+        backend.keeper.clear()
+        settings.name = ""
+        settings.wish = null
+        settings.told = emptySet()
+        router.forget()
+        clean && withContext(Dispatchers.IO) { File(app.cacheDir, "exports").deleteRecursively() }
+    }.await()
 
     // Trips from before accounts existed
 
@@ -184,14 +200,15 @@ internal class Home(private val app: Application, val fetch: Fetch = ::fetchData
     suspend fun adoptLooseTrips(desk: Desk): Int = withContext(Dispatchers.IO) {
         var moved = 0
         for (file in looseTrips()) {
-            val trips = TripStore(file).open().state.upgraded().trips
+            val old = upgrade(TripStore(file).open().state)
             desk.book.opened()
             desk.book.edit { state ->
                 val taken = state.trips.map { it.id }.toSet()
-                state.copy(trips = state.trips + trips.map { if (it.id in taken) it.copy(id = UUID.randomUUID().toString()) else it })
+                state.copy(trips = state.trips + old.trips.map { if (it.id in taken) it.copy(id = UUID.randomUUID().toString()) else it },
+                    saved = state.saved + old.saved.filter { place -> state.saved.none { it.sameAs(place) } }, deleted = state.deleted + old.deleted)
             }
             if (!desk.book.flush()) throw IOException("The trips could not be saved")
-            moved += trips.size
+            moved += old.trips.size
             TripStore(file).erase()
         }
         moved

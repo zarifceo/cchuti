@@ -90,14 +90,14 @@ internal object ExportTrip {
 
         val visits = trip.visits(atlas)
         val borders = visits.map { it.country }.distinct().mapNotNull(content::country)
-        borders.forEachIndexed { i, rules ->
+        borders.forEach { rules ->
             val visit = visits.first { it.country == rules.id }
-            val prefix = if (i == 0) "" else rules.id + "/"
             put(Piece.Kind.HEADING, words(R.string.entry_to, if (words.bengali) rules.nameBn else rules.name))
+            if (!trip.rulesApply) { put(Piece.Kind.TEXT, words(R.string.rules_other_passports)); return@forEach }
             put(Piece.Kind.DAY, words(visaName(rules.visa.kind)) + " · " + rules.visa.headline)
             put(Piece.Kind.TEXT, rules.visa.summary)
-            VisaEngine.steps(rules, Dates.parse(visit.first)).sortedBy { it.date }.forEach { put(Piece.Kind.CHECK, words.step(it), done = prefix + it.key() in trip.checkedDocuments) }
-            rules.documents.forEach { put(Piece.Kind.CHECK, it.text + if (it.confirmed) "" else " (" + words(R.string.not_confirmed) + ")", done = prefix + it.id in trip.checkedDocuments) }
+            VisaEngine.steps(rules, Dates.parse(visit.first), Dates.parse(visit.last)).sortedBy { it.date }.forEach { put(Piece.Kind.CHECK, words.step(it), done = rules.tick(it) in trip.checkedDocuments) }
+            rules.documents.forEach { put(Piece.Kind.CHECK, it.text + if (it.confirmed) "" else " (" + words(R.string.not_confirmed) + ")", done = rules.tick(it) in trip.checkedDocuments) }
             rules.unconfirmed.forEach { put(Piece.Kind.SMALL, words(R.string.not_confirmed) + ": " + it) }
             put(Piece.Kind.SMALL, words(R.string.export_checked, words.date(rules.checkedOn)))
             rules.sources.forEach { put(Piece.Kind.SMALL, it.title + "\n" + it.url) }
@@ -106,10 +106,10 @@ internal object ExportTrip {
 
         if (trip.checklist.isNotEmpty()) { put(Piece.Kind.HEADING, words(R.string.packing)); trip.checklist.forEach { put(Piece.Kind.CHECK, it.name + (home[it.who]?.let { who -> " ($who)" } ?: ""), done = it.done) } }
 
-        val fees = borders.associateWith { trip.visaCost(it, visits)!! }
+        val fees = borders.associateWith { trip.visaCost(it, visits)!! }.filterValues { it.charges.isNotEmpty() }
         if (trip.costs.isNotEmpty() || fees.isNotEmpty()) {
             put(Piece.Kind.HEADING, words(R.string.part_money))
-            fees.forEach { (rules, fee) -> put(Piece.Kind.PRICED, words(R.string.export_visa_fee, if (words.bengali) rules.nameBn else rules.name), fee.taka?.let { words.taka(it) } ?: words(R.string.export_no_rate)) }
+            fees.forEach { (rules, fee) -> put(Piece.Kind.PRICED, words(R.string.export_visa_fee, if (words.bengali) rules.nameBn else rules.name), (fee.taka?.let { words.taka(it) } ?: words(if (fee.unknown) R.string.not_published else R.string.export_no_rate)) + if (fee.confirmed || fee.unknown) "" else " (" + words(R.string.not_confirmed) + ")") }
             trip.costs.forEach { bill ->
                 put(Piece.Kind.PRICED, bill.label, words.taka(bill.amountBdt))
                 val parts = bill.parts(trip.travellers)
@@ -118,7 +118,7 @@ internal object ExportTrip {
                     home[bill.payerId]?.let { words(R.string.paid_by, it) },
                     if (bill.split != "equal" || parts.size < trip.travellers.size) parts.entries.joinToString { (id, part) -> home[id] + " " + words.taka(part) } else null).joinToString(" · "))
             }
-            put(Piece.Kind.DAY, words(R.string.export_total, words.taka(trip.costs.sumOf { it.amountBdt } + fees.values.sumOf { it.taka ?: 0 })))
+            put(Piece.Kind.DAY, words(R.string.export_total, words.taka(trip.costs.sumOf { it.amountBdt } + fees.values.sumOf { it.known })))
             trip.payments.filter { it.from in home && it.to in home }.forEach { put(Piece.Kind.PRICED, words(R.string.paid_to, home.getValue(it.from), home.getValue(it.to)), words.taka(it.amountBdt)) }
             trip.settlements().forEach { put(Piece.Kind.PRICED, words(R.string.pays, it.from.name, it.to.name), words.taka(it.amount)) }
         }

@@ -18,12 +18,15 @@ internal fun Trip.repaired(): Trip {
     val end = (Dates.parseOrNull(endDate) ?: known.maxOrNull() ?: start).coerceIn(start, start.plusDays(365))
     val dates = Dates.eachDate(start, end).map(Dates::format).toSet()
     val byDate = days.associateBy { it.date }
+    fun Place.onEarth() = copy(lat = lat.coerceIn(-90.0, 90.0), lon = lon.coerceIn(-180.0, 180.0))
+    fun day(value: String) = value.takeIf { Dates.parseOrNull(it) != null }.orEmpty()
     return copy(
         startDate = Dates.format(start),
         endDate = Dates.format(end),
         budgetBdt = budgetBdt.coerceIn(0, MOST_TAKA),
         travellers = travellers.distinctBy { it.id }.ifEmpty { listOf(Traveller("1", "Traveller 1", "Adult")) },
-        days = dates.map { byDate[it] ?: DayPlan(it) },
+        days = dates.map { date -> byDate[date]?.let { it.copy(city = it.city?.onEarth()) } ?: DayPlan(date) },
+        destination = destination?.onEarth(),
         stops = stops.distinctBy { it.id }.map { stop ->
             val date = stop.date.takeIf { it in dates }.orEmpty()
             stop.copy(
@@ -31,13 +34,13 @@ internal fun Trip.repaired(): Trip {
                 time = stop.time.takeIf { date.isNotEmpty() && Dates.isTime(it) }.orEmpty(),
                 minutes = stop.minutes.coerceIn(1, 1440),
                 stars = stop.stars.coerceIn(0, 5),
-                place = stop.place.copy(lat = stop.place.lat.coerceIn(-90.0, 90.0), lon = stop.place.lon.coerceIn(-180.0, 180.0)),
+                place = stop.place.onEarth(),
             )
         }.ordered(),
         costs = costs.distinctBy { it.id }.map {
-            it.copy(amountBdt = it.amountBdt.coerceIn(0, MOST_TAKA), split = it.split.takeIf { s -> s in setOf("equal", "shares", "exact") } ?: "equal")
+            it.copy(date = day(it.date), amountBdt = it.amountBdt.coerceIn(0, MOST_TAKA), split = it.split.takeIf { s -> s in setOf("equal", "shares", "exact") } ?: "equal")
         },
-        payments = payments.distinctBy { it.id }.map { it.copy(amountBdt = it.amountBdt.coerceIn(0, MOST_TAKA)) },
+        payments = payments.distinctBy { it.id }.map { it.copy(date = day(it.date), amountBdt = it.amountBdt.coerceIn(0, MOST_TAKA)) },
         // Version 3 kept reservations and packing items without ids. Position and content name them.
         bookings = bookings.mapIndexed { i, it ->
             it.copy(id = it.id.ifEmpty { stableId(id, "booking", i, it.kind, it.name, it.date) },
