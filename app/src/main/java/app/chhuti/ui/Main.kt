@@ -165,7 +165,7 @@ internal data class Opened(val invite: String? = null, val trip: String? = null)
             val view = tripView(page.trip)
             if (view == null) { LaunchedEffect(Unit) { nav.leave(page.trip) }; return }
             when (page) {
-                is Page.OfTrip -> TripPage(view)
+                is Page.OfTrip -> TripPage(view, page.part)
                 is Page.EditTrip -> TripForm(view.trip, Page.NewTrip())
                 is Page.OfStop -> StopPage(view, page.stop)
                 is Page.OfBill -> BillPage(view, page.bill)

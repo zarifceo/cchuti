@@ -50,7 +50,8 @@ internal sealed interface Page {
     @Serializable data class Chat(override val trip: String) : InTrip
     @Serializable data class Recap(override val trip: String) : InTrip
     @Serializable data class Compare(override val trip: String) : InTrip
-    @Serializable data class OfTrip(override val trip: String) : InTrip
+    /** [part] opens it at "plan", "map", "book", "money", "prepare" or "memories". Empty is the overview. */
+    @Serializable data class OfTrip(override val trip: String, val part: String = "") : InTrip
     @Serializable data class EditTrip(override val trip: String) : InTrip
     @Serializable data class OfStop(override val trip: String, val stop: String) : InTrip
     @Serializable data class OfBill(override val trip: String, val bill: String? = null) : InTrip

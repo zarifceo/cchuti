@@ -34,12 +34,12 @@ internal enum class Part { OVERVIEW, PLAN, MAP, MONEY, PREPARE }
 private fun title(part: Part) = when (part) { Part.OVERVIEW -> R.string.part_overview; Part.PLAN -> R.string.part_plan; Part.MAP -> R.string.part_map; Part.MONEY -> R.string.part_money; Part.PREPARE -> R.string.part_prepare }
 
 @OptIn(ExperimentalMaterial3Api::class)
-@Composable internal fun TripPage(view: TripView) {
+@Composable internal fun TripPage(view: TripView, start: String = "") {
     val stage = stage()
     val context = LocalContext.current
     val trip = view.trip
     val scope = rememberCoroutineScope()
-    var part by rememberSaveable { mutableStateOf(Part.OVERVIEW) }
+    var part by rememberSaveable { mutableStateOf(Part.entries.find { it.name.equals(start, ignoreCase = true) } ?: Part.OVERVIEW) }
     var menu by remember { mutableStateOf(false) }
     var deleting by rememberSaveable { mutableStateOf(false) }
     var day by rememberSaveable { mutableStateOf(trip.days.indexOfFirst { it.date == Dates.format(view.today) }.coerceAtLeast(0)) }
