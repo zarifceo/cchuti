@@ -21,7 +21,7 @@ Apply the files in `supabase/migrations/` in the order of their names, once each
 | `202612260001_hardening.sql` | Narrower grants, limits on backups, stable error codes |
 | `202612260002_shared_trips.sql` | Shared trips: members, roles, invitations, revisions and history |
 
-Do not run them again over existing tables. Never run the files in `supabase/tests` on a live project, except `hosted-account.mjs`, which only uses the public API with two disposable accounts.
+Do not run them again over existing tables. Never run the files in `supabase/tests` on a live project, except `hosted-account.mjs` and `hosted-sharing.mjs`, which only use the public API with two disposable accounts.
 
 Shared trips can only be read through row-level security and only be written through functions that check the caller's role. The functions answer errors as `PTxyz`, which PostgREST turns into HTTP status `xyz` with a stable code as the message. `Supabase.kt` maps those codes to texts.
 
@@ -60,7 +60,7 @@ A **debug** build accepts `SUPABASE_URL=http://127.0.0.1:54321` (after `adb reve
 
 ## Check a hosted project
 
-`supabase/tests/hosted-account.mjs` checks sign-in, refresh, backup isolation between two accounts and sign-out. Its header lists the variables it needs. By hand, on two phones: create accounts with real inboxes, recover a password, share a trip, edit it on both, switch one phone offline and back, make one person a viewer and then remove them, and delete one account.
+`supabase/tests/hosted-account.mjs` checks sign-in, refresh, backup isolation between two accounts and sign-out. `hosted-sharing.mjs` shares a trip between them and removes it again. The headers list the variables they need. By hand, on two phones: create accounts with real inboxes, recover a password, share a trip, edit it on both, switch one phone offline and back, make one person a viewer and then remove them, and delete one account.
 
 ## Google listings (optional, paid)
 
