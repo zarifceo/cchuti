@@ -143,7 +143,7 @@ export async function handle(req, env, { send = fetch, model, now = Date.now } =
     const question = (part, about, files = []) => ({
       model: MODEL,
       system: [{ type: "text", text: CHARACTER, cache_control: { type: "ephemeral" } }, { type: "text", text: `# The task\n${part.rules}`, cache_control: { type: "ephemeral" } }],
-      messages: [{ role: "user", content: [...files, { type: "text", text: [`Today is ${input.today}.`, ...part.ask(about), `Write every text in ${language}.`].join("\n\n") }] }],
+      messages: [{ role: "user", content: [...files, { type: "text", text: [`Today is ${input.today}.`, ...part.ask(about), `Write every text in ${language}${part.except ? `, except ${part.except}` : ""}.`].join("\n\n") }] }],
     })
     const request = question(action, ctx, files)
     const words = request.messages[0].content.at(-1).text
@@ -176,8 +176,9 @@ export async function handle(req, env, { send = fetch, model, now = Date.now } =
       /** Asks until the answer is usable, twice at most. */
       async function answered(part, asked, about) {
         for (let attempt = 1, room = part.room; ; attempt++, room = again(room)) {
+          const asking = now()
           const answer = await client.messages.create({
-            ...asked, max_tokens: room, output_config: { effort: part.effort, format: { type: "json_schema", schema: part.shape } },
+            ...asked, ...(part.think === false ? { thinking: { type: "disabled" } } : {}), max_tokens: room, output_config: { effort: part.effort, format: { type: "json_schema", schema: part.shape } },
           }, options()).catch(e => {
             // Whoever hangs up on the model still pays for what it was writing.
             if (e?.status === undefined && left() < 1000) spent += once(room)
@@ -185,6 +186,7 @@ export async function handle(req, env, { send = fetch, model, now = Date.now } =
           })
           add(used, answer.usage)
           spent += cost(answer.usage)
+          console.log("astra", name, part === action ? "" : "words", ((now() - asking) / 1000).toFixed(1) + " s", answer.usage?.output_tokens, "tokens")
           if (answer.stop_reason === "refusal") throw new Stop("refused")
           try {
             // "max_tokens" and "schema_enforcement_failed" both leave half an answer that must not be read.

@@ -244,6 +244,25 @@ test("One part of a plan that fails leaves the others standing", async () => {
   assert.deepEqual(written.flatMap(day => day.stops.map(stop => stop.time)), said.result.days.flatMap(day => day.stops.map(stop => stop.time)))
 })
 
+test("A free day gets something from a full one, and phrases are in the language of the country", async () => {
+  const layout = { days: [{ date: days[0].date, stops: ["p1", "p2", "p3"].map((id, i) => ({ id, time: ["09:00", "11:00", "15:00"][i], minutes: 60 })) }, { date: days[1].date, stops: [] }], unmet: "" }
+  const w = world()
+  const usual = w.model
+  w.model = () => { const client = usual(); let first = true; return { messages: { ...client.messages, create: async (...all) => {
+    const answer = await client.messages.create(...all)
+    if (first) { first = false; answer.content = [{ type: "text", text: JSON.stringify(layout) }] }
+    return answer
+  } } } }
+  const said = await ask({ action: "plan", ...inputs.plan, trip: { days: days.slice(0, 2) } }, w)
+  assert.deepEqual(said.result.days.map(day => day.stops.length), [2, 1])
+  assert.ok(w.seen.asked.slice(1).every(one => one.thinking.type === "disabled") && !w.seen.asked[0].thinking)
+  const own = { language: "Bengali", phrases: [{ for: "ধন্যবাদ", text: "ধন্যবাদ", say: "" }] }
+  assert.equal((await ask({ action: "phrases", country: "Saudi Arabia" }, saying(own))).error, "ai_unavailable")
+  const p = world()
+  await ask({ action: "phrases", locale: "bn", country: "Thailand" }, p)
+  assert.match(p.seen.asked[0].messages[0].content.at(-1).text, /Bengali.*, except "text"/)
+})
+
 test("What can be reckoned is told, not left to the model", async () => {
   const w = world()
   await ask({ action: "plan", ...inputs.plan, trip: { ...inputs.plan.trip, arrive: "12:40", leave: "20:00" } }, w)
