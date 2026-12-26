@@ -237,7 +237,7 @@ private val faces = mapOf("beach" to "krabi", "mountains" to "pokhara", "nature"
                         val guide = pictures.getValue(theme)
                         Cover(guide, Modifier.matchParentSize())
                         Box(Modifier.matchParentSize().background(shade))
-                        Text(t(themeName(theme)), Modifier.align(Alignment.BottomStart).caption().padding(12.dp), color = Color.White, style = MaterialTheme.typography.titleMedium)
+                        Text(t(themeName(theme)), Modifier.align(Alignment.BottomStart).caption(fade = 36.dp).padding(12.dp), color = Color.White, style = MaterialTheme.typography.titleMedium)
                         if (on) Icon(Icons.Rounded.CheckCircle, null, Modifier.align(Alignment.TopEnd).padding(9.dp).background(Color.White, CircleShape).size(26.dp), tint = Color(0xFF07635D))
                     }
                 }

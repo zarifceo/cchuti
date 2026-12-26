@@ -99,10 +99,12 @@ import java.util.Locale
 private val AstraProblem.passing get() = error in setOf(AstraError.OFFLINE, AstraError.SLOW_DOWN, AstraError.UNAVAILABLE)
 
 /** What went wrong and what to do now. [other] is the way on without Astra, which exists on every screen that needs one. */
-@Composable internal fun Trouble(problem: AstraProblem, modifier: Modifier = Modifier, retry: (() -> Unit)? = null, other: String? = null, onOther: () -> Unit = {}) {
-    val (title, text) = words(problem)
+@Composable internal fun Trouble(found: AstraProblem, modifier: Modifier = Modifier, retry: (() -> Unit)? = null, other: String? = null, onOther: () -> Unit = {}) {
     val nav = stage().nav
     val door = LocalAccountDoor.current
+    // Without an account the app has no server to ask. That isn't Astra's fault, and signing in ends it.
+    val problem = if (door != null && found.error == AstraError.NOT_CONFIGURED) AstraProblem(AstraError.SIGNED_OUT) else found
+    val (title, text) = words(problem)
     Card(modifier.semantics { liveRegion = LiveRegionMode.Polite }, padding = 20.dp, gap = 10.dp) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             Icon(if (problem.error == AstraError.OFFLINE) Icons.Rounded.CloudOff else if (problem.error in setOf(AstraError.DAILY_LIMIT, AstraError.BUDGET_REACHED)) Icons.Rounded.Bedtime else Icons.Rounded.ErrorOutline, null, Modifier.size(26.dp), tint = MaterialTheme.colorScheme.tertiary)
@@ -110,7 +112,7 @@ private val AstraProblem.passing get() = error in setOf(AstraError.OFFLINE, Astr
         }
         Text(text, color = MaterialTheme.colorScheme.onSurfaceVariant)
         if (other != null) BigButton(other, onClick = onOther)
-        if (problem.error == AstraError.SIGNED_OUT) SoftButton(t(R.string.astra_to_profile), Modifier.fillMaxWidth()) { if (door != null) door(null) else nav.open(Page.Profile) }
+        if (problem.error == AstraError.SIGNED_OUT) SoftButton(t(if (door != null) R.string.guest_door else R.string.astra_to_profile), Modifier.fillMaxWidth()) { if (door != null) door(null) else nav.open(Page.Profile) }
         else if (retry != null && problem.passing) SoftButton(t(R.string.try_again), Modifier.fillMaxWidth(), icon = Icons.Rounded.Refresh, onClick = retry)
     }
 }

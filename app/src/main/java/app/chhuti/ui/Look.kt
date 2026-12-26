@@ -170,7 +170,7 @@ internal val auroraLine: Brush get() = Brush.linearGradient(aurora.take(4))
         picture(Modifier.matchParentSize())
         Box(Modifier.matchParentSize().background(shade))
         top()
-        Column(Modifier.align(Alignment.BottomStart).caption().padding(start = 12.dp, end = 10.dp, bottom = 13.dp)) {
+        Column(Modifier.align(Alignment.BottomStart).caption(fade = 64.dp).padding(start = 12.dp, end = 10.dp, bottom = 13.dp)) {
             Text(title, color = Color.White, style = if (big) MaterialTheme.typography.headlineMedium else MaterialTheme.typography.titleMedium.fitted(1.6f), maxLines = 2, overflow = TextOverflow.Ellipsis)
             if (line != null) Text(line, color = Color.White.copy(alpha = 0.94f), style = if (big) MaterialTheme.typography.bodyMedium else MaterialTheme.typography.labelMedium, maxLines = 3, overflow = TextOverflow.Ellipsis)
         }

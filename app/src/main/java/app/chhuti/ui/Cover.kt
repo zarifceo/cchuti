@@ -143,8 +143,8 @@ internal val shade = Brush.verticalGradient(0f to Color.Black.copy(alpha = 0.16f
  * so they stay readable on any picture. The fade begins well above the words and gathers slowly, so no edge can be seen.
  * [clear] keeps the words away from what sits at the top of the cover.
  */
-internal fun Modifier.caption(clear: Dp = 32.dp): Modifier = fillMaxWidth().drawBehind {
-    val from = (clear - 120.dp).toPx()
+internal fun Modifier.caption(clear: Dp = 32.dp, fade: Dp = 88.dp): Modifier = fillMaxWidth().drawBehind {
+    val from = (clear - 32.dp - fade).toPx()
     val tall = (size.height - from).coerceAtLeast(1f)
     val solid = (((clear - 4.dp).toPx() - from) / tall).coerceIn(0.01f, 0.9f)
     fun dark(alpha: Float) = Color.Black.copy(alpha = alpha)
