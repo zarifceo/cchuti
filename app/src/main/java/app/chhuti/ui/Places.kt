@@ -95,7 +95,7 @@ internal fun monthRuns(months: List<Int>): List<Pair<Int, Int>> {
 
 /** A question in small words and its answer in larger ones. */
 @Composable internal fun Fact(icon: ImageVector, label: String, value: String, modifier: Modifier = Modifier, onClick: (() -> Unit)? = null) {
-    Row(modifier.clip(MaterialTheme.shapes.small).then(if (onClick != null) Modifier.clickable(role = Role.Button, onClick = onClick) else Modifier).heightIn(min = 48.dp).padding(4.dp).semantics(mergeDescendants = true) {}, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+    Row(modifier.clip(MaterialTheme.shapes.small).then(if (onClick != null) Modifier.clickable(role = Role.Button, onClick = onClick) else Modifier).heightIn(min = 48.dp).padding(4.dp).semantics(mergeDescendants = true) {}, verticalAlignment = Alignment.Top, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
         Box(Modifier.size(38.dp).background(MaterialTheme.colorScheme.secondaryContainer, CircleShape), Alignment.Center) { Icon(icon, null, Modifier.size(20.dp), tint = MaterialTheme.colorScheme.onSecondaryContainer) }
         Column(Modifier.weight(1f)) { Hint(label); Text(value, style = MaterialTheme.typography.titleSmall) }
     }
@@ -391,7 +391,7 @@ internal fun stateName(state: String) = if (state == "closed") R.string.closed_n
 
 @Composable internal fun CountryPage(id: String, tripId: String?) {
     val stage = stage()
-    val context = LocalContext.current
+    val changed = t(R.string.destination_changed)
     val country = stage.atlas.country(id)
     val rules = stage.content.country(id)
     val view = tripId?.let { tripView(it) }
@@ -402,7 +402,7 @@ internal fun stateName(state: String) = if (state == "closed") R.string.closed_n
     val bottom: (@Composable () -> Unit)? = when {
         view == null -> { { PlanBar({ stage.nav.open(Page.NewTrip(country?.guides?.firstOrNull()?.place ?: Place(rules?.hub ?: name, name, 0.0, 0.0, id))) }) { stage.nav.open(Page.Dream(words = words)) } } }
         view.canEdit && view.rules?.id != id -> { { BottomAction(t(R.string.choose_for_trip)) {
-            view.edit(context.getString(R.string.destination_changed)) { it.chooseDestination(id, stage.atlas) }
+            view.edit(changed) { it.chooseDestination(id, stage.atlas) }
             // This page isn't one of the trip's own, so it goes first.
             stage.nav.back()
             stage.nav.leave(view.id)

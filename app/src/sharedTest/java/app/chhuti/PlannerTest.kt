@@ -1,5 +1,7 @@
 package app.chhuti
 
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.foundation.layout.Box
 import android.content.Context
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
@@ -39,7 +41,8 @@ open class PlannerTest {
         content = app.assets.content(bengali)
         val home = Home(app) { url -> answer(url) }
         val desk = Desk(TripBook(TripStore(file), { it.upgraded() }))
-        restoration.setContent { ChhutiTheme { Planner(home, desk, content) } }
+        // The street map needs native code that only a phone has.
+        restoration.setContent { ChhutiTheme { CompositionLocalProvider(LocalMapCanvas provides { _, _, _, _, m -> Box(m) }) { Planner(home, desk, content) } } }
         ui.waitUntil(20_000) { ui.onAllNodesWithText(word(R.string.base_home)).fetchSemanticsNodes().isNotEmpty() }
     }
 
