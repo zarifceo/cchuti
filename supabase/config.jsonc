@@ -96,6 +96,8 @@
   "edge_runtime": { "enabled": true, "policy": "per_worker", "deno_version": 2 },
   "functions": {
     // The function checks the session with Auth itself, which also works with asymmetric signing keys.
-    "place-details": { "enabled": true, "verify_jwt": false, "entrypoint": "./functions/place-details/index.ts" }
+    "place-details": { "enabled": true, "verify_jwt": false, "entrypoint": "./functions/place-details/index.ts" },
+    // Every call costs money, so the gateway already turns away whoever has no session. The function asks Auth as well.
+    "astra": { "enabled": true, "verify_jwt": true, "entrypoint": "./functions/astra/index.ts" }
   }
 }

@@ -48,11 +48,13 @@ private inline fun <T> understood(read: () -> T): T = try { read() }
 internal fun serviceError(status: Int, body: String): ServiceError {
     val data = runCatching { Json.parseToJsonElement(body).jsonObject }.getOrNull() ?: return ServiceError(status)
     val code = data.text("error_code") ?: data.text("code")?.let { if (it.startsWith("PT")) data.text("message") else it } ?: data.text("error").orEmpty()
-    return ServiceError(status, code, data.text("details").orEmpty())
+    return ServiceError(status, code, (data.text("details") ?: data.text("limit")).orEmpty())
 }
 
 internal fun interface Transport {
     suspend fun request(path: String, method: String, token: String?, body: JsonObject?): JsonElement
+    /** The same for an answer that takes [wait] milliseconds to think about. */
+    suspend fun patient(path: String, method: String, token: String?, body: JsonObject?, wait: Int): JsonElement = request(path, method, token, body)
 }
 
 internal class Supabase(private val transport: Transport) {
@@ -68,6 +70,11 @@ internal class Supabase(private val transport: Transport) {
     suspend fun listing(access: String, place: Place): JsonObject = call("/functions/v1/place-details", token = access, body = buildJsonObject {
         put("name",place.name.take(200)); put("lat",place.lat); put("lon",place.lon)
     }).jsonObject
+
+    /** Astra may think for up to 100 seconds before the first byte arrives. */
+    suspend fun astra(access: String, body: JsonObject): JsonObject = transport.patient("/functions/v1/astra", "POST", access, body, 120_000).let {
+        it as? JsonObject ?: throw IOException("Unexpected answer")
+    }
 
     // Account
 
@@ -201,14 +208,15 @@ internal class Cloud(private val api: Supabase, private val keeper: SessionKeepe
 }
 
 internal class SupabaseHttp(private val url: String, private val key: String) : Transport {
-    override suspend fun request(path: String, method: String, token: String?,
-                             body: JsonObject?): JsonElement = withContext(Dispatchers.IO) {
+    override suspend fun request(path: String, method: String, token: String?, body: JsonObject?) = patient(path, method, token, body, 15000)
+
+    override suspend fun patient(path: String, method: String, token: String?, body: JsonObject?, wait: Int): JsonElement = withContext(Dispatchers.IO) {
         val conn = URL(url + path).openConnection() as HttpURLConnection
         try {
             conn.instanceFollowRedirects = false
             conn.requestMethod = method
             conn.connectTimeout = 8000
-            conn.readTimeout = 15000
+            conn.readTimeout = wait
             conn.setRequestProperty("apikey", key)
             conn.setRequestProperty("Content-Type","application/json")
             if (token != null) conn.setRequestProperty("Authorization","Bearer $token")

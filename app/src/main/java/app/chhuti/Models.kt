@@ -149,6 +149,8 @@ data class Stop(
     val reflection: String = "",
     val by: String = "",
     val votes: Map<String, Int> = emptyMap(),
+    /** Why Astra suggested it. Kept apart from [notes], which people write themselves. */
+    val why: String = "",
 ) : java.io.Serializable
 
 /** The private rating and words of a place that is no longer in the plan. */
