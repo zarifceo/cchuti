@@ -220,7 +220,7 @@ function byDaylight(stops, from = 0) {
   return [{ ...long, time: clock(Math.min(8 * 60 + 30, ...rest.map(stop => minutesOf(stop.time) ?? 1439))) }, ...rest]
 }
 
-const NIGHT = /\bnight ?(market|bazaar)|walking street/i
+const NIGHT = /\bnight ?(market|bazaar)|walking street|নাইট (মার্কেট|বাজার)|\u0993(\u09af\u09bc|\u09df)াকিং স্ট্রিট/i
 /** A night market in the morning is an empty road. It moves to the evening, and where the day ends before that, layDay leaves it out. */
 const byNight = stops => stops.map(stop => NIGHT.test(stop.place.name) && (minutesOf(stop.time) ?? 0) < 17 * 60 ? { ...stop, time: "18:30" } : stop)
 
@@ -560,8 +560,8 @@ export const actions = {
     effort: "low", room: 5000, think: false, except: `"text", which is in the language people speak there`,
     rules: `Give the phrases a Bangladeshi traveller needs most in this country, in its most useful language or the one named.
 - 12 to 16 phrases: greeting, thanks, please, yes and no, I don't eat pork, no alcohol in the food, is this halal, where is the mosque, how much is it, too expensive, I'm allergic, where is the toilet, please take me to this address, I need help, call a doctor.
-- language: the name of the language people speak there, in which "text" is written, said in the answer's language.
-- for: what the phrase means, in the answer's language, up to six words, such as "Is this halal?". No explanation. text: the phrase in its own script, every word of it, "halal" too. say: how it sounds, written in the letters of the answer's language.
+- language: the name of the language people speak there, in which "text" is written, said in the answer's language: "Thai" in English, "থাই" in Bengali.
+- for: what the phrase means, in the answer's language, up to six words, such as "Is this halal?". No explanation. text: the phrase in its own script, every word of it, "halal" too. say: how it sounds, spelled with Bengali letters in a Bengali answer and with plain English letters in an English one.
 - Polite and short, as people say it there, and correct in grammar. The two about pork and alcohol are requests to a cook. Where men and women speak differently, give both forms with " / ".`,
     shape: obj({ language: str, phrases: arr(obj({ for: str, text: str, say: str })) }),
     read(input) { const shown = known({ country: text(input.country, 80), language: text(input.language, 40) }); need(shown.country); return { shown } },
@@ -571,6 +571,8 @@ export const actions = {
       // A phrase in the reader's own language is of no use abroad.
       const phrases = /bangladesh|india|বাংলাদেশ|ভারত/i.test(c.shown.country) ? all : all.filter(p => plain(p.for) !== plain(p.text) && !/[\u0980-\u09ff]/.test(p.text))
       if (phrases.length * 2 <= all.length) throw new Unusable()
+      // Whoever asked in Bengali can't be expected to read the sounds in Latin letters.
+      if (c.locale === "bn" && phrases.filter(p => /[\u0980-\u09ff]/.test(p.say)).length * 2 < phrases.length) throw new Unusable("letters")
       return { language: text(raw.language, 40), phrases }
     },
   },

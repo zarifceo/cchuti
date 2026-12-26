@@ -296,6 +296,16 @@ test("A long boat trip never runs into the dark", () => {
   // A night market has nothing to see in the morning, and nothing at all on a day that ends before dark.
   assert.deepEqual(plan({}, [["p3", "09:00"], ["p1", "10:00"]]), [["rail", "10:00"], ["market", "18:30"]])
   assert.deepEqual(plan({ leave: "15:00" }, [["p1", "08:00"], ["p3", "09:30"]]), [["rail", "08:00"]])
+  krabi[2].name = "ক্রাবি ওয়াকিং স্ট্রিট"
+  assert.deepEqual(plan({}, [["p3", "09:00"], ["p1", "10:00"]]), [["rail", "10:00"], ["market", "18:30"]])
+})
+
+test("Sounds are spelled in letters the reader knows", () => {
+  const c = locale => ({ ...actions.phrases.read({ country: "Thailand" }), locale })
+  const answer = say => ({ language: "Thai", phrases: [{ for: "ধন্যবাদ", text: "ขอบคุณ", say }] })
+  assert.equal(actions.phrases.finish(answer("খপ খুন"), c("bn")).phrases.length, 1)
+  assert.equal(actions.phrases.finish(answer("khop khun"), c("en")).phrases.length, 1)
+  assert.throws(() => actions.phrases.finish(answer("khop khun"), c("bn")))
 })
 
 test("What can be reckoned is told, not left to the model", async () => {
