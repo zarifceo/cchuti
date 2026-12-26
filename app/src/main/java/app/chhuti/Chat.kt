@@ -157,17 +157,21 @@ internal class TripAlbum(private val cloud: Cloud, private val photos: PhotoStor
         try { cloud.signed { photos.remove(it, ALBUM, listOf(path)) } } catch (_: IOException) { } catch (_: ServiceError) { }
     }
 
-    /** Addresses to show the photos from, by path. They work for an hour and are renewed ten minutes before that. */
+    /** Addresses to show the photos from, by path. They work for a quarter of an hour and are renewed five minutes before that. */
     suspend fun urls(list: List<AlbumPhoto>): Map<String, String> {
-        val fresh = clock() + 600_000
+        val fresh = clock() + 300_000
         val missing = synchronized(signed) { list.map { it.path }.filter { (signed[it]?.second ?: 0) < fresh } }
         if (missing.isNotEmpty()) {
-            val until = clock() + HOUR * 1000L
-            val new = cloud.signed { photos.sign(it, ALBUM, missing, HOUR) }
+            val until = clock() + LINK * 1000L
+            val new = cloud.signed { photos.sign(it, ALBUM, missing, LINK) }
             synchronized(signed) { new.forEach { (path, url) -> signed[path] = url to until } }
         }
         return synchronized(signed) { list.mapNotNull { photo -> signed[photo.path]?.let { photo.path to it.first } }.toMap() }
     }
 
-    private companion object { const val ALBUM = "album"; const val HOUR = 3600 }
+    private companion object {
+        const val ALBUM = "album"
+        /** How long a link to a photo works, in seconds. Somebody who was removed can keep using one until then. */
+        const val LINK = 900
+    }
 }

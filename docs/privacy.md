@@ -48,7 +48,7 @@ An automatic check by the AI reads posts, comments and their photos before other
 
 ## Chat and shared photos
 
-Only the members of a trip can read its chat and see its shared photos. The app takes the location and other hidden details out of every photo before it is sent. Photos attached to a journal stay on the phone.
+Only the members of a trip can read its chat and see its shared photos. Somebody who is removed gets no new links. A link to a photo that was already opened works for up to 15 minutes, and a copy in the storage network may stay reachable a little longer for that person. The app takes the location and other hidden details out of every photo before it is sent. Photos attached to a journal stay on the phone.
 
 The people who operate the database could technically read posts, messages and shared photos.
 
