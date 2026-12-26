@@ -83,7 +83,8 @@ import java.time.temporal.ChronoUnit
 }
 
 /** For a picture beside words: it takes their height instead of asking for its own, which a drawn tile can't tell. */
-internal val Modifier.beside get() = this then object : LayoutModifier {
+internal fun Modifier.beside(): Modifier = this.then(Beside)
+private object Beside : LayoutModifier {
     override fun MeasureScope.measure(measurable: Measurable, constraints: Constraints) = measurable.measure(constraints).let { layout(it.width, it.height) { it.place(0, 0) } }
     override fun IntrinsicMeasureScope.minIntrinsicHeight(measurable: IntrinsicMeasurable, width: Int) = 0
     override fun IntrinsicMeasureScope.maxIntrinsicHeight(measurable: IntrinsicMeasurable, width: Int) = 0

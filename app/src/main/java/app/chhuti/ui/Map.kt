@@ -110,7 +110,7 @@ internal val LocalMapCanvas = staticCompositionLocalOf<MapCanvas> { { picture, p
     val shape = MaterialTheme.shapes.medium
     Surface(tap, Modifier.width(264.dp).lift(shape, 10.dp).semantics { selected = on }, shape = shape, color = scheme.surfaceContainerLowest, border = if (on) BorderStroke(2.5.dp, scheme.secondary) else null) {
         Row(Modifier.height(IntrinsicSize.Min), verticalAlignment = Alignment.CenterVertically) {
-            Box(Modifier.width(80.dp).fillMaxHeight().beside) {
+            Box(Modifier.width(80.dp).fillMaxHeight().beside()) {
                 PlacePhoto(stop.place, Modifier.matchParentSize(), 280)
                 Box(Modifier.padding(7.dp).size(27.dp).background(if (on) scheme.secondary else if (label.isEmpty()) scheme.outline else scheme.primary, CircleShape), Alignment.Center) {
                     if (label.isEmpty()) Icon(Icons.Rounded.Bookmark, null, Modifier.size(15.dp), tint = scheme.surface)

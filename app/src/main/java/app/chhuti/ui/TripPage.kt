@@ -154,7 +154,7 @@ private fun icon(part: Part) = when (part) {
             Text(countdown(trip, view.today), color = Color.White, style = MaterialTheme.typography.titleSmall)
             Text(trip.name, Modifier.semantics { heading() }, color = Color.White, style = if (large) MaterialTheme.typography.titleLarge else MaterialTheme.typography.displaySmall, maxLines = if (large) 1 else 2, overflow = TextOverflow.Ellipsis)
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                Text(listOf(dates(trip.startDate, trip.endDate), cities).filter { it.isNotBlank() }.joinToString(" · "), Modifier.weight(1f), color = Color.White, style = MaterialTheme.typography.labelLarge, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                Text(listOf(dates(trip.startDate, trip.endDate), if (large) "" else cities).filter { it.isNotBlank() }.joinToString(" · "), Modifier.weight(1f), color = Color.White, style = MaterialTheme.typography.labelLarge, maxLines = 2, overflow = TextOverflow.Ellipsis)
                 val said = many(R.plurals.people, trip.travellers.size)
                 if (!large) Box(Modifier.clearAndSetSemantics { contentDescription = said }) { Faces(trip.travellers.map { it.name }, 30.dp) }
             }

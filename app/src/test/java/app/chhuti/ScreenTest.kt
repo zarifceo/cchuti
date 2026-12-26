@@ -12,11 +12,13 @@ import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import app.chhuti.ui.*
 import kotlinx.serialization.json.JsonObject
+import org.junit.Before
 import org.junit.Rule
 import org.junit.runner.RunWith
 import org.robolectric.annotation.GraphicsMode
 import java.io.File
 import java.io.IOException
+import java.nio.ByteBuffer
 import java.util.UUID
 
 /** The real screens with real drawing. With CHHUTI_SCREENS=1 every [shot] is kept in build/screens for a look. */
@@ -24,6 +26,8 @@ import java.util.UUID
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 abstract class ScreenTest {
     @get:Rule val ui = createComposeRule()
+    /** Robolectric's native drawing looks up its classes once, and ends the process when a background thread is the first to need them. */
+    @Before fun drawOnThisThreadFirst() { Bitmap.createBitmap(1, 1, Bitmap.Config.ARGB_8888).copyPixelsToBuffer(ByteBuffer.allocateDirect(4)) }
     protected val app = ApplicationProvider.getApplicationContext<ChhutiApp>()
     protected val file = File(app.cacheDir, "test-${UUID.randomUUID()}.json")
     protected var answer: (String) -> JsonObject = { throw IOException("offline") }

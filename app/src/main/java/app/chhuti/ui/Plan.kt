@@ -310,7 +310,7 @@ internal const val UNPLANNED = -1
     val moves = if (!view.canEdit || route == null) emptyList() else listOfNotNull(if (at > 0) CustomAccessibilityAction(earlier) { swap(at - 1); true } else null, if (at < route.lastIndex) CustomAccessibilityAction(later) { swap(at + 1); true } else null)
     Surface({ stage.nav.open(Page.OfStop(view.id, stop.id)) }, modifier.fillMaxWidth().lift(MaterialTheme.shapes.medium, 10.dp).semantics { customActions = moves }, shape = MaterialTheme.shapes.medium, color = scheme.surfaceContainerLowest) {
         Row(Modifier.height(IntrinsicSize.Min)) {
-            if (!large) PlacePhoto(stop.place, Modifier.width(96.dp).fillMaxHeight().beside, 320)
+            if (!large) PlacePhoto(stop.place, Modifier.width(96.dp).fillMaxHeight().beside(), 320)
             Column(Modifier.weight(1f).heightIn(min = 104.dp).padding(start = 14.dp, top = 10.dp, bottom = 12.dp), Arrangement.spacedBy(4.dp)) {
                 Row {
                     Column(Modifier.weight(1f).padding(top = 5.dp)) {
