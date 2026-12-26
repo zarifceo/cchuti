@@ -30,18 +30,20 @@ abstract class ScreenTest {
     @Before fun drawOnThisThreadFirst() { Bitmap.createBitmap(1, 1, Bitmap.Config.ARGB_8888).copyPixelsToBuffer(ByteBuffer.allocateDirect(4)) }
     protected val app = ApplicationProvider.getApplicationContext<ChhutiApp>()
     protected val file = File(app.cacheDir, "test-${UUID.randomUUID()}.json")
+    /** Dark screens in true black instead of grey. */
+    protected open val pure = false
     protected var answer: (String) -> JsonObject = { throw IOException("offline") }
     internal val content by lazy { app.assets.content(app.resources.configuration.locales[0].language == "bn") }
 
     internal fun open(desk: Desk) {
         val home = Home(app) { url -> answer(url) }
-        ui.setContent { ChhutiTheme { Planner(home, desk, content) } }
+        ui.setContent { ChhutiTheme(pure = pure) { Planner(home, desk, content) } }
         await { ui.onAllNodesWithText(word(R.string.base_home)).fetchSemanticsNodes().isNotEmpty() }
     }
     internal fun open(trips: List<Trip>) { TripStore(file).save(AppState(trips)); open(Desk(TripBook(TripStore(file), { it.upgraded() }))) }
 
     /** One page or piece alone, with everything it can reach. */
-    internal fun show(trips: List<Trip> = emptyList(), desk: Desk? = null, home: Home = Home(app) { url -> answer(url) }, black: Boolean = false, body: @Composable (Stage) -> Unit) {
+    internal fun show(trips: List<Trip> = emptyList(), desk: Desk? = null, home: Home = Home(app) { url -> answer(url) }, black: Boolean = pure, body: @Composable (Stage) -> Unit) {
         if (desk == null) TripStore(file).save(AppState(trips))
         val used = desk ?: Desk(TripBook(TripStore(file), { it.upgraded() }))
         ui.setContent {

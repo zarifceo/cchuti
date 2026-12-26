@@ -121,6 +121,7 @@ open class HomeGalleryTest : ScreenTest() {
     @Test fun today() = home("today", listOf(content.trip("kuala-lumpur", -1, name = "KL long weekend"), content.trip("krabi", 60)))
 }
 @Config(qualifiers = "w411dp-h2300dp-night-420dpi") class DarkHomeGalleryTest : HomeGalleryTest() { override val look = "dark" }
+@Config(qualifiers = "w411dp-h2300dp-night-420dpi") class BlackHomeGalleryTest : HomeGalleryTest() { override val look = "black"; override val pure = true }
 @Config(qualifiers = "bn-w411dp-h2300dp-420dpi") class BengaliHomeGalleryTest : HomeGalleryTest() { override val look = "bn" }
 @Config(qualifiers = "w360dp-h2300dp-320dpi", fontScale = 2f) class LargeHomeGalleryTest : HomeGalleryTest() { override val look = "large" }
 
@@ -131,14 +132,14 @@ abstract class PagesGalleryTest : ScreenTest() {
 
     private fun signIn(name: String, step: Int?) {
         val model = SignInModel(back)
-        ui.setContent { ChhutiTheme { SignInFlow(app.home, back, model) } }
+        ui.setContent { ChhutiTheme(pure = pure) { SignInFlow(app.home, back, model) } }
         Thread.sleep(600)
         if (step != null) press(step)
         Thread.sleep(600); shot("$look-sign-$name")
     }
     @Test fun welcome() = signIn("welcome", null)
     @Test fun create() = signIn("create", R.string.create_account)
-    @Test fun gate() { ui.setContent { ChhutiTheme { DeviceGate(app.home) {} } }; Thread.sleep(600); shot("$look-sign-gate") }
+    @Test fun gate() { ui.setContent { ChhutiTheme(pure = pure) { DeviceGate(app.home) {} } }; Thread.sleep(600); shot("$look-sign-gate") }
     @Test fun form() { show { TripForm(null, Page.NewTrip(content.atlas.guide("kathmandu")!!.place, adults = 4)) }; Thread.sleep(600); shot("$look-form") }
     private val lived by lazy { listOf(content.trip("kyoto", -20, 6, "Kyoto in autumn").let { it.copy(stops = it.stops.mapIndexed { i, s -> s.copy(stars = if (i < 4) 5 - i / 2 else 0, reflection = if (i == 0) "Gold on still water. We stayed until closing." else "") }) }, content.trip("krabi", -300), content.trip("istanbul", -420, 7), content.trip("kathmandu", -500), content.trip("coxs-bazar", -90, 3), content.trip("kuala-lumpur", 60)) }
     private fun tall(name: String, trips: List<Trip>, body: @androidx.compose.runtime.Composable () -> Unit) { show(trips) { body() }; Thread.sleep(2500); ui.waitForIdle(); Thread.sleep(1500); shot("$look-$name") }
@@ -158,5 +159,6 @@ abstract class PagesGalleryTest : ScreenTest() {
 }
 @Config(qualifiers = "w411dp-h891dp-420dpi") class LightPagesGalleryTest : PagesGalleryTest()
 @Config(qualifiers = "w411dp-h891dp-night-420dpi") class DarkPagesGalleryTest : PagesGalleryTest() { override val look = "dark" }
+@Config(qualifiers = "w411dp-h891dp-night-420dpi") class BlackPagesGalleryTest : PagesGalleryTest() { override val look = "black"; override val pure = true }
 @Config(qualifiers = "bn-w411dp-h891dp-420dpi") class BengaliPagesGalleryTest : PagesGalleryTest() { override val look = "bn" }
 @Config(qualifiers = "w360dp-h740dp-320dpi", fontScale = 2f) class LargePagesGalleryTest : PagesGalleryTest() { override val look = "large" }

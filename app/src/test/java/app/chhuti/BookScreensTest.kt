@@ -268,5 +268,6 @@ open class BookGalleryTest : BookScreens() {
     @Test fun empty() { page(Page.Booking("STAY", null), emptyList()); shot("$look-book-14-empty") }
 }
 @Config(qualifiers = "w411dp-h891dp-night-420dpi") class DarkBookGalleryTest : BookGalleryTest() { override val look = "dark" }
+@Config(qualifiers = "w411dp-h891dp-night-420dpi") class BlackBookGalleryTest : BookGalleryTest() { override val look = "black"; override val pure = true }
 @Config(qualifiers = "bn-w411dp-h891dp-420dpi") class BengaliBookGalleryTest : BookGalleryTest() { override val look = "bn" }
 @Config(qualifiers = "w360dp-h720dp-320dpi", fontScale = 2f) class LargeBookGalleryTest : BookGalleryTest() { override val look = "large" }

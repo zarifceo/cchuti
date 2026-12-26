@@ -268,7 +268,7 @@ internal class SharePainter(private val card: ShareCard, private val scheme: Col
     // A postcard
 
     private fun postcard(canvas: Canvas) = canvas.run {
-        drawRect(0f, 0f, wide, high, Paint().apply { shader = LinearGradient(0f, 0f, 0f, high, lerp(scheme.secondaryContainer, scheme.background, 0.45f).toArgb(), scheme.background.toArgb(), Shader.TileMode.CLAMP) })
+        drawRect(0f, 0f, wide, high, Paint().apply { shader = LinearGradient(0f, 0f, 0f, high, (if (scheme.background.red < 0.5f) scheme.surfaceContainerHigh else lerp(scheme.secondaryContainer, scheme.background, 0.45f)).toArgb(), scheme.background.toArgb(), Shader.TileMode.CLAMP) })
         waves(scheme.secondary.copy(alpha = 0.08f))
         withRotation(-2.2f, wide / 2, 700f) {
             val print = RectF(74f, 150f, wide - 74f, 1200f)
@@ -303,7 +303,7 @@ internal class SharePainter(private val card: ShareCard, private val scheme: Col
     // A map of the way
 
     private fun route(canvas: Canvas) = canvas.run {
-        val sea = lerp(scheme.secondaryContainer, scheme.secondary, if (scheme.background.red > 0.5f) 0.16f else 0.02f)
+        val sea = if (scheme.background.red > 0.5f) lerp(scheme.secondaryContainer, scheme.secondary, 0.16f) else scheme.surfaceContainer
         val map = RectF(0f, 0f, wide, 1240f)
         drawRect(map, fill(sea))
         val all = listOfNotNull(card.from) + card.stops
@@ -371,7 +371,7 @@ internal class SharePainter(private val card: ShareCard, private val scheme: Col
         world?.let { world ->
             val gone = all.drop(if (card.from == null) 0 else 1).mapNotNull { world.countryAt(it.lat, it.lon, 0.4f) }.toSet()
             val dark = scheme.background.red < 0.5f
-            val land = if (dark) lerp(scheme.surfaceContainerHighest, scheme.secondary, 0.20f) else scheme.surfaceContainerLow
+            val land = if (dark) lerp(scheme.surfaceContainerHighest, scheme.outline, 0.35f) else scheme.surfaceContainerLow
             fun add(path: Path, ring: Ring, close: Boolean) { for (turn in -1..1) { val by = turn * 360f; if (!ring.touches(west - by, south, east - by, north)) continue
                 for (i in 0 until ring.size) { val x = px(ring.lon[i] + by); val y = py(tall(ring.lat[i].toDouble())); if (i == 0) path.moveTo(x, y) else path.lineTo(x, y) }; if (close) path.close() } }
             val coast = Path().apply { fillType = Path.FillType.EVEN_ODD }; world.land.forEach { add(coast, it, true) }

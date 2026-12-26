@@ -184,7 +184,7 @@ private val slides = listOf("pokhara" to R.string.home_promise_passport, "kyoto"
     val still = remember { android.provider.Settings.Global.getFloat(context.contentResolver, android.provider.Settings.Global.ANIMATOR_DURATION_SCALE, 1f) == 0f }
     var at by rememberSaveable { mutableIntStateOf(0) }
     LaunchedEffect(still, at) { if (!still) { delay(6000); at = (at + 1) % slides.size } }
-    Box(Modifier.fillMaxSize().background(Color(0xFF0B1A20))) {
+    Box(Modifier.fillMaxSize().background(Color(0xFF121314))) {
         Crossfade(at, animationSpec = tween(1400), label = "photo") { Cover(slides[it].first, slides[it].first, emptyList(), Modifier.fillMaxSize()) }
         Box(Modifier.matchParentSize().background(Brush.verticalGradient(0f to Color.Black.copy(alpha = 0.45f), 0.22f to Color.Transparent)))
         BoxWithConstraints(Modifier.fillMaxSize()) {

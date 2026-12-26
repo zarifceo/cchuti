@@ -1,5 +1,6 @@
 package app.chhuti
 
+import android.app.UiModeManager
 import android.content.Context
 import android.content.Intent
 import android.content.res.Configuration
@@ -16,11 +17,14 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.ui.graphics.toArgb
 import androidx.core.content.IntentCompat
+import androidx.core.graphics.drawable.toDrawable
 import app.chhuti.ui.App
 import app.chhuti.ui.ChhutiTheme
 import app.chhuti.ui.Opened
 import app.chhuti.ui.Reminders
+import app.chhuti.ui.groundFor
 import java.util.Locale
 
 class MainActivity : ComponentActivity() {
@@ -38,14 +42,27 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         opened.value = if (savedInstanceState == null) intent.opened() else savedInstanceState.getStringArray(OPENED)?.let { Opened(it[0], it[1], it[2], it.drop(3).filterNotNull()) }
         Reminders.schedule(this)
+        paintWindow(home.settings.theme.value, home.settings.black.value, resources.configuration.isNight)
         setContent {
             val theme by home.settings.theme.collectAsState()
             val black by home.settings.black.collectAsState()
             val dark = when (theme) { "light" -> false; "dark" -> true; else -> isSystemInDarkTheme() }
+            LaunchedEffect(theme, black, dark) { paintWindow(theme, black, dark) }
             LaunchedEffect(dark) { SystemBarStyle.auto(Color.TRANSPARENT, Color.TRANSPARENT) { dark }.let { enableEdgeToEdge(it, it) } }
             ChhutiTheme(theme, black) { App(home, opened) }
         }
     }
+
+    /**
+     * The window shows before the first frame and behind the keyboard. Its colour follows the look chosen in the app, not only
+     * the phone's, so a dark app never flashes white. From Android 12 on the phone also remembers the choice for the start screen.
+     */
+    private fun paintWindow(theme: String, black: Boolean, phoneIsDark: Boolean) {
+        val night = when (theme) { "light" -> false; "dark" -> true; else -> phoneIsDark }
+        window.setBackgroundDrawable(groundFor(night, black).toArgb().toDrawable())
+        if (Build.VERSION.SDK_INT >= 31) getSystemService(UiModeManager::class.java).setApplicationNightMode(when (theme) { "light" -> UiModeManager.MODE_NIGHT_NO; "dark" -> UiModeManager.MODE_NIGHT_YES; else -> UiModeManager.MODE_NIGHT_AUTO })
+    }
+    private val Configuration.isNight get() = uiMode and Configuration.UI_MODE_NIGHT_MASK == Configuration.UI_MODE_NIGHT_YES
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)

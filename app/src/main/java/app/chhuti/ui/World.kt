@@ -77,7 +77,7 @@ private fun Context.face(id: String?): ImageBitmap? = if (id == null) null else 
 
 /** Big numbers side by side. With large text they stand in two rows. */
 @Composable internal fun Numbers(modifier: Modifier = Modifier, color: Color = MaterialTheme.colorScheme.onSurface, quiet: Color = MaterialTheme.colorScheme.onSurfaceVariant, vararg numbers: Pair<String, String>) {
-    val each = if (LocalConfiguration.current.fontScale > 1.3f) 2 else 4
+    val each = if (LocalConfiguration.current.fontScale >= 1.3f) 2 else 4
     FlowRow(modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(10.dp), maxItemsInEachRow = each) {
         numbers.forEach { (value, label) ->
             Column(Modifier.weight(value.length.coerceIn(3, 6).toFloat()).semantics(mergeDescendants = true) {}, horizontalAlignment = Alignment.CenterHorizontally) {
@@ -195,7 +195,7 @@ private fun Context.face(id: String?): ImageBitmap? = if (id == null) null else 
     val density = androidx.compose.ui.platform.LocalDensity.current
     CompositionLocalProvider(androidx.compose.ui.platform.LocalDensity provides androidx.compose.ui.unit.Density(density.density, 1f)) {
         Column(Modifier.align(Alignment.CenterHorizontally).widthIn(max = 340.dp).fillMaxWidth().clip(MaterialTheme.shapes.large).drawWithContent { layer.record { this@drawWithContent.drawContent() }; drawLayer(layer) }
-            .background(Brush.verticalGradient(listOf(Color(0xFF0C2B3A), Color(0xFF06141C)))).padding(vertical = 24.dp, horizontal = 18.dp), Arrangement.spacedBy(14.dp), Alignment.CenterHorizontally) {
+            .background(Brush.verticalGradient(listOf(Color(0xFF26292B), Color(0xFF101112)))).padding(vertical = 24.dp, horizontal = 18.dp), Arrangement.spacedBy(14.dp), Alignment.CenterHorizontally) {
             Text(title, color = Color.White, style = MaterialTheme.typography.headlineLarge)
             Globe(globe, been.countries, been.pins.map { it.copy(photo = null, label = "") }, been.arcs, modifier = Modifier.fillMaxWidth().height(290.dp), still = true)
             Numbers(color = Color.White, quiet = Color.White.copy(alpha = 0.8f), numbers = numbers(been))

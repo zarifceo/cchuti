@@ -34,5 +34,6 @@ open class GalleryTest : ScreenTest() {
 }
 
 @Config(qualifiers = "w411dp-h891dp-night-420dpi") class DarkGalleryTest : GalleryTest() { override val look = "dark" }
+@Config(qualifiers = "w411dp-h891dp-night-420dpi") class BlackGalleryTest : GalleryTest() { override val look = "black"; override val pure = true }
 @Config(qualifiers = "bn-w411dp-h891dp-420dpi") class BengaliGalleryTest : GalleryTest() { override val look = "bn" }
 @Config(qualifiers = "w320dp-h640dp-320dpi", fontScale = 1.6f) class LargeTextGalleryTest : GalleryTest() { override val look = "large" }
