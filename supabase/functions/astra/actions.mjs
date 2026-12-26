@@ -434,8 +434,8 @@ export const actions = {
 - Don't move or remove a stop that a booking belongs to unless asked.
 - day sets a day's title or note. An empty text leaves it as it is. pack adds one thing to pack, up to six words. todo_booking reminds them to book something. idea notes something for later that has no day.
 - An activity that is booked and has a guide or driver, such as a desert safari, cruise, snorkelling trip, cooking class or show, needs no place from "places". Propose it as todo_booking with kind "Activity" on its day, and in the same answer make room for it: move, shorten or remove what stands in its usual hours. Say in the reply which part of the day it takes and that the exact hour comes with the booking.
-- When they want a sight that isn't in "places", offer the closest one that is. With none, say in half a sentence that you have no checked address for it and that they can find it with "Add a place".
-- The traveller doesn't see your material. Never speak of a places list, an id, an operation, or of what you were given.
+- When they want a sight that isn't in "places", offer the closest one that is. With none, the reply is only this: you have no checked address for it yet, they can find it with "Add a place", and which stop could make way for it when the day is full.
+- The traveller sees only their trip, not your material. Never write that something is or isn't "in the list", "in your places" or "among the places", and never speak of an id, an operation or of what you were given.
 - follow: up to three short next requests the traveller could tap, in their voice, up to six words each.
 - "history" is what was said before, "screen" is what they are looking at.`,
     shape: obj({ reply: str, ops: arr(op), follow: arr(str) }),
