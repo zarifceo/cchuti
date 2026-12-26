@@ -33,8 +33,8 @@ internal sealed interface Page {
     @Serializable data class OfPlace(val place: Place, val trip: String? = null) : Page
     /** One kind of thing to book, for a trip or on its own. [need] is the name of a [Need]. */
     @Serializable data class Booking(val need: String, val trip: String? = null, val item: String? = null) : Page
-    /** Turns a photo, file or text into bookings and places. */
-    @Serializable data class Import(val trip: String? = null, val text: String = "") : Page
+    /** Turns a photo, file or text into bookings and places, or a [receipt] into a bill. [files] are addresses another app shared. */
+    @Serializable data class Import(val trip: String? = null, val text: String = "", val files: List<String> = emptyList(), val receipt: Boolean = false) : Page
     /** Reads a menu, sign or message aloud in the person's own language. */
     @Serializable data class Reader(val country: String? = null) : Page
     @Serializable data class Phrases(val country: String) : Page
@@ -45,7 +45,7 @@ internal sealed interface Page {
     @Serializable data object EditPerson : Page
     /** The globe, stamps and numbers of everywhere somebody has been. */
     @Serializable data object World : Page
-    /** Astra on one trip: what she noticed, and changes to accept or refuse. */
+    /** Astra on one trip: what she noticed, and changes to accept or refuse. [ask] is sent at once. [CHECK_TRIP] asks for a look over the whole trip. */
     @Serializable data class Guide(override val trip: String, val ask: String = "") : InTrip
     @Serializable data class Chat(override val trip: String) : InTrip
     @Serializable data class Recap(override val trip: String) : InTrip
@@ -61,6 +61,8 @@ internal sealed interface Page {
     /** A screen about one trip. While it is open that trip is kept in step with the other phones. */
     @Serializable sealed interface InTrip : Page { val trip: String }
 }
+
+internal const val CHECK_TRIP = "#check"
 
 @Serializable internal data class Entry(val id: Int, val page: Page)
 
@@ -95,6 +97,7 @@ internal class Nav(private val stack: MutableState<List<Entry>>, private val cur
 internal class Stage(val home: Home, val desk: Desk, val content: Content, val nav: Nav, private val bar: SnackbarHostState, private val scope: CoroutineScope, private val undo: String) {
     val book get() = desk.book
     val atlas get() = content.atlas
+    val astra = home.astra(desk)
 
     fun say(text: String, action: String? = null, onAction: () -> Unit = {}) {
         scope.launch {

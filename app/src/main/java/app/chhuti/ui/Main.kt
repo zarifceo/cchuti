@@ -58,8 +58,8 @@ import java.io.File
     }
 }
 
-/** What somebody tapped outside the app: an invitation link, or a reminder about a trip. */
-internal data class Opened(val invite: String? = null, val trip: String? = null)
+/** What somebody tapped outside the app: an invitation link, a reminder about a trip, or words and [files] another app shared. */
+internal data class Opened(val invite: String? = null, val trip: String? = null, val text: String? = null, val files: List<String> = emptyList())
 
 @Composable internal fun Planner(home: Home, desk: Desk, content: Content, opened: MutableState<Opened?> = remember { mutableStateOf(null) }, lock: (() -> Unit)? = null) {
     val shelf by desk.book.view.collectAsState()
@@ -83,6 +83,7 @@ internal data class Opened(val invite: String? = null, val trip: String? = null)
         nav.home(Tab.HOME)
         if (request.invite != null) nav.open(Page.Joining(request.invite))
         else if (request.trip != null && desk.book.trip(request.trip) != null) nav.open(Page.OfTrip(request.trip))
+        else if (request.text != null || request.files.isNotEmpty()) nav.open(Page.Import(text = request.text.orEmpty(), files = request.files))
         opened.value = null
     }
     KeepInStep(desk, (nav.top.page as? Page.InTrip)?.trip)
