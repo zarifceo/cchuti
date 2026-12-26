@@ -203,8 +203,8 @@ Name the file after the country id: `destinations/thailand.json`. Use the same i
 ```
 
 - `f` is the exact Commons file name without `File:`. `a` is the author as plain text. `l` is `CC BY…`, `CC BY-SA…`, `CC0` or `Public domain`. Nothing else is allowed, NC and ND included. `w` is written only when the original is at most 1280 pixels wide. 1000 is the minimum.
-- Don't edit the file by hand. `NODE_USE_ENV_PROXY=1 node tools/photos.mjs --only=osaka --thumbs=/tmp/look` finds the photos of a new guide through OpenStreetMap, Wikidata and Commons and saves small copies. Without `--only` it does everything. Answers are cached in `PHOTOS_CACHE`, so a stopped run goes on where it was. It asks at most once a second and waits when Wikimedia says so.
-- **Look at every picture.** Is it this place, and does it make someone want to go? No maps, flags, logos, close-ups of people or building sites. Write your decisions in `tools/photos-picks.json`, which always wins: `use` names a file, `item` names the Wikipedia article, Wikidata id or Commons category to take it from, `drop` leaves the place without a photo. A wrong picture is worse than none.
+- Don't edit the file by hand. `NODE_USE_ENV_PROXY=1 node tools/photos.mjs --only=osaka --thumbs=/tmp/look` finds the photos of a new guide through OpenStreetMap, Wikidata and Commons data and saves small copies. Without `--only` it does everything. Answers are cached in `PHOTOS_CACHE`, so a stopped run goes on where it was. It asks at most once a second and waits when Wikimedia says so.
+- **Look at every picture.** Is it this place, and does it make someone want to go? No maps, flags, logos, close-ups of people or building sites. Write your decisions in `tools/photos-picks.json`, which always wins: `use` names a file, `item` names the Wikipedia article or Wikidata id to take it from, `drop` leaves the place without a photo. A wrong picture is worse than none.
 
 `destinations/food.json` holds six dishes or drinks for every country:
 
@@ -213,7 +213,7 @@ Name the file after the country id: `destinations/thailand.json`. Use the same i
 ```
 
 - `halal` is `usually` (nothing in the usual recipe is a problem, or the country's kitchens are halal), `ask` (meat of unknown slaughter, or often made with wine, lard or pork) or `no` (pork or alcohol belongs to it). When in doubt, write `ask` and say in the text what to ask about.
-- The script adds `photo` in the same form as above. Name its article or category under `item` with the key `food:<country>/<dish>`.
+- The script adds `photo` in the same form as above. Name its article under `item` with the key `food:<country>/<dish>`.
 
 ## After editing
 
