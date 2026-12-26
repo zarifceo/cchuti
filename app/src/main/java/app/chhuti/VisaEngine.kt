@@ -80,8 +80,9 @@ object VisaEngine {
             visa.passportMonths?.let { start.plusMonths(it.toLong()) }, issues)
     }
 
-    fun assess(country: CountryFile, trip: Trip, today: LocalDate, reference: Map<String, BigDecimal> = emptyMap()) =
-        assess(country, Dates.parse(trip.startDate), Dates.parse(trip.endDate), trip.travellers, trip.budgetBdt, today,
+    /** Judges the days actually spent in the country when it is on the route, and the whole trip when it is only being considered. */
+    fun assess(country: CountryFile, trip: Trip, today: LocalDate, reference: Map<String, BigDecimal> = emptyMap(), visit: Visit? = null) =
+        assess(country, Dates.parse(visit?.first ?: trip.startDate), Dates.parse(visit?.last ?: trip.endDate), trip.travellers, trip.budgetBdt, today,
             trip.nepalFirstVisitThisYear, reference + trip.takaRates())
 
     /** What the group has to do about entry, and when. Used for the preparation list and for reminders. */
@@ -156,6 +157,26 @@ object VisaEngine {
 fun Trip.takaRates(): Map<String, BigDecimal> = rates.mapNotNull { (code, rate) ->
     Money.parse(rate)?.takeIf { it.signum() > 0 }?.let { code to it }
 }.toMap()
+
+/** Days in a row in one country. Going back there later is a second visit, because many visas allow only one. */
+data class Visit(val country: String, val first: String, val last: String)
+
+/** Every border this trip crosses, in travel order. Days in places the app can't assign to a country are left out. */
+fun Trip.visits(atlas: Atlas): List<Visit> {
+    val base = basePlace()
+    val main = mainCountry(atlas)
+    val result = mutableListOf<Visit>()
+    var before: String? = null
+    for (day in days) {
+        val city = day.city ?: base
+        val country = (if (city == null || base != null && city.sameAs(base)) main else null) ?: atlas.countryOf(city)?.id
+        if (country != null) {
+            if (country == before) result[result.lastIndex] = result.last().copy(last = day.date) else result.add(Visit(country, day.date, day.date))
+        }
+        before = country
+    }
+    return result.filter { it.country != HOME_COUNTRY }
+}
 
 /** Visa fees as they count towards this trip's budget. Null when the country has no reviewed file. */
 fun Trip.visaCost(country: CountryFile?): VisaCost? =

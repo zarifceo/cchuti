@@ -42,7 +42,6 @@ private fun title(part: Part) = when (part) { Part.OVERVIEW -> R.string.part_ove
     val copyName = t(R.string.copy_of, trip.name)
     val deleted = t(R.string.trip_deleted)
     val undo = t(R.string.undo)
-    val words = exportWords()
     Scaffold(topBar = {
         Column(Modifier.background(MaterialTheme.colorScheme.surface)) {
             TopAppBar({ Column { Text(trip.name, Modifier.semantics { heading() }, maxLines = 1, overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.titleLarge); Hint(dates(trip.startDate, trip.endDate)) } },
@@ -55,8 +54,8 @@ private fun title(part: Part) = when (part) { Part.OVERVIEW -> R.string.part_ove
                     DropdownMenu(menu, { menu = false }) {
                         @Composable fun item(text: Int, icon: ImageVector, action: () -> Unit) = DropdownMenuItem({ Text(t(text)) }, { menu = false; action() }, leadingIcon = { Icon(icon, null) })
                         if (view.canEdit) item(R.string.edit_trip, Icons.Rounded.Edit) { stage.nav.open(Page.EditTrip(trip.id)) }
-                        item(R.string.export_pdf, Icons.Rounded.PictureAsPdf) { ExportTrip.share(context, trip, view.content, words, view.rates, pdf = true) }
-                        item(R.string.export_text, Icons.Rounded.Share) { ExportTrip.share(context, trip, view.content, words, view.rates, pdf = false) }
+                        item(R.string.export_pdf, Icons.Rounded.PictureAsPdf) { ExportTrip.share(context, trip, view.content, pdf = true) }
+                        item(R.string.export_text, Icons.Rounded.Share) { ExportTrip.share(context, trip, view.content, pdf = false) }
                         item(R.string.duplicate, Icons.Rounded.ContentCopy) {
                             val copy = trip.privateCopy(copyName)
                             stage.book.put(copy)
@@ -135,18 +134,22 @@ internal fun Trip.privateCopy(name: String) = copy(id = UUID.randomUUID().toStri
 }
 internal fun EntryStep.key() = "step:" + kind.name.lowercase() + if (name.isEmpty()) "" else ":$name"
 
+/** The one thing to look at before leaving: a border that says no, the nearest deadline, or the nearest booking. */
 @Composable private fun NextStep(view: TripView, open: () -> Unit) {
-    val rules = view.rules
-    val start = Dates.parse(view.trip.startDate)
-    val steps = rules?.let { VisaEngine.steps(it, start) }.orEmpty().filter { it.key() !in view.trip.checkedDocuments && it.kind != StepKind.PASSPORT && it.kind != StepKind.WINDOW_OPENS }
-    val step = steps.minByOrNull { it.date }
-    val booking = view.trip.bookings.filter { it.date >= Dates.format(view.today) }.minByOrNull { it.date }
+    val blocking = setOf(Fit.NOT_OPEN, Fit.TOO_LATE, Fit.STAY_TOO_LONG, Fit.LIMITED)
+    val blocked = view.borders.firstOrNull { view.assess(it).fit in blocking }
+    val (step, rules) = view.borders.flatMapIndexed { i, rules ->
+        val first = view.visits.first { it.country == rules.id }.first
+        VisaEngine.steps(rules, Dates.parse(first)).filter { it.kind == StepKind.APPLY || it.kind == StepKind.ARRIVAL_FORM }
+            .filter { (if (i == 0) "" else rules.id + "/") + it.key() !in view.trip.checkedDocuments }.map { it to rules }
+    }.minByOrNull { it.first.date } ?: (null to null)
+    val booking = view.trip.bookings.filter { it.date >= Dates.format(view.today) }.minByOrNull { it.date + it.time }
     when {
-        rules == null && view.trip.mainCountry(view.content.atlas).let { it != null && it != HOME_COUNTRY } -> Banner(t(R.string.no_rules_text), tone = Tone.WARN, title = t(R.string.no_rules_yet))
-        rules != null && VisaEngine.assess(rules, view.trip, view.today, view.rates).fit in setOf(Fit.NOT_OPEN, Fit.TOO_LATE, Fit.STAY_TOO_LONG, Fit.LIMITED) -> Verdict(view, rules, Modifier.clickable(onClick = open))
-        step != null -> Banner(stepText(step), tone = if (step.date <= view.today.plusDays(VisaEngine.CLOSE_DAYS)) Tone.WARN else Tone.INFO, title = t(R.string.next_step), action = t(R.string.part_prepare)) { open() }
+        blocked != null -> Verdict(view, blocked, Modifier.clickable(onClick = open))
+        step != null -> Banner(stepText(step), tone = if (step.date <= view.today.plusDays(VisaEngine.CLOSE_DAYS)) Tone.WARN else Tone.INFO, title = if (view.borders.size > 1) t(R.string.entry_to, rules!!.label()) else t(R.string.next_step), action = t(R.string.part_prepare)) { open() }
+        view.borders.isEmpty() && view.trip.basePlace() != null -> NoRules(view)
         booking != null -> Banner(longDate(booking.date) + " · " + booking.name, title = t(R.string.next_booking), action = t(R.string.part_prepare)) { open() }
-        rules != null -> Banner(t(R.string.entry_ready), tone = Tone.GOOD)
+        view.borders.isNotEmpty() -> Banner(t(R.string.entry_ready), tone = Tone.GOOD)
     }
 }
 

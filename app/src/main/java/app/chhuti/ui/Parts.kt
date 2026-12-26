@@ -280,7 +280,7 @@ internal fun initials(name: String): String {
 
 // Typing
 
-internal enum class Typing { TEXT, NAME, NUMBER, EMAIL, PASSWORD, NEW_PASSWORD, CODE, URL }
+internal enum class Typing { TEXT, NAME, NUMBER, EMAIL, PASSWORD, NEW_PASSWORD, CODE, URL, INVITE }
 
 @OptIn(ExperimentalComposeUiApi::class)
 @Composable internal fun Input(label: String, value: String, modifier: Modifier = Modifier, typing: Typing = Typing.TEXT, lines: Int = 1, help: String? = null, error: String? = null,
@@ -299,7 +299,7 @@ internal enum class Typing { TEXT, NAME, NUMBER, EMAIL, PASSWORD, NEW_PASSWORD, 
         visualTransformation = if (secret && hidden) PasswordVisualTransformation() else VisualTransformation.None,
         trailingIcon = if (secret) { { IconButton({ hidden = !hidden }) { Icon(if (hidden) Icons.Rounded.Visibility else Icons.Rounded.VisibilityOff, t(if (hidden) R.string.show_password else R.string.hide_password)) } } } else null,
         keyboardOptions = KeyboardOptions(
-            capitalization = when (typing) { Typing.TEXT -> KeyboardCapitalization.Sentences; Typing.NAME -> KeyboardCapitalization.Words; else -> KeyboardCapitalization.None },
+            capitalization = when (typing) { Typing.TEXT -> KeyboardCapitalization.Sentences; Typing.NAME -> KeyboardCapitalization.Words; Typing.INVITE -> KeyboardCapitalization.Characters; else -> KeyboardCapitalization.None },
             autoCorrectEnabled = typing == Typing.TEXT, keyboardType = when (typing) {
                 Typing.NUMBER -> KeyboardType.Decimal; Typing.EMAIL -> KeyboardType.Email; Typing.PASSWORD, Typing.NEW_PASSWORD -> KeyboardType.Password
                 Typing.CODE -> KeyboardType.Number; Typing.URL -> KeyboardType.Uri; else -> KeyboardType.Text },

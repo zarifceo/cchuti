@@ -351,7 +351,7 @@ internal fun plainAmount(amount: Double): String = amount.toBigDecimal().stripTr
 
 /** How this country's rules meet the trip's dates and money. */
 @Composable internal fun Verdict(view: TripView, rules: CountryFile, modifier: Modifier = Modifier) {
-    val result = remember(view.trip, rules, view.rates) { VisaEngine.assess(rules, view.trip, view.today, view.rates) }
+    val result = remember(view, rules) { view.assess(rules) }
     Banner(verdictText(result), modifier, fitTone(result.fit), t(fitName(result.fit)))
 }
 

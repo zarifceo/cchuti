@@ -124,3 +124,13 @@ internal fun Trip.undo(before: Trip, after: Trip): Trip {
         stops = restored.stops.map { stop -> journal[stop.id]?.let { stop.copy(stars = it.stars, reflection = it.reflection) } ?: stop },
     )
 }
+
+/**
+ * Brings what a form changed into the trip as it is by now. While the form was open another phone may have changed other
+ * things, and those stay. Where both changed the same thing, the form wins because it was saved last.
+ */
+internal fun Trip.saving(opened: Trip, edited: Trip): Trip {
+    if (this == opened) return edited
+    val result = Merge.merge(Merge.canonical(opened.sharedDoc()), Merge.canonical(sharedDoc()), Merge.canonical(edited.sharedDoc()))
+    return withShared(result.doc).copy(checkedDocuments = if (edited.checkedDocuments != opened.checkedDocuments) edited.checkedDocuments else checkedDocuments)
+}

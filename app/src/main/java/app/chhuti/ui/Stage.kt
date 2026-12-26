@@ -98,9 +98,14 @@ internal class TripView(val stage: Stage, val trip: Trip, val link: ShareLink?, 
     val canEdit = link == null || link.ended.isNotEmpty() || link.role != "viewer"
     val today: LocalDate = LocalDate.now()
     val phase = when { today < Dates.parse(trip.startDate) -> Phase.BEFORE; today > Dates.parse(trip.endDate) -> Phase.AFTER; else -> Phase.DURING }
-    val visaTaka: Long? = trip.visaCost(rules)?.taka
-    val spent: Long = trip.costs.sumOf { it.amountBdt } + (visaTaka ?: 0)
+    val visits: List<Visit> = trip.visits(content.atlas)
+    /** The reviewed rules of every country on the route, in travel order. */
+    val borders: List<CountryFile> = visits.map { it.country }.distinct().mapNotNull(content::country)
+    /** Visa fees by country, null where a rate is still missing. */
+    val visaFees: Map<CountryFile, VisaCost> = borders.associateWith { trip.visaCost(it)!! }
+    val spent: Long = trip.costs.sumOf { it.amountBdt } + visaFees.values.sumOf { it.taka ?: 0 }
 
+    fun assess(rules: CountryFile): Assessment = VisaEngine.assess(rules, trip, today, rates, visits.find { it.country == rules.id })
     fun edit(change: (Trip) -> Trip) = stage.book.editTrip(id, change)
     fun edit(said: String, change: (Trip) -> Trip) = stage.change(id, said, change)
     fun nameOf(account: String?) = link?.members?.find { it.id == account }?.name

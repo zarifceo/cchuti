@@ -153,8 +153,8 @@ internal fun Trip.applying(clash: Clash): Trip {
     return withShared(put(sharedDoc(), clash.path))
 }
 
-/** An ended share becomes an ordinary private trip under a new id. */
-internal fun AppState.keepOwnCopy(tripId: String): AppState {
-    val id = UUID.randomUUID().toString()
+/** An ended share becomes an ordinary private trip under a new id, because the old one still belongs to the group. */
+internal fun AppState.keepOwnCopy(tripId: String, id: String = UUID.randomUUID().toString()): AppState {
+    if (trips.none { it.id == tripId }) return this
     return copy(trips = trips.map { if (it.id == tripId) it.copy(id = id) else it }, links = links - tripId)
 }
