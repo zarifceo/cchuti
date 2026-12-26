@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <string name="home_morning">সুপ্রভাত</string>
     <string name="home_morning_name">সুপ্রভাত, %1$s</string>
     <string name="home_noon">শুভ অপরাহ্ন</string>
@@ -56,7 +56,7 @@
     <string name="home_back_text">ছবি আর হিসাবে আপনার ট্রিপের গল্প তৈরি।</string>
     <string name="home_join">কোড দিয়ে যোগ দিন</string>
     <string name="home_first_title">একটা প্রশ্ন দিয়েই শুরু হোক প্রথম ট্রিপ</string>
-    <string name="home_first_text">কারা যাচ্ছেন আর কী ভালো লাগে, Astra-কে বলুন। আপনার পাসপোর্ট আর বাজেটে যেখানে যাওয়া যায়, সে খুঁজে দেবে।</string>
+    <string name="home_first_text">কারা যাচ্ছেন আর কী ভালো লাগে, Astra-কে বলুন। আপনার পাসপোর্ট আর বাজেটে কোথায় কোথায় যাওয়া যায়, দেখে নিন।</string>
     <string name="home_first_go">Astra-র সঙ্গে প্ল্যান করুন</string>
     <string name="home_first_self">নিজেই করব</string>
     <string name="home_how">যেভাবে হবে</string>
@@ -100,6 +100,32 @@
     <string name="home_form_names">নাম ও পাসপোর্ট</string>
     <string name="home_form_budget">সবার মোট বাজেট কত?</string>
     <string name="home_form_name">ট্রিপের নাম কী দেবেন?</string>
+    <string name="home_km">কিমি</string>
+    <string name="home_km_note">কিলোমিটার ধরা হয়েছে শহর থেকে শহরে সোজা পথে।</string>
+    <string name="home_world">আমার পৃথিবী</string>
+    <string name="home_world_line">আপনার গ্লোব আর স্ট্যাম্প</string>
+    <string name="home_world_empty">পুরো পৃথিবীটাই এখনো সামনে</string>
+    <string name="home_world_empty_text">প্রতিটি ট্রিপ শেষে সেই দেশ রঙিন হবে, আর এখানে একটা স্ট্যাম্প পড়বে।</string>
+    <string name="home_share_world">আমার পৃথিবী শেয়ার করুন</string>
+    <string name="home_been">যেখানে গেছি</string>
+    <string name="home_coming">সামনে যাচ্ছি</string>
+    <string name="home_stamps">আপনার স্ট্যাম্প</string>
+    <string name="home_years">বছরে বছরে</string>
+    <string name="home_not_yet">এখনো যাওয়া হয়নি।</string>
+    <string name="home_community">কমিউনিটি প্রোফাইল</string>
+    <string name="home_community_line">অন্য যাত্রীরা যা দেখেন</string>
+    <string name="home_your_way">নিজের মতো করে নিন</string>
+    <string name="home_your_data">আপনার তথ্য</string>
+    <string name="home_recap_best">যা মনে রয়ে গেল</string>
+    <string name="home_recap_rate">কেমন ছিল জায়গাগুলো?</string>
+    <string name="home_recap_rate_text">আপনার তারা শুধু আপনিই দেখবেন। সেরা জায়গাগুলো এই পাতায় আসবে।</string>
+    <string name="home_recap_pictures">পাঠানোর মতো ছবি</string>
+    <string name="home_recap_pictures_text">এতে কারও নাম, খরচ বা বুকিং থাকে না।</string>
+    <string name="home_recap_send">এটা পাঠান</string>
+    <string name="home_recap_publish">অন্য যাত্রীদের সঙ্গে শেয়ার করুন</string>
+    <string name="home_recap_publish_text">আপনার রুট হোক অন্যের অনুপ্রেরণা। নাম, তারিখ, খরচ আর নোট বাদ থাকে।</string>
+    <string name="home_recap_memories">ছবি ও ডায়েরি</string>
+    <string name="home_recap_money">খরচের হিসাব মেটান</string>
     <plurals name="home_left_to_pack">
         <item quantity="one">তালিকায় আরও %1$dটি জিনিস বাকি</item>
         <item quantity="other">তালিকায় আরও %1$dটি জিনিস বাকি</item>
@@ -107,5 +133,29 @@
     <plurals name="home_leave">
         <item quantity="one">%1$d দিন ছুটি নিতে হবে</item>
         <item quantity="other">%1$d দিন ছুটি নিতে হবে</item>
+    </plurals>
+    <plurals name="home_trips">
+        <item quantity="one">%1$dটি ট্রিপ</item>
+        <item quantity="other">%1$dটি ট্রিপ</item>
+    </plurals>
+    <plurals name="home_n_trips" tools:ignore="ImpliedQuantity">
+        <item quantity="one">ট্রিপ</item>
+        <item quantity="other">ট্রিপ</item>
+    </plurals>
+    <plurals name="home_n_countries" tools:ignore="ImpliedQuantity">
+        <item quantity="one">দেশ</item>
+        <item quantity="other">দেশ</item>
+    </plurals>
+    <plurals name="home_n_cities" tools:ignore="ImpliedQuantity">
+        <item quantity="one">শহর</item>
+        <item quantity="other">শহর</item>
+    </plurals>
+    <plurals name="home_n_days" tools:ignore="ImpliedQuantity">
+        <item quantity="one">দিন</item>
+        <item quantity="other">দিন</item>
+    </plurals>
+    <plurals name="home_n_places" tools:ignore="ImpliedQuantity">
+        <item quantity="one">জায়গা</item>
+        <item quantity="other">জায়গা</item>
     </plurals>
 </resources>

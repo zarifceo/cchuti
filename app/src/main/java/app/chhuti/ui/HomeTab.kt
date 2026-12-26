@@ -13,6 +13,7 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
@@ -140,7 +141,7 @@ private val side = Modifier.padding(horizontal = 20.dp)
                 view.link?.clashes?.size?.takeIf { it > 0 }?.let { Tag(many(R.plurals.clashes, it), icon = Icons.Rounded.ErrorOutline, back = scheme.tertiaryContainer, front = scheme.onTertiaryContainer) }
                 Spacer(Modifier.weight(1f))
                 val names = view.link?.members?.map { it.name }?.takeIf { it.size > 1 } ?: trip.travellers.map { it.name }
-                if (names.size > 1) Faces(names)
+                if (names.size > 1) Faces(if (LocalConfiguration.current.fontScale > 1.3f) names.take(2) else names, wide(32.dp))
             }
             Row(Modifier.align(Alignment.BottomStart).caption(72.dp).padding(start = 20.dp, end = 20.dp, bottom = 20.dp), verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
                 Column(Modifier.weight(1f)) {

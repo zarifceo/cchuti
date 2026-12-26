@@ -56,7 +56,7 @@
     <string name="home_back_text">Your trip in pictures and numbers is ready.</string>
     <string name="home_join">Join with a code</string>
     <string name="home_first_title">Your first trip starts with one question</string>
-    <string name="home_first_text">Tell Astra who is coming and what you enjoy. She finds places your passport and budget allow.</string>
+    <string name="home_first_text">Tell Astra who is coming and what you enjoy. You get places your passport and budget allow.</string>
     <string name="home_first_go">Plan with Astra</string>
     <string name="home_first_self">Plan it myself</string>
     <string name="home_how">How it goes</string>
@@ -100,6 +100,32 @@
     <string name="home_form_names">Names and passports</string>
     <string name="home_form_budget">How much together?</string>
     <string name="home_form_name">What do you call it?</string>
+    <string name="home_km">km</string>
+    <string name="home_km_note">Kilometres are straight lines between cities.</string>
+    <string name="home_world">My world</string>
+    <string name="home_world_line">Your globe and stamps</string>
+    <string name="home_world_empty">The whole world is still ahead</string>
+    <string name="home_world_empty_text">Every trip you finish colours its country and leaves a stamp here.</string>
+    <string name="home_share_world">Share my world</string>
+    <string name="home_been">Been there</string>
+    <string name="home_coming">Coming up</string>
+    <string name="home_stamps">Your stamps</string>
+    <string name="home_years">Year by year</string>
+    <string name="home_not_yet">Not yet.</string>
+    <string name="home_community">Community profile</string>
+    <string name="home_community_line">What other travellers see</string>
+    <string name="home_your_way">The way you like it</string>
+    <string name="home_your_data">Your data</string>
+    <string name="home_recap_best">What stayed with you</string>
+    <string name="home_recap_rate">How was it there?</string>
+    <string name="home_recap_rate_text">Your stars stay private. The best ones fill this page.</string>
+    <string name="home_recap_pictures">A picture to send</string>
+    <string name="home_recap_pictures_text">No traveller’s name, cost or booking is on it.</string>
+    <string name="home_recap_send">Send this one</string>
+    <string name="home_recap_publish">Share it with other travellers</string>
+    <string name="home_recap_publish_text">Your route as inspiration. Names, dates, costs and notes stay out.</string>
+    <string name="home_recap_memories">Photos and journal</string>
+    <string name="home_recap_money">Settle the bills</string>
     <plurals name="home_left_to_pack">
         <item quantity="one">%1$d thing left on your list</item>
         <item quantity="other">%1$d things left on your list</item>
@@ -107,5 +133,29 @@
     <plurals name="home_leave">
         <item quantity="one">%1$d day of leave</item>
         <item quantity="other">%1$d days of leave</item>
+    </plurals>
+    <plurals name="home_trips">
+        <item quantity="one">%1$d trip</item>
+        <item quantity="other">%1$d trips</item>
+    </plurals>
+    <plurals name="home_n_trips">
+        <item quantity="one">trip</item>
+        <item quantity="other">trips</item>
+    </plurals>
+    <plurals name="home_n_countries">
+        <item quantity="one">country</item>
+        <item quantity="other">countries</item>
+    </plurals>
+    <plurals name="home_n_cities">
+        <item quantity="one">city</item>
+        <item quantity="other">cities</item>
+    </plurals>
+    <plurals name="home_n_days">
+        <item quantity="one">day</item>
+        <item quantity="other">days</item>
+    </plurals>
+    <plurals name="home_n_places">
+        <item quantity="one">place</item>
+        <item quantity="other">places</item>
     </plurals>
 </resources>

@@ -24,7 +24,7 @@ open class GalleryTest : ScreenTest() {
         shot("$look-1-explore")
         press(R.string.tab_where); shot("$look-2-where")
         press(R.string.show_places); shot("$look-3-answers")
-        press(R.string.tab_trips); shot("$look-4-trips")
+        press(R.string.base_home); shot("$look-4-trips")
         press("Tokyo in spring"); shot("$look-5-overview")
         press(R.string.part_plan); shot("$look-6-plan")
         press(R.string.part_money); shot("$look-7-money")

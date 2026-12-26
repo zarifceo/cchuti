@@ -5,11 +5,16 @@ import android.content.Context
 import android.os.Build
 import android.os.LocaleList
 import androidx.activity.compose.LocalActivity
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.automirrored.rounded.Logout
 import androidx.compose.material.icons.automirrored.rounded.MenuBook
 import androidx.compose.material.icons.rounded.*
@@ -18,10 +23,12 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.semantics.heading
-import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.*
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import app.chhuti.*
@@ -47,13 +54,15 @@ internal fun android.app.Activity.speak(home: Home, tag: String) {
     }
 }
 
-@Composable internal fun ProfileTab(lock: (() -> Unit)?) {
+/** The person behind the trips: their world and stamps first, then everything they can set. */
+@Composable internal fun ProfilePage(lock: (() -> Unit)?) {
     val stage = stage()
     val home = stage.home
     val who = stage.desk.who
     val backend = home.backend.collectAsState().value
     val scope = rememberCoroutineScope()
     val activity = LocalActivity.current
+    val scheme = MaterialTheme.colorScheme
     val shelf by stage.book.view.collectAsState()
     val state = (shelf as? Shelf.Open)?.state ?: return
     var name by rememberSaveable { mutableStateOf(home.settings.name) }
@@ -64,41 +73,73 @@ internal fun android.app.Activity.speak(home: Home, tag: String) {
     var unsaved by remember { mutableStateOf(false) }
     val theme by home.settings.theme.collectAsState()
     val shownName = name.ifBlank { who?.email?.substringBefore('@') ?: t(R.string.traveller) }
+    val been = rememberBeen(state.trips)
+    val world = { stage.nav.open(Page.World) }
 
-    Column(Modifier.fillMaxSize().statusBarsPadding().verticalScroll(rememberScrollState()).padding(start = 20.dp, end = 20.dp, top = 14.dp, bottom = 28.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
-        Text(t(R.string.tab_profile), Modifier.semantics { heading() }, style = MaterialTheme.typography.headlineLarge)
-        Card(onClick = { naming = true }) {
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-                Avatar(shownName, 54.dp)
-                Column(Modifier.weight(1f)) { Strong(shownName); Hint(who?.email ?: t(R.string.only_this_phone)) }
-                Icon(Icons.Rounded.Edit, t(R.string.edit_name), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+    Column(Modifier.fillMaxSize().background(scheme.background).verticalScroll(rememberScrollState()).navigationBarsPadding().padding(bottom = 28.dp)) {
+        Box {
+            Sky(Modifier.matchParentSize())
+            Column(Modifier.fillMaxWidth().statusBarsPadding(), horizontalAlignment = Alignment.CenterHorizontally) {
+                Box(Modifier.fillMaxWidth()) {
+                    Globe(rememberGlobeState(14.0, 92.0), been?.countries.orEmpty(), been?.pins.orEmpty().map { it.copy(label = "") }, been?.arcs.orEmpty(), onCountry = { world() }, onPin = { world() }, modifier = Modifier.fillMaxWidth().height(268.dp).padding(top = 12.dp), scrolls = true)
+                    RoundButton(Icons.AutoMirrored.Rounded.ArrowBack, t(R.string.back), Modifier.padding(16.dp)) { stage.nav.back() }
+                }
+                Box(Modifier.offset(y = (-34).dp).size(92.dp).lift(CircleShape, 12.dp).background(scheme.surfaceContainerLowest, CircleShape).padding(5.dp).clip(CircleShape).background(scheme.primaryContainer), Alignment.Center) {
+                    Text(initials(shownName), Modifier.clearAndSetSemantics { }, color = scheme.onPrimaryContainer, style = MaterialTheme.typography.headlineMedium)
+                }
+                Row(Modifier.offset(y = (-26).dp).padding(horizontal = 20.dp).clip(MaterialTheme.shapes.small).clickable(onClickLabel = t(R.string.edit_name), role = Role.Button) { naming = true }.padding(horizontal = 12.dp, vertical = 6.dp)) {
+                    Column(Modifier.weight(1f, fill = false), horizontalAlignment = Alignment.CenterHorizontally) {
+                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            Text(shownName, Modifier.weight(1f, fill = false).semantics { heading() }, style = MaterialTheme.typography.headlineLarge, textAlign = TextAlign.Center)
+                            Icon(Icons.Rounded.Edit, t(R.string.edit_name), Modifier.size(20.dp), tint = scheme.onSurfaceVariant)
+                        }
+                        Hint(who?.email ?: t(R.string.only_this_phone), align = TextAlign.Center)
+                    }
+                }
             }
         }
-        Travelled(state)
-        if (who != null) LooseTrips()
+        Column(Modifier.offset(y = (-14).dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+            if (been != null && been.stats.trips > 0) {
+                val places = remember(state) { state.trips.sumOf { trip -> trip.stops.count { it.date.isNotEmpty() && it.date <= Dates.format(LocalDate.now()) } } }
+                Card(Modifier.padding(horizontal = 20.dp), world, padding = 18.dp) {
+                    Numbers(numbers = arrayOf(num(been.stats.trips) to unit(R.plurals.home_n_trips, been.stats.trips), num(been.stats.countries.size) to unit(R.plurals.home_n_countries, been.stats.countries.size), num(been.stats.days) to unit(R.plurals.home_n_days, been.stats.days), num(places) to unit(R.plurals.home_n_places, places)))
+                }
+                if (been.stamps.isNotEmpty()) Column {
+                    Section(t(R.string.home_stamps), Modifier.padding(start = 20.dp, end = 10.dp), t(R.string.show_all), world)
+                    LazyRow(contentPadding = PaddingValues(horizontal = 16.dp, vertical = 6.dp), horizontalArrangement = Arrangement.spacedBy(4.dp)) { items(been.stamps.asReversed().distinctBy { it.id }.take(12), key = { it.id }) { Stamp(it, size = 128.dp) } }
+                }
+            }
+            Tiles(listOfNotNull(
+                Tile(Icons.Rounded.Public, t(R.string.home_world), t(R.string.home_world_line), scheme.secondaryContainer, scheme.onSecondaryContainer, world),
+                if (who != null) Tile(Icons.Rounded.Groups, t(R.string.home_community), t(R.string.home_community_line), scheme.primaryContainer, scheme.onPrimaryContainer) { stage.nav.open(Page.EditPerson) } else null))
+            if (who != null) Box(Modifier.padding(horizontal = 20.dp)) { LooseTrips() }
 
-        Section(t(R.string.settings))
-        Card {
-            Hint(t(R.string.language))
-            Chips(listOf("en", "bn"), if (bengali()) "bn" else "en", label = { if (it == "bn") "বাংলা" else "English" }) { activity?.speak(home, it) }
-            Hint(t(R.string.appearance))
-            Chips(listOf("", "light", "dark"), theme, icon = { when (it) { "light" -> Icons.Rounded.LightMode; "dark" -> Icons.Rounded.DarkMode; else -> Icons.Rounded.PhoneAndroid } },
-                label = { t(when (it) { "light" -> R.string.theme_light; "dark" -> R.string.theme_dark; else -> R.string.theme_phone }) }, onPick = home.settings::theme)
-            ReminderSwitch()
+            Section(t(R.string.home_your_way), Modifier.padding(start = 20.dp, end = 20.dp, top = 8.dp))
+            Card(Modifier.padding(horizontal = 20.dp), padding = 18.dp) {
+                Text(t(R.string.appearance), style = MaterialTheme.typography.titleSmall)
+                Chips(listOf("", "light", "dark"), theme, icon = { when (it) { "light" -> Icons.Rounded.LightMode; "dark" -> Icons.Rounded.DarkMode; else -> Icons.Rounded.PhoneAndroid } },
+                    label = { t(when (it) { "light" -> R.string.theme_light; "dark" -> R.string.theme_dark; else -> R.string.theme_phone }) }, onPick = home.settings::theme)
+                Text(t(R.string.language), Modifier.padding(top = 6.dp), style = MaterialTheme.typography.titleSmall)
+                Chips(listOf("en", "bn"), if (bengali()) "bn" else "en", label = { if (it == "bn") "বাংলা" else "English" }) { activity?.speak(home, it) }
+                ReminderSwitch()
+            }
+
+            Section(t(R.string.home_your_data), Modifier.padding(start = 20.dp, end = 20.dp, top = 8.dp))
+            Tiles(listOfNotNull(
+                if (who != null) Tile(Icons.Rounded.CloudUpload, t(R.string.backups), t(R.string.backups_line)) { stage.nav.open(Page.Backups) } else null,
+                Tile(Icons.Rounded.PrivacyTip, t(R.string.privacy), t(R.string.privacy_line)) { stage.nav.open(Page.Privacy) },
+                Tile(Icons.AutoMirrored.Rounded.MenuBook, t(R.string.sources), t(R.string.sources_line)) { stage.nav.open(Page.Sources) }))
+
+            Column(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 8.dp), Arrangement.spacedBy(8.dp), Alignment.CenterHorizontally) {
+                if (lock != null) SoftButton(t(R.string.lock_planner), Modifier.fillMaxWidth(), icon = Icons.Rounded.Lock, onClick = lock)
+                if (who != null) {
+                    SoftButton(t(R.string.sign_out), Modifier.fillMaxWidth(), icon = Icons.AutoMirrored.Rounded.Logout) { leaving = true }
+                    Hint(t(R.string.sign_out_line), align = TextAlign.Center)
+                    TextButton({ deleting = true }, colors = ButtonDefaults.textButtonColors(contentColor = scheme.error)) { Text(t(R.string.delete_account)) }
+                }
+                Hint("Chhuti ${BuildConfig.VERSION_NAME}", align = TextAlign.Center)
+            }
         }
-        Rows(Modifier,
-            *listOfNotNull<@Composable () -> Unit>(
-                if (who != null) ({ Line(t(R.string.backups), detail = t(R.string.backups_line), icon = Icons.Rounded.CloudUpload) { stage.nav.open(Page.Backups) } }) else null,
-                { Line(t(R.string.sources), detail = t(R.string.sources_line), icon = Icons.AutoMirrored.Rounded.MenuBook) { stage.nav.open(Page.Sources) } },
-                { Line(t(R.string.privacy), detail = t(R.string.privacy_line), icon = Icons.Rounded.PrivacyTip) { stage.nav.open(Page.Privacy) } },
-            ).toTypedArray())
-        Rows(Modifier,
-            *listOfNotNull<@Composable () -> Unit>(
-                if (lock != null) ({ Line(t(R.string.lock_planner), icon = Icons.Rounded.Lock) { lock() } }) else null,
-                if (who != null) ({ Line(t(R.string.sign_out), detail = t(R.string.sign_out_line), icon = Icons.AutoMirrored.Rounded.Logout) { leaving = true } }) else null,
-                if (who != null) ({ Line(t(R.string.delete_account), icon = Icons.Rounded.DeleteForever, tint = MaterialTheme.colorScheme.error) { deleting = true } }) else null,
-            ).toTypedArray())
-        Hint("Chhuti ${BuildConfig.VERSION_NAME}", Modifier.fillMaxWidth(), align = TextAlign.Center)
     }
 
     if (naming) Sheet(t(R.string.edit_name), { naming = false }) {
@@ -115,21 +156,22 @@ internal fun android.app.Activity.speak(home: Home, tag: String) {
     if (deleting && backend != null) DeleteAccount(backend) { deleting = false }
 }
 
-@Composable private fun Travelled(state: AppState) {
-    val today = Dates.format(LocalDate.now())
-    val atlas = stage().atlas
-    val past = state.trips.filter { it.startDate <= today }
-    if (past.isEmpty()) return
-    val days = past.sumOf { trip -> trip.days.count { it.date <= today } }
-    val countries = past.flatMap { trip -> trip.stays().filter { trip.days[it.first].date <= today }.mapNotNull { atlas.countryOf(it.city)?.id } }.distinct().size
-    val places = past.sumOf { trip -> trip.stops.count { it.date.isNotEmpty() && it.date <= today } }
-    Card(color = MaterialTheme.colorScheme.secondaryContainer) {
-        Row {
-            for ((value, label) in listOf(past.size to R.string.stat_trips, countries to R.string.stat_countries, days to R.string.stat_days, places to R.string.stat_places))
-                Column(Modifier.weight(1f).semantics(mergeDescendants = true) {}, horizontalAlignment = Alignment.CenterHorizontally) {
-                    Text(num(value), style = MaterialTheme.typography.headlineMedium)
-                    Text(t(label), style = MaterialTheme.typography.labelMedium, textAlign = TextAlign.Center)
+private class Tile(val icon: ImageVector, val title: String, val line: String, val back: Color? = null, val front: Color? = null, val open: () -> Unit)
+
+/** Ways to other pages, two side by side while the text allows it. */
+@Composable private fun Tiles(tiles: List<Tile>) {
+    val each = if (LocalConfiguration.current.fontScale > 1.3f) 1 else 2
+    Column(Modifier.padding(horizontal = 20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        tiles.chunked(each).forEach { row ->
+            Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                row.forEach { tile ->
+                    Card(Modifier.weight(1f).fillMaxHeight(), tile.open, tile.back ?: MaterialTheme.colorScheme.surfaceContainerLowest, gap = 4.dp) {
+                        Icon(tile.icon, null, Modifier.padding(bottom = 6.dp).size(28.dp), tint = tile.front ?: MaterialTheme.colorScheme.secondary)
+                        Text(tile.title, style = MaterialTheme.typography.titleMedium)
+                        Hint(tile.line, color = tile.front ?: MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
                 }
+            }
         }
     }
 }

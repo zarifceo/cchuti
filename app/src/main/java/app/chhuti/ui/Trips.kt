@@ -12,6 +12,7 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
@@ -165,9 +166,12 @@ import java.util.UUID
 
         Question(t(R.string.home_form_when))
         Card(onClick = { picking = true }, padding = 18.dp) {
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            val length = @Composable { Tag(many(R.plurals.days, days), back = MaterialTheme.colorScheme.secondaryContainer, front = MaterialTheme.colorScheme.onSecondaryContainer) }
+            // Large text needs the whole width for each date.
+            if (LocalConfiguration.current.fontScale > 1.3f) { DateBlock(t(R.string.home_form_leave), from, Modifier); DateBlock(t(R.string.home_form_return), to, Modifier); length() }
+            else Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 DateBlock(t(R.string.home_form_leave), from, Modifier.weight(1f))
-                Tag(many(R.plurals.days, days), back = MaterialTheme.colorScheme.secondaryContainer, front = MaterialTheme.colorScheme.onSecondaryContainer)
+                length()
                 DateBlock(t(R.string.home_form_return), to, Modifier.weight(1f), end = true)
             }
         }
