@@ -55,10 +55,12 @@ open class PlannerTest {
         ui.waitUntil(10_000) { runCatching { TripStore(file).load().trips.singleOrNull()?.let(check) }.getOrNull() == true }
         return TripStore(file).load().trips.single()
     }
-    private fun search(text: String) { press(R.string.search_hint); enter(R.string.search_label, text) }
+    private fun discover() = press(R.string.base_discover)
+    private fun search(text: String) { discover(); press(R.string.search_hint); enter(R.string.search_label, text) }
 
     @Test fun japanByRailWithAForeignBill() {
         open()
+        discover()
         val route = content.atlas.route("japan-by-rail")!!
         ui.onAllNodes(hasScrollToNodeAction()).onFirst().performScrollToNode(hasAnyDescendant(hasText(word(R.string.ready_trips))) or hasText(word(R.string.ready_trips)))
         val title = name(route.name, route.nameBn)
@@ -136,8 +138,9 @@ open class PlannerTest {
         open()
         val krabi = content.atlas.guide("krabi")!!.let { name(it.name, it.nameBn) }
         search(krabi)
-        press(krabi)
-        press(R.string.plan_here)
+        // Places inside Krabi name it too, but the city itself comes first.
+        ui.onAllNodes(hasText(krabi) and hasClickAction() and !hasSetTextAction()).onFirst().performSemanticsAction(SemanticsActions.OnClick)
+        press(R.string.disc_by_hand)
         press(R.string.create_trip)
         val stop = saved { it.stops.isNotEmpty() }.stops.first()
         press(R.string.part_plan)
@@ -159,7 +162,8 @@ open class PlannerTest {
         search("Kawran")
         sees(word(R.string.search_failed))
         answer = { url ->
-            assertTrue(url.startsWith("https://photon.komoot.io/api/?q=Kawran"))
+            // The place's own page also looks for photos close by, which may stay offline.
+            if (!url.startsWith("https://photon.komoot.io/api/?q=Kawran")) throw IOException("offline")
             Json.parseToJsonElement("""{"features":[{"properties":{"name":"Kawran Café","city":"Dhaka","country":"Bangladesh","countrycode":"BD"},"geometry":{"coordinates":[90.3938,23.7513]}}]}""").jsonObject
         }
         press(R.string.try_again)

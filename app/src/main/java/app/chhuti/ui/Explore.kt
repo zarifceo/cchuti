@@ -1,10 +1,9 @@
 package app.chhuti.ui
 
-import androidx.compose.foundation.background
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
@@ -15,126 +14,26 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.heading
-import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import app.chhuti.*
 import app.chhuti.R
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.withContext
 import java.io.IOException
 import java.time.LocalDate
 
-@Composable internal fun ExploreTab() {
-    val stage = stage()
-    val atlas = stage.atlas
-    var theme by rememberSaveable { mutableStateOf<String?>(null) }
-    var searching by rememberSaveable { mutableStateOf(false) }
-    var allCountries by rememberSaveable { mutableStateOf(false) }
-    var picked by rememberSaveable { mutableStateOf<Place?>(null) }
-    val today = LocalDate.now()
-    val shelf by stage.book.view.collectAsState()
-    val next = (shelf as? Shelf.Open)?.state?.trips.orEmpty().filter { Dates.parse(it.endDate) >= today }.minByOrNull { it.startDate }
-    val month = today.plusDays(21).monthValue
-    val home = atlas.country("bangladesh")
-
-    LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 28.dp)) {
-        item {
-            Column(Modifier.statusBarsPadding().padding(start = 20.dp, end = 20.dp, top = 14.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
-                Text(t(R.string.explore_title), Modifier.semantics { heading() }, style = MaterialTheme.typography.headlineLarge)
-                SearchBox(t(R.string.search_hint)) { searching = true }
-            }
-        }
-        if (next != null) item { NextTrip(next, today, Modifier.padding(start = 20.dp, end = 20.dp, top = 16.dp)) }
-        item {
-            Surface({ stage.nav.open(Page.Where) }, Modifier.fillMaxWidth().padding(20.dp), shape = MaterialTheme.shapes.large, color = MaterialTheme.colorScheme.secondary, contentColor = MaterialTheme.colorScheme.onSecondary) {
-                Row(Modifier.padding(20.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                        Text(t(R.string.where_card_title), style = MaterialTheme.typography.titleLarge)
-                        Text(t(R.string.where_card_text), style = MaterialTheme.typography.bodySmall)
-                    }
-                    Icon(Icons.Rounded.TravelExplore, null, Modifier.size(38.dp))
-                }
-            }
-        }
-        item {
-            LazyRow(contentPadding = PaddingValues(horizontal = 20.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                items(themes.filter { it in atlas.guides.flatMap(Guide::themes) }) { item -> Chip(t(themeName(item)), theme == item, themeIcon(item)) { theme = if (theme == item) null else item } }
-            }
-        }
-        val chosen = theme
-        if (chosen != null) {
-            val found = atlas.guides.filter { chosen in it.themes }.sortedWith(compareBy({ it.state != null }, { it.themes.indexOf(chosen) }))
-            items(found.chunked(2)) { pair ->
-                Row(Modifier.padding(horizontal = 20.dp, vertical = 6.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    pair.forEach { GuideCard(it, Modifier.weight(1f)) }
-                    if (pair.size == 1) Spacer(Modifier.weight(1f))
-                }
-            }
-        } else {
-            guides(atlas.guides.filter { month in it.bestMonths && it.country != home?.id && it.state == null }.shuffled(kotlin.random.Random(today.toEpochDay())).take(12)) { t(R.string.good_in, monthName(month)) }
-            if (home != null) guides(home.guides.sortedWith(compareBy({ it.state != null }, { month !in it.bestMonths }))) { t(R.string.in_bangladesh) }
-            val routes = atlas.routes
-            if (routes.isNotEmpty()) item {
-                Section(t(R.string.ready_trips), Modifier.padding(start = 20.dp, end = 12.dp, top = 18.dp))
-                LazyRow(contentPadding = PaddingValues(horizontal = 20.dp, vertical = 6.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) { items(routes, key = { it.id }) { RouteCard(it) } }
-            }
-            for (name in listOf("faith", "beach", "mountains", "city")) {
-                val list = atlas.guides.filter { it.themes.take(2).contains(name) && it.country != home?.id && it.state == null }.sortedByDescending { month in it.bestMonths }.take(12)
-                if (list.size > 2) guides(list) { t(themeName(name)) }
-            }
-            item { Section(t(R.string.countries), Modifier.padding(start = 20.dp, end = 12.dp, top = 18.dp), if (atlas.countries.size > 8) t(if (allCountries) R.string.show_less else R.string.show_all) else null) { allCountries = !allCountries } }
-            items(if (allCountries) atlas.countries else atlas.countries.filter { stage.content.country(it.id) != null }.take(8), key = { it.id }) { country ->
-                val rules = stage.content.country(country.id)
-                Line(country.label(), Modifier.padding(horizontal = 20.dp), detail = when {
-                    country.id == "bangladesh" -> t(R.string.home_country)
-                    rules != null -> t(visaName(rules.visa.kind))
-                    else -> t(R.string.no_rules_yet)
-                }, end = { Text(flag(country.iso), style = MaterialTheme.typography.headlineMedium) }) { stage.nav.open(Page.OfCountry(country.id)) }
-            }
-        }
-    }
-    if (searching) PlaceSearch(t(R.string.search_hint), null, { searching = false }) { place ->
-        searching = false
-        val guide = place.guide?.let(atlas::guide) ?: atlas.guideFor(place)
-        if (guide != null && (place.guide == guide.id || place.sameAs(guide.place))) stage.nav.open(Page.OfGuide(guide.id)) else picked = place
-    }
-    picked?.let { place -> PlaceSheet(place) { picked = null } }
-}
-
-private fun androidx.compose.foundation.lazy.LazyListScope.guides(list: List<Guide>, title: @Composable () -> String) {
-    if (list.isEmpty()) return
-    item {
-        Section(title(), Modifier.padding(start = 20.dp, end = 12.dp, top = 18.dp))
-        LazyRow(contentPadding = PaddingValues(horizontal = 20.dp, vertical = 6.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) { items(list, key = { it.id }) { GuideCard(it, Modifier.width(168.dp)) } }
-    }
-}
-
 @Composable internal fun SearchBox(hint: String, modifier: Modifier = Modifier, onClick: () -> Unit) {
-    Surface(onClick, modifier.fillMaxWidth().heightIn(min = 54.dp), shape = CircleShape, color = MaterialTheme.colorScheme.surfaceContainerLowest, contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
-        border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)) {
-        Row(Modifier.padding(horizontal = 18.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+    Surface(onClick, modifier.fillMaxWidth().lift(CircleShape), shape = CircleShape, color = MaterialTheme.colorScheme.surfaceContainerLowest, contentColor = MaterialTheme.colorScheme.onSurfaceVariant) {
+        Row(Modifier.heightIn(min = 56.dp).padding(horizontal = 18.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             Icon(Icons.Rounded.Search, null, tint = MaterialTheme.colorScheme.primary)
             Text(hint, style = MaterialTheme.typography.bodyLarge)
-        }
-    }
-}
-
-@Composable private fun NextTrip(trip: Trip, today: LocalDate, modifier: Modifier) {
-    val stage = stage()
-    Card(modifier, { stage.nav.open(Page.OfTrip(trip.id)) }, padding = 10.dp) {
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-            Cover(trip, stage.atlas, Modifier.size(66.dp).clip(MaterialTheme.shapes.small))
-            Column(Modifier.weight(1f)) {
-                Hint(countdown(trip, today), color = MaterialTheme.colorScheme.primary)
-                Strong(trip.name, lines = 1)
-                Hint(dates(trip.startDate, trip.endDate))
-            }
-            Icon(Icons.Rounded.ChevronRight, null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
 }
@@ -151,30 +50,48 @@ private fun androidx.compose.foundation.lazy.LazyListScope.guides(list: List<Gui
     }
 }
 
-@Composable internal fun GuideCard(guide: Guide, modifier: Modifier = Modifier, height: Dp = 214.dp, onClick: (() -> Unit)? = null) {
+/** [inCountry] is for lists of one country, where its name and visa on every card would say nothing new. */
+@Composable internal fun GuideCard(guide: Guide, modifier: Modifier = Modifier, height: Dp = 214.dp, inCountry: Boolean = guide.country == HOME_COUNTRY, onClick: (() -> Unit)? = null) {
     val stage = stage()
-    val rules = stage.content.country(guide.country)
-    Box(modifier.height(height).clip(MaterialTheme.shapes.medium).clickable(role = Role.Button) { onClick?.invoke() ?: stage.nav.open(Page.OfGuide(guide.id)) }) {
-        Cover(guide, Modifier.matchParentSize())
-        Box(Modifier.matchParentSize().background(shade))
-        guide.state?.let { Tag(t(stateName(it)), Modifier.align(Alignment.TopStart).padding(9.dp), Icons.Rounded.Block, MaterialTheme.colorScheme.errorContainer, MaterialTheme.colorScheme.onErrorContainer) }
-        Column(Modifier.align(Alignment.BottomStart).caption().padding(start = 13.dp, end = 13.dp, bottom = 13.dp)) {
-            Text(guide.label(), color = Color.White, style = MaterialTheme.typography.titleMedium, maxLines = 2, overflow = TextOverflow.Ellipsis)
-            Text(stage.atlas.country(guide.country)?.label() ?: guide.countryName, color = Color.White.copy(alpha = 0.92f), style = MaterialTheme.typography.labelMedium, maxLines = 1)
-            if (rules != null) Text(t(visaName(rules.visa.kind)), color = Color.White.copy(alpha = 0.92f), style = MaterialTheme.typography.labelSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
+    val country = stage.atlas.country(guide.country)
+    PhotoCard(guide.label(), modifier.height(tall(height)), if (inCountry) guide.line() else country?.let { (flag(it.iso) + " " + it.label()).trim() } ?: guide.countryName, picture = { Cover(guide, it) }, top = {
+        guide.state?.let { Tag(t(stateName(it)), Modifier.padding(9.dp), Icons.Rounded.Block, MaterialTheme.colorScheme.errorContainer, MaterialTheme.colorScheme.onErrorContainer) }
+            ?: if (!inCountry) VisaTag(guide.country, Modifier.padding(9.dp)) else Unit
+    }) { onClick?.invoke() ?: stage.nav.open(Page.OfGuide(guide.id)) }
+}
+
+/** A ready-made journey: each stop's picture stands above its dot on the line. */
+@Composable internal fun RouteCard(route: GuideRoute, modifier: Modifier = Modifier.width(316.dp)) {
+    val stage = stage()
+    val stops = route.guides.mapNotNull(stage.atlas::guide)
+    Card(modifier, { stage.nav.open(Page.OfRoute(route.id)) }, padding = 0.dp, gap = 0.dp) {
+        Row(Modifier.fillMaxWidth().height(138.dp), horizontalArrangement = Arrangement.spacedBy(2.dp)) { stops.forEach { Cover(it, Modifier.weight(1f).fillMaxHeight()) } }
+        RouteLine(stops.map { it.label() }, Modifier.padding(top = 12.dp))
+        Column(Modifier.padding(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 16.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+            Text(route.label(), style = MaterialTheme.typography.titleLarge, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                Icon(transportIcon(route.mode), null, Modifier.size(17.dp), tint = MaterialTheme.colorScheme.secondary)
+                Hint(many(R.plurals.days, route.days) + " · " + t(transportName(route.mode)))
+            }
         }
     }
 }
 
-@Composable internal fun RouteCard(route: GuideRoute, modifier: Modifier = Modifier.width(268.dp)) {
-    val stage = stage()
-    Box(modifier.height(180.dp).clip(MaterialTheme.shapes.medium).clickable(role = Role.Button) { stage.nav.open(Page.OfRoute(route.id)) }) {
-        RouteCover(route, Modifier.matchParentSize())
-        Box(Modifier.matchParentSize().background(shade))
-        Column(Modifier.align(Alignment.BottomStart).caption().padding(start = 14.dp, end = 14.dp, bottom = 14.dp)) {
-            Text(route.label(), color = Color.White, style = MaterialTheme.typography.titleMedium, maxLines = 2, overflow = TextOverflow.Ellipsis)
-            Text(many(R.plurals.days, route.days) + " · " + route.guides.mapNotNull { stage.atlas.guide(it) }.map { it.label() }.joinToString(" → "),
-                color = Color.White.copy(alpha = 0.92f), style = MaterialTheme.typography.labelMedium, maxLines = 2, overflow = TextOverflow.Ellipsis)
+/** Stops on a line, in travel order. */
+@Composable internal fun RouteLine(names: List<String>, modifier: Modifier = Modifier) {
+    val scheme = MaterialTheme.colorScheme
+    Row(modifier.fillMaxWidth()) {
+        names.forEachIndexed { i, name ->
+            Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(5.dp)) {
+                Canvas(Modifier.fillMaxWidth().height(14.dp)) {
+                    val y = center.y
+                    if (i > 0) drawLine(scheme.secondary, Offset(0f, y), Offset(center.x, y), 2.5.dp.toPx())
+                    if (i < names.lastIndex) drawLine(scheme.secondary, Offset(center.x, y), Offset(size.width, y), 2.5.dp.toPx())
+                    drawCircle(if (i == 0) scheme.primary else scheme.secondary, 7.dp.toPx())
+                    drawCircle(scheme.surfaceContainerLowest, 3.dp.toPx())
+                }
+                Text(name, Modifier.padding(horizontal = 4.dp), style = MaterialTheme.typography.labelMedium, textAlign = TextAlign.Center, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            }
         }
     }
 }
@@ -186,10 +103,60 @@ private fun androidx.compose.foundation.lazy.LazyListScope.guides(list: List<Gui
     if (own || first == null) Cover(route.id, route.id, emptyList(), modifier) else Cover(first, modifier)
 }
 
+// Who took the pictures
+
+/** A picture on this screen: the bundled cover [cover] when the app has one, otherwise [shot] or the already credited [note]. */
+internal class Shown(val name: String, val cover: String? = null, val shot: Shot? = null, val note: Credit? = null)
+internal fun Guide.shown(content: Content, bengali: Boolean) = Shown(if (bengali) nameBn else name, id, content.gallery.guide(id))
+internal fun Guide.shown(point: GuidePlace, content: Content, bengali: Boolean) = Shown(if (bengali) point.nameBn else point.name, shot = content.gallery.place("$id/${point.id}"))
+internal fun DestinationFile.shown(content: Content, bengali: Boolean) = Shown(if (bengali) nameBn else name, shot = content.gallery.country(id))
+internal fun Dish.shown(bengali: Boolean) = Shown(if (bengali) nameBn else name, shot = photo)
+
+/** The page that explains a Creative Commons licence, from its short name. Empty for anything else. */
+internal fun licenceUrl(name: String): String {
+    if (name.startsWith("CC0")) return "https://creativecommons.org/publicdomain/zero/1.0/"
+    val (kind, version, land) = Regex("""CC (BY(?:-SA)?) (\d\.\d)(?: ([A-Za-z]{2}))?""").matchEntire(name.trim())?.destructured ?: return ""
+    return "https://creativecommons.org/licenses/${kind.lowercase()}/$version/" + if (land.isEmpty()) "" else land.lowercase() + "/"
+}
+
+/** What each picture's licence asks us to say. Covers drawn for the app have nobody to name. */
+internal fun creditsOf(shown: List<Shown>, bundled: Set<String>, covers: Map<String, Credit>): List<Pair<String, Credit>> = shown.mapNotNull { item ->
+    val credit = item.note ?: if (item.cover in bundled) covers[item.cover] else item.shot?.let { Credit(it.f, it.a, it.l, licenceUrl(it.l), it.page) }
+    credit?.let { item.name to it }
+}.distinctBy { it.second.source.ifEmpty { it.second.title } }
+
+/** One quiet line that opens the makers and licences of every picture on the screen. */
+@Composable internal fun PhotoCredits(modifier: Modifier = Modifier, shown: (bengali: Boolean) -> List<Shown>) {
+    var open by rememberSaveable { mutableStateOf(false) }
+    Row(modifier.clip(MaterialTheme.shapes.small).clickable(role = Role.Button) { open = true }.heightIn(min = 44.dp).padding(vertical = 8.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Icon(Icons.Rounded.PhotoCamera, null, Modifier.size(18.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+        Hint(t(R.string.disc_credits))
+    }
+    if (open) Sheet(t(R.string.disc_credits), { open = false }) {
+        val stage = stage()
+        val context = LocalContext.current
+        val bengali = bengali()
+        val list by produceState<List<Pair<String, Credit>>?>(null) {
+            value = withContext(Dispatchers.IO) { creditsOf(shown(bengali), context.assets.list("destinations/covers").orEmpty().map { it.substringBeforeLast('.') }.toSet(), stage.content.credits) }
+        }
+        val credits = list ?: return@Sheet
+        Hint(t(if (credits.isEmpty()) R.string.disc_credits_none else R.string.disc_credits_text))
+        LazyColumn(Modifier.heightIn(max = 560.dp)) {
+            items(credits) { (name, credit) ->
+                Column(Modifier.padding(vertical = 6.dp)) {
+                    Text(name, style = MaterialTheme.typography.titleSmall)
+                    WebLink(credit.artist, credit.source)
+                    WebLink(credit.license, credit.licenseUrl.ifEmpty { credit.source })
+                }
+            }
+        }
+    }
+}
+
 // Search
 
-/** [ideas] are shown before anything is typed. */
-@Composable internal fun PlaceSearch(title: String, near: Place?, close: () -> Unit, ideas: List<Place> = emptyList(), pick: (Place) -> Unit) = Sheet(title, close) {
+/** [ideas] are shown before anything is typed. Countries are only offered where [onCountry] can open one. */
+@Composable internal fun PlaceSearch(title: String, near: Place?, close: () -> Unit, ideas: List<Place> = emptyList(), onCountry: ((String) -> Unit)? = null, pick: (Place) -> Unit) = Sheet(title, close) {
     val stage = stage()
     val atlas = stage.atlas
     var text by rememberSaveable { mutableStateOf("") }
@@ -209,6 +176,9 @@ private fun androidx.compose.foundation.lazy.LazyListScope.guides(list: List<Gui
     }
     Input(t(R.string.search_label), text, limit = 120, icon = Icons.Rounded.Search, help = t(R.string.search_help)) { text = it }
     if (pin != null) Line(t(R.string.use_coordinates), detail = pin.name, icon = Icons.Rounded.PinDrop) { pick(pin) }
+    if (onCountry != null) remember(text) { plain(text).let { word -> if (word.length < 2) emptyList() else atlas.countries.filter { plain(it.name).startsWith(word) || plain(it.nameBn).startsWith(word) } } }.forEach { country ->
+        SearchLine(country.label(), t(R.string.disc_country), { onCountry(country.id) }) { CountryCover(country, it) }
+    }
     if (text.isBlank()) ideas.forEach { place -> PlaceLine(place) { pick(place) } }
     known.forEach { place -> PlaceLine(place) { pick(place) } }
     if (busy) LinearProgressIndicator(Modifier.fillMaxWidth())
@@ -224,27 +194,37 @@ private fun androidx.compose.foundation.lazy.LazyListScope.guides(list: List<Gui
 @Composable internal fun PlaceLine(place: Place, onClick: () -> Unit) {
     val atlas = stage().atlas
     val point = remember(place) { atlas.point(place) }
-    Line(place.label(), detail = if (place.guide != null && point == null) atlas.countryOf(place)?.label() ?: place.area else place.area,
-        icon = if (point != null) kindIcon(point.kind) else if (place.guide != null) Icons.Rounded.LocationCity else Icons.Rounded.Place, onClick = onClick)
+    SearchLine(place.label(), if (place.guide != null && point == null) atlas.countryOf(place)?.label() ?: place.area else place.area, onClick) { PlacePhoto(place, it, 330) }
 }
 
-/** A place that isn't a guide: what can be done with it from outside a trip. */
-@Composable internal fun PlaceSheet(place: Place, close: () -> Unit) = Sheet(place.label(), close) {
-    val stage = stage()
-    var adding by rememberSaveable { mutableStateOf(false) }
-    if (place.area.isNotBlank()) Hint(place.area)
-    SaveButton(place, Modifier.fillMaxWidth())
-    SoftButton(t(R.string.add_to_trip), Modifier.fillMaxWidth(), icon = Icons.Rounded.Add) { adding = true }
-    BigButton(t(R.string.plan_here), icon = Icons.Rounded.Luggage) { close(); stage.nav.open(Page.NewTrip(place)) }
-    PlaceLinks(place)
-    if (adding) AddToTrip(place) { adding = false }
+@Composable private fun SearchLine(title: String, detail: String, onClick: () -> Unit, picture: @Composable (Modifier) -> Unit) {
+    Row(Modifier.fillMaxWidth().clip(MaterialTheme.shapes.small).clickable(role = Role.Button, onClick = onClick).padding(vertical = 5.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+        picture(Modifier.size(58.dp).clip(MaterialTheme.shapes.small))
+        Column(Modifier.weight(1f)) {
+            Text(title, style = MaterialTheme.typography.titleSmall, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            if (detail.isNotBlank()) Hint(detail)
+        }
+        Icon(Icons.Rounded.ChevronRight, null, Modifier.size(20.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+    }
+}
+
+@Composable internal fun isSaved(place: Place): Boolean {
+    val shelf by stage().book.view.collectAsState()
+    return (shelf as? Shelf.Open)?.state?.saved.orEmpty().any { it.sameAs(place) }
+}
+
+/** The bookmark on a picture. */
+@Composable internal fun SaveRound(place: Place, name: String, modifier: Modifier = Modifier) {
+    val book = stage().book
+    val saved = isSaved(place)
+    RoundButton(if (saved) Icons.Rounded.Bookmark else Icons.Rounded.BookmarkBorder, t(if (saved) R.string.remove_saved else R.string.save_named, name), modifier,
+        front = if (saved) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface) { book.toggleSaved(place) }
 }
 
 @Composable internal fun SaveButton(place: Place, modifier: Modifier = Modifier) {
-    val stage = stage()
-    val shelf by stage.book.view.collectAsState()
-    val saved = (shelf as? Shelf.Open)?.state?.saved.orEmpty().any { it.sameAs(place) }
-    SoftButton(t(if (saved) R.string.saved_already else R.string.save_place), modifier, icon = if (saved) Icons.Rounded.Bookmark else Icons.Rounded.BookmarkBorder) { stage.book.toggleSaved(place) }
+    val book = stage().book
+    val saved = isSaved(place)
+    SoftButton(t(if (saved) R.string.saved_already else R.string.save_place), modifier, icon = if (saved) Icons.Rounded.Bookmark else Icons.Rounded.BookmarkBorder) { book.toggleSaved(place) }
 }
 
 internal fun TripBook.toggleSaved(place: Place) = edit { state ->
@@ -266,39 +246,43 @@ internal fun TripBook.toggleSaved(place: Place) = edit { state ->
     BigButton(t(R.string.new_trip_here), icon = Icons.Rounded.Add) { close(); stage.nav.open(Page.NewTrip(stage.atlas.guide(place.guide)?.place ?: place)) }
 }
 
-/** Links that open a place elsewhere. */
-@Composable internal fun PlaceLinks(place: Place) {
-    val context = LocalContext.current
-    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        SoftButton(t(R.string.google_maps), icon = Icons.Rounded.Map) { context.openPage(place.mapsUrl()) }
-        SoftButton(t(R.string.tours), icon = Icons.Rounded.ConfirmationNumber) { context.openPage(place.toursUrl()) }
-    }
-}
-
 // Saved places
 
-@Composable internal fun SavedTab() {
+@Composable internal fun SavedPage() {
     val stage = stage()
     val shelf by stage.book.view.collectAsState()
     val saved = (shelf as? Shelf.Open)?.state?.saved.orEmpty()
-    var shown by remember { mutableStateOf<Place?>(null) }
     var searching by rememberSaveable { mutableStateOf(false) }
     val removed = t(R.string.removed_saved)
     val undo = t(R.string.undo)
-    LazyColumn(Modifier.fillMaxSize().statusBarsPadding(), contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 14.dp, bottom = 28.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-        item { Text(t(R.string.saved_title), Modifier.padding(bottom = 10.dp).semantics { heading() }, style = MaterialTheme.typography.headlineLarge) }
-        if (saved.isEmpty()) item { Empty(Icons.Rounded.BookmarkBorder, t(R.string.saved_empty_title), t(R.string.saved_empty_text), t(R.string.find_place)) { searching = true } }
-        else item { SearchBox(t(R.string.find_place), Modifier.padding(bottom = 8.dp)) { searching = true } }
-        saved.groupBy { stage.atlas.countryOf(it) }.toSortedMap(compareBy({ it == null }, { it?.name })).forEach { (country, places) ->
-            item { Section(country?.let { flag(it.iso) + "  " + it.label() } ?: t(R.string.elsewhere), Modifier.padding(top = 10.dp)) }
-            items(places) { place ->
-                Line(place.label(), detail = if (place.guide != null && '/' !in place.guide) stage.atlas.guide(place.guide)?.line() else place.area,
-                    icon = stage.atlas.point(place)?.let { kindIcon(it.kind) } ?: Icons.Rounded.Place, end = {
-                        IconButton({ stage.book.toggleSaved(place); stage.say(removed, undo) { stage.book.toggleSaved(place) } }) { Icon(Icons.Rounded.BookmarkRemove, t(R.string.remove_saved, place.label())) }
-                    }) { if (place.guide != null && '/' !in place.guide) stage.nav.open(Page.OfGuide(place.guide)) else shown = place }
+    val columns = columns()
+    PageFrame(t(R.string.saved_title), stage.nav::back) { inside ->
+        LazyColumn(Modifier.fillMaxSize().padding(inside), contentPadding = PaddingValues(top = 6.dp, bottom = 28.dp)) {
+            if (saved.isEmpty()) item { Box(Modifier.padding(horizontal = 20.dp)) { Empty(Icons.Rounded.BookmarkBorder, t(R.string.saved_empty_title), t(R.string.saved_empty_text), t(R.string.find_place)) { searching = true } } }
+            else item { SearchBox(t(R.string.find_place), Modifier.padding(horizontal = 20.dp, vertical = 8.dp)) { searching = true } }
+            saved.groupBy { stage.atlas.countryOf(it) }.toSortedMap(compareBy({ it == null }, { it?.name })).forEach { (country, places) ->
+                item { Section((country?.let { flag(it.iso) + "  " + it.label() } ?: t(R.string.elsewhere)).trim(), Modifier.padding(start = 20.dp, end = 20.dp, top = 14.dp)) }
+                items(places.chunked(columns)) { row ->
+                    Row(Modifier.padding(horizontal = 20.dp, vertical = 6.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                        row.forEach { place ->
+                            PhotoCard(place.label(), Modifier.weight(1f).height(tall(178.dp)), place.area.takeIf { it.isNotBlank() && it != place.name }, picture = { PlacePhoto(place, it) }, top = {
+                                RoundButton(Icons.Rounded.Bookmark, t(R.string.remove_saved, place.label()), Modifier.align(Alignment.TopEnd).padding(6.dp), front = MaterialTheme.colorScheme.primary) {
+                                    stage.book.toggleSaved(place); stage.say(removed, undo) { stage.book.toggleSaved(place) }
+                                }
+                            }) { stage.openPlace(place) }
+                        }
+                        repeat(columns - row.size) { Spacer(Modifier.weight(1f)) }
+                    }
+                }
             }
+            if (saved.isNotEmpty()) item { PhotoCredits(Modifier.padding(horizontal = 20.dp, vertical = 10.dp)) { bn -> saved.mapNotNull { stage.shownOf(it, bn) } } }
         }
     }
-    shown?.let { PlaceSheet(it) { shown = null } }
     if (searching) PlaceSearch(t(R.string.find_place), null, { searching = false }) { searching = false; if (saved.none { old -> old.sameAs(it) }) stage.book.toggleSaved(it) }
+}
+
+/** What [PlacePhoto] shows for a place, for its credit. */
+internal fun Stage.shownOf(place: Place, bengali: Boolean): Shown? {
+    val point = atlas.pointFor(place) ?: return atlas.guideFor(place)?.takeIf { it.id == place.guide || it.place.sameAs(place) }?.shown(content, bengali)
+    return atlas.guides.find { guide -> guide.places.any { it === point } }?.shown(point, content, bengali)
 }

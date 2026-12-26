@@ -3,6 +3,7 @@ package app.chhuti.ui
 import android.graphics.BitmapFactory
 import android.text.Html
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
@@ -34,13 +35,15 @@ import java.io.IOException
 import java.net.HttpURLConnection
 import java.net.URL
 
-/** What is around a place, from OpenStreetMap. Found places go to [trip], or to a day of it when [date] is given. */
-@Composable internal fun NearbySheet(centers: List<Place>, start: Place, trip: String?, date: String?, close: () -> Unit) = Sheet(t(R.string.tool_nearby), close) {
+@Composable internal fun NearbySheet(centers: List<Place>, start: Place, trip: String?, date: String?, close: () -> Unit) = NearbySheet(centers, start, trip, date, Category.Sights, close)
+
+/** What is around a place, from OpenStreetMap. It starts with [first]. Found places go to [trip], or to a day of it when [date] is given. */
+@Composable internal fun NearbySheet(centers: List<Place>, start: Place, trip: String?, date: String?, first: Category, close: () -> Unit) = Sheet(t(R.string.tool_nearby), close) {
     val stage = stage()
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     var center by rememberSaveable { mutableStateOf(start) }
-    var category by rememberSaveable { mutableStateOf(Category.Sights) }
+    var category by rememberSaveable { mutableStateOf(first) }
     var radius by rememberSaveable { mutableIntStateOf(1500) }
     var found by remember { mutableStateOf<Pair<NearbyRequest, List<NearbySpot>>?>(null) }
     var failed by remember { mutableStateOf(false) }
@@ -69,7 +72,10 @@ import java.net.URL
     val message = t(R.string.added_to_day)
     spots.forEach { spot ->
         Card(gap = 4.dp) {
-            Strong(spot.place.name)
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                Box(Modifier.size(44.dp).background(MaterialTheme.colorScheme.secondaryContainer, MaterialTheme.shapes.small), Alignment.Center) { Icon(categoryIcon(category), null, tint = MaterialTheme.colorScheme.onSecondaryContainer) }
+                Strong(spot.place.name, Modifier.weight(1f))
+            }
             Hint(listOf(distance(spot.distance), spot.place.area).filter { it.isNotBlank() }.joinToString(" · "))
             if (spot.hours != null) Hint(t(R.string.hours_listed, spot.hours))
             if (spot.halal || spot.stepFree) FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -119,8 +125,11 @@ import java.net.URL
         }
         Hint(t(R.string.photos_note))
     }
-    if (BuildConfig.LISTINGS && stage.desk.cloud != null) Listing(place)
+    PlaceListing(place)
 }
+
+/** Google's entry, only where the build has one. */
+@Composable internal fun PlaceListing(place: Place) { if (BuildConfig.LISTINGS && stage().desk.cloud != null) Listing(place) }
 
 /** Google's entry for a place, looked up by the server so that no Google key is in the app. */
 @Composable private fun Listing(place: Place) {
