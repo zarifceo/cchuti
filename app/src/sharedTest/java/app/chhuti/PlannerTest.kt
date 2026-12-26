@@ -40,7 +40,7 @@ open class PlannerTest {
         val home = Home(app) { url -> answer(url) }
         val desk = Desk(TripBook(TripStore(file), { it.upgraded() }))
         restoration.setContent { ChhutiTheme { Planner(home, desk, content) } }
-        ui.waitUntil(20_000) { ui.onAllNodesWithText(word(R.string.explore_title)).fetchSemanticsNodes().isNotEmpty() }
+        ui.waitUntil(20_000) { ui.onAllNodesWithText(word(R.string.base_home)).fetchSemanticsNodes().isNotEmpty() }
     }
 
     private fun name(english: String, bangla: String) = if (bengali) bangla else english

@@ -43,6 +43,7 @@ internal class Content(
     val credits: Map<String, Credit> = emptyMap(),
     val climateSource: String = "",
     val advice: AdviceFile? = null,
+    val gallery: Gallery = Gallery(),
 ) {
     fun country(id: String?) = catalog.get(id)
     fun rulesFor(trip: Trip): CountryFile? = catalog.get(trip.mainCountry(atlas))

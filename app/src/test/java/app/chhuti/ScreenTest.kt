@@ -2,6 +2,8 @@ package app.chhuti
 
 import android.graphics.Bitmap
 import android.graphics.Canvas
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.runtime.*
 import androidx.compose.ui.platform.ViewRootForTest
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.*
@@ -30,9 +32,23 @@ abstract class ScreenTest {
     internal fun open(desk: Desk) {
         val home = Home(app) { url -> answer(url) }
         ui.setContent { ChhutiTheme { Planner(home, desk, content) } }
-        await { ui.onAllNodesWithText(word(R.string.explore_title)).fetchSemanticsNodes().isNotEmpty() }
+        await { ui.onAllNodesWithText(word(R.string.base_home)).fetchSemanticsNodes().isNotEmpty() }
     }
     internal fun open(trips: List<Trip>) { TripStore(file).save(AppState(trips)); open(Desk(TripBook(TripStore(file), { it.upgraded() }))) }
+
+    /** One page or piece alone, with everything it can reach. */
+    internal fun show(trips: List<Trip> = emptyList(), desk: Desk? = null, home: Home = Home(app) { url -> answer(url) }, body: @Composable (Stage) -> Unit) {
+        if (desk == null) TripStore(file).save(AppState(trips))
+        val used = desk ?: Desk(TripBook(TripStore(file), { it.upgraded() }))
+        ui.setContent {
+            val shelf by used.book.view.collectAsState()
+            val nav = rememberNav()
+            val scope = rememberCoroutineScope()
+            val stage = remember { Stage(home, used, content, nav, SnackbarHostState(), scope, "Undo") }
+            ChhutiTheme { if (shelf is Shelf.Open) CompositionLocalProvider(LocalStage provides stage) { body(stage) } }
+        }
+        await { used.book.view.value is Shelf.Open }
+    }
 
     protected fun word(id: Int, vararg values: Any) = app.getString(id, *values)
     protected fun await(check: () -> Boolean) { ui.waitForIdle(); ui.waitUntil(20_000, check) }

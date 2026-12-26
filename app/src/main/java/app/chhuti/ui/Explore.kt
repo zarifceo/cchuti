@@ -51,7 +51,7 @@ import java.time.LocalDate
         }
         if (next != null) item { NextTrip(next, today, Modifier.padding(start = 20.dp, end = 20.dp, top = 16.dp)) }
         item {
-            Surface({ stage.nav.home(Tab.WHERE) }, Modifier.fillMaxWidth().padding(20.dp), shape = MaterialTheme.shapes.large, color = MaterialTheme.colorScheme.secondary, contentColor = MaterialTheme.colorScheme.onSecondary) {
+            Surface({ stage.nav.open(Page.Where) }, Modifier.fillMaxWidth().padding(20.dp), shape = MaterialTheme.shapes.large, color = MaterialTheme.colorScheme.secondary, contentColor = MaterialTheme.colorScheme.onSecondary) {
                 Row(Modifier.padding(20.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
                     Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                         Text(t(R.string.where_card_title), style = MaterialTheme.typography.titleLarge)

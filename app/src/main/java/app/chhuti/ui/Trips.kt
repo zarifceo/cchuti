@@ -45,7 +45,7 @@ import java.util.UUID
             }
         }
         if (stage.desk.who != null) item { LooseTrips() }
-        if (state.trips.isEmpty()) item { Empty(Icons.Rounded.Luggage, t(R.string.trips_empty_title), t(R.string.trips_empty_text), t(R.string.tab_explore)) { stage.nav.home(Tab.EXPLORE) } }
+        if (state.trips.isEmpty()) item { Empty(Icons.Rounded.Luggage, t(R.string.trips_empty_title), t(R.string.trips_empty_text), t(R.string.tab_explore)) { stage.nav.home(Tab.DISCOVER) } }
         fun trips(title: Int, list: List<Trip>) {
             if (list.isEmpty()) return
             item(title) { Section(t(title)) }

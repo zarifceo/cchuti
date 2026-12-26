@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="base_home">হোম</string>
+    <string name="base_discover">ঘুরে দেখুন</string>
+    <string name="base_book">বুকিং</string>
+    <string name="base_community">কমিউনিটি</string>
+</resources>
