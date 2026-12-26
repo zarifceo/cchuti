@@ -200,8 +200,6 @@ export function checkBengaliCountry(base, bn) {
   return problems
 }
 
-/** The artwork that came with version 3.2 and still waits for a photo. Everything else needs a credit. */
-const artwork = ["istanbul", "kathmandu", "krabi", "male", "paris", "singapore"]
 
 /** Licences whose terms the app meets by naming the author and linking the licence. NC and ND are not among them. */
 export const allowedLicence = /^(CC BY(-SA)? [1-4]\.\d( [a-z]{2,4})?|CC0|Public domain)$/
@@ -209,7 +207,7 @@ export const allowedLicence = /^(CC BY(-SA)? [1-4]\.\d( [a-z]{2,4})?|CC0|Public 
 /** Every cover photo names its author, licence and source, and every credit has its photo. */
 export function checkCredits(credits, covers) {
   const problems = []
-  for (const id of covers) if (!credits[id] && !artwork.includes(id)) problems.push(`${id}.webp has no credit`)
+  for (const id of covers) if (!credits[id]) problems.push(`${id}.webp has no credit`)
   for (const [id, c] of Object.entries(credits)) {
     if (!covers.includes(id)) problems.push(`${id} has a credit but no picture`)
     for (const key of ["title", "artist", "license", "licenseUrl", "source"]) if (typeof c[key] !== "string" || !c[key].trim()) problems.push(`${id} ${key} is missing`)

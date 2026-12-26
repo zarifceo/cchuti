@@ -1,4 +1,11 @@
 {
+  "abu-dhabi": {
+    "title": "Abu Dhabi corniche from Marina Mall",
+    "artist": "Luca",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Abu_Dhabi_corniche_from_Marina_Mall.jpg"
+  },
   "agra": {
     "title": "Taj Mahal (Edited)",
     "artist": "Yann Forget / Wikimedia Commons",
@@ -13,12 +20,96 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
     "source": "https://commons.wikimedia.org/wiki/File:KeizersgrachtReguliersgrachtAmsterdam.jpg"
   },
+  "antalya": {
+    "title": "Kaleiçi görünümü",
+    "artist": "Cobija",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Kalei%C3%A7i_g%C3%B6r%C3%BCn%C3%BCm%C3%BC.JPG"
+  },
+  "athens-and-santorini": {
+    "title": "Island hopping with a ferry in Santorini, Greece",
+    "artist": "dronepicr",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Island_hopping_with_a_ferry_in_Santorini,_Greece.jpg"
+  },
+  "athens": {
+    "title": "The Acropolis of Athens viewed from the Hill of the Muses (14220794964)",
+    "artist": "Carole Raddato from FRANKFURT, Germany",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:The_Acropolis_of_Athens_viewed_from_the_Hill_of_the_Muses_(14220794964).jpg"
+  },
+  "baku": {
+    "title": "View From Maidens Tower (221090097)",
+    "artist": "Francisco Anzola",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:View_From_Maidens_Tower_(221090097).jpeg"
+  },
+  "bali": {
+    "title": "Brantan Bali Pura-Ulun-Danu-Bratan-02",
+    "artist": "Photo by CEphoto, Uwe Aranas or alternatively © CEphoto, Uwe Aranas",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Brantan_Bali_Pura-Ulun-Danu-Bratan-02.jpg"
+  },
+  "bandarban": {
+    "title": "View from the Nilachol point in a cloudy day, Bandarban",
+    "artist": "Syed Sajidul Islam",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:View_from_the_Nilachol_point_in_a_cloudy_day,_Bandarban.jpg"
+  },
+  "bangkok-and-krabi": {
+    "title": "Isla Ko Phi Phi Don, Tailandia, 2013-08-19, DD 04",
+    "artist": "Diego Delso",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Isla_Ko_Phi_Phi_Don,_Tailandia,_2013-08-19,_DD_04.JPG"
+  },
+  "bangkok": {
+    "title": "Wat Arun on the sunset",
+    "artist": "Trip.with.taste",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Wat_Arun_on_the_sunset.jpg"
+  },
+  "barcelona": {
+    "title": "Aerial view of Barcelona, Spain (51227309370)",
+    "artist": "dronepicr",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Barcelona,_Spain_(51227309370).jpg"
+  },
+  "beijing": {
+    "title": "The Mutianyu section of the Great Wall of China",
+    "artist": "Lloyd Tudor",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:The_Mutianyu_section_of_the_Great_Wall_of_China.jpg"
+  },
+  "berlin": {
+    "title": "Brandenburger Tor abends",
+    "artist": "Thomas Wolf, www.foto-tw.de",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Brandenburger_Tor_abends.jpg"
+  },
   "bhutan-valleys": {
     "title": "Pubakha Dzong 2019-08-24",
     "artist": "Christopher J. Fynn",
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Pubakha_Dzong_2019-08-24.jpg"
+  },
+  "busan": {
+    "title": "Colorful houses in Gamcheon Culture Village at sunset in Busan South Korea",
+    "artist": "Basile Morin",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Colorful_houses_in_Gamcheon_Culture_Village_at_sunset_in_Busan_South_Korea.jpg"
   },
   "cairo": {
     "title": "All Gizah Pyramids",
@@ -27,12 +118,138 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
     "source": "https://commons.wikimedia.org/wiki/File:All_Gizah_Pyramids.jpg"
   },
+  "cappadocia": {
+    "title": "Hot air balloon ride at sunrise in Cappadocia",
+    "artist": "Wolfgang Moroder",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Hot_air_balloon_ride_at_sunrise_in_Cappadocia.JPG"
+  },
+  "cebu": {
+    "title": "Badian Kawasan Falls Cebu",
+    "artist": "Shemlongakit",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Badian_Kawasan_Falls_Cebu.jpg"
+  },
+  "chiang-mai": {
+    "title": "Chedi of Wat Phra That Doi Suthep 1",
+    "artist": "Christophe95",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Chedi_of_Wat_Phra_That_Doi_Suthep_1.jpg"
+  },
+  "colombo": {
+    "title": "Beira Lake and Gangaramaya Temple",
+    "artist": "Adbar",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Beira_Lake_and_Gangaramaya_Temple.jpg"
+  },
+  "coxs-bazar": {
+    "title": "Inani Beach Fishing Boat Silhouette Bay of Bengal Bangladesh",
+    "artist": "TausifAlHossain",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Inani_Beach_Fishing_Boat_Silhouette_Bay_of_Bengal_Bangladesh.jpg"
+  },
+  "da-nang": {
+    "title": "My Khe Beach, Da Nang, Vietnam",
+    "artist": ". Ray in Manila",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:My_Khe_Beach,_Da_Nang,_Vietnam.jpg"
+  },
+  "darjeeling": {
+    "title": "Darjeeling Himalayan Railway,toy train (1)",
+    "artist": "Syed Sajidul Islam",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Darjeeling_Himalayan_Railway,toy_train_(1).jpg"
+  },
+  "delhi": {
+    "title": "Humayun Tomb, Delhi, running fountain",
+    "artist": "Dennis G. Jarvis",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Humayun_Tomb,_Delhi,_running_fountain.jpg"
+  },
   "dhaka": {
     "title": "The fort of lalbag (photographed by MdIHT)2",
     "artist": "Mdiht",
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "source": "https://commons.wikimedia.org/wiki/File:The_fort_of_lalbag_(photographed_by_MdIHT)2.jpg"
+  },
+  "doha": {
+    "title": "Dhow with West Bay skyline in the background",
+    "artist": "Alex Sergeev (www.asergeev.com)",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Dhow_with_West_Bay_skyline_in_the_background.jpg"
+  },
+  "dubai": {
+    "title": "Cityscape of Dubai Creek",
+    "artist": "Phil6007",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Cityscape_of_Dubai_Creek.jpg"
+  },
+  "el-nido": {
+    "title": "Big Lagoon at El Nido, Palawan, Philippines",
+    "artist": "Marciano Villavito",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Big_Lagoon_at_El_Nido,_Palawan,_Philippines.jpg"
+  },
+  "ella": {
+    "title": "Nine Arches Bridge, Demodara 2023-04-29-1",
+    "artist": "Alexey Komarov",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Nine_Arches_Bridge,_Demodara_2023-04-29-1.jpg"
+  },
+  "galle": {
+    "title": "Galle Fort Lighthouse",
+    "artist": "Rovin Shanila",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Galle_Fort_Lighthouse.jpg"
+  },
+  "golden-triangle": {
+    "title": "Sunset at Taj Mahal, Agra",
+    "artist": "Sachin Ghai",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Sunset_at_Taj_Mahal,_Agra.jpg"
+  },
+  "guangzhou": {
+    "title": "Zhujiang New Town at night, Guangzhou (5929153722)",
+    "artist": "Eduardo M. C.",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Zhujiang_New_Town_at_night,_Guangzhou_(5929153722).jpg"
+  },
+  "hill-tracts": {
+    "title": "Sajek Valley 20161205",
+    "artist": "G.B. G.Son",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Sajek_Valley_20161205.jpg"
+  },
+  "hunza": {
+    "title": "In the middle of Attabad Lake, Hunza Valley, Pakistan. Passu cones in the background",
+    "artist": "Fateen Younis",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:In_the_middle_of_Attabad_Lake,_Hunza_Valley,_Pakistan._Passu_cones_in_the_background.jpg"
+  },
+  "istanbul": {
+    "title": "Blue Mosque (Istanbul)",
+    "artist": "Bernard Gagnon",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Blue_Mosque_(Istanbul).jpg"
   },
   "jaipur": {
     "title": "20191218 Pałac Wiatrów w Jaipurze 1129 9124",
@@ -48,12 +265,54 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Mount_Fuji_and_Shinkansen_N700.jpg"
   },
+  "jeddah": {
+    "title": "Al-Balad, Yeda, Arabia Saudita, 2025-05-24, DD 24",
+    "artist": "Diego Delso",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Al-Balad,_Yeda,_Arabia_Saudita,_2025-05-24,_DD_24.jpg"
+  },
+  "kandy": {
+    "title": "Kandy Lake and the Temple of the Sacred Tooth Relic, Kandy",
+    "artist": "Niranjan Ramamurthy",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Kandy_Lake_and_the_Temple_of_the_Sacred_Tooth_Relic,_Kandy.jpg"
+  },
+  "kathmandu": {
+    "title": "Gilded spire and Buddha eyes of Swayambhunath stupa (2026-11-23-1500)",
+    "artist": "Vysakh Premkumar",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Gilded_spire_and_Buddha_eyes_of_Swayambhunath_stupa_(2026-11-23-1500).jpg"
+  },
   "kolkata": {
     "title": "Victoria Memorial situated in Kolkata",
     "artist": "Subhrajyoti07",
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Victoria_Memorial_situated_in_Kolkata.jpg"
+  },
+  "korea-by-train": {
+    "title": "Sky Capsule train at Haeundae Blueline Park, Busan",
+    "artist": "VN.NguyenDucDuy",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Sky_Capsule_train_at_Haeundae_Blueline_Park,_Busan.jpg"
+  },
+  "krabi": {
+    "title": "Railay beach, Krabi province, Thailand 2018 2",
+    "artist": "Karelj",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Railay_beach,_Krabi_province,_Thailand_2018_2.jpg"
+  },
+  "kuakata": {
+    "title": "Fishing trawler silhouetted against golden sunset path Lebur Char Kuakata 20261211 163154",
+    "artist": "TanvirSdq",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Fishing_trawler_silhouetted_against_golden_sunset_path_Lebur_Char_Kuakata_20261211_163154.jpg"
   },
   "kuala-lumpur": {
     "title": "Moonrise over kuala lumpur",
@@ -62,12 +321,96 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
     "source": "https://commons.wikimedia.org/wiki/File:Moonrise_over_kuala_lumpur.jpg"
   },
+  "kunming": {
+    "title": "Shilin Yunnan China Shilin-Stone-Forest-05",
+    "artist": "Photo by CEphoto, Uwe Aranas or alternatively © CEphoto, Uwe Aranas",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Shilin_Yunnan_China_Shilin-Stone-Forest-05.jpg"
+  },
   "kyoto": {
     "title": "Water reflection of Kinkaku-ji Temple a sunny day, Kyoto, Japan",
     "artist": "Basile Morin",
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Water_reflection_of_Kinkaku-ji_Temple_a_sunny_day,_Kyoto,_Japan.jpg"
+  },
+  "lahore": {
+    "title": "Badshahi Mosque front picture",
+    "artist": "Romero Maia",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Badshahi_Mosque_front_picture.jpg"
+  },
+  "langkawi": {
+    "title": "Langkawi Sky Bridge (November 2016)",
+    "artist": "Engin Akyurt",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Langkawi_Sky_Bridge_(November_2016).jpg"
+  },
+  "london": {
+    "title": "Tower Bridge from Shad Thames",
+    "artist": "User:Colin / Wikimedia Commons",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Tower_Bridge_from_Shad_Thames.jpg"
+  },
+  "maafushi": {
+    "title": "Maafushi-Beach-Maldives",
+    "artist": "Nicolai Edgar Andersen",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Maafushi-Beach-Maldives.jpg"
+  },
+  "madinah": {
+    "title": "Courtyard of Al-Masjid al-Nabawi - panoramio",
+    "artist": "Tevfik Teker",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Courtyard_of_Al-Masjid_al-Nabawi_-_panoramio.jpg"
+  },
+  "makkah-and-madinah": {
+    "title": "Courtyard of Al-Masjid al-Nabawi - panoramio",
+    "artist": "Tevfik Teker",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Courtyard_of_Al-Masjid_al-Nabawi_-_panoramio.jpg"
+  },
+  "makkah": {
+    "title": "Courtyard of the Great Mosque of Mecca, Saudi Arabia (2)",
+    "artist": "Richard Mortel",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Courtyard_of_the_Great_Mosque_of_Mecca,_Saudi_Arabia_(2).jpg"
+  },
+  "malaysia-city-and-islands": {
+    "title": "Cenang Beach view, Langkawi",
+    "artist": "NickLubushko",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Cenang_Beach_view,_Langkawi.jpg"
+  },
+  "male": {
+    "title": "Malé",
+    "artist": "Shahee Ilyas",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Mal%C3%A9.jpg"
+  },
+  "marrakesh": {
+    "title": "Koutoubia minaret from the city",
+    "artist": "Schorle",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Koutoubia_minaret_from_the_city.JPG"
+  },
+  "muscat": {
+    "title": "Aerial view of the coastline of Muttrah",
+    "artist": "Izeberg007",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_the_coastline_of_Muttrah.jpg"
   },
   "nepal-valley-and-lakes": {
     "title": "Colorful Boats waiting in the bank of Fewa Lake, Pokhara during rainy season. (By Saroj Pandey)",
@@ -76,12 +419,26 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Colorful_Boats_waiting_in_the_bank_of_Fewa_Lake,_Pokhara_during_rainy_season._(By_Saroj_Pandey).jpg"
   },
+  "new-york": {
+    "title": "View of Empire State Building from Rockefeller Center New York City dllu (cropped)",
+    "artist": "Dllu",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:View_of_Empire_State_Building_from_Rockefeller_Center_New_York_City_dllu_(cropped).jpg"
+  },
   "osaka": {
     "title": "Osaka-Castle-cherry-blossom-2018-Luka-Peternel",
     "artist": "Luka Peternel",
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Osaka-Castle-cherry-blossom-2018-Luka-Peternel.jpg"
+  },
+  "paris": {
+    "title": "La Tour Eiffel vue de la Tour Saint-Jacques, Paris août 2014 (2)",
+    "artist": "Yann Caradec from Paris, France",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:La_Tour_Eiffel_vue_de_la_Tour_Saint-Jacques,_Paris_ao%C3%BBt_2014_(2).jpg"
   },
   "paro": {
     "title": "Bhutan-Paro-132-Taktshang-Tigernest-gje",
@@ -90,12 +447,47 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Bhutan-Paro-132-Taktshang-Tigernest-gje.jpg"
   },
+  "pattaya": {
+    "title": "The Sancturay of Truth, Pattaya, Thailand",
+    "artist": "SvenErik1968",
+    "license": "CC BY-SA 3.0 no",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/no/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:The_Sancturay_of_Truth,_Pattaya,_Thailand.JPG"
+  },
+  "penang": {
+    "title": "Kek Lok Si Temple (I)",
+    "artist": "Supanut Arunoprayote",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Kek_Lok_Si_Temple_(I).jpg"
+  },
+  "phnom-penh": {
+    "title": "02-Throne Hall Royal Palace-nX-5",
+    "artist": "PsamatheM",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:02-Throne_Hall_Royal_Palace-nX-5.jpg"
+  },
   "pokhara": {
     "title": "Phewa-See",
     "artist": "Ummidnp",
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Phewa-See.jpg"
+  },
+  "rangamati": {
+    "title": "Kaptai Lake Hills and Sky",
+    "artist": "Md. Ataur Rahaman",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Kaptai_Lake_Hills_and_Sky.jpg"
+  },
+  "rome-and-venice": {
+    "title": "Gondolas and Church of San Giorgio Maggiore. Venice, Italy",
+    "artist": "Ввласенко",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Gondolas_and_Church_of_San_Giorgio_Maggiore._Venice,_Italy.jpg"
   },
   "rome": {
     "title": "Colosseo 2020",
@@ -104,12 +496,96 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Colosseo_2020.jpg"
   },
+  "saint-martin": {
+    "title": "Saint Martin's Island",
+    "artist": "Niaz morshed Shovon",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Saint_Martin%27s_Island.JPG"
+  },
+  "sajek": {
+    "title": "Sajek Valley Rangamati 2",
+    "artist": "Abdul Momin",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Sajek_Valley_Rangamati_2.jpg"
+  },
+  "santorini": {
+    "title": "Village of Oia, Santorini (38640583721)",
+    "artist": "Eduard Marmet",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Village_of_Oia,_Santorini_(38640583721).jpg"
+  },
+  "seoul": {
+    "title": "Bukchon-ro 11-gil street with hanok houses at blue hour in Bukchon Hanok Village Seoul",
+    "artist": "Basile Morin",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Bukchon-ro_11-gil_street_with_hanok_houses_at_blue_hour_in_Bukchon_Hanok_Village_Seoul.jpg"
+  },
+  "shanghai": {
+    "title": "Pudong skyline at dusk",
+    "artist": "Lloyd Tudor",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Pudong_skyline_at_dusk.jpg"
+  },
   "siem-reap": {
     "title": "20171126 Angkor Wat 4712 DxO",
     "artist": "Jakub Hałun",
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "source": "https://commons.wikimedia.org/wiki/File:20171126_Angkor_Wat_4712_DxO.jpg"
+  },
+  "singapore": {
+    "title": "Marina Bay, Singapore (P1110047)",
+    "artist": "Matti Blume",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Marina_Bay,_Singapore_(P1110047).jpg"
+  },
+  "sreemangal": {
+    "title": "Tea garden with blue sky",
+    "artist": "Sujitpauldu",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Tea_garden_with_blue_sky.jpg"
+  },
+  "sri-lanka-by-train": {
+    "title": "A Train Crosses The Nine Arches Bridge (243270425)",
+    "artist": "Angshuman Chatterjee",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:A_Train_Crosses_The_Nine_Arches_Bridge_(243270425).jpeg"
+  },
+  "srinagar": {
+    "title": "Dal Lake Hazratbal Srinagar",
+    "artist": "Suhail Skindar Sofi",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Dal_Lake_Hazratbal_Srinagar.jpg"
+  },
+  "sundarbans": {
+    "title": "Deer in riverside of Sundarbans",
+    "artist": "Syedabbas321",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Deer_in_riverside_of_Sundarbans.jpg"
+  },
+  "sydney": {
+    "title": "Sydney Opera House and Harbour Bridge Dusk (2) 2019-06-21",
+    "artist": "Benh LIEU SONG ( Flickr )",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Sydney_Opera_House_and_Harbour_Bridge_Dusk_(2)_2019-06-21.jpg"
+  },
+  "sylhet-tea-country": {
+    "title": "Zareen Tea Estate Sylhet Division - Bangladesh",
+    "artist": "Adam Jones from Kelowna, BC, Canada",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Zareen_Tea_Estate_Sylhet_Division_-_Bangladesh.jpg"
   },
   "sylhet": {
     "title": "Ratargul 0276",
@@ -118,6 +594,27 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Ratargul_0276.jpg"
   },
+  "taipei": {
+    "title": "Taipei Taiwan Taipei-101-Tower-01",
+    "artist": "Photo by CEphoto, Uwe Aranas or alternatively © CEphoto, Uwe Aranas",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Taipei_Taiwan_Taipei-101-Tower-01.jpg"
+  },
+  "tbilisi": {
+    "title": "Narikala Fortress over the city. 2017",
+    "artist": "Zysko serhii",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Narikala_Fortress_over_the_city._2017.jpg"
+  },
+  "thimphu": {
+    "title": "Tashichho Dzong, Bhutan 13",
+    "artist": "Bernard Gagnon",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Tashichho_Dzong,_Bhutan_13.jpg"
+  },
   "tokyo": {
     "title": "Skyscrapers of Shinjuku 2009 January",
     "artist": "Morio",
@@ -125,11 +622,39 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
     "source": "https://commons.wikimedia.org/wiki/File:Skyscrapers_of_Shinjuku_2009_January.jpg"
   },
+  "toronto": {
+    "title": "Toronto Skyline Summer 2020",
+    "artist": "Aaron Davis",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Toronto_Skyline_Summer_2020.jpg"
+  },
+  "turkiye-highlights": {
+    "title": "Cappadociasunrise",
+    "artist": "Ivankazaryan",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Cappadociasunrise.jpg"
+  },
   "venice": {
     "title": "Canal Grande Chiesa della Salute e Dogana dal ponte dell Accademia",
     "artist": "Wolfgang Moroder",
     "license": "CC BY-SA 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
     "source": "https://commons.wikimedia.org/wiki/File:Canal_Grande_Chiesa_della_Salute_e_Dogana_dal_ponte_dell_Accademia.jpg"
+  },
+  "vietnam-north-to-south": {
+    "title": "View of sea from Titov Island, Ha Long Bay, Vietnam, 20240128 1343 3738",
+    "artist": "Jakub Hałun",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:View_of_sea_from_Titov_Island,_Ha_Long_Bay,_Vietnam,_20240128_1343_3738.jpg"
+  },
+  "yogyakarta": {
+    "title": "Borobudur-Nothwest-view",
+    "artist": "Gunawan Kartapranata",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Borobudur-Nothwest-view.jpg"
   }
 }
