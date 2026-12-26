@@ -45,7 +45,7 @@ No pull request was opened. Merge the branch into `main` when 5.0 is accepted.
 | **Group** | Shared trips with roles, codes, votes, clash choice and history from 4.0, now with chat and a shared album | No push messages |
 | **Before, during and after** | Home shows the next step before a trip, today's plan and next stop during it, and the story, globe, stamps and figures afterwards. Cards to share as pictures. | |
 | **Without an account** | Everything on the phone works. The trips can move into an account later. | |
-| **Look** | New design, new logo, light, grey dark and true black, English and Bengali. Real photos with credits: 97 of 99 covers in the app, 680 of guides and places and 186 of 234 dishes from Wikimedia. | 2 covers come from the web and 63 places have only a symbol. Bengali was not read by a native speaker. |
+| **Look** | New design, new logo, light, grey dark and true black, English and Bengali. Real photos with credits: all 99 covers in the app, 680 of guides and places and 186 of 234 dishes from Wikimedia. | 63 places have only a symbol. Bengali was not read by a native speaker. |
 | Where to go | Ranks 39 countries for passports, dates, people, budget and interests, with reasons on each card | No live fares. 21 countries show "not checked". |
 | Entry rules | 18 countries, English and Bengali, with evidence for each sentence in `docs/evidence/` | Ordinary Bangladeshi passport only. Cambodia and Oman are held in `docs/evidence/held/`. |
 | Guides | 84 guides, 620 places with OpenStreetMap ids, 15 routes, all in Bengali too | Tips avoid prices and hours on purpose |
@@ -121,7 +121,7 @@ Decisions worth knowing:
 
 **Content that needs a second look**
 
-- **Cover photos:** somebody who knows Saint Martin's should confirm its picture. The place is known only from the photo's own title. Interlaken and Phuket have no cover in the app yet and load one from the web.
+- **Cover photos:** somebody who knows Saint Martin's should confirm its picture. The place is known only from the photo's own title.
 
 
 Rules change. The app warns after 60 days. These are known to be open:

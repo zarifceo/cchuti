@@ -258,6 +258,13 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "source": "https://commons.wikimedia.org/wiki/File:In_the_middle_of_Attabad_Lake,_Hunza_Valley,_Pakistan._Passu_cones_in_the_background.jpg"
   },
+  "interlaken": {
+    "title": "Eiger, Mönch und Jungfrau - Panorama",
+    "artist": "Barbara Steinemann",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Eiger,_M%C3%B6nch_und_Jungfrau_-_Panorama.jpg"
+  },
   "istanbul": {
     "title": "Blue Mosque (Istanbul)",
     "artist": "Bernard Gagnon",
@@ -315,11 +322,11 @@
     "source": "https://commons.wikimedia.org/wiki/File:Sky_Capsule_train_at_Haeundae_Blueline_Park,_Busan.jpg"
   },
   "krabi": {
-    "title": "Railay beach, Krabi province, Thailand 2018 2",
-    "artist": "Karelj",
-    "license": "Public domain",
-    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Railay_beach,_Krabi_province,_Thailand_2018_2.jpg",
-    "source": "https://commons.wikimedia.org/wiki/File:Railay_beach,_Krabi_province,_Thailand_2018_2.jpg"
+    "title": "2016 Prowincja Krabi, Łodzie w przystani Noppharat Thara (02)",
+    "artist": "Photo: Marcin Konsek / Wikimedia Commons",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2016_Prowincja_Krabi,_%C5%81odzie_w_przystani_Noppharat_Thara_(02).jpg"
   },
   "kuakata": {
     "title": "Fishing trawler silhouetted against golden sunset path Lebur Char Kuakata 20261211 163154",
@@ -488,6 +495,13 @@
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "source": "https://commons.wikimedia.org/wiki/File:02-Throne_Hall_Royal_Palace-nX-5.jpg"
+  },
+  "phuket": {
+    "title": "Пляжи Ката-Ной, Ката и Карон со смотровой - panoramio",
+    "artist": "Александр Попрыгин",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:%D0%9F%D0%BB%D1%8F%D0%B6%D0%B8_%D0%9A%D0%B0%D1%82%D0%B0-%D0%9D%D0%BE%D0%B9,_%D0%9A%D0%B0%D1%82%D0%B0_%D0%B8_%D0%9A%D0%B0%D1%80%D0%BE%D0%BD_%D1%81%D0%BE_%D1%81%D0%BC%D0%BE%D1%82%D1%80%D0%BE%D0%B2%D0%BE%D0%B9_-_panoramio.jpg"
   },
   "pokhara": {
     "title": "Phewa-See",
