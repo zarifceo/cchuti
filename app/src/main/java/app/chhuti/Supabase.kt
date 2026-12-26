@@ -40,7 +40,7 @@ internal fun sessionFrom(data: JsonElement): Session = understood {
 }
 
 /** An answer that isn't what the service promised, for example from a hotel's Wi-Fi login page, counts as no connection. */
-private inline fun <T> understood(read: () -> T): T = try { read() }
+internal inline fun <T> understood(read: () -> T): T = try { read() }
     catch (e: IllegalArgumentException) { throw IOException("Unexpected answer", e) }
     catch (e: NoSuchElementException) { throw IOException("Unexpected answer", e) }
 
@@ -59,10 +59,10 @@ internal class Supabase(private val transport: Transport) {
     constructor(project: Project) : this(SupabaseHttp(project.url.also { require(project.valid) }, project.key))
     private val table = "/rest/v1/chhuti_backups"
 
-    private suspend fun call(path: String, method: String = "POST", token: String? = null,
+    suspend fun call(path: String, method: String = "POST", token: String? = null,
                              body: JsonObject? = null) = transport.request(path,method,token,body)
     private suspend fun get(path: String, token: String) = call("/rest/v1/$path", "GET", token).jsonArray.map { it.jsonObject }
-    private suspend fun rpc(name: String, token: String, body: JsonObjectBuilder.() -> Unit = {}) =
+    suspend fun rpc(name: String, token: String, body: JsonObjectBuilder.() -> Unit = {}) =
         call("/rest/v1/rpc/$name", token = token, body = buildJsonObject(body))
 
     suspend fun listing(access: String, place: Place): JsonObject = call("/functions/v1/place-details", token = access, body = buildJsonObject {

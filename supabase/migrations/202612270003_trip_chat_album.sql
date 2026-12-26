@@ -16,10 +16,13 @@ create table public.chhuti_messages (
     name text not null,
     body text not null check (char_length(body) <= 2000),
     reply_to uuid references public.chhuti_messages(id) on delete set null,
+    -- Its place in the chat, and the number of the last change to it.
     seq bigint not null,
+    changed bigint not null,
     deleted boolean not null default false,
     created_at timestamptz not null default now(),
-    unique (trip_id, seq)
+    unique (trip_id, seq),
+    unique (trip_id, changed)
 );
 create index chhuti_messages_author on public.chhuti_messages(author);
 create index chhuti_messages_reply on public.chhuti_messages(reply_to);
@@ -74,6 +77,7 @@ as $$
 declare
     me uuid := chhuti_private.need_trip(trip);
     words text := chhuti_private.clean(body, true);
+    number bigint;
     m public.chhuti_messages;
 begin
     select * into m from public.chhuti_messages x where x.id = chhuti_send.id;
@@ -86,15 +90,16 @@ begin
     -- An answer to something that has gone meanwhile is still worth sending.
     if not exists (select from public.chhuti_messages x where x.id = reply_to and x.trip_id = trip) then reply_to := null; end if;
     perform chhuti_private.spend('message', 500);
-    insert into public.chhuti_messages(id, trip_id, author, name, body, reply_to, seq)
-        values (id, trip, me, (select x.name from public.chhuti_members x where x.trip_id = trip and x.user_id = me), words, reply_to, chhuti_private.next_message(trip)) returning * into m;
+    number := chhuti_private.next_message(trip);
+    insert into public.chhuti_messages(id, trip_id, author, name, body, reply_to, seq, changed)
+        values (id, trip, me, (select x.name from public.chhuti_members x where x.trip_id = trip and x.user_id = me), words, reply_to, number, number) returning * into m;
     return chhuti_private.message_card(m, me);
 exception
     when unique_violation then raise exception using errcode = 'PT409', message = 'message_taken';
 end;
 $$;
 
--- With [after]: everything that changed since, oldest first. Otherwise the latest messages, or those before [before].
+-- With [after]: everything written or deleted since. Otherwise the latest messages, or those before [before].
 -- "last" is the number to ask after next time.
 create function public.chhuti_messages_since(trip uuid, after bigint default null, before bigint default null) returns jsonb
 language plpgsql stable security definer set search_path = ''
@@ -108,10 +113,10 @@ declare
     more boolean;
 begin
     if after is not null then
-        page := array(select m from public.chhuti_messages m where m.trip_id = trip and m.seq > after order by m.seq limit size + 1);
+        page := array(select m from public.chhuti_messages m where m.trip_id = trip and m.changed > after order by m.changed limit size + 1);
         more := cardinality(page) > size;
         page := page[1:size];
-        if more then head := page[size].seq; end if;
+        if more then head := page[size].changed; end if;
     else
         page := array(select m from public.chhuti_messages m where m.trip_id = trip and (before is null or m.seq < before) order by m.seq desc limit size + 1);
         more := cardinality(page) > size;
@@ -132,7 +137,7 @@ begin
     select m.trip_id into trip from public.chhuti_messages m where m.id = chhuti_unsend.id and m.author = me and not m.deleted;
     if not found then raise exception using errcode = 'PT404', message = 'message_not_found'; end if;
     perform chhuti_private.need_trip(trip);
-    update public.chhuti_messages m set body = '', deleted = true, seq = chhuti_private.next_message(trip) where m.id = chhuti_unsend.id and not m.deleted;
+    update public.chhuti_messages m set body = '', deleted = true, changed = chhuti_private.next_message(trip) where m.id = chhuti_unsend.id and not m.deleted;
     return true;
 end;
 $$;
