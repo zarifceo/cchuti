@@ -79,7 +79,7 @@ internal sealed interface Next {
  * A visa comes before money is spent on flights, and flights before hotels. A form for the border only matters once the
  * trip is near.
  */
-internal fun Trip.next(atlas: Atlas, rules: (String) -> CountryFile?, today: LocalDate, rates: Map<String, BigDecimal> = emptyMap()): Next {
+internal fun Trip.next(atlas: Atlas, rules: (String) -> CountryFile?, today: LocalDate, rates: Map<String, BigDecimal> = emptyMap(), home: String = "DAC"): Next {
     val route = visits(atlas)
     val borders = if (rulesApply) route.map { it.country }.distinct().mapNotNull(rules) else emptyList()
     val blocking = setOf(Fit.NOT_OPEN, Fit.TOO_LATE, Fit.STAY_TOO_LONG, Fit.LIMITED)
@@ -93,7 +93,8 @@ internal fun Trip.next(atlas: Atlas, rules: (String) -> CountryFile?, today: Loc
     steps.firstOrNull { it.second.kind == StepKind.APPLY }?.let { return Next.Entry(it.first, it.second) }
     steps.firstOrNull { it.second.kind == StepKind.ARRIVAL_FORM && it.second.date <= today }?.let { return Next.Entry(it.first, it.second) }
     if (route.isNotEmpty() && bookings.none { it.kind == "Flight" || it.kind == "Train" || it.kind == "Bus" }) return Next.Flight
-    stays().firstOrNull { stay -> stay.city != null && nights(stay) != null && bookings.none { it.kind == "Stay" && it.date in days[stay.first].date..days[stay.last].date } }?.let { return Next.Night(it.city!!) }
+    val base = atlas.homeSpot(home).let { Place(it.name, "", it.lat, it.lon) }
+    stays().firstOrNull { stay -> stay.city != null && stay.city.distance(base) >= AT_HOME_KM && nights(stay) != null && bookings.none { it.kind == "Stay" && it.date in days[stay.first].date..days[stay.last].date } }?.let { return Next.Night(it.city!!) }
     if (stops.none { it.date.isNotEmpty() }) return Next.Days
     bookings.filter { it.date >= Dates.format(today) && it.date <= Dates.format(today.plusDays(7)) }.minByOrNull { it.date + it.time }?.let { return Next.Reserved(it) }
     checklist.count { !it.done }.takeIf { it > 0 && today >= Dates.parse(startDate).minusDays(10) }?.let { return Next.Pack(it) }

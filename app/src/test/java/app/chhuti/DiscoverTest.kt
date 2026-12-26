@@ -123,6 +123,47 @@ class DiscoverTest : ScreenTest() {
         reach(R.string.near_halal); press(R.string.near_halal); sees(word(R.string.look_around))
     }
 
+    @Test fun ticketsAreLookedForWhereThePlaceIs() {
+        val stop = content.atlas.guide("bangkok")!!.stops.first()
+        page(listOf(trip())) { PlacePage(stop, "t") }
+        reach(R.string.tours); press(R.string.tours)
+        val opened = top() as Page.Booking
+        assertEquals("t", opened.trip)
+        Wanted.of(opened.item)!!.let { assertEquals(listOf("bangkok", soon(), soon(44)), listOf(it.to!!.guide, it.start, it.end)) }
+    }
+
+    @Test fun seasonIdeasLeaveOutCountriesThatGiveFewVisas() {
+        val limited = content.atlas.countries.filter { (content.country(it.id)?.visa?.status ?: "open") != "open" }
+        assertTrue(limited.isNotEmpty())
+        for (month in listOf(20L, 80L, 200L)) {
+            val from = LocalDate.now().plusDays(month)
+            val shown = seasonIdeas(content, Dates.format(from), Dates.format(from.plusDays(9)))
+            assertEquals(emptyList<String>(), shown.map { it.country }.filter { id -> limited.any { it.id == id } })
+        }
+    }
+
+    @Test fun aLimitedVisaIsSaidOnTheGuide() {
+        val india = content.atlas.country("india")!!.guides.first { it.state == null }
+        page { GuidePage(india.id) }
+        reach(R.string.food); ui.onAllNodes(hasScrollToNodeAction()).onFirst().performScrollToNode(hasText(word(R.string.disc_visa_limited), substring = true))
+        sees(word(R.string.disc_visa_limited), part = true)
+    }
+
+    @Test fun aCountryNobodyKnowsClosesItself() {
+        page { if (stage.nav.top.page is Page.OfCountry) CountryPage("atlantis", null) }
+        ui.runOnIdle { stage.nav.open(Page.OfCountry("atlantis")) }
+        await { top() == Page.Tabs }
+    }
+
+    @Test fun aFareIsForgottenWithItsDays() {
+        lateinit var home: Home
+        var span = ""
+        page { span = dates(soon(), soon(44)); home = stage.home; remember { home.settings.wish = Wish(soon(), soon(44), fares = mapOf("thailand" to 40_000)) }; WherePage() }
+        ui.waitForIdle(); press(span); press(many(7)); press(R.string.update_places)
+        await { ui.runOnIdle { home.settings.wish!!.days == 7 } }
+        assertTrue(home.settings.wish!!.fares.isEmpty())
+    }
+
     @Test fun aPlaceFromTheWorldShowsCreditedPhotosFromClose() {
         answer = { url ->
             if ("commons.wikimedia.org" !in url) throw IOException("offline")

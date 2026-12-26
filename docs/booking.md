@@ -54,8 +54,10 @@ Checked on 26 December 2026 with a plain HTTP client that says it is automated. 
 - Insurance is listed when the reviewed country file has an `insurance` document or the country is in Schengen. It is `required` only when that entry is confirmed, or for Schengen.
 - `bookBy` is our rule of thumb (flights 42 days, stays 30, insurance for Schengen 45). It is not a seller's or embassy's deadline.
 - Two different airports give two single tickets, not a return.
-- Airports come from the guides, then from a short list in `Booking.kt` taken from OurAirports (public domain). Without an airport within 200 km in the same country, the app doesn't guess.
-- An existing reservation counts by kind and date. One made with `Trip.book` counts by its id, `need:<id>@<date>`, until the trip's dates move.
+- Airports come from the guides, then from a short list in `Booking.kt` taken from OurAirports (public domain). The nearest of both counts, so Cumilla gets Dhaka. Without an airport within 200 km in the same country, the app doesn't guess.
+- An existing reservation counts by kind and date. One made with `Trip.book` counts by its id, `need:<id>@<date>`, until the trip's dates move. Noted again while it still fits, it keeps that id and its bill; noted for a new date, it is a new reservation with a bill of its own.
+- `ToBook.open(day)` says whether something can still be booked: a flight out that has left is over even when its way back is to come.
+- Words about insurance, the country and `required` always come from the same country's rules.
 
 Children have no age in a trip, so the screen must ask and pass `childAges`. Without ages for everyone, flight sites that need them only get the adults, and `Carry.CHILDREN` is missing.
 

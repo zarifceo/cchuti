@@ -38,7 +38,7 @@ internal data class HotelRequest(val center: Place, val radius: Int = 3000) {
         val tags = row["tags"] as? JsonObject ?: return null
         fun tag(vararg keys: String) = keys.firstNotNullOfOrNull { key -> tags.text(key)?.trim()?.takeIf { it.isNotEmpty() } }
         val name = tag("name:en", "name")?.take(120) ?: return null
-        val address = listOfNotNull(tag("addr:housenumber"), tag("addr:street"), tag("addr:suburb")).joinToString(" ")
+        val address = listOfNotNull(tag("addr:housenumber"), tag("addr:street"), tag("addr:suburb")).joinToString(" ").take(200)
         val place = Place(name, address.ifEmpty { center.name }, lat, lon, center.country)
         val distance = center.distance(place)
         if (distance * 1000 > radius) return null

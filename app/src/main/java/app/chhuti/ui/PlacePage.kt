@@ -77,7 +77,12 @@ private val firstLooks = listOf(Category.Halal, Category.Prayer, Category.Cafes,
             }
             item(key = "tickets") {
                 Card(Modifier.padding(horizontal = 20.dp, vertical = 10.dp), gap = 6.dp) {
-                    Line(t(R.string.tours), detail = t(R.string.disc_tickets_text), icon = Icons.Rounded.ConfirmationNumber, tint = MaterialTheme.colorScheme.primary) { stage.nav.open(Page.Booking("ACTIVITY", trip)) }
+                    Line(t(R.string.tours), detail = t(R.string.disc_tickets_text), icon = Icons.Rounded.ConfirmationNumber, tint = MaterialTheme.colorScheme.primary) {
+                        // The page would look around the trip's own place, so any other one has to be named.
+                        val here = home?.place ?: place
+                        val planned = trip?.let { stage.book.trip(it) }
+                        stage.nav.open(Page.Booking("ACTIVITY", trip, if (planned?.basePlace()?.sameAs(here) == true) null else (planned?.wanted(stage.home.airport, here) ?: Wanted.blank(stage.home.airport).copy(to = here)).item()))
+                    }
                     WebLink(t(R.string.disc_tours_named, name), place.toursUrl())
                 }
             }

@@ -43,6 +43,8 @@ import kotlin.math.roundToInt
 @Serializable internal data class Wanted(val to: Place? = null, val from: Place? = null, val start: String, val end: String? = null, val adults: Int = 1, val children: Int = 0, val ages: List<Int> = emptyList()) {
     /** A search travels to [BookingPage] in the page's own item field, so it also survives the app being put away. */
     fun item() = PREFIX + tripJson.encodeToString(this)
+    /** The same search from [today] on: no seller has anything for a day that is over. */
+    fun since(today: LocalDate) = Dates.format(today).let { now -> if (start >= now) this else copy(start = now, end = end?.let { maxOf(it, now) }) }
     val agesMissing get() = children > 0 && (ages.size != children || ages.any { it < 0 })
     fun query(atlas: Atlas): BookingQuery? = to?.let { BookingQuery(atlas.spot(it), from?.let(atlas::spot), start, end, adults, children, if (agesMissing) emptyList() else ages) }
 
@@ -55,12 +57,17 @@ import kotlin.math.roundToInt
 
 internal fun Spot.place() = Place(name, countryName, lat, lon, file, guide)
 private fun BookingQuery.wanted(back: String?) = Wanted(to.place(), from?.place(), start!!, back, adults, children, List(children) { -1 })
+/** A search for the days and people of a trip, to its own place or another one on the way. */
+internal fun Trip.wanted(airport: String, to: Place? = basePlace()): Wanted {
+    val children = travellers.count { it.kind == "Child" }
+    return Wanted(to, homeAirports[airport], startDate, endDate, (travellers.size - children).coerceAtLeast(1), children, List(children) { -1 })
+}
 internal val Home.airport get() = settings.wish?.airport ?: "DAC"
 
 /** Everything a trip needs, worked out again only when the trip changes. */
 @Composable internal fun rememberNeeds(trip: Trip): List<ToBook> {
     val stage = stage()
-    return remember(trip.days, trip.bookings, trip.travellers, trip.destination, trip.startDate, trip.endDate, stage.content) { trip.needs(stage.atlas, stage.home.airport, stage.content::country) }
+    return remember(trip.days, trip.bookings, trip.travellers, trip.destination, trip.startDate, trip.endDate, stage.content, stage.home.airport) { trip.needs(stage.atlas, stage.home.airport, stage.content::country) }
 }
 
 internal fun needIcon(need: Need): ImageVector = when (need) {
@@ -244,12 +251,12 @@ private fun plus(date: String, days: Long) = Dates.format(Dates.parse(date).plus
     var need by rememberSaveable { mutableStateOf(Need.entries.find { it.name == page.need } ?: Need.FLIGHT) }
     val asked = remember { Need.entries.find { it.name == page.need } ?: Need.FLIGHT }
     val item = needs.find { it.id == page.item } ?: if (Wanted.of(page.item) != null) null else needs.filter { it.need == asked || asked in it.also }.let { all -> all.find { it.booked == null } ?: all.firstOrNull() }
-    var wanted by rememberSaveable(stateSaver = androidx.compose.runtime.saveable.Saver({ it.item() }, { Wanted.of(it) })) {
-        mutableStateOf(Wanted.of(page.item) ?: item?.let { it.query.wanted(it.until) } ?: view?.trip?.let { trip ->
-            val children = trip.travellers.count { it.kind == "Child" }
-            Wanted(trip.basePlace(), homeAirports[stage.home.airport], maxOf(trip.startDate, Dates.format(today)), trip.endDate, (trip.travellers.size - children).coerceAtLeast(1), children, List(children) { -1 })
-        } ?: Wanted.blank(stage.home.airport, today))
+    var search by rememberSaveable(stateSaver = androidx.compose.runtime.saveable.Saver({ it.item() }, { Wanted.of(it) })) {
+        mutableStateOf(Wanted.of(page.item) ?: item?.let { it.query.wanted(it.until) } ?: view?.trip?.wanted(stage.home.airport) ?: Wanted.blank(stage.home.airport, today))
     }
+    val wanted = search.since(today)
+    // Whoever looks for somewhere else now isn't booking what the trip was missing.
+    val settles = item?.takeIf { need == it.need || need in it.also }?.takeIf { wanted.to != null && (it.query.to.place().distance(wanted.to) < 30 || it.need == Need.ESIM && it.query.to.country == atlas.spot(wanted.to).country || it.need == Need.INSURANCE) }
     // A bus or a ride is for one day, so a way back that a flight search left behind must not go along.
     val carried = if (need.oneDay()) wanted.copy(end = null) else wanted
     val query = remember(carried, atlas) { carried.query(atlas) }
@@ -269,27 +276,38 @@ private fun plus(date: String, days: Long) = Dates.format(Dates.parse(date).plus
     DisposableEffect(life) {
         val watch = LifecycleEventObserver { _, event ->
             if (event == Lifecycle.Event.ON_PAUSE && visited.isNotEmpty()) away = true
-            if (event == Lifecycle.Event.ON_RESUME && away) { away = false; if (!refused && mayNoteNow) asking = true }
+            if (event == Lifecycle.Event.ON_RESUME && away) { away = false; if (!refused && !noting && visited.isNotEmpty() && mayNoteNow) asking = true }
         }
         life.addObserver(watch)
         onDispose { life.removeObserver(watch) }
     }
     fun go(offer: Offer) { visited = offer.partner.name; context.openPage(offer.url) }
+    /** The question after coming back from a seller, and the form behind it. Once it is answered, the next pause means nothing. */
+    @Composable fun Return() {
+        if (asking) Sheet(t(R.string.shop_did_you), { asking = false; refused = true }) {
+            Text(t(R.string.shop_did_you_text, visited), color = MaterialTheme.colorScheme.onSurfaceVariant)
+            BigButton(t(R.string.shop_yes), icon = Icons.Rounded.Check) { asking = false; noting = true }
+            SoftButton(t(R.string.shop_from_file), Modifier.fillMaxWidth(), icon = Icons.Rounded.DocumentScanner) { asking = false; visited = ""; stage.nav.open(Page.Import(view?.id)) }
+            TextButton({ asking = false; refused = true }, Modifier.fillMaxWidth().heightIn(min = 48.dp)) { Text(t(R.string.shop_not_yet)) }
+        }
+        Noting(noting, view, settles, need, wanted, visited, hotel) { noting = false; hotel = null; visited = "" }
+    }
     val hotels = if (need == Need.STAY && wanted.to != null) rememberHotels(wanted, view?.trip) else null
-    if (mapped && hotels != null) { HotelMap(hotels, { mapped = false }) { hotel = it.place }; HotelChosen(hotels, hotel, wanted, view, { hotel = null }, ::go) { noting = true }; Noting(noting, view, item?.takeIf { it.need == need }, need, wanted, visited, hotel) { noting = false; hotel = null }; return }
+    // Without an answer the page says so and offers to ask again, which an empty map can't.
+    if (mapped && hotels != null && !hotels.failed) { HotelMap(hotels, { mapped = false }) { hotel = it.place }; HotelChosen(hotels, hotel, wanted, view, { hotel = null }, ::go) { noting = true }; Return(); return }
 
     val side = Modifier.padding(horizontal = 20.dp).widthIn(max = 640.dp)
     LazyColumn(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).imePadding(), contentPadding = PaddingValues(bottom = 40.dp + WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding())) {
         item("top") {
             Top(need, wanted, view)
-            BoardingPass(need, wanted, Modifier.overlap(44.dp).then(side), { wanted = it })
+            BoardingPass(need, wanted, Modifier.overlap(44.dp).then(side), { search = it })
         }
         val other = when { need == Need.TRANSFER -> listOf(Need.TRANSFER, Need.CAR); need == Need.CAR && asked != Need.TRAIN_BUS -> listOf(Need.TRANSFER, Need.CAR); need == Need.FLIGHT || need == Need.TRAIN_BUS -> listOf(Need.FLIGHT, Need.TRAIN_BUS); else -> emptyList() }
         if (other.isNotEmpty()) item("ways") { Row(side.padding(top = 14.dp).horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) { other.forEach { way -> Chip(t(needName(way)), way == need, needIcon(way), single = true) { need = way } } } }
         if (item?.booked != null && item.need == need) item("booked") { Banner(item.booked.name + " · " + shortDate(item.booked.date), side.padding(top = 14.dp), Tone.GOOD, t(R.string.shop_already_booked), t(R.string.shop_see_bookings)) { stage.nav.open(Page.OfTrip(view!!.id, "book")) } }
         if (query == null) {
             item("where") { Text(t(R.string.shop_choose_first), side.padding(top = 20.dp), color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodyLarge) }
-            item("ideas") { SeasonIdeas(wanted.start, wanted.end ?: wanted.start, Modifier.padding(top = 12.dp)) { wanted = wanted.copy(to = it.place) } }
+            item("ideas") { SeasonIdeas(wanted.start, wanted.end ?: wanted.start, Modifier.padding(top = 12.dp)) { search = wanted.copy(to = it.place) } }
             return@LazyColumn
         }
         item("facts") { Column(side.padding(top = 16.dp).animateContentSize(), verticalArrangement = Arrangement.spacedBy(12.dp)) { Facts(need, wanted, query, item, view) } }
@@ -330,13 +348,7 @@ private fun plus(date: String, days: Long) = Dates.format(Dates.parse(date).plus
         }
     }
     hotels?.let { HotelChosen(it, hotel, wanted, view, { hotel = null }, ::go) { noting = true } }
-    if (asking) Sheet(t(R.string.shop_did_you), { asking = false; refused = true }) {
-        Text(t(R.string.shop_did_you_text, visited), color = MaterialTheme.colorScheme.onSurfaceVariant)
-        BigButton(t(R.string.shop_yes), icon = Icons.Rounded.Check) { asking = false; noting = true }
-        SoftButton(t(R.string.shop_from_file), Modifier.fillMaxWidth(), icon = Icons.Rounded.DocumentScanner) { asking = false; stage.nav.open(Page.Import(view?.id)) }
-        TextButton({ asking = false; refused = true }, Modifier.fillMaxWidth().heightIn(min = 48.dp)) { Text(t(R.string.shop_not_yet)) }
-    }
-    Noting(noting, view, item?.takeIf { it.need == need || need in it.also }, need, wanted, visited, hotel) { noting = false; hotel = null }
+    Return()
 }
 
 /** Pulls something up over what comes before it, without leaving a hole below. */
@@ -432,9 +444,10 @@ private fun Modifier.overlap(by: Dp) = layout { what, room -> what.measure(room)
     val rules = stage.content.country(spot.file)
     val paper = rules?.documents?.find { it.id == "insurance" }
     val land = to.countryLabel()
-    val words = item?.rule ?: paper?.text
+    val sure = item?.required == true || paper?.confirmed == true
+    val words = (item?.rule ?: paper?.text)?.let { if (sure) it else it + "\n" + t(R.string.not_confirmed) }
     when {
-        words != null -> Banner(words, tone = if (item?.required == true || paper?.confirmed == true) Tone.WARN else Tone.INFO, title = t(R.string.book_required), action = t(R.string.all_rules)) { rules?.let { stage.nav.open(Page.OfCountry(it.id, view?.id)) } }
+        words != null -> Banner(words, tone = if (sure) Tone.WARN else Tone.INFO, title = t(R.string.book_required), action = t(R.string.all_rules)) { rules?.let { stage.nav.open(Page.OfCountry(it.id, view?.id)) } }
         spot.country in schengen -> Banner(t(R.string.book_required_schengen), tone = Tone.WARN, title = t(R.string.book_required))
         rules != null -> Banner(t(R.string.shop_cover_not_asked, land), title = t(R.string.shop_cover_good), action = t(R.string.all_rules)) { stage.nav.open(Page.OfCountry(rules.id, view?.id)) }
         else -> Banner(t(R.string.shop_cover_unknown, land), title = t(R.string.shop_cover_good))
@@ -463,16 +476,18 @@ private fun Modifier.overlap(by: Dp) = layout { what, room -> what.measure(room)
     }
 }
 
+/** One city per country, so that a rail of eight shows eight different journeys. Countries that give few visas now are no ideas. */
+internal fun seasonIdeas(content: Content, from: String, to: String): List<Guide> {
+    val first = Dates.parse(from); val last = maxOf(first, Dates.parse(to))
+    val days = Dates.tripDays(from, Dates.format(last))
+    return content.atlas.guides.filter { it.state == null && it.shutDuring(from, Dates.format(last)) == null && it.season(first, last) == Season.GOOD && it.days <= days + 2 && it.airport != "DAC" && (content.country(it.country)?.visa?.status ?: "open") == "open" && content.advice?.countries?.get(it.country)?.wholeCountry != true }
+        .sortedByDescending { (if (content.credits.containsKey(it.id)) 2 else 0) + if (content.country(it.country) != null) 1 else 0 }.distinctBy { it.country }.take(8)
+}
+
 /** Countries whose season fits these days, as cities to look for. */
 @Composable internal fun SeasonIdeas(from: String, to: String, modifier: Modifier = Modifier, pick: (Guide) -> Unit) {
     val stage = stage()
-    val guides = remember(from, to, stage.content) {
-        val first = Dates.parse(from); val last = maxOf(first, Dates.parse(to))
-        val days = Dates.tripDays(from, Dates.format(last))
-        // One city per country, so that a rail of eight shows eight different journeys.
-        stage.atlas.guides.filter { it.state == null && it.shutDuring(from, Dates.format(last)) == null && it.season(first, last) == Season.GOOD && it.days <= days + 2 && it.airport != "DAC" && stage.content.advice?.countries?.get(it.country)?.wholeCountry != true }
-            .sortedByDescending { (if (stage.content.credits.containsKey(it.id)) 2 else 0) + if (stage.content.country(it.country) != null) 1 else 0 }.distinctBy { it.country }.take(8)
-    }
+    val guides = remember(from, to, stage.content) { seasonIdeas(stage.content, from, to) }
     if (guides.isEmpty()) return
     val month = mainMonth(Dates.parse(from), maxOf(Dates.parse(from), Dates.parse(to)))
     Rail(t(R.string.shop_ideas, dates(from, maxOf(from, to))), modifier) {
@@ -641,14 +656,14 @@ private fun LazyListScope.hotelList(hotels: Hotels, map: () -> Unit, open: (Hote
     val stage = stage()
     var chosen by rememberSaveable { mutableStateOf<String?>(null) }
     val trip = view ?: chosen?.let { tripView(it) }
-    val kind = when (need) { Need.FLIGHT -> "Flight"; Need.STAY -> "Stay"; Need.TRAIN_BUS -> if (item?.mode == "Train") "Train" else "Bus"; Need.ACTIVITY -> "Activity"; else -> "Other" }
+    val kind = when (need) { Need.FLIGHT -> "Flight"; Need.STAY -> "Stay"; Need.TRAIN_BUS -> when (item?.mode) { "Train" -> "Train"; "Ferry" -> "Other"; else -> "Bus" }; Need.ACTIVITY -> "Activity"; else -> "Other" }
     val to = wanted.to
     if (trip != null) {
         // The trip somebody chose just now may have been waiting for exactly this.
         val needs = rememberNeeds(trip.trip)
         val match = item ?: needs.find { it.need == need && it.booked == null && it.date == wanted.start && to != null && Place("", "", it.query.to.lat, it.query.to.lon).distance(to) < 30 }
         val title = hotel?.name ?: match?.title() ?: listOfNotNull(t(needName(need)), to?.cityLabel()).joinToString(" · ")
-        ReservationSheet(trip, null, match, Reservation(kind, title, wanted.start, hotel?.area.orEmpty(), if (seller.isEmpty()) "" else t(R.string.shop_booked_with, seller))) { close(); chosen = null }
+        ReservationSheet(trip, null, match, Reservation(kind, title, wanted.start, hotel?.area.orEmpty(), if (seller.isEmpty()) "" else t(R.string.shop_booked_with, seller), wanted.end)) { close(); chosen = null }
         return
     }
     val shelf by stage.book.view.collectAsState()

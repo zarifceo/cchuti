@@ -374,7 +374,9 @@ internal fun Place.airport(atlas: Atlas, country: String?): String? {
     val guide = atlas.guideFor(this)
     guide?.airport?.let { return it }
     if (guide == null) atlas.guides.filter { it.airport != null && it.place.distance(this) <= AIRPORT_KM }.minByOrNull { it.place.distance(this) }?.let { return it.airport }
-    return moreAirports.map { it to it.at.distance(this) }
+    // From further out the guides' airports count again, where only the guide says roughly where they are: Cumilla flies from Dhaka and not from Barishal.
+    val known = moreAirports.map { it.code }.toSet()
+    return (moreAirports + atlas.guides.mapNotNull { near -> near.airport?.takeIf { it !in known }?.let { Airport(it, atlas.country(near.country)?.iso.orEmpty(), near.place) } }).map { it to it.at.distance(this) }
         .filter { (airport, km) -> km <= AIRPORT_KM && country == null || km <= FAR_AIRPORT_KM && airport.country == country }.minByOrNull { it.second }?.first?.code
 }
 
@@ -419,7 +421,13 @@ data class ToBook(
     val roundTrip: Boolean = false,
     /** The reservation in this trip that takes care of it. */
     val booked: Booking? = null,
-)
+) {
+    /** Still worth booking on the day [now]. A way out that has begun is over even if its way back is to come, and so is a stay on its last morning. */
+    fun open(now: String) = booked == null && when { until == null || roundTrip -> date >= now; need == Need.STAY -> until > now; else -> until >= now }
+
+    /** The id its reservation has, or gets. One noted here before keeps its id, so that its bill stays with it. */
+    internal fun noteId() = booked?.id?.takeIf { it.startsWith(MADE_HERE) } ?: bookingId()
+}
 
 /** What the traveller got from the seller. [back] also notes the way home, for a return ticket. */
 data class BookingDetails(val name: String, val date: String? = null, val time: String = "", val address: String = "", val details: String = "", val kind: String? = null, val back: String? = null)
@@ -429,6 +437,8 @@ private val leadDays = mapOf(Need.FLIGHT to 42L, Need.STAY to 30L, Need.TRAIN_BU
 private const val SCHENGEN_COVER_DAYS = 45L
 private const val WORTH_FLYING_KM = 150.0
 private const val SHORT_HOP_KM = 8.0
+/** Nobody books a bed this close to where they live. */
+internal const val AT_HOME_KM = 30.0
 
 /**
  * Everything this trip needs from somebody else, in travel order, with the reservation that covers it once there is one.
@@ -448,7 +458,7 @@ fun Trip.needs(atlas: Atlas, home: String = "DAC", rules: (String) -> CountryFil
     fun Spot.key() = guide ?: plain(name).replace(' ', '-')
     val main = atlas.country(mainCountry(atlas))
     val cities = whole.map { stay -> stay to atlas.spot(stay.city!!).let { if (it.country == null && main != null && basePlace()?.sameAs(stay.city) == true) it.copy(country = main.iso, countryName = main.name, file = main.id) else it } }
-    fun Spot.atHome() = country == HOME_ISO && km(base) < 30
+    fun Spot.atHome() = country == HOME_ISO && km(base) < AT_HOME_KM
 
     fun journey(id: String, from: Spot, to: Spot, date: String, mode: String): ToBook? {
         val km = from.km(to)
@@ -488,9 +498,11 @@ fun Trip.needs(atlas: Atlas, home: String = "DAC", rules: (String) -> CountryFil
             add(make("esim:${spot.country}", Need.ESIM, days[stay.first].date, ask(spot.copy(name = spot.countryName, airport = null, guide = null), null, days[stay.first].date)))
         }
         if (rulesApply && covers.isNotEmpty()) {
-            val to = cities.first { it.second.country == covers.first().country }.second
+            // The words, the country and whether it is a must have to come from the same rules.
+            val asks = covers.find { it.sure } ?: covers.first()
+            val to = cities.first { it.second.country == asks.country }.second
             add(make("insurance", Need.INSURANCE, startDate, ask(to, null, startDate, endDate), endDate).copy(
-                bookBy = covers.minOf { it.by }, required = covers.any { it.sure }, rule = covers.firstNotNullOfOrNull { it.words }))
+                bookBy = covers.minOf { it.by }, required = asks.sure, rule = asks.words))
         }
     }
     return all.matched(bookings)
@@ -575,8 +587,9 @@ private fun List<ToBook>.matched(bookings: List<Booking>): List<ToBook> {
 /** Notes that something was booked. Doing it again for the same thing replaces what was noted. */
 fun Trip.book(item: ToBook, details: BookingDetails): Trip {
     fun made(of: ToBook, date: String?, time: String) = Booking(details.kind ?: kindFor(of.need, of.mode), details.name.trim().ifEmpty { of.query.to.name },
-        date?.takeIf { Dates.parseOrNull(it) != null } ?: of.date, details.details.trim(), of.bookingId(), time.takeIf(Dates::isTime).orEmpty(), details.address.trim())
+        date?.takeIf { Dates.parseOrNull(it) != null } ?: of.date, details.details.trim(), of.noteId(), time.takeIf(Dates::isTime).orEmpty(), details.address.trim())
+    val home = item.copy(id = "back", date = endDate, booked = null).let { back -> back.copy(booked = bookings.find { it.id.startsWith("${MADE_HERE}back@") && back.fits(it) }) }
     val new = listOfNotNull(made(item, details.date, details.time),
-        details.back?.takeIf { item.id == "out" && Dates.parseOrNull(it) != null }?.let { made(item.copy(id = "back", date = endDate), it, "").copy(address = "") })
+        details.back?.takeIf { item.id == "out" && Dates.parseOrNull(it) != null }?.let { made(home, it, "").copy(address = "") })
     return copy(bookings = bookings.filterNot { old -> new.any { it.id == old.id } } + new)
 }

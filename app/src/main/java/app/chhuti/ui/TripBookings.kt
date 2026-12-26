@@ -39,13 +39,13 @@ private val bookedPapers = setOf("ticket", "flight", "hotel", "accommodation", "
     val trip = view.trip
     val needs = rememberNeeds(trip)
     val now = Dates.format(view.today)
-    val open = needs.filter { it.booked == null && (it.until ?: it.date) >= now }
+    val open = needs.filter { it.open(now) }
     val settled = needs.count { it.booked != null }
     var editing by rememberSaveable { mutableStateOf<String?>(null) }
     var noting by rememberSaveable { mutableStateOf<String?>(null) }
     fun toMoney() = money?.invoke() ?: stage.nav.open(Page.OfTrip(trip.id, "money"))
 
-    if (view.phase != Phase.AFTER && needs.isNotEmpty()) Summary(view, settled, settled + open.size, open.minByOrNull { it.bookBy }, ::toMoney)
+    if (view.phase != Phase.AFTER && settled + open.size > 0) Summary(view, settled, settled + open.size, open.minByOrNull { it.bookBy }, ::toMoney)
     else if (needs.isEmpty() && trip.basePlace() == null) Banner(t(R.string.shop_needs_place), title = t(R.string.shop_needs_place_title), action = if (view.canEdit) t(R.string.edit_trip) else null) { stage.nav.open(Page.EditTrip(trip.id)) }
 
     if (open.isNotEmpty()) Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -66,7 +66,7 @@ private val bookedPapers = setOf("ticket", "flight", "hotel", "accommodation", "
     Hint(t(R.string.shop_honest))
 
     editing?.let { id -> ReservationSheet(view, trip.bookings.find { it.id == id }, null, Reservation("Flight", "", trip.startDate)) { editing = null } }
-    noting?.let { id -> needs.find { it.id == id }?.let { item -> ReservationSheet(view, null, item, Reservation(bookingKind(item), item.title(), item.date)) { noting = null } } }
+    noting?.let { id -> needs.find { it.id == id }?.let { item -> ReservationSheet(view, null, item, Reservation(bookingKind(item), item.title(), item.date, back = item.until)) { noting = null } } }
 }
 
 internal fun bookingKind(item: ToBook) = when (item.need) { Need.FLIGHT -> "Flight"; Need.STAY -> "Stay"; Need.TRAIN_BUS -> when (item.mode) { "Train" -> "Train"; "Ferry" -> "Other"; else -> "Bus" }; Need.ACTIVITY -> "Activity"; else -> "Other" }
@@ -199,8 +199,8 @@ private fun stubShape(at: Dp, density: Density) = GenericShape { size, _ ->
 
 // The form
 
-/** What a new reservation starts with. */
-internal class Reservation(val kind: String, val name: String, val date: String, val address: String = "", val notes: String = "")
+/** What a new reservation starts with. [back] only counts for a return ticket, and null then means that somebody took a single one. */
+internal class Reservation(val kind: String, val name: String, val date: String, val address: String = "", val notes: String = "", val back: String? = null)
 
 /** The bill that belongs to a booking. It carries the booking's id, so noting the same thing twice can't make two bills. */
 internal fun costId(booking: String) = "booking:$booking"
@@ -219,7 +219,7 @@ private fun costKind(kind: String) = when (kind) { "Flight", "Train", "Bus" -> "
     var name by rememberSaveable { mutableStateOf(old?.name ?: draft.name) }
     var date by rememberSaveable { mutableStateOf(old?.date ?: draft.date) }
     var time by rememberSaveable { mutableStateOf(old?.time.orEmpty()) }
-    var back by rememberSaveable { mutableStateOf(item?.takeIf { it.roundTrip }?.until) }
+    var back by rememberSaveable { mutableStateOf(draft.back?.takeIf { item?.roundTrip == true }) }
     var address by rememberSaveable { mutableStateOf(old?.address ?: draft.address) }
     var code by rememberSaveable { mutableStateOf("") }
     var details by rememberSaveable { mutableStateOf(old?.details ?: draft.notes) }
@@ -229,7 +229,7 @@ private fun costKind(kind: String) = when (kind) { "Flight", "Train", "Bus" -> "
     val said = t(R.string.shop_saved)
     val removed = t(R.string.booking_removed)
     val confirmation = t(R.string.shop_code_line, code.trim())
-    val bill = old?.let { b -> view.trip.costs.find { it.id == costId(b.id) } }
+    val bill = (old?.id ?: item?.noteId())?.let { booking -> view.trip.costs.find { it.id == costId(booking) } }
     if (!view.canEdit) {
         if (old == null) return@Sheet
         Strong(old.name)
@@ -238,7 +238,7 @@ private fun costKind(kind: String) = when (kind) { "Flight", "Train", "Bus" -> "
         if (item == null) WrapChips(bookingKinds, listOf(kind), single = true, icon = ::bookingIcon, label = { t(bookingName(it)) }) { kind = it }
         Input(t(if (kind == "Stay") R.string.booking_stay_name else R.string.booking_label), name, limit = 200) { name = it }
         PickField(t(if (kind == "Stay") R.string.shop_check_in else R.string.date), longDate(date)) { picking = 1 }
-        if (back != null) PickField(t(R.string.shop_way_back), longDate(back!!)) { picking = 3 }
+        if (item?.roundTrip == true) PickField(t(R.string.shop_way_back), back?.let { longDate(it) } ?: t(R.string.shop_one_way), onClear = if (back == null) null else ({ back = null })) { picking = 3 }
         PickField(t(R.string.time), Dates.minutes(time)?.let { clock(it) } ?: t(R.string.time_open), icon = Icons.Rounded.Schedule, onClear = if (time.isEmpty()) null else ({ time = "" })) { picking = 2 }
         if (old == null) Input(t(R.string.shop_code), code, typing = Typing.INVITE, limit = 60) { code = it }
         val amount = Money.parse(price)?.let { Money.convert(price, "1") }?.takeIf { it > 0 }
@@ -260,8 +260,8 @@ private fun costKind(kind: String) = when (kind) { "Flight", "Train", "Bus" -> "
                 val edited = opened.copy(bookings = opened.bookings.map { if (it.id == id) Booking(kind, name.trim(), date, details.trim(), id, time, address.trim()) else it }).paid(id)
                 view.edit { it.saving(opened, edited) }
             } else view.edit(said) { trip ->
-                if (item == null) trip.copy(bookings = trip.bookings + Booking(kind, name.trim(), date, notes, id, time, address.trim())).paid(id)
-                else trip.book(item, BookingDetails(name, date, time, address, notes, kind, back)).let { next -> next.paid(next.bookings.first { it.id.startsWith("need:${item.id}@") }.id) }
+                if (item == null) trip.copy(bookings = trip.bookings.filterNot { it.id == id } + Booking(kind, name.trim(), date, notes, id, time, address.trim())).paid(id)
+                else trip.book(item, BookingDetails(name, date, time, address, notes, kind, back)).paid(item.noteId())
             }
             close()
         }
@@ -276,9 +276,9 @@ private fun costKind(kind: String) = when (kind) { "Flight", "Train", "Bus" -> "
             if (bill != null) Hint(t(R.string.shop_bill_stays))
         }
     }
-    if (picking == 1) DayPicker(Dates.parse(date), { picking = 0 }) { date = Dates.format(it) }
+    if (picking == 1) DayPicker(Dates.parse(date), { picking = 0 }) { day -> date = Dates.format(day); back = back?.let { maxOf(it, date) } }
     if (picking == 2) ClockPicker(time.ifEmpty { "10:00" }, { picking = 0 }) { time = it }
-    if (picking == 3) DayPicker(Dates.parse(back!!), { picking = 0 }, Dates.parse(date)) { back = Dates.format(it) }
+    if (picking == 3) DayPicker(Dates.parse(maxOf(back ?: view.trip.endDate, date)), { picking = 0 }, Dates.parse(date)) { back = Dates.format(it) }
 }
 
 /** Whose clock a booking's time is on. A ticket says when it leaves, which is where the group woke up that day. */

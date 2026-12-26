@@ -6,7 +6,7 @@ import java.time.LocalDate
 import kotlin.math.roundToLong
 
 /** Airports with international flights, and where they are. */
-internal val homeAirports = mapOf("DAC" to Place("Dhaka", "", 23.8433, 90.3978), "CGP" to Place("Chattogram", "", 22.2496, 91.8133), "ZYL" to Place("Sylhet", "", 24.9633, 91.8668))
+internal val homeAirports = mapOf("DAC" to Place("Dhaka", "", 23.8433, 90.3978, HOME_COUNTRY), "CGP" to Place("Chattogram", "", 22.2496, 91.8133, HOME_COUNTRY), "ZYL" to Place("Sylhet", "", 24.9633, 91.8668, HOME_COUNTRY))
 
 /** What a group told us about the trip it wants. */
 @Serializable
