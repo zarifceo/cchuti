@@ -21,6 +21,7 @@ Apply the files in `supabase/migrations/` in the order of their names, once each
 | `202612260001_hardening.sql` | Narrower grants, limits on backups, stable error codes |
 | `202612260002_shared_trips.sql` | Shared trips: members, roles, invitations, revisions and history |
 | `202612260003_shared_trip_privacy.sql` | Deletion clears a person's words from other people's trips, history starts when you join, a limit on nested data |
+| `202612270001_astra.sql` | Astra: limits, daily budget, off switch, usage ledger |
 
 Do not run them again over existing tables. Never run the files in `supabase/tests` on a live project, except `hosted-account.mjs` and `hosted-sharing.mjs`, which only use the public API with two disposable accounts.
 
@@ -78,3 +79,22 @@ Off by default. To use them:
 3. Build with `CHHUTI_LISTINGS=true`.
 
 `node --test supabase/tests/places.test.mjs` tests the function without Google.
+
+## Astra, the AI guide (paid)
+
+Apply `202612270001_astra.sql`, give the function a key, and deploy it with `supabase functions deploy astra`. Without a key every request answers `not_configured` and costs nothing. The key belongs to the server only. Put it in one of two places:
+
+- As the Edge Function secret `ANTHROPIC_API_KEY`: `supabase secrets set ANTHROPIC_API_KEY=…`, or the dashboard. This one wins.
+- In Vault, for when function secrets can't be saved: `select vault.create_secret('…', 'ANTHROPIC_API_KEY');` in the SQL editor. Only the service role can read it back, through `chhuti_astra_key()`. A changed key is picked up within five minutes.
+
+One row holds the limits: 60 requests a person and UTC day, of which 12 plans and 25 with files, 8 a minute, and $3 a day for everybody together.
+
+```sql
+update chhuti_private.astra_settings set enabled = false;          -- stop at once
+update chhuti_private.astra_settings set daily_budget = 5000000;   -- $5 a day
+select day, action, count(*), sum(cost) / 1e6 as dollars from chhuti_private.astra_usage group by 1, 2 order by 1 desc, 4 desc;
+```
+
+The ledger keeps who, when, which action, tokens and cost for 60 days, and never a question or an answer. Set a spending limit at the provider too.
+
+`node --test supabase/tests/astra.test.mjs` runs the function's rules with a stand-in model. To try the function itself without a key, start `node supabase/tests/model.mjs 8790`, serve the function with `ANTHROPIC_BASE_URL` pointing at it and any text as `ANTHROPIC_API_KEY`, and set `ASTRA_URL`, `ASTRA_MODEL` and `SUPABASE_PUBLISHABLE_KEY` for the test.
