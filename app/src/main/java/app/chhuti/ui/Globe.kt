@@ -388,11 +388,7 @@ internal class GlobePainter(
     private val shape = Path()
     private val curve = Path()
     private val trail = Path()
-    private val plane = Path().apply {
-        moveTo(0f, -10f); cubicTo(1.3f, -10f, 1.6f, -7.5f, 1.6f, -5.5f); lineTo(1.6f, -2.6f); lineTo(10f, 2.6f); lineTo(10f, 4.6f); lineTo(1.6f, 2.2f); lineTo(1.3f, 6.6f)
-        lineTo(4f, 8.6f); lineTo(4f, 10f); lineTo(0f, 8.9f); lineTo(-4f, 10f); lineTo(-4f, 8.6f); lineTo(-1.3f, 6.6f); lineTo(-1.6f, 2.2f); lineTo(-10f, 4.6f); lineTo(-10f, 2.6f)
-        lineTo(-1.6f, -2.6f); lineTo(-1.6f, -5.5f); cubicTo(-1.6f, -7.5f, -1.3f, -10f, 0f, -10f); close()
-    }
+    private val plane = planeShape()
 
     /** The journeys above the ground, and when each one begins while they play one after another. */
     private val ways = arcs.map(::way)
