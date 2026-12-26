@@ -71,7 +71,6 @@ class GroupTest : ScreenTest() {
         open(Desk(rafi.book, rafi.keeper.who, rafi.cloud))
         val mine = { rafi.book.trip(id)!! }
 
-        press(R.string.tab_trips)
         press("Krabi together")
         press(R.string.plan_together)
         enter(R.string.your_name_here, "Rafi")
