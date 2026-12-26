@@ -230,12 +230,15 @@ internal fun android.app.Activity.speak(home: Home, tag: String) {
         source(R.string.source_map, R.string.source_map_text, "OpenStreetMap" to "https://www.openstreetmap.org/copyright", "OpenFreeMap" to "https://openfreemap.org", "OpenMapTiles" to "https://www.openmaptiles.org")
         source(R.string.source_search, R.string.source_search_text, "Photon" to "https://photon.komoot.io", "Overpass API" to "https://overpass-api.de")
         source(R.string.source_routes, R.string.source_routes_text, "OSRM" to "https://project-osrm.org", "FOSSGIS" to "https://www.fossgis.de")
-        source(R.string.source_weather, R.string.source_weather_text, "Open-Meteo" to "https://open-meteo.com")
-        source(R.string.source_money, R.string.source_money_text, "ExchangeRate-API" to "https://www.exchangerate-api.com", "World Bank" to "https://data.worldbank.org/indicator/PA.NUS.PPPC.RF")
+        source(R.string.source_weather, R.string.source_weather_text, "Open-Meteo" to "https://open-meteo.com", "Copernicus ERA5" to "https://cds.climate.copernicus.eu/datasets/reanalysis-era5-land",
+            "Climatic Research Unit" to "https://crudata.uea.ac.uk/cru/data/hrg/", "NOAA" to "https://www.ncei.noaa.gov/access/search/data-search/global-summary-of-the-day", "Open Database License" to "https://opendatacommons.org/licenses/odbl/1-0/")
+        source(R.string.source_advice, R.string.source_advice_text, "GOV.UK" to "https://www.gov.uk/foreign-travel-advice", "Open Government Licence" to "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/")
+        source(R.string.source_money, R.string.source_money_text, "ExchangeRate-API" to "https://www.exchangerate-api.com", "World Bank" to "https://data.worldbank.org/indicator/PA.NUS.PRVT.PP")
         source(R.string.source_photos, R.string.source_photos_text, "Wikimedia Commons" to "https://commons.wikimedia.org")
         val covers = stage.content.credits.entries.sortedBy { stage.atlas.guide(it.key)?.name ?: it.key }
         if (covers.isNotEmpty()) {
             Section(t(R.string.cover_photos))
+            Hint(t(R.string.cover_photos_text))
             covers.forEach { (id, credit) -> Column { Text(stage.atlas.guide(id)?.label() ?: credit.title, style = MaterialTheme.typography.titleSmall); PhotoCredit(credit) } }
         }
         Hint(t(R.string.source_font))

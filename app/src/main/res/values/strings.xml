@@ -103,6 +103,10 @@
     <string name="error_trip_limit">You already share 60 trips. Stop sharing an old one first.</string>
     <string name="error_invite_limit">This trip has enough open invitations. Cancel one first.</string>
     <string name="error_hand_over">Make someone else the owner first.</string>
+    <string name="error_trip_taken">This trip is already shared from another account.</string>
+    <string name="error_trip_too_big">This trip can’t be shared as it is. Remove long notes or old items and try again.</string>
+    <string name="error_name_needed">Enter the name your group knows you by.</string>
+    <string name="error_backup_limit">You have reached the number of backups an account can keep. Delete an old one first.</string>
     <string name="error_gone">That is no longer there.</string>
     <string name="error_busy">Others are editing right now. It will be tried again.</string>
     <string name="error_signed_out">You have been signed out. Sign in again.</string>
@@ -308,6 +312,7 @@
     <string name="rate_of">Taka for 1 %1$s</string>
     <string name="rate_wrong">Enter a number above zero.</string>
     <string name="apply_by">Apply by %1$s.</string>
+    <string name="apply_visa_by">Apply for the visa by %1$s.</string>
     <string name="apply_by_better">Apply by %1$s, better a week earlier.</string>
     <string name="apply_by_passed">Going by the published times, the last day to apply was %1$s.</string>
     <string name="per_night">%1$s a night</string>
@@ -438,12 +443,15 @@
     <string name="source_routes">Travel times</string>
     <string name="source_routes_text">Street routes from the OSRM service of FOSSGIS, on OpenStreetMap data. They do not know about traffic.</string>
     <string name="source_weather">Weather</string>
-    <string name="source_weather_text">Forecasts by Open-Meteo. Monthly averages come from ten years of ERA5 records, also through Open-Meteo.</string>
+    <string name="source_weather_text">Forecasts by Open-Meteo. Monthly averages combine ten years of Copernicus ERA5 records with weather station averages from the Climatic Research Unit and NOAA. The combined table is under the Open Database License.</string>
+    <string name="source_advice">Travel warnings</string>
+    <string name="source_advice_text">From the UK government’s travel advice, under the Open Government Licence. It is written for British travellers, so check Bangladesh’s own notices too.</string>
     <string name="source_money">Money</string>
     <string name="source_money_text">Reference exchange rates by ExchangeRate-API. Price levels compared with Bangladesh by the World Bank.</string>
     <string name="source_photos">Photos near a place</string>
     <string name="source_photos_text">Freely licensed photos from Wikimedia Commons, each shown with its author and licence.</string>
     <string name="cover_photos">Cover photos</string>
+    <string name="cover_photos_text">Cropped and made smaller to fit the screen. Tap one to see the original and its licence.</string>
     <string name="source_font">Typeface: Anek Bangla by Ek Type, SIL Open Font License.</string>
     <string name="privacy_short">In short</string>
     <string name="privacy_short_text">Your trips live on this phone. They leave it only when you share a trip, back it up or export it. There are no ads and no tracking.</string>

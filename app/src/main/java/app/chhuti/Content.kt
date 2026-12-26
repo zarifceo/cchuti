@@ -33,12 +33,6 @@ class CountryCatalog(val countries: List<CountryFile>) {
 @kotlinx.serialization.Serializable
 internal data class Credit(val title: String, val artist: String, val license: String, val licenseUrl: String, val source: String)
 
-/** What the UK government tells its own travellers about a country: the one official source of this kind that is open, dated data. */
-@kotlinx.serialization.Serializable
-internal data class TravelAdvice(val levels: List<String> = emptyList(), val reviewedOn: String, val url: String) {
-    val wholeCountry get() = levels.any { it.endsWith("whole_country") }
-}
-
 @kotlinx.serialization.Serializable
 internal data class AdviceFile(val source: String, val url: String, val checkedOn: String, val countries: Map<String, TravelAdvice>)
 

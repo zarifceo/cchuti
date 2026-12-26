@@ -299,6 +299,8 @@ internal enum class Typing { TEXT, NAME, NUMBER, EMAIL, PASSWORD, NEW_PASSWORD, 
     }), enabled, label = { Text(label) }, singleLine = lines == 1, minLines = lines, maxLines = if (lines == 1) 1 else 10, isError = error != null,
         supportingText = (error ?: help)?.let { { Text(it) } }, prefix = prefix?.let { { Text(it) } }, leadingIcon = icon?.let { { Icon(it, null) } },
         shape = MaterialTheme.shapes.small, textStyle = MaterialTheme.typography.bodyLarge,
+        // The brand red would look like an error here.
+        colors = MaterialTheme.colorScheme.secondary.let { OutlinedTextFieldDefaults.colors(focusedBorderColor = it, focusedLabelColor = it, cursorColor = it) },
         visualTransformation = if (secret && hidden) PasswordVisualTransformation() else VisualTransformation.None,
         trailingIcon = if (secret) { { IconButton({ hidden = !hidden }) { Icon(if (hidden) Icons.Rounded.Visibility else Icons.Rounded.VisibilityOff, t(if (hidden) R.string.show_password else R.string.hide_password)) } } } else null,
         keyboardOptions = KeyboardOptions(

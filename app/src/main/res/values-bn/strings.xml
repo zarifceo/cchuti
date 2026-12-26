@@ -102,6 +102,10 @@
     <string name="error_trip_limit">আপনি এরই মধ্যে ৬০টি ট্রিপ শেয়ার করছেন। আগে একটি পুরোনো ট্রিপের শেয়ার বন্ধ করুন।</string>
     <string name="error_invite_limit">এই ট্রিপে যথেষ্ট আমন্ত্রণ চালু আছে। আগে একটি বাতিল করুন।</string>
     <string name="error_hand_over">আগে অন্য কাউকে মালিক করুন।</string>
+    <string name="error_trip_taken">এই ট্রিপ আগেই অন্য অ্যাকাউন্ট থেকে শেয়ার করা হয়েছে।</string>
+    <string name="error_trip_too_big">ট্রিপটি এই অবস্থায় শেয়ার করা যাচ্ছে না। লম্বা নোট বা পুরোনো কিছু বাদ দিয়ে আবার চেষ্টা করুন।</string>
+    <string name="error_name_needed">দলের সবাই যে নামে চেনে, সেটি লিখুন।</string>
+    <string name="error_backup_limit">একটি অ্যাকাউন্টে যত ব্যাকআপ রাখা যায়, তা পূর্ণ। আগে পুরোনো একটি মুছুন।</string>
     <string name="error_gone">এটি আর নেই।</string>
     <string name="error_busy">এখন অন্যরা বদল করছেন। আবার চেষ্টা করা হবে।</string>
     <string name="error_signed_out">আপনাকে সাইন আউট করা হয়েছে। আবার সাইন ইন করুন।</string>
@@ -307,6 +311,7 @@
     <string name="rate_of">১ %1$s = কত টাকা</string>
     <string name="rate_wrong">শূন্যের চেয়ে বড় সংখ্যা দিন।</string>
     <string name="apply_by">%1$s তারিখের মধ্যে আবেদন করুন।</string>
+    <string name="apply_visa_by">%1$s তারিখের মধ্যে ভিসার আবেদন করুন।</string>
     <string name="apply_by_better">%1$s তারিখের মধ্যে আবেদন করুন, সম্ভব হলে এক সপ্তাহ আগে।</string>
     <string name="apply_by_passed">প্রকাশিত সময় ধরলে আবেদনের শেষ দিন ছিল %1$s।</string>
     <string name="per_night">রাতপ্রতি %1$s</string>
@@ -437,12 +442,15 @@
     <string name="source_routes">যাতায়াতের সময়</string>
     <string name="source_routes_text">রাস্তার হিসাব FOSSGIS-এর OSRM সেবা থেকে, OpenStreetMap-এর তথ্যে। যানজটের হিসাব এতে নেই।</string>
     <string name="source_weather">আবহাওয়া</string>
-    <string name="source_weather_text">পূর্বাভাস দেয় Open-Meteo। মাসের গড় এসেছে ERA5-এর দশ বছরের রেকর্ড থেকে, এটিও Open-Meteo-র মাধ্যমে।</string>
+    <string name="source_weather_text">পূর্বাভাস দেয় Open-Meteo। মাসের গড় হিসাব করা হয়েছে Copernicus ERA5-এর দশ বছরের রেকর্ড আর Climatic Research Unit ও NOAA-র আবহাওয়া স্টেশনের গড় মিলিয়ে। মেলানো তালিকাটি Open Database License-এর অধীনে।</string>
+    <string name="source_advice">ভ্রমণ সতর্কতা</string>
+    <string name="source_advice_text">যুক্তরাজ্য সরকারের ভ্রমণ পরামর্শ থেকে, Open Government Licence-এর অধীনে। এটি ব্রিটিশ যাত্রীদের জন্য লেখা, তাই বাংলাদেশ সরকারের নির্দেশনাও দেখে নিন।</string>
     <string name="source_money">টাকা</string>
     <string name="source_money_text">বিনিময় হার দেয় ExchangeRate-API। বাংলাদেশের তুলনায় দামের মাত্রা বিশ্বব্যাংকের।</string>
     <string name="source_photos">জায়গার আশপাশের ছবি</string>
     <string name="source_photos_text">Wikimedia Commons-এর উন্মুক্ত লাইসেন্সের ছবি, প্রতিটির সঙ্গে আলোকচিত্রী আর লাইসেন্স দেওয়া।</string>
     <string name="cover_photos">কভারের ছবি</string>
+    <string name="cover_photos_text">পর্দার মাপে কাটা ও ছোট করা। মূল ছবি আর লাইসেন্স দেখতে যেকোনোটিতে চাপুন।</string>
     <string name="source_font">ফন্ট: Ek Type-এর অনেক বাংলা, SIL Open Font License।</string>
     <string name="privacy_short">সংক্ষেপে</string>
     <string name="privacy_short_text">আপনার ট্রিপ এই ফোনেই থাকে। শেয়ার করলে, ব্যাকআপ নিলে বা এক্সপোর্ট করলেই শুধু বাইরে যায়। কোনো বিজ্ঞাপন নেই, কোনো নজরদারিও নেই।</string>

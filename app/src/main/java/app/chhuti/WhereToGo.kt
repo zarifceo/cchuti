@@ -105,3 +105,9 @@ internal fun suggest(wish: Wish, atlas: Atlas, rules: (String) -> CountryFile?, 
             score = suits(best) + ease + money - (if (visa?.fit == Fit.TIGHT) 1.5 else 0.0) - (if (far) 2.0 else 0.0) - (if (warning != null) 4.0 else 0.0) - km / 4000)
     }.sortedWith(compareBy<Suggestion> { it.answer.ordinal }.thenByDescending { it.score }.thenBy { it.country.name })
 }
+
+/** What the UK government tells its own travellers about a country: the one official source of this kind that is open, dated data. */
+@kotlinx.serialization.Serializable
+internal data class TravelAdvice(val levels: List<String> = emptyList(), val reviewedOn: String, val url: String) {
+    val wholeCountry get() = levels.any { it.endsWith("whole_country") }
+}

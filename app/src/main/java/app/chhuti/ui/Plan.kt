@@ -218,12 +218,13 @@ internal const val UNPLANNED = -1
 }
 
 @Composable private fun DaySheet(view: TripView, index: Int, close: () -> Unit) = Sheet(t(R.string.day_number, index + 1) + " · " + shortDate(view.trip.days[index].date), close) {
-    val day = view.trip.days[index]
+    val opened = remember { view.trip }
+    val day = opened.days[index]
     var title by rememberSaveable { mutableStateOf(day.title) }
     var notes by rememberSaveable { mutableStateOf(day.notes) }
     Input(t(R.string.day_title), title, limit = 120) { title = it }
     Input(t(R.string.notes_short), notes, lines = 4, limit = 5000) { notes = it }
-    BigButton(t(R.string.save_changes)) { view.edit { trip -> trip.copy(days = trip.days.map { if (it.date == day.date) it.copy(title = title.trim(), notes = notes.trim()) else it }) }; close() }
+    BigButton(t(R.string.save_changes)) { view.edit { it.saving(opened, opened.copy(days = opened.days.map { d -> if (d.date == day.date) d.copy(title = title.trim(), notes = notes.trim()) else d })) }; close() }
     Spacer(Modifier.height(80.dp))
 }
 

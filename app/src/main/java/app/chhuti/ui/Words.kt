@@ -53,7 +53,7 @@ internal class Words(val context: Context) {
     fun step(step: EntryStep): String = Dates.format(step.date).let { day ->
         when (step.kind) {
             StepKind.PASSPORT -> this(R.string.passport_until, date(day)); StepKind.WINDOW_OPENS -> this(R.string.apply_from, date(day))
-            StepKind.APPLY -> this(R.string.apply_by, date(day)); StepKind.ARRIVAL_FORM -> this(R.string.fill_form, step.name, date(day))
+            StepKind.APPLY -> this(R.string.apply_visa_by, date(day)); StepKind.ARRIVAL_FORM -> this(R.string.fill_form, step.name, date(day))
         }
     }
 }

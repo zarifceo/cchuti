@@ -15,6 +15,8 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.input.pointer.PointerEventPass
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -91,7 +93,11 @@ internal data class Opened(val invite: String? = null, val trip: String? = null)
                 val forward = targetState.id > initialState.id
                 (fadeIn(tween(220)) + slideInHorizontally(tween(260)) { if (forward) it / 9 else -it / 9 }) togetherWith fadeOut(tween(120)) using null
             }, contentKey = { it.id }, label = "page") { entry ->
-                holder.SaveableStateProvider(entry.id) { Show(entry.page, lock) }
+                Box {
+                    holder.SaveableStateProvider(entry.id) { Show(entry.page, lock) }
+                    // A page on its way out takes no more taps, so a double tap on "Save" can't also close the page below.
+                    if (entry.id != nav.top.id) Box(Modifier.matchParentSize().pointerInput(Unit) { awaitPointerEventScope { while (true) awaitPointerEvent(PointerEventPass.Initial).changes.forEach { it.consume() } } })
+                }
             }
             Column(Modifier.align(Alignment.BottomCenter).navigationBarsPadding().imePadding().padding(bottom = if (nav.deep) 76.dp else 84.dp)) {
                 if (shelf.unsaved) Banner(t(R.string.unsaved_text), Modifier.padding(horizontal = 14.dp), Tone.ERROR, t(R.string.unsaved_title), t(R.string.try_again), onAction = desk.book::retry)

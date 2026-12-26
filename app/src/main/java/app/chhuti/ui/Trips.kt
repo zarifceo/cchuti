@@ -105,7 +105,9 @@ import java.util.UUID
 }
 
 /** Creates a trip, or edits [old]. */
-@Composable internal fun TripForm(old: Trip?, start: Page.NewTrip) {
+@Composable internal fun TripForm(now: Trip?, start: Page.NewTrip) {
+    // The trip as it was when the form opened. Other phones may change it meanwhile.
+    val old = remember { now }
     val stage = stage()
     val atlas = stage.atlas
     val me = stage.home.settings.name.ifBlank { t(R.string.me) }
@@ -137,7 +139,7 @@ import java.util.UUID
     val chosenRoute = routes.find { it.id == route }
     val days = Dates.tripDays(from, to)
     val money = Money.parse(budget)?.toLong()
-    val usedPeople = old?.let { trip -> trip.costs.flatMap { listOfNotNull(it.payerId) + it.participants + it.shares.keys } + trip.payments.flatMap { listOf(it.from, it.to) } }.orEmpty().toSet()
+    val usedPeople = now?.let { trip -> trip.costs.flatMap { listOfNotNull(it.payerId) + it.participants + it.shares.keys } + trip.payments.flatMap { listOf(it.from, it.to) } }.orEmpty().toSet()
     val suggestedName = t(R.string.trip_name_for, place?.label() ?: "").takeIf { place != null }.orEmpty()
     val problems = listOfNotNull(
         t(R.string.need_name).takeIf { name.isBlank() && suggestedName.isBlank() },
@@ -156,9 +158,14 @@ import java.util.UUID
             stage.nav.replace(Page.OfTrip(trip.id))
         } else {
             stage.book.editTrip(old.id) { trip ->
-                val shifted = if (moving && from != trip.startDate) trip.movedTo(from, to) else trip.onDates(from, to)
-                val placed = if (place == trip.basePlace()) shifted else shifted.copy(destination = place, countryId = atlas.countryOf(place)?.id, checkedDocuments = if (atlas.countryOf(place)?.id == trip.countryId) trip.checkedDocuments else emptyList())
-                placed.copy(name = title, budgetBdt = money ?: 0, travellers = people)
+                val country = atlas.countryOf(place)?.id
+                val placed = if (place == old.basePlace()) old else old.copy(destination = place, countryId = country, checkedDocuments = if (country == old.countryId) old.checkedDocuments else emptyList())
+                val saved = trip.saving(old, placed.copy(name = title, budgetBdt = money ?: 0, travellers = people))
+                when {
+                    from == old.startDate && to == old.endDate -> saved
+                    moving && from != old.startDate -> saved.movedTo(from, to)
+                    else -> saved.onDates(from, to)
+                }
             }
             stage.nav.back()
         }

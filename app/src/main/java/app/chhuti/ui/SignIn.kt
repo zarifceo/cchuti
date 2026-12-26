@@ -51,6 +51,10 @@ import java.io.IOException
         "PGRST202", "PGRST205" -> R.string.error_not_set_up
         "not_allowed" -> R.string.error_not_allowed
         "invite_not_found" -> R.string.error_invite
+        "backup_limit" -> R.string.error_backup_limit
+        "trip_taken" -> R.string.error_trip_taken
+        "trip_invalid" -> R.string.error_trip_too_big
+        "name_needed" -> R.string.error_name_needed
         "trip_full" -> R.string.error_trip_full
         "trip_limit" -> R.string.error_trip_limit
         "invite_limit" -> R.string.error_invite_limit

@@ -44,7 +44,7 @@ internal class Weather(private val fetch: Fetch) {
 
 /** What a month is usually like: average daily high and low, and days with rain, over ten years of records. */
 @Serializable
-internal data class MonthlyWeather(val at: List<Double>, val high: List<Int>, val low: List<Int>, val rain: List<Int>, val mm: List<Int>)
+internal data class MonthlyWeather(val at: List<Double>, val high: List<Int>, val low: List<Int>, val rain: List<Int>)
 
 @Serializable
 internal data class ClimateFile(val source: String, val url: String, val years: String, val checkedOn: String, val guides: Map<String, MonthlyWeather>)
