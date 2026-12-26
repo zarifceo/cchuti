@@ -272,6 +272,8 @@ begin
         update public.chhuti_trips t set owner_id = member where t.id = trip;
     end if;
     update public.chhuti_members m set role = chhuti_set_role.role where m.trip_id = trip and m.user_id = member;
+    -- Otherwise somebody could leave and come back as an editor with the code they first joined with.
+    if role = 'viewer' then delete from public.chhuti_invites i where i.trip_id = trip; end if;
 end;
 $$;
 
@@ -289,6 +291,8 @@ begin
     if mine is null then raise exception using errcode = 'PT404', message = 'trip_not_found'; end if;
     if mine = 'owner' and member = me then raise exception using errcode = 'PT409', message = 'owner_must_hand_over'; end if;
     if mine <> 'owner' and member <> me then raise exception using errcode = 'PT403', message = 'not_allowed'; end if;
+    -- The person being removed may still know a code, so the open ones end with their membership.
+    if member <> me then delete from public.chhuti_invites i where i.trip_id = trip; end if;
     delete from public.chhuti_members m where m.trip_id = trip and m.user_id = member;
     return found;
 end;

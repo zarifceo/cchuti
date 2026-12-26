@@ -17,25 +17,17 @@
     <string name="cancel">বাতিল</string>
     <string name="choose">বেছে নিন</string>
     <string name="back">ফিরে যান</string>
-    <string name="save">সেভ করুন</string>
     <string name="delete">মুছুন</string>
     <string name="remove">সরান</string>
     <string name="undo">ফিরিয়ে আনুন</string>
     <string name="done">হয়ে গেছে</string>
     <string name="add">যোগ করুন</string>
-    <string name="edit">বদলান</string>
     <string name="try_again">আবার চেষ্টা করুন</string>
-    <string name="open">খুলুন</string>
-    <string name="share">শেয়ার করুন</string>
-    <string name="copy">কপি করুন</string>
-    <string name="copied">কপি হয়েছে</string>
     <string name="more">আরও</string>
     <string name="show_all">সব দেখুন</string>
     <string name="show_less">কম দেখুন</string>
-    <string name="optional">ঐচ্ছিক</string>
     <string name="when_travel">কবে যাচ্ছেন?</string>
     <string name="not_confirmed">নিশ্চিত নয়</string>
-    <string name="everyone">সবাই</string>
     <string name="you">আপনি</string>
 
     <!-- 01-account -->
@@ -898,7 +890,7 @@
     <string name="make_owner_text">মালিক মানুষ ডাকেন আর শেয়ার বন্ধ করেন। আপনি সম্পাদক হিসেবে থাকবেন।</string>
     <string name="make_owner_ask">এই ট্রিপ %1$s-এর হাতে যাবে। ফেরত শুধু তিনিই দিতে পারবেন।</string>
     <string name="remove_member">ট্রিপ থেকে সরান</string>
-    <string name="remove_member_text">তাঁর ফোনে শেষ কপিটি থেকে যাবে</string>
+    <string name="remove_member_text">তাঁর ফোনে শেষ কপিটি থেকে যাবে। খোলা আমন্ত্রণগুলো বাতিল হবে।</string>
     <string name="clash_used">আপনার লেখাটি ট্রিপে ফিরেছে</string>
     <string name="clash_day_gone">তারিখ বদলানোয় এই দিনটি আর ট্রিপে নেই। আপনি লিখেছিলেন:</string>
     <string name="clash_mine">আপনার %1$s: %2$s</string>
@@ -956,7 +948,6 @@
     <string name="reminders_text">ভিসার শেষ তারিখ, অ্যারাইভাল ফরম, বুকিং আর শেয়ার করা ট্রিপের বদল।</string>
     <string name="reminders_refused">ফোন ছুটিকে নোটিফিকেশন পাঠাতে দিচ্ছে না। সেটিংসে গিয়ে অনুমতি দিতে পারেন।</string>
     <string name="open_settings">সেটিংস খুলুন</string>
-    <string name="remind_me">মনে করিয়ে দিন</string>
     <string name="remind_apply">%1$s ভিসার আবেদন %2$s-এর মধ্যে করুন।</string>
     <string name="remind_window">%1$s ভিসার আবেদন এখন নেওয়া হচ্ছে।</string>
     <string name="remind_form">%2$s পৌঁছানোর আগে “%1$s” পূরণ করুন।</string>

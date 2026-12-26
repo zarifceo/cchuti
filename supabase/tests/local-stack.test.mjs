@@ -203,14 +203,18 @@ test("Shared trips", async t => {
     assert.equal((await get(`chhuti_history?select=revision&trip_id=eq.${id}`, owner.token)).data.length, 40)
   })
   await t.test("Someone removed loses access at once, even to history", async () => {
+    const known = (await rpc("chhuti_create_invite", owner.token, { trip: id, role: "editor" })).data
     assert.equal((await rpc("chhuti_remove_member", owner.token, { trip: id, member: viewer.id })).data, true)
+    assert.equal((await rpc("chhuti_join_trip", viewer.token, { code: known, name: "Back" })).data[0].role, "invite_not_found", "An old code must not let them back in")
     assert.deepEqual(await read(viewer), [])
     assert.deepEqual((await get("chhuti_history?select=revision", viewer.token)).data, [])
     assert.deepEqual((await get("chhuti_members?select=user_id", viewer.token)).data, [])
   })
   await t.test("A role change applies immediately", async () => {
     const at = (await read(owner))[0].revision
+    await rpc("chhuti_create_invite", owner.token, { trip: id, role: "editor" })
     assert.equal((await rpc("chhuti_set_role", owner.token, { trip: id, member: editor.id, role: "viewer" })).status, 204)
+    assert.deepEqual((await get(`chhuti_invites?select=id&trip_id=eq.${id}`, owner.token)).data, [], "They could leave and rejoin as an editor")
     refused(await push(editor, at, {}), 403, "not_allowed")
     assert.equal((await rpc("chhuti_set_role", owner.token, { trip: id, member: editor.id, role: "editor" })).status, 204)
     assert.equal((await push(editor, at, { memo: "back again" })).data, at + 1)

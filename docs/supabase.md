@@ -1,42 +1,73 @@
-# Supabase setup for Chhuti 3
+# Supabase setup
 
-## Project owner
+Chhuti needs one Supabase project for accounts, backups and shared trips. A release build must contain both client settings, so that travellers only ever see sign-in.
 
-1. Enable email and password under Authentication. Keep email confirmation enabled. Set a valid confirmation landing page as the Site URL. After confirmation, users return to the app and sign in.
-2. In Authentication email templates, include the one-time token in the Reset password message. The Android recovery screen asks the user to paste this code.
-
-   ```html
-   <p>Enter this code in Chhuti to reset your password.</p>
-   <strong>{{ .Token }}</strong>
-   ```
-
-3. Apply [private trips](../supabase/migrations/202612250001_private_trips.sql) followed by [account deletion](../supabase/migrations/202612250002_delete_account.sql) once each using Supabase SQL Editor or the project's migration pipeline. Do not run the files under supabase/tests on a live instance. They are for isolated PostgreSQL only. A client key cannot install database tables.
-4. Configure the following public client settings in the build environment, then rebuild. The APK embeds these values. Never use a database password, service role or secret key.
-
-| Variable | Value |
+| Build variable | Value |
 | --- | --- |
-| SUPABASE_URL | HTTPS project URL ending in .supabase.co |
-| SUPABASE_PUBLISHABLE_KEY | The client key beginning with sb_publishable_ |
+| `SUPABASE_URL` | The project's `https://….supabase.co` address |
+| `SUPABASE_PUBLISHABLE_KEY` | The client key that starts with `sb_publishable_` |
 
-A test APK built without settings asks for both values under Connect cloud account. The project owner can enter them directly on a test phone. Use Change project on the login screen to correct an entry. Production builds should include both settings so travellers only see sign-in.
+Both are public and end up inside the APK. Never build with a database password, secret key or service role key.
 
-## Verify the deployed project
+## Database
 
-- Confirm that signup, email confirmation, sign-in, recovery and sign-out work on a connected device. Verify the app prompts for login again after sign-out.
-- As user A, create a trip and choose Account → Back up. Load backups and restore one copy. Edit the copy and verify the original is unchanged.
-- Sign in as user B on the same device. Verify that neither the local trips nor the cloud backups from A appear. Switch back to A and delete the test snapshot.
-- With a disposable test user, choose Account → Delete account, check cancellation, then confirm deletion. Verify the user and snapshots disappear while the second account is unaffected. Verify mail delivery, rate limits, production sender configuration, account deletion and retention policies before public distribution.
+Apply the files in `supabase/migrations/` in the order of their names, once each, with `supabase db push` from a linked checkout or the SQL editor.
 
-## Data model
+| Migration | Adds |
+| --- | --- |
+| `202612250001_private_trips.sql` | Private backups with row-level security |
+| `202612250002_delete_account.sql` | Account deletion |
+| `202612250003_place_quota.sql` | Daily limit for Google listings |
+| `202612260001_hardening.sql` | Narrower grants, limits on backups, stable error codes |
+| `202612260002_shared_trips.sql` | Shared trips: members, roles, invitations, revisions and history |
 
-The client uploads only the trip JSON. PostgreSQL derives ownership from auth.uid() and enforces it using row-level security. Owners can insert, list and delete their own snapshots. Rows are immutable, with a one MiB payload limit. Removing the auth user deletes their snapshots. This version uses manual snapshots. There is no live co-editing, conflict merging or unattended background upload.
+Do not run them again over existing tables. Never run the files in `supabase/tests` on a live project, except `hosted-account.mjs`, which only uses the public API with two disposable accounts.
 
-## Place listings
+Shared trips can only be read through row-level security and only be written through functions that check the caller's role. The functions answer errors as `PTxyz`, which PostgREST turns into HTTP status `xyz` with a stable code as the message. `Supabase.kt` maps those codes to texts.
 
-1. Also apply [the daily quota migration](../supabase/migrations/202612250003_place_quota.sql) once. It creates a private counter for authenticated users with a maximum of 20 attempts per UTC day. Deleting a user removes their counter.
-2. For Google listings, enable Places API (New) on a billing-enabled Google Cloud project. Restrict a dedicated server key to that API. Configure provider quotas and alerts before exposing the endpoint. Text Search with reviews and the optional photo request can incur separate charges. The per-user cap does not limit total project spend.
-3. Set GOOGLE_PLACES_API_KEY as a Supabase Edge Function secret. Keep it out of Android build settings. Deploy the place-details directory using the Supabase CLI from the linked repository with `supabase functions deploy place-details`. The function verifies the bearer token with Supabase Auth and checks the database quota before making any Google request. For a project using asymmetric signing keys, configure gateway verification for that key type. Keep the function's Auth check in place.
-4. In a signed-in staging profile open a stop, choose Photos, reviews & tickets and load a listing. Verify the address, Google attribution, author links and unavailable-listing handling. An area match up to 300 metres away can be a different business.
-5. Review provider terms, required attribution, privacy policy and regional availability before release. Wikimedia area images, OpenStreetMap discovery and external booking links work independently of this function.
+Limits: 40 members a trip, 60 shared trips an owner, 10 open invitations a trip, 20 uses an invitation, 20 attempts to join an hour, 40 kept revisions. One author's edits within ten minutes count as one revision.
 
-Run `node --test supabase/tests/places.test.mjs` for the local provider tests. Files in supabase/tests are only for local testing.
+## Authentication settings
+
+`supabase/config.jsonc` and `supabase/templates/` hold the settings the app expects. `supabase config push` applies them to a linked project, or copy them by hand:
+
+- Email sign-in with confirmation on.
+- The confirmation and recovery emails must contain `{{ .Token }}`. The app asks for the six digits and opens no link.
+- **A custom SMTP sender.** Supabase's built-in sender only delivers to members of the project's organisation, so nobody else can create an account without one.
+- Leaked-password protection, if the plan offers it.
+
+## Try everything on your own computer
+
+With Docker and the Supabase CLI:
+
+```sh
+supabase start
+```
+
+```sh
+SUPABASE_PUBLISHABLE_KEY=$(supabase status -o json | jq -r .PUBLISHABLE_KEY) node --test supabase/tests/local-stack.test.mjs
+```
+
+This plays five phones against the real services: sign-up by emailed code, roles, invitations, conflicts, removal, handing over and deletion.
+
+`LocalStackTest` runs the app's own sync code against the same stack. It is skipped unless both variables are set:
+
+```sh
+LOCAL_SUPABASE_URL=http://127.0.0.1:54321 LOCAL_SUPABASE_KEY=<publishable key> ./gradlew testDebugUnitTest --tests '*LocalStackTest*'
+```
+
+A **debug** build accepts `SUPABASE_URL=http://127.0.0.1:54321` (after `adb reverse tcp:54321 tcp:54321`) or `http://10.0.2.2:54321` on an emulator. A release build refuses anything but HTTPS. Emails of the local stack appear at <http://127.0.0.1:54324>.
+
+## Check a hosted project
+
+`supabase/tests/hosted-account.mjs` checks sign-in, refresh, backup isolation between two accounts and sign-out. Its header lists the variables it needs. By hand, on two phones: create accounts with real inboxes, recover a password, share a trip, edit it on both, switch one phone offline and back, make one person a viewer and then remove them, and delete one account.
+
+## Google listings (optional, paid)
+
+Off by default. To use them:
+
+1. Enable Places API (New) in a Google Cloud project with billing, restrict a server key to that API, and set quotas and alerts. The limit of 20 requests a day for each account does not cap the total.
+2. Store the key as the Edge Function secret `GOOGLE_PLACES_API_KEY` and run `supabase functions deploy place-details`. The function checks the caller with Supabase Auth and the daily limit before it asks Google.
+3. Build with `CHHUTI_LISTINGS=true`.
+
+`node --test supabase/tests/places.test.mjs` tests the function without Google.

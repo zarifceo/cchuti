@@ -41,6 +41,8 @@ android {
     }
 
     androidResources { localeFilters += listOf("en", "bn") }
+    // The language can be changed inside the app, so Google Play must deliver both to every phone.
+    bundle { language { enableSplit = false } }
 
     // The upload key never enters the repository. Without these variables a release build stays unsigned.
     val keyFile = providers.environmentVariable("CHHUTI_KEYSTORE").orNull

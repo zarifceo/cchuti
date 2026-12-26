@@ -8,6 +8,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: node --test supabase/tests/places.test.mjs
+      - run: node tools/content.mjs countries/*.json countries/bn/*.json destinations/*.json
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -34,7 +35,16 @@ jobs:
       - run: |
           psql -h 127.0.0.1 -U postgres -v ON_ERROR_STOP=1 \
             -f supabase/tests/bootstrap.sql \
-            -f supabase/migrations/202612250001_private_trips.sql \
-            -f supabase/migrations/202612250002_delete_account.sql \
-            -f supabase/migrations/202612250003_place_quota.sql \
+            $(printf -- '-f %s ' supabase/migrations/*.sql) \
             -f supabase/tests/private.sql
+  backend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: supabase/setup-cli@v1
+        with:
+          version: 3.8.0
+      - run: supabase start -x studio,storage-api,imgproxy,realtime,logflare,vector,supavisor,postgres-meta,edge-runtime
+      - run: |
+          export SUPABASE_PUBLISHABLE_KEY=$(supabase status -o json | jq -r .PUBLISHABLE_KEY)
+          node --test --test-reporter=spec supabase/tests/local-stack.test.mjs

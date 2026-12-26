@@ -1,19 +1,56 @@
 # Chhuti privacy notice
 
-In builds without a configured project, you can unlock a separate local profile using your Android screen lock. Anyone able to unlock the phone can access it. Use Account → Lock planner when finished. Android handles device credentials. If you later sign in and choose Move device trips, Android asks for confirmation before transferring local trips into the signed-in profile. Nothing is uploaded until you choose Back up.
+> **Before publishing:** the operator must add their name, postal address and contact email here, and a lawyer should review the text. The app shows the same facts in shorter form under Profile → Privacy, in English and Bengali.
 
-Chhuti uses Supabase to sign you in. The configured project processes your email, authentication requests and session details. The app keeps a refresh token in encrypted app preferences using Android Keystore. It does not store your password. Session restoration after a cold start requires a connection.
+## In short
 
-Trip names, dates, people, plans, reservations, checklist items and costs are stored in private app storage, separately for each account and project. Android backup and device transfer are disabled for these files. Sign-out ends local access but keeps saved trips on the device.
+Trips live on the phone. They leave it only when you share a trip, back it up or export it. There is no advertising, analytics or tracking code in the app, and it never asks for your location.
 
-Choosing Back up sends a complete copy of a trip to the configured Supabase project. Only your account can access these snapshots through the app. The project operator administers the database. Deleting a local trip does not remove its remote copies. Use Account to delete each cloud backup separately. Delete account removes the authenticated account, its snapshots and its trips on this device. Copies on other devices and files shared with others may remain.
+## Your account
 
-Worldwide search sends the query and, when available, nearby coordinates to Photon. Explore nearby sends the selected coordinates, search radius and category to the public Overpass API. The optional Google Maps fallback shares the selected coordinates and category with Google. Opening the map requests tiles from OpenStreetMap, revealing the visible region to that service. These providers receive standard network metadata including your IP address. Map tiles may be cached. The app does not request device GPS permission.
+Supabase, the company that hosts Chhuti's accounts, stores your email address and a protected form of your password. The app keeps a sign-in key on the phone, encrypted with Android Keystore. It never stores your password. You stay signed in without a connection, and your trips open offline.
 
-Opening a Booking.com search passes your destination and dates to that website. Opening a saved link, source or directions passes the link or route coordinates to the receiving app. Export creates a text file or PDF in the app cache containing trip details including traveller names, notes, reservations and costs. Review it before sharing. Do not enter passwords or payment information in trip notes. Clearing app storage removes local data. It does not remove exports shared elsewhere, the Supabase account or backups.
+## On the phone
 
-Chhuti contains no advertising or analytics SDK.
+Plans, costs, notes, reservations, document checklists and your journal are kept in private app storage, in a separate file for each account. Android's own backup and device transfer are switched off for these files. Signing out closes them but does not delete them. A deleted trip can be recovered on the phone for 30 days.
 
-Loading area photos sends the chosen coordinates to Wikimedia Commons. Wikimedia receives image requests and related network metadata. Loading a Google Maps listing sends the place name and coordinates via the signed-in Supabase function to Google Places. Supabase stores a daily per-account request count. Google supplies listings, ratings and photos when available. Chhuti does not add those listings or reviews to trip backups. Personal journal entries and ratings are included in backups and excluded from itinerary exports.
+## Shared trips
 
-Weather requests send selected coordinates to Open-Meteo. ExchangeRate-API receives a request for BDT rates, without expense amounts. GetYourGuide receives a search term when you open its website. Maps links pass the selected destination or search query. A meeting point is a selected pin, not live GPS. Calendar drafts send the event name, date and optional stop coordinates to your chosen calendar app.
+Sharing is off until you choose it for a trip. It then places these on the server, where everyone you invite can read them: the trip's plan, notes, reservations, costs, packing list, polls and comments, the names of its travellers, and the name you chose for yourself. Members do not see your email address.
+
+These stay on your phone: your journal, your star ratings and your visa document checklist.
+
+The server keeps up to 40 earlier versions of a shared trip so that mistakes can be undone. When you leave a trip or are removed, the server stops serving it to you, though copies already on a phone remain there. An invitation is a code that expires after at most 30 days, and its owner can withdraw it.
+
+## Backups
+
+A backup is a full copy of a trip, including your journal. Only your account can open it through the app. The people who operate the database could technically read shared trips and backups, so do not write passport numbers, passwords or card details in notes.
+
+## Outside services
+
+Features ask these services for what they need and send nothing about your trip beyond what is listed. Each of them sees your internet address, as any website does.
+
+| Service | When | What it receives |
+| --- | --- | --- |
+| Photon (komoot) | You search for a place | The words, and the area you are planning in |
+| OpenFreeMap | You open a map | The region on screen |
+| FOSSGIS routing (OSRM) | You open a day with several stops, or ask for the best order | Coordinates of the stops |
+| Open-Meteo | Weather for a trip in the next 16 days, or the weather tool | Coordinates of the city |
+| ExchangeRate-API | Once a day when rates are needed | Nothing about you. The same table is fetched for everyone |
+| Overpass (OpenStreetMap) | You explore nearby places or look for help | Coordinates, radius and category |
+| Wikimedia Commons | You load photos of an area | Coordinates |
+| Google Places, through our server | Only in builds where the operator switched it on, and you load a listing | The place's name and coordinates. A daily count per account is kept |
+
+Google Maps, Google Translate, Booking.com, GetYourGuide and official pages open in your browser or their own app, with the place, dates or words in the link. A calendar entry goes to the calendar app you choose.
+
+## Exports and reminders
+
+An export is a text or PDF file that you send yourself. It contains names, notes, reservations and costs, but not your journal. Reminders are worked out on the phone. For shared trips the app also asks the server from time to time whether something changed.
+
+## Deleting
+
+- **A backup:** Profile → Backups. It is removed from the server.
+- **A shared trip:** its owner can stop sharing, which removes the trip, its history, members and invitations from the server.
+- **Your account:** Profile → Delete account. This removes the account, its backups, the shared trips you own and your membership of other trips, and the trips of that account on this phone.
+
+Copies on other people's phones, and files you sent, remain with them.

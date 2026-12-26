@@ -5,6 +5,7 @@ import android.content.Intent
 import android.graphics.Canvas
 import android.graphics.Paint
 import android.graphics.pdf.PdfDocument
+import android.graphics.text.LineBreaker
 import android.text.Layout
 import android.text.StaticLayout
 import android.text.TextPaint
@@ -184,7 +185,7 @@ internal object ExportTrip {
                 val paint = when (piece.kind) { Piece.Kind.TITLE -> big; Piece.Kind.HEADING -> heading; Piece.Kind.DAY -> bold; Piece.Kind.SMALL -> small; else -> body }
                 val indent = when (piece.kind) { Piece.Kind.TIMED -> 62f; Piece.Kind.CHECK -> 20f; Piece.Kind.SMALL -> if (pieces.any { it.kind == Piece.Kind.TIMED }) 20f else 0f; else -> 0f }
                 val aside = if (piece.kind == Piece.Kind.PRICED) minOf(230f, body.measureText(piece.side) + 14f) else 0f
-                val layout = StaticLayout.Builder.obtain(piece.text, 0, piece.text.length, paint, (RIGHT - LEFT - indent - aside).toInt()).setLineSpacing(1.5f, 1f).setBreakStrategy(Layout.BREAK_STRATEGY_HIGH_QUALITY).build()
+                val layout = StaticLayout.Builder.obtain(piece.text, 0, piece.text.length, paint, (RIGHT - LEFT - indent - aside).toInt()).setLineSpacing(1.5f, 1f).setBreakStrategy(LineBreaker.BREAK_STRATEGY_HIGH_QUALITY).build()
                 y += when (piece.kind) { Piece.Kind.HEADING -> 20f; Piece.Kind.DAY -> 10f; Piece.Kind.TITLE -> 2f; else -> 3.5f }
                 // A heading never stands alone at the foot of a page.
                 val needed = when (piece.kind) { Piece.Kind.HEADING -> layout.height + 70f; Piece.Kind.DAY -> layout.height + 26f; else -> minOf(layout.height.toFloat(), layout.getLineBottom(0).toFloat()) }

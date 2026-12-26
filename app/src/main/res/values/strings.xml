@@ -18,25 +18,17 @@
     <string name="cancel">Cancel</string>
     <string name="choose">Choose</string>
     <string name="back">Back</string>
-    <string name="save">Save</string>
     <string name="delete">Delete</string>
     <string name="remove">Remove</string>
     <string name="undo">Undo</string>
     <string name="done">Done</string>
     <string name="add">Add</string>
-    <string name="edit">Edit</string>
     <string name="try_again">Try again</string>
-    <string name="open">Open</string>
-    <string name="share">Share</string>
-    <string name="copy">Copy</string>
-    <string name="copied">Copied</string>
     <string name="more">More</string>
     <string name="show_all">Show all</string>
     <string name="show_less">Show less</string>
-    <string name="optional">Optional</string>
     <string name="when_travel">When are you travelling?</string>
     <string name="not_confirmed">Not confirmed</string>
-    <string name="everyone">Everyone</string>
     <string name="you">You</string>
 
     <!-- 01-account -->
@@ -899,7 +891,7 @@
     <string name="make_owner_text">Owners invite people and stop sharing. You stay as an editor.</string>
     <string name="make_owner_ask">%1$s takes over this trip. Only they can give it back.</string>
     <string name="remove_member">Remove from trip</string>
-    <string name="remove_member_text">They keep the last version on their phone</string>
+    <string name="remove_member_text">They keep the last version on their phone. Open invitations are cancelled.</string>
     <string name="clash_used">Your version is back in the trip</string>
     <string name="clash_day_gone">This day is no longer part of the trip because its dates changed. You wrote:</string>
     <string name="clash_mine">Yours, %1$s: %2$s</string>
@@ -957,7 +949,6 @@
     <string name="reminders_text">Visa deadlines, arrival forms, bookings, and changes to shared trips.</string>
     <string name="reminders_refused">The phone doesn’t let Chhuti send notifications. You can allow it in the settings.</string>
     <string name="open_settings">Open settings</string>
-    <string name="remind_me">Remind me</string>
     <string name="remind_apply">Apply for the %1$s visa by %2$s.</string>
     <string name="remind_window">Applications for %1$s are open now.</string>
     <string name="remind_form">Fill in “%1$s” before you reach %2$s.</string>

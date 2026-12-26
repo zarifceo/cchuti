@@ -4,7 +4,7 @@ import android.content.res.AssetManager
 import kotlinx.serialization.DeserializationStrategy
 
 internal fun AssetManager.countryCatalog(bengali: Boolean = false) = CountryCatalog(
-    list("countries").orEmpty().filter { it.endsWith(".json") }.sorted().map { name ->
+    list("countries").orEmpty().filter { it.endsWith(".json") && '/' !in it }.sorted().map { name ->
         val words = if (bengali) runCatching { text("countries/bn/$name") }.getOrNull() else null
         parseCountry(inBengali(text("countries/$name"), words))
     })

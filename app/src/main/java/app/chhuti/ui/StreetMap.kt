@@ -163,7 +163,7 @@ private const val SIGHTS = "chhuti-sights"
 private fun MapLibreMap.show(picture: Picture, density: Float, moving: Boolean) {
     val points = picture.pins.map { LatLng(it.place.lat, it.place.lon) }.distinct()
     val update = when {
-        points.size > 1 -> CameraUpdateFactory.newLatLngBounds(LatLngBounds.Builder().includes(points).build(), (46 * density).roundToInt(), (40 * density).roundToInt(), (66 * density).roundToInt(), (150 * density).roundToInt())
+        points.size > 1 -> CameraUpdateFactory.newLatLngBounds(LatLngBounds.Builder().includes(points).build(), (46 * density).roundToInt(), (40 * density).roundToInt(), (84 * density).roundToInt(), (150 * density).roundToInt())
         points.size == 1 -> CameraUpdateFactory.newLatLngZoom(points.first(), 14.0)
         picture.center != null -> CameraUpdateFactory.newLatLngZoom(LatLng(picture.center.lat, picture.center.lon), 11.5)
         else -> CameraUpdateFactory.newLatLngZoom(LatLng(23.81, 90.41), 5.0)

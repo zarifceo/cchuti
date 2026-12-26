@@ -34,7 +34,7 @@ internal sealed interface Page {
     @Serializable data class History(override val trip: String) : InTrip
 
     /** A screen about one trip. While it is open that trip is kept in step with the other phones. */
-    interface InTrip : Page { val trip: String }
+    @Serializable sealed interface InTrip : Page { val trip: String }
 }
 
 @Serializable internal data class Entry(val id: Int, val page: Page)
