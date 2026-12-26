@@ -196,10 +196,10 @@ private fun JsonElement?.blank(): Boolean = when (this) {
     is JsonPrimitive -> isString && content.isEmpty()
 }
 
-/** Fields that stay on the phone: the private journal and each person's own document checklist. */
+/** Fields that stay on the phone: the private journal, pictures and each person's own document checklist. */
 internal fun Trip.sharedDoc(): JsonObject {
     val all = tripJson.encodeToJsonElement(Trip.serializer(), this).jsonObject
-    return JsonObject(all.filterKeys { it !in setOf("checkedDocuments", "updatedAt", "sgdToBdt", "kept") } +
+    return JsonObject(all.filterKeys { it !in setOf("checkedDocuments", "updatedAt", "sgdToBdt", "kept", "photos") } +
         ("stops" to JsonArray(all.getValue("stops").jsonArray.map { JsonObject(it.jsonObject.filterKeys { key -> key != "stars" && key != "reflection" }) })))
 }
 
@@ -214,6 +214,7 @@ internal fun Trip.withShared(doc: JsonObject): Trip {
         updatedAt = updatedAt,
         stops = shared.stops.map { it.copy(stars = written[it.id]?.stars ?: 0, reflection = written[it.id]?.reflection.orEmpty()) },
         kept = written - shared.stops.map { it.id }.toSet(),
+        photos = photos,
     )
 }
 

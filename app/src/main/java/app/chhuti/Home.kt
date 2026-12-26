@@ -131,6 +131,10 @@ internal class Home(private val app: Application, val fetch: Fetch = ::fetchData
 
     // The trips
 
+    /** The pictures of whoever uses [desk]. Every account has its own folder, so nobody else on this phone finds them. */
+    fun photos(desk: Desk) = OwnPhotos(photoFolder(desk.who?.user))
+    private fun photoFolder(user: String?) = File(app.noBackupFilesDir, "photos/" + (user ?: "device"))
+
     private var open: Pair<File, Desk>? = null
 
     private fun file(backend: Backend, user: String) = File(app.noBackupFilesDir, "trips-${backend.project.host}-$user.json")
@@ -186,11 +190,12 @@ internal class Home(private val app: Application, val fetch: Fetch = ::fetchData
         synchronized(this@Home) { open = null }
         desk.book.close()
         backend.keeper.clear()
+        val photosGone = withContext(Dispatchers.IO) { desk.who?.let { photoFolder(it.user).deleteRecursively() } ?: true }
         settings.name = ""
         settings.wish = null
         settings.told = emptySet()
         router.forget()
-        clean && withContext(Dispatchers.IO) { File(app.cacheDir, "exports").deleteRecursively() }
+        clean && photosGone && withContext(Dispatchers.IO) { File(app.cacheDir, "exports").deleteRecursively() }
     }.await()
 
     // Trips from before accounts existed
@@ -212,6 +217,7 @@ internal class Home(private val app: Application, val fetch: Fetch = ::fetchData
                     saved = state.saved + old.saved.filter { place -> state.saved.none { it.sameAs(place) } }, deleted = state.deleted + old.deleted)
             }
             if (!desk.book.flush()) throw IOException("The trips could not be saved")
+            if (file == deviceFile) OwnPhotos(photoFolder(null)).moveTo(photoFolder(desk.who?.user))
             moved += old.trips.size
             TripStore(file).erase()
         }

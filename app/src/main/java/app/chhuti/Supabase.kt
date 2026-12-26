@@ -115,7 +115,7 @@ internal class Supabase(private val transport: Transport) {
     // Private backups
 
     suspend fun upload(token: String, trip: Trip) {
-        call(table, token = token, body = buildJsonObject { put("payload", tripJson.encodeToJsonElement(Trip.serializer(), trip)) })
+        call(table, token = token, body = buildJsonObject { put("payload", tripJson.encodeToJsonElement(Trip.serializer(), trip.copy(photos = emptyList()))) })
     }
 
     suspend fun list(token: String): List<Snapshot> =
