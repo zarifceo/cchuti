@@ -1,0 +1,139 @@
+{
+    "trips": [
+        {
+            "id": "malaysia-trip",
+            "name": "Eid in Malaysia",
+            "startDate": "2027-02-08",
+            "endDate": "2027-02-14",
+            "budgetBdt": 250000,
+            "travellers": [
+                {
+                    "id": "person-0",
+                    "name": "Rahim",
+                    "kind": "Adult"
+                },
+                {
+                    "id": "person-1",
+                    "name": "Nila",
+                    "kind": "Adult"
+                },
+                {
+                    "id": "person-2",
+                    "name": "Tuli",
+                    "kind": "Child"
+                },
+                {
+                    "id": "person-3",
+                    "name": "Abir",
+                    "kind": "Child"
+                }
+            ],
+            "countryId": "malaysia",
+            "nepalFirstVisitThisYear": false,
+            "sgdToBdt": null,
+            "days": [
+                {
+                    "date": "2027-02-08",
+                    "title": "Day 1 plan",
+                    "notes": ""
+                },
+                {
+                    "date": "2027-02-09",
+                    "title": "Day 2 plan",
+                    "notes": "Batu Caves at 9, বাটু গুহা"
+                },
+                {
+                    "date": "2027-02-10",
+                    "title": "Day 3 plan",
+                    "notes": ""
+                },
+                {
+                    "date": "2027-02-11",
+                    "title": "Day 4 plan",
+                    "notes": ""
+                },
+                {
+                    "date": "2027-02-12",
+                    "title": "Day 5 plan",
+                    "notes": ""
+                },
+                {
+                    "date": "2027-02-13",
+                    "title": "Day 6 plan",
+                    "notes": ""
+                },
+                {
+                    "date": "2027-02-14",
+                    "title": "Day 7 plan",
+                    "notes": ""
+                }
+            ],
+            "costs": [
+                {
+                    "id": "cost-1",
+                    "label": "Flights",
+                    "amountBdt": 120000,
+                    "category": "Trip"
+                },
+                {
+                    "id": "cost-2",
+                    "label": "Hotel",
+                    "amountBdt": 45000,
+                    "category": "Trip"
+                }
+            ],
+            "checkedDocuments": [
+                "passport",
+                "photo"
+            ],
+            "updatedAt": 1766600000000
+        },
+        {
+            "id": "singapore-trip",
+            "name": "Singapore weekend",
+            "startDate": "2027-03-05",
+            "endDate": "2027-03-07",
+            "budgetBdt": 90000,
+            "travellers": [
+                {
+                    "id": "person-0",
+                    "name": "Rahim",
+                    "kind": "Adult"
+                },
+                {
+                    "id": "person-1",
+                    "name": "Nila",
+                    "kind": "Adult"
+                }
+            ],
+            "countryId": "singapore",
+            "nepalFirstVisitThisYear": false,
+            "sgdToBdt": 91.35,
+            "days": [],
+            "costs": [],
+            "checkedDocuments": [],
+            "updatedAt": 1766600001000
+        },
+        {
+            "id": "nepal-trip",
+            "name": "Pokhara",
+            "startDate": "2027-04-01",
+            "endDate": "2027-04-04",
+            "budgetBdt": 0,
+            "travellers": [
+                {
+                    "id": "person-0",
+                    "name": "Rahim",
+                    "kind": "Adult"
+                }
+            ],
+            "countryId": "nepal",
+            "nepalFirstVisitThisYear": true,
+            "sgdToBdt": null,
+            "days": [],
+            "costs": [],
+            "checkedDocuments": [],
+            "updatedAt": 0
+        }
+    ]
+}

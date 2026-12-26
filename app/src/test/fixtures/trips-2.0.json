@@ -1,0 +1,146 @@
+{
+    "trips": [
+        {
+            "id": "krabi-trip",
+            "name": "Krabi",
+            "startDate": "2027-04-01",
+            "endDate": "2027-04-03",
+            "budgetBdt": 180000,
+            "travellers": [
+                {
+                    "id": "person-0",
+                    "name": "Person 0",
+                    "kind": "Adult"
+                },
+                {
+                    "id": "person-1",
+                    "name": "Person 1",
+                    "kind": "Adult"
+                },
+                {
+                    "id": "person-2",
+                    "name": "Person 2",
+                    "kind": "Adult"
+                }
+            ],
+            "countryId": "thailand",
+            "nepalFirstVisitThisYear": false,
+            "sgdToBdt": null,
+            "days": [
+                {
+                    "date": "2027-04-01",
+                    "title": "",
+                    "notes": ""
+                },
+                {
+                    "date": "2027-04-02",
+                    "title": "",
+                    "notes": ""
+                },
+                {
+                    "date": "2027-04-03",
+                    "title": "",
+                    "notes": ""
+                }
+            ],
+            "costs": [
+                {
+                    "id": "cost-1",
+                    "label": "Hotel",
+                    "amountBdt": 101,
+                    "category": "Stay",
+                    "payerId": "person-2"
+                }
+            ],
+            "checkedDocuments": [],
+            "updatedAt": 1766600002000,
+            "destination": null,
+            "stops": [
+                {
+                    "place": {
+                        "name": "Ao Nang Beach",
+                        "area": "Krabi",
+                        "lat": 8.0316,
+                        "lon": 98.8225,
+                        "country": "thailand"
+                    },
+                    "date": "2027-04-01",
+                    "time": "09:00",
+                    "minutes": 90,
+                    "notes": "",
+                    "id": "stop-0"
+                },
+                {
+                    "place": {
+                        "name": "Railay West",
+                        "area": "Krabi",
+                        "lat": 8.0119,
+                        "lon": 98.837,
+                        "country": "thailand"
+                    },
+                    "date": "2027-04-01",
+                    "time": "11:00",
+                    "minutes": 90,
+                    "notes": "",
+                    "id": "stop-1"
+                },
+                {
+                    "place": {
+                        "name": "Phra Nang Cave Beach",
+                        "area": "Krabi",
+                        "lat": 8.0045,
+                        "lon": 98.8386,
+                        "country": "thailand"
+                    },
+                    "date": "2027-04-02",
+                    "time": "09:00",
+                    "minutes": 90,
+                    "notes": "",
+                    "id": "stop-2"
+                },
+                {
+                    "place": {
+                        "name": "Tiger Cave Temple",
+                        "area": "Krabi",
+                        "lat": 8.1266,
+                        "lon": 98.9245,
+                        "country": "thailand"
+                    },
+                    "date": "2027-04-02",
+                    "time": "11:00",
+                    "minutes": 90,
+                    "notes": "",
+                    "id": "stop-3"
+                }
+            ],
+            "checklist": [
+                {
+                    "name": "Adaptor",
+                    "done": true
+                },
+                {
+                    "name": "Adaptor",
+                    "done": false
+                },
+                {
+                    "name": "Sunscreen",
+                    "done": false
+                }
+            ],
+            "bookings": [
+                {
+                    "kind": "Flight",
+                    "name": "BG 388",
+                    "date": "2027-04-01",
+                    "details": "Terminal 1"
+                },
+                {
+                    "kind": "Hotel",
+                    "name": "Ao Nang",
+                    "date": "2027-04-01",
+                    "details": ""
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,64 @@
+{
+  "id": "nepal",
+  "name": "Nepal",
+  "nameBn": "নেপাল",
+  "hub": "Kathmandu",
+  "tripIdea": "Kathmandu and a hill town, timed around the free SAARC tourist visa if this is the first visit of the year.",
+  "passport": "Ordinary Bangladeshi passport",
+  "checkedOn": "2026-12-25",
+  "visa": {
+    "kind": "on_arrival",
+    "headline": "Visa on arrival; first tourist visa of the year is free",
+    "summary": "The Embassy of Nepal in Dhaka says Bangladeshi nationals can get a tourist visa on arrival at Tribhuvan International Airport and other designated entry points. Tourist visas for SAARC nationals are free the first time in a visa year (1 January to 31 December). A later visa in the same year is charged.",
+    "stayDays": 30,
+    "stayNote": "The embassy’s free SAARC tourist visa is described as the first issue in a visa year. The embassy fee table lists 15, 30, and 90 day eTAs. Department of Immigration pages describe up to 30 days gratis for SAARC citizens once in a visa year. Confirm the stay you will actually be granted.",
+    "stayConfirmed": true,
+    "fee": {
+      "label": "First tourist visa of the visa year",
+      "amount": 0,
+      "currency": "BDT",
+      "perPerson": true,
+      "confirmed": true,
+      "laterFeeBdt": 6050,
+      "note": "Embassy of Nepal Dhaka: free the first time in a visa year. After that, 30-day multiple-entry eTA is TK 6,050; 15 days TK 3,630; 90 days TK 15,125. Revised fees effective 1 April 2026. Chhuti budgets the paid 30-day fee unless you mark that this is the first Nepal tourist visa of the year."
+    },
+    "processing": {
+      "workingDaysMin": 0,
+      "workingDaysMax": 2,
+      "weekend": "bangladesh",
+      "confirmed": true,
+      "note": "Visa on arrival needs no advance processing. If you apply for an eTA at the embassy in Dhaka, the embassy says processing takes two working days. Online forms are accepted Sunday to Thursday, 09:30 to 12:30."
+    },
+    "applyLeadCalendarDays": 0,
+    "applyLeadNote": "On arrival is allowed. An embassy eTA needs about two working days if you choose that route.",
+    "applyUrl": "https://bd.nepalembassy.gov.np/pages/visa-1/",
+    "applyHow": "You may take visa on arrival, or apply for an eTA through the Embassy of Nepal in Dhaka. Bangladesh is not on the embassy’s list of nationalities that must get a visa before travel."
+  },
+  "documents": [
+    { "id": "passport", "text": "Passport. The embassy asks for a copy of the passport with the online application. Immigration pages ask for a passport with at least six months’ validity for arrival.", "confirmed": true },
+    { "id": "photo", "text": "Recent passport-size photograph for the eTA upload.", "confirmed": true },
+    { "id": "nid", "text": "National ID card or birth certificate.", "confirmed": true },
+    { "id": "ticket", "text": "Two-way flight booking.", "confirmed": true },
+    { "id": "hotel", "text": "Hotel booking.", "confirmed": true },
+    { "id": "job", "text": "Recommendation or no-objection letter from the employer for private-sector employees. Student ID or college letter for students.", "confirmed": true },
+    { "id": "voa-form", "text": "If using visa on arrival, complete the official online tourist visa form or the airport kiosk, and keep the receipt.", "confirmed": false }
+  ],
+  "unconfirmed": [
+    "The Department of Immigration site timed out when checked on 25 December 2026. Gratis-visa wording from that department was seen in search excerpts of official pages, but the live page could not be re-read. The Dhaka embassy page was read directly.",
+    "Whether children pay the later eTA fee. The embassy fee page does not publish a child rate. Immigration excerpts mention free visas for children below 10; that line was not re-read on the live Immigration site today.",
+    "The exact stay stamped on arrival if the trip is longer than 30 days.",
+    "Airport visa-on-arrival form steps, because the Immigration arrival page could not be fetched today."
+  ],
+  "sources": [
+    {
+      "title": "Embassy of Nepal, Dhaka — Visa / eTA",
+      "url": "https://bd.nepalembassy.gov.np/pages/visa-1/",
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "title": "Department of Immigration Nepal — Visa on arrival (live page timed out on the check date; re-read before travel)",
+      "url": "https://www.immigration.gov.np/en/page/visa-on-arrival",
+      "checkedOn": "2026-12-25"
+    }
+  ]
+}
