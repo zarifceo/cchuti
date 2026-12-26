@@ -20,28 +20,32 @@ export function frames(body) {
 export function actionOf(body) {
   const has = Object.keys(body.output_config.format.schema.properties)
   const is = (...keys) => keys.every(key => has.includes(key))
-  return is("intro", "days") ? "plan" : is("picks") ? "match" : is("reply") ? "guide" : is("score") ? "check" : is("bookings") ? "import" : is("merchant") ? "receipt" :
+  return is("days", "unmet") ? "plan" : is("days") ? "planDays" : is("intro", "packing") ? "planIntro" : is("picks") ? "match" : is("reply") ? "guide" : is("score") ? "check" : is("bookings") ? "import" : is("merchant") ? "receipt" :
     is("about") ? "place" : is("lines") ? "read" : is("phrases") ? "phrases" : is("story") ? "recap" : "review"
 }
 
 const answers = {
   plan(body, sloppy) {
     const { trip, brief, places } = frames(body)
-    const w = words(body)
     const each = { easy: 2, balanced: 3, full: 5 }[brief.pace]
     const rest = [...places]
     const days = trip.days.map(day => {
       const own = rest.filter(place => !day.city || place.city === day.city).slice(0, each)
       own.forEach(place => rest.splice(rest.indexOf(place), 1))
-      return { date: day.date, title: w.short, note: w.long, stops: own.map((place, i) => ({ id: place.id, time: ["09:00", "11:30", "15:00", "17:30", "20:00"][i], minutes: place.minutes ?? 60, why: w.long })) }
+      return { date: day.date, stops: own.map((place, i) => ({ id: place.id, time: ["09:00", "11:30", "15:00", "17:30", "20:00"][i], minutes: place.minutes ?? 60 })) }
     })
     if (sloppy) {
-      days[0].stops.push({ id: "p999", time: "10:00", minutes: 60, why: "Invented" }, { ...days[0].stops[0] })
+      days[0].stops.push({ id: "p999", time: "10:00", minutes: 60 }, { ...days[0].stops[0] })
       for (const stop of days[0].stops) Object.assign(stop, { time: "09:00", minutes: 9000 })
-      days.push({ date: "2031-01-01", title: "Elsewhere", note: "", stops: [{ id: places.at(-1).id, time: "25:00", minutes: -5, why: "" }] })
+      days.push({ date: "2031-01-01", stops: [{ id: places.at(-1).id, time: "25:00", minutes: -5 }] })
     }
-    return { title: w.short, intro: w.long, days, tips: [w.long], packing: [w.item, w.item] }
+    return { days, unmet: "" }
   },
+  planDays(body) {
+    const w = words(body)
+    return { days: frames(body).plan.map(day => ({ date: day.date, title: w.short, note: w.long, stops: day.stops.map(stop => ({ id: stop.id, why: w.long })) })) }
+  },
+  planIntro: body => ({ title: words(body).short, intro: words(body).long, tips: [words(body).long], packing: [words(body).item, words(body).item] }),
   match(body, sloppy) {
     const { options } = frames(body)
     const w = words(body)
@@ -52,17 +56,19 @@ const answers = {
     const { trip, places } = frames(body)
     const w = words(body)
     const date = trip.days[0].date
+    const [first] = trip.days.flatMap(day => day.stops)
     const ops = []
     if (places[0]) ops.push({ type: "add_stop", place: places[0].id, date, time: "16:00", minutes: 60, why: w.long })
-    if (trip.stops[0]) ops.push({ type: "move_stop", stop: trip.stops[0].id, date: trip.days.at(-1).date, time: "09:30" })
-    if (sloppy) ops.push({ type: "remove_stop", stop: "s999", why: "" }, { type: "move_stop", stop: trip.stops[0]?.id ?? "s1", date: "2031-01-01", time: "09:00" }, { type: "add_stop", place: "Eiffel Tower", date, time: "10:00", minutes: 60, why: "" }, { type: "delete_trip" })
+    if (first) ops.push({ type: "move_stop", stop: first.id, date: trip.days.at(-1).date, time: "09:30" })
+    if (sloppy) ops.push({ type: "remove_stop", stop: "s999", why: "" }, { type: "move_stop", stop: first?.id ?? "s1", date: "2031-01-01", time: "09:00" }, { type: "add_stop", place: "Eiffel Tower", date, time: "10:00", minutes: 60, why: "" }, { type: "delete_trip" })
     ops.push({ type: "pack", item: w.item })
     return { reply: w.long, ops, follow: [w.short] }
   },
   check(body) {
     const { trip } = frames(body)
     const w = words(body)
-    return { score: 72, good: [w.short], cards: [{ level: "warn", title: w.short, text: w.long, date: trip.days[0].date, ops: trip.stops[0] ? [{ type: "set_minutes", stop: trip.stops[0].id, minutes: 45 }] : [] }] }
+    const [first] = trip.days.flatMap(day => day.stops)
+    return { score: 72, good: [w.short], cards: [{ level: "warn", title: w.short, text: w.long, date: trip.days[0].date, ops: first ? [{ type: "set_minutes", stop: first.id, minutes: 45 }] : [] }] }
   },
   import: () => ({
     bookings: [{ kind: "Flight", name: "BG 388 Dhaka to Bangkok", date: "2027-02-08", time: "10:45", address: "Hazrat Shahjalal International Airport", details: "Terminal 1, 30 kg", code: "X7K2PQ" }],
