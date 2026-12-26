@@ -116,7 +116,10 @@ private fun rows(state: ChatState, read: Long, zone: ZoneId): List<ChatRow> = bu
     var answering by rememberSaveable { mutableStateOf<String?>(null) }
     var picked by rememberSaveable { mutableStateOf<String?>(null) }
     var trouble by remember { mutableStateOf<Int?>(null) }
-    LaunchedEffect(chat, life) { life.repeatOnLifecycle(Lifecycle.State.STARTED) { try { chat.watch() } catch (e: SignedOut) { trouble = trouble(e) } } }
+    LaunchedEffect(chat, life) { life.repeatOnLifecycle(Lifecycle.State.STARTED) {
+        // The first look says what went wrong. After that the chat keeps asking quietly.
+        try { if (!state.loaded) try { chat.refresh(); trouble = null } catch (e: ServiceError) { if (e.code != "trip_not_found") trouble = trouble(e) } catch (_: java.io.IOException) { }; chat.watch() } catch (e: SignedOut) { trouble = trouble(e) }
+    } }
     // Back online: what waited goes out by itself.
     LaunchedEffect(state.offline) { if (!state.offline && state.loaded) state.sending.filter { it.failed }.forEach { waiting -> circle.scope.launch { try { chat.retry(waiting.id) } catch (e: CancellationException) { throw e } catch (e: Exception) { trouble = trouble(e) } } } }
     val newest = state.messages.lastOrNull()
@@ -150,7 +153,13 @@ private fun rows(state: ChatState, read: Long, zone: ZoneId): List<ChatRow> = bu
             }
         }
     })) { inside ->
-        Box(Modifier.fillMaxSize().padding(inside)) {
+        Column(Modifier.fillMaxSize().padding(inside)) {
+            Column(Modifier.padding(horizontal = 12.dp), Arrangement.spacedBy(8.dp)) {
+                if (state.ended) Banner(t(R.string.people_chat_ended), tone = Tone.WARN)
+                if (state.offline && state.loaded) Banner(t(R.string.people_chat_no_net))
+                trouble?.let { Banner(t(it), tone = Tone.ERROR, action = t(R.string.close)) { trouble = null } }
+            }
+            Box(Modifier.weight(1f).fillMaxWidth()) {
             when {
                 !state.loaded && state.offline -> Empty(Icons.Rounded.CloudOff, t(R.string.people_chat_offline), t(R.string.people_chat_offline_text))
                 !state.loaded && !state.ended && trouble == null -> Column(Modifier.fillMaxSize().padding(20.dp), Arrangement.spacedBy(12.dp, Alignment.Bottom)) { Loading(Modifier.size(210.dp, 52.dp)); Loading(Modifier.size(150.dp, 44.dp)); Loading(Modifier.align(Alignment.End).size(190.dp, 60.dp)) }
@@ -166,14 +175,10 @@ private fun rows(state: ChatState, read: Long, zone: ZoneId): List<ChatRow> = bu
                     }
                 }
             }
-            Column(Modifier.align(Alignment.TopCenter).padding(12.dp), Arrangement.spacedBy(8.dp)) {
-                if (state.ended) Banner(t(R.string.people_chat_ended), tone = Tone.WARN)
-                if (state.offline && state.loaded) Banner(t(R.string.people_chat_no_net))
-                trouble?.let { Banner(t(it), tone = Tone.ERROR, action = t(R.string.close)) { trouble = null } }
-            }
             Box(Modifier.align(Alignment.BottomEnd).padding(14.dp)) {
                 AnimatedVisibility(remember { derivedStateOf { list.firstVisibleItemIndex > 6 } }.value) { RoundButton(Icons.Rounded.KeyboardArrowDown, t(R.string.people_chat_down), Modifier.lift(CircleShape, 8.dp)) { scope.launch { list.animateScrollToItem(0) } } }
             }
+        }
         }
     }
     picked?.let { id -> state.messages.find { it.id == id } }?.let { message ->

@@ -99,7 +99,7 @@ private class Talked(private val circle: Circle, private val post: String) {
             }
             if (post.photos.size > 1 && post.kind != "moment") item(key = "photos") {
                 LazyRow(Modifier.padding(top = 18.dp), contentPadding = PaddingValues(horizontal = 20.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                    items(post.photos.size) { i -> SentPhoto(post.photos[i], t(R.string.people_photo_number, i + 1, post.photos.size), Modifier.size(if (i % 3 == 0) 190.dp else 132.dp, 170.dp).clip(MaterialTheme.shapes.medium).clickable(role = Role.Button) { looking = i }, 600) }
+                    items(post.photos.size - 1) { n -> val i = n + 1; SentPhoto(post.photos[i], t(R.string.people_photo_number, i + 1, post.photos.size), Modifier.size(if (n % 3 == 0) 190.dp else 132.dp, 170.dp).clip(MaterialTheme.shapes.medium).clickable(role = Role.Button) { looking = i }, 600) }
                 }
             }
             if (post.kind == "trip" && trip == null && trouble == null) item(key = "plan-wait") { Loading(wide.padding(top = 24.dp).fillMaxWidth().height(200.dp)) }
@@ -167,7 +167,7 @@ private class Talked(private val circle: Circle, private val post: String) {
     if (deleting) Ask(t(R.string.people_delete), t(R.string.people_delete_ask) + (task.trouble?.let { "\n\n" + t(it) } ?: ""), t(R.string.delete), danger = true, enabled = !task.busy, dismiss = { deleting = false }) {
         task.run { circle.community.deletePost(post.id); stage.nav.back(); circle.drop(post.id); circle.mine?.let { circle.keep(it.copy(posts = (it.posts - 1).coerceAtLeast(0))) }; stage.say(removed) }
     }
-    if (reporting) ReportSheet(circle, "post", post.id, post.author) { reporting = false }
+    if (reporting) ReportSheet(circle, "post", post.id, post.author, { reporting = false }) { stage.nav.back() }
     if (blocking) BlockAsk(circle, post.author.id, post.author.name, { blocking = false }) { stage.nav.back() }
 }
 
@@ -315,7 +315,7 @@ private fun LazyListScope.talk(circle: Circle, post: Post, talked: Talked, scope
             }
         }
     }
-    if (reporting) ReportSheet(circle, "comment", comment.id, comment.author) { reporting = false }
+    if (reporting) ReportSheet(circle, "comment", comment.id, comment.author, { reporting = false }) { talked.list = talked.list.filterNot { it.author.id == comment.author.id } }
     if (blocking) BlockAsk(circle, comment.author.id, comment.author.name, { blocking = false }) { talked.list = talked.list.filterNot { it.author.id == comment.author.id } }
 }
 
@@ -323,7 +323,7 @@ private fun LazyListScope.talk(circle: Circle, post: Post, talked: Talked, scope
 
 private val reasons = listOf("spam" to R.string.people_r_spam, "rude" to R.string.people_r_rude, "unsafe" to R.string.people_r_unsafe, "private" to R.string.people_r_private, "false" to R.string.people_r_false, "other" to R.string.people_r_other)
 
-@Composable internal fun ReportSheet(circle: Circle, kind: String, id: String, who: Person, close: () -> Unit) = Sheet(t(R.string.people_report), close) {
+@Composable internal fun ReportSheet(circle: Circle, kind: String, id: String, who: Person, close: () -> Unit, blocked: () -> Unit = {}) = Sheet(t(R.string.people_report), close) {
     val task = rememberTask()
     var reason by rememberSaveable { mutableStateOf<String?>(null) }
     var note by rememberSaveable { mutableStateOf("") }
@@ -339,7 +339,7 @@ private val reasons = listOf("spam" to R.string.people_r_spam, "rude" to R.strin
         task.trouble?.let { Banner(t(it), tone = Tone.ERROR) }
         BigButton(t(R.string.people_report_send), enabled = reason != null, busy = task.busy) { task.run { circle.community.report(kind, id, reason!!, note.trim()); sent = true } }
     }
-    if (blocking) BlockAsk(circle, who.id, who.name, { blocking = false }, close)
+    if (blocking) BlockAsk(circle, who.id, who.name, { blocking = false }) { close(); blocked() }
 }
 
 @Composable internal fun BlockAsk(circle: Circle, id: String, name: String, dismiss: () -> Unit, done: () -> Unit) {
@@ -367,5 +367,5 @@ private val reasons = listOf("spam" to R.string.people_r_spam, "rude" to R.strin
         }
     }
     if (followed) SoftButton(t(R.string.people_followed), modifier, busy = task.busy, icon = Icons.Rounded.Check, onClick = ::tap)
-    else Button(::tap, modifier.heightIn(min = 48.dp), !task.busy, MaterialTheme.shapes.medium, contentPadding = PaddingValues(horizontal = 18.dp)) { Text(t(R.string.people_follow)) }
+    else Button(::tap, modifier.heightIn(min = 48.dp), !task.busy, MaterialTheme.shapes.medium, ButtonDefaults.buttonColors(MaterialTheme.colorScheme.secondary, MaterialTheme.colorScheme.onSecondary), contentPadding = PaddingValues(horizontal = 18.dp)) { Text(t(R.string.people_follow)) }
 }

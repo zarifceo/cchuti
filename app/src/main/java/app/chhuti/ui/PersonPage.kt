@@ -86,7 +86,7 @@ private val wide = Modifier.padding(horizontal = 20.dp)
         if (lands.isNotEmpty()) item(key = "stamps") {
             Column(Modifier.padding(top = 24.dp)) {
                 Section(many(R.plurals.people_countries, lands.size), wide)
-                LazyRow(contentPadding = PaddingValues(horizontal = 20.dp, vertical = 10.dp), horizontalArrangement = Arrangement.spacedBy(14.dp)) { items(lands, key = { it.id }) { Stamp(it) } }
+                LazyRow(contentPadding = PaddingValues(horizontal = 20.dp, vertical = 10.dp), horizontalArrangement = Arrangement.spacedBy(14.dp)) { items(lands.size, key = { lands[it].id }) { Stamp(lands[it], it) } }
             }
         }
         item(key = "posts") { Section(t(R.string.people_shared), wide.padding(top = 18.dp)) }
@@ -108,9 +108,9 @@ private val wide = Modifier.padding(horizontal = 20.dp)
     Column(modifier.clip(MaterialTheme.shapes.small).then(if (onClick == null) Modifier else Modifier.clickable(role = Role.Button, onClick = onClick)).semantics(mergeDescendants = true) {}.padding(vertical = 6.dp)) { Text(num(value), style = MaterialTheme.typography.headlineSmall); Hint(label) }
 
 /** A passport stamp: dashed edge, a little askew. */
-@Composable private fun Stamp(land: DestinationFile) {
-    val ink = listOf(MaterialTheme.colorScheme.primary, MaterialTheme.colorScheme.secondary, MaterialTheme.colorScheme.tertiary)[Math.floorMod(land.id.hashCode(), 3)]
-    Column(Modifier.rotate(listOf(-3f, 2f, -1f, 3f)[Math.floorMod(land.id.hashCode() / 3, 4)]).drawBehind { drawRoundRect(ink, style = Stroke(1.8.dp.toPx(), pathEffect = PathEffect.dashPathEffect(floatArrayOf(6.dp.toPx(), 3.dp.toPx()))), cornerRadius = CornerRadius(14.dp.toPx())) }.widthIn(min = 92.dp, max = 140.dp).padding(horizontal = 14.dp, vertical = 10.dp).semantics(mergeDescendants = true) {}, horizontalAlignment = Alignment.CenterHorizontally) {
+@Composable private fun Stamp(land: DestinationFile, i: Int) {
+    val ink = listOf(MaterialTheme.colorScheme.primary, MaterialTheme.colorScheme.secondary, MaterialTheme.colorScheme.tertiary)[i % 3]
+    Column(Modifier.rotate(listOf(-3f, 2f, -1f, 3f)[i % 4]).drawBehind { drawRoundRect(ink, style = Stroke(1.8.dp.toPx(), pathEffect = PathEffect.dashPathEffect(floatArrayOf(6.dp.toPx(), 3.dp.toPx()))), cornerRadius = CornerRadius(14.dp.toPx())) }.widthIn(min = 92.dp, max = 140.dp).padding(horizontal = 14.dp, vertical = 10.dp).semantics(mergeDescendants = true) {}, horizontalAlignment = Alignment.CenterHorizontally) {
         Text(flag(land.iso), Modifier.clearAndSetSemantics {}, style = MaterialTheme.typography.headlineMedium)
         Text(land.label(), color = ink, style = MaterialTheme.typography.labelLarge, maxLines = 1, overflow = TextOverflow.Ellipsis)
     }
@@ -141,7 +141,7 @@ private val wide = Modifier.padding(horizontal = 20.dp)
         }
     }
     when (sheet) {
-        "report" -> ReportSheet(circle, "person", person.id, Person(person.id, person.handle, person.name, person.avatar)) { sheet = null }
+        "report" -> ReportSheet(circle, "person", person.id, Person(person.id, person.handle, person.name, person.avatar), { sheet = null }) { stage.nav.back() }
         "block" -> BlockAsk(circle, person.id, person.name, { sheet = null }) { stage.nav.back() }
         "blocked" -> Sheet(t(R.string.people_blocked_list), { sheet = null }) {
             val task = rememberTask()

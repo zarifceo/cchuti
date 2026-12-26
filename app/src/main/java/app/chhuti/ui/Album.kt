@@ -33,6 +33,8 @@ import app.chhuti.R
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 
 /** A photo on its way into the album. */
 internal data class Adding(val snap: Snap, val caption: String, val day: String?, val trouble: Int? = null)
@@ -46,13 +48,14 @@ internal class SharedAlbum(private val album: TripAlbum, private val scope: Coro
     var loaded by mutableStateOf(false); private set
     var trouble by mutableStateOf<Int?>(null); private set
     private var sending = false
+    private val asking = Mutex()
 
     suspend fun refresh() {
         try { photos = album.list().asReversed(); loaded = true; trouble = null } catch (e: CancellationException) { throw e } catch (e: Exception) { trouble = trouble(e) }
     }
 
     /** Where one photo is now. Asks for all of them together, so a page of photos is one request. */
-    suspend fun address(photo: AlbumPhoto): String? = album.urls(photos)[photo.path]
+    suspend fun address(photo: AlbumPhoto): String? = asking.withLock { album.urls(photos)[photo.path] }
 
     fun add(list: List<Adding>) { adding = adding + list; send() }
     fun retry() { adding = adding.map { it.copy(trouble = null) }; send() }

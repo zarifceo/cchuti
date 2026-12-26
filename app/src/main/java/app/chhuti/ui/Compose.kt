@@ -141,7 +141,7 @@ private const val MOST_PHOTOS = 8
 @Composable private fun Photos(list: List<Snap>, reading: Int, remove: (Snap) -> Unit, lead: (Snap) -> Unit, add: () -> Unit) {
     val shape = MaterialTheme.shapes.medium
     if (list.isEmpty() && reading == 0) {
-        Surface(add, Modifier.fillMaxWidth().height(170.dp), shape = MaterialTheme.shapes.large, color = MaterialTheme.colorScheme.secondaryContainer, contentColor = MaterialTheme.colorScheme.onSecondaryContainer) {
+        Surface(add, Modifier.fillMaxWidth().heightIn(min = 170.dp), shape = MaterialTheme.shapes.large, color = MaterialTheme.colorScheme.secondaryContainer, contentColor = MaterialTheme.colorScheme.onSecondaryContainer) {
             Column(Modifier.padding(18.dp), Arrangement.spacedBy(6.dp, Alignment.CenterVertically), Alignment.CenterHorizontally) {
                 Icon(Icons.Rounded.AddPhotoAlternate, null, Modifier.size(38.dp))
                 Text(t(R.string.people_add_photos), style = MaterialTheme.typography.titleMedium)
@@ -180,7 +180,7 @@ private const val MOST_PHOTOS = 8
     val days = trip.days.withIndex().toList()
     (if (open) days else days.take(2)).forEach { (i, day) ->
         val stops = trip.stops.filter { it.date == day.date }
-        Card(gap = 4.dp) {
+        Column(Modifier.padding(top = 6.dp), Arrangement.spacedBy(2.dp)) {
             val title = titles[day.date] ?: day.title
             val kept = shown.plan.find { it.day == i + 1 }
             Input(t(R.string.day_number, i + 1), title, limit = 80, help = listOfNotNull(kept?.city?.label(), kept?.transport?.takeIf { it.isNotBlank() }?.let { t(transportName(it)) }).joinToString(" · ").ifEmpty { null },
@@ -189,7 +189,7 @@ private const val MOST_PHOTOS = 8
         }
     }
     val loose = trip.stops.filter { stop -> trip.days.none { it.date == stop.date } }
-    if (open && loose.isNotEmpty()) Card(gap = 4.dp) { Strong(t(R.string.people_loose)); loose.forEach { StopTick(it, it.id !in out, it.id in personal, toggle) } }
+    if (open && loose.isNotEmpty()) Column(verticalArrangement = Arrangement.spacedBy(2.dp)) { Strong(t(R.string.people_loose)); loose.forEach { StopTick(it, it.id !in out, it.id in personal, toggle) } }
     if (!open) SoftButton(many(R.plurals.people_more_days, days.size - 2), Modifier.fillMaxWidth()) { open = true }
 }
 

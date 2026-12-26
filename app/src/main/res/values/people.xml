@@ -159,7 +159,7 @@
     <string name="people_shows">What others will see</string>
     <string name="people_shows_text">%1$s and %2$s. Untick a place to leave it out. Changes here don’t touch your own trip.</string>
     <string name="people_title_hidden">This title looks private, so it isn’t shown. Write another one.</string>
-    <string name="people_personal">Added by you, left out unless you tick it</string>
+    <string name="people_personal">Sounds private, left out unless you tick it</string>
     <string name="people_private">What stays private</string>
     <string name="people_p_dates">Your travel dates. Others see day 1, day 2 and so on</string>
     <string name="people_p_money">Budget and costs</string>

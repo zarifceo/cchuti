@@ -32,7 +32,7 @@
     <string name="people_travel_me">আমি ভ্রমণে</string>
     <string name="people_you">আপনি</string>
     <string name="people_travel_hint">একই দেশে কে কে আছেন দেখুন, যদি তাঁরা জানাতে চান।</string>
-    <string name="people_travel_none">এই মুহূর্তে কেউ জানাননি যে তিনি %1$s-এ আছেন।</string>
+    <string name="people_travel_none">%1$s: এই মুহূর্তে কেউ সেখানে থাকার কথা জানাননি।</string>
     <string name="people_travel_text">অন্যরা শুধু দেখবেন আপনি কোন দেশে আছেন আর কত দিন। এর চেয়ে নির্দিষ্ট কিছু নয়। শেষ দিনের পর এটা নিজে থেকেই বন্ধ হয়ে যায়।</string>
     <string name="people_travel_show">জানান যে আমি ভ্রমণে</string>
     <string name="people_travel_stop">আর দেখাবেন না</string>
@@ -104,8 +104,8 @@
     <string name="people_posts">পোস্ট</string>
     <string name="people_person_gone">প্রোফাইলটি আর নেই</string>
     <string name="people_person_gone_text">এটি মুছে ফেলা হয়েছে, অথবা আপনার জন্য খোলা নেই।</string>
-    <string name="people_from">বাড়ি %1$s</string>
-    <string name="people_in_until">%1$s-এ, %2$s পর্যন্ত</string>
+    <string name="people_from">বাড়ি: %1$s</string>
+    <string name="people_in_until">এখন %1$s, %2$s পর্যন্ত</string>
     <string name="people_edit">প্রোফাইল বদলান</string>
     <string name="people_shared">শেয়ার করা</string>
     <string name="people_mine_none">আপনার প্রথম পোস্ট এখানে থাকবে</string>
@@ -159,7 +159,7 @@
     <string name="people_shows">অন্যরা যা দেখবেন</string>
     <string name="people_shows_text">%1$s আর %2$s। কোনো জায়গা বাদ দিতে টিক তুলে দিন। এখানে কিছু বদলালে আপনার নিজের ট্রিপ বদলাবে না।</string>
     <string name="people_title_hidden">শিরোনামটি ব্যক্তিগত মনে হচ্ছে, তাই দেখানো হচ্ছে না। অন্য কিছু লিখুন।</string>
-    <string name="people_personal">আপনার যোগ করা, টিক না দিলে বাদ থাকবে</string>
+    <string name="people_personal">ব্যক্তিগত মনে হচ্ছে, টিক না দিলে বাদ থাকবে</string>
     <string name="people_private">যা গোপন থাকবে</string>
     <string name="people_p_dates">আপনার ভ্রমণের তারিখ। অন্যরা দেখবেন ১ম দিন, ২য় দিন, এভাবে</string>
     <string name="people_p_money">বাজেট আর খরচ</string>

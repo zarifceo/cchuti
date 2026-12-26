@@ -25,6 +25,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.*
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.*
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -68,9 +69,12 @@ private val wide = Modifier.padding(horizontal = 20.dp)
                 Box {
                     Sky(height = 300.dp)
                     Column(Modifier.statusBarsPadding().padding(top = 14.dp), Arrangement.spacedBy(16.dp)) {
-                        Title(t(R.string.base_community), wide, t(R.string.people_line)) {
-                            RoundButton(Icons.Rounded.Search, t(R.string.people_search)) { searching = true }
-                            MyFace(circle)
+                        Column(wide) {
+                            Title(t(R.string.base_community)) {
+                                RoundButton(Icons.Rounded.Search, t(R.string.people_search)) { searching = true }
+                                MyFace(circle)
+                            }
+                            Text(t(R.string.people_line), color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                         Composer(circle, wide) { sharing = true }
                         TravellingNow(circle, country, round)
@@ -93,7 +97,7 @@ private val wide = Modifier.padding(horizontal = 20.dp)
             var next = 0
             posts.forEachIndexed { i, post ->
                 item(key = post.id, contentType = post.kind) { PostCard(circle, post, Modifier.animateItem().then(wide).padding(top = 22.dp)) }
-                if (i % 5 == 3 && next < journeys.size && tab != FeedTab.SAVED && tab != FeedTab.FOLLOWING) journeys[next++].let { item(key = "by-${it.id}") { JourneyCard(it, wide.padding(top = 22.dp)) } }
+                if (i % 5 == 3 && i < posts.lastIndex && next < journeys.size && tab != FeedTab.SAVED && tab != FeedTab.FOLLOWING) journeys[next++].let { item(key = "by-${it.id}") { JourneyCard(it, wide.padding(top = 22.dp)) } }
             }
             if (feed.busy && feed.loaded && !pulled && posts.isNotEmpty()) item(key = "more") { Box(Modifier.fillMaxWidth().padding(24.dp), Alignment.Center) { CircularProgressIndicator(Modifier.size(28.dp), strokeWidth = 3.dp) } }
             // While there is little to read, our own journeys carry the page.
@@ -168,7 +172,7 @@ private fun LazyListScope.official(list: List<Journey>) {
     }
     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
         Text(t(R.string.people_travelling), wide.semantics { heading() }, style = MaterialTheme.typography.titleSmall)
-        LazyRow(contentPadding = PaddingValues(horizontal = 14.dp), horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
+        LazyRow(contentPadding = PaddingValues(horizontal = 14.dp), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
             item(key = "me") {
                 val land = mine?.let { stage.atlas.country(it.country) }
                 Bubble(if (land == null) t(R.string.people_travel_me) else t(R.string.people_you), circle.mine?.name ?: "+", circle.mine?.avatar, land?.iso, on = land != null) { if (circle.known && circle.mine == null) stage.nav.open(Page.EditPerson) else setting = true }
@@ -176,7 +180,7 @@ private fun LazyListScope.official(list: List<Journey>) {
             items(people.orEmpty(), key = { it.first.id }) { (person, land) -> Bubble(person.name.substringBefore(' '), person.name, person.avatar, stage.atlas.country(land)?.iso, on = true) { stage.nav.open(Page.OfPerson(person.id)) } }
             if (people.isNullOrEmpty()) item(key = "quiet") {
                 val name = country?.let { stage.atlas.country(it)?.label() }
-                Hint(if (name != null && people != null) t(R.string.people_travel_none, name) else t(R.string.people_travel_hint), Modifier.width(230.dp).padding(start = 8.dp))
+                Hint(if (name != null && people != null) t(R.string.people_travel_none, name) else t(R.string.people_travel_hint), Modifier.width(230.dp).padding(start = 8.dp, top = 18.dp))
             }
         }
     }
@@ -185,12 +189,14 @@ private fun LazyListScope.official(list: List<Journey>) {
 
 @Composable private fun Bubble(label: String, name: String, avatar: String?, iso: String?, on: Boolean, onClick: () -> Unit) {
     val ring = if (on) MaterialTheme.colorScheme.secondary else MaterialTheme.colorScheme.outline
-    Column(Modifier.width(80.dp).clip(MaterialTheme.shapes.small).clickable(role = Role.Button, onClick = onClick).padding(vertical = 6.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp)) {
+    val density = LocalDensity.current
+    // Larger letters need more room. The flag keeps its size, or it would hide the face.
+    Column(Modifier.width(86.dp * density.fontScale.coerceIn(1f, 1.5f)).clip(MaterialTheme.shapes.small).clickable(role = Role.Button, onClick = onClick).padding(vertical = 6.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Box(Modifier.size(66.dp)) {
             Box(Modifier.matchParentSize().drawBehind { drawCircle(ring, size.minDimension / 2 - 1.5.dp.toPx(), style = Stroke(2.5.dp.toPx(), cap = StrokeCap.Round, pathEffect = if (on) null else PathEffect.dashPathEffect(floatArrayOf(5.dp.toPx(), 5.dp.toPx())))) }.padding(6.dp).clearAndSetSemantics {}) {
                 if (name == "+") Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.surfaceContainerLowest, CircleShape), Alignment.Center) { Icon(Icons.Rounded.FlightTakeoff, null, tint = MaterialTheme.colorScheme.secondary) } else Face(name, avatar, 54.dp)
             }
-            if (iso != null) Text(flag(iso), Modifier.align(Alignment.BottomEnd).background(MaterialTheme.colorScheme.surfaceContainerLowest, CircleShape).padding(horizontal = 4.dp, vertical = 1.dp), style = MaterialTheme.typography.labelLarge)
+            if (iso != null) Text(flag(iso), Modifier.align(Alignment.BottomEnd).background(MaterialTheme.colorScheme.surfaceContainerLowest, CircleShape).padding(horizontal = 4.dp, vertical = 1.dp), fontSize = with(density) { 14.dp.toSp() }, lineHeight = with(density) { 20.dp.toSp() })
         }
         Text(label, style = MaterialTheme.typography.labelMedium, maxLines = 2, overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Center)
     }
@@ -392,7 +398,6 @@ internal fun PublishedTrip.cities(): List<Place> = buildList { (listOfNotNull(de
 @Composable internal fun TripPicture(title: String, line: String?, days: Int, stops: Int?, modifier: Modifier, height: Dp, picture: @Composable (Modifier) -> Unit, top: @Composable RowScope.() -> Unit) {
     Box(modifier.fillMaxWidth().heightIn(min = height)) {
         picture(Modifier.matchParentSize())
-        Box(Modifier.matchParentSize().background(shade))
         Row(Modifier.align(Alignment.TopStart).padding(14.dp), content = top)
         Column(Modifier.align(Alignment.BottomStart).padding(top = 76.dp).caption(48.dp).padding(start = 20.dp, end = 20.dp, bottom = 18.dp), Arrangement.spacedBy(5.dp)) {
             Text(title, color = Color.White, style = MaterialTheme.typography.headlineMedium, maxLines = 3, overflow = TextOverflow.Ellipsis)
