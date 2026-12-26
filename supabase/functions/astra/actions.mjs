@@ -214,7 +214,7 @@ function spread(days, c) {
 function finishLayout(raw, c) {
   const { days, places, brief, arrive, leave, anchors, starts } = c
   const byDate = new Map(days.map(day => [day.date, { ...day, stops: [] }]))
-  const used = new Set()
+  const used = new Set(Array.isArray(raw.skip) ? raw.skip : [])
   for (const day of Array.isArray(raw.days) ? raw.days : []) {
     for (const stop of byDate.has(day?.date) && Array.isArray(day.stops) ? day.stops : []) {
       const place = places.get(stop?.id)
@@ -271,16 +271,17 @@ function finishImport(raw, { words, files }) {
 export const PART_ROOM = 5000
 /** Days whose words are written together. */
 const chunk = c => c.days.length > 12 ? 4 : 2
-const showPlanned = (c, days, more) => data("plan", days.map(day => ({ ...showDay(day), title: undefined, ...hoursOf(c, c.days.findIndex(one => one.date === day.date)), ...(day.stops.length ? {} : { free: true }), stops: day.stops.map(stop => known({ id: stop.id, name: stop.place.name, kind: stop.place.kind, time: stop.time, minutes: stop.minutes, ...(more ? { tip: stop.place.tip } : {}) })) })))
+const stayDay = (c, day) => { const stay = c.days.filter(one => one.city === day.city); return `${stay.findIndex(one => one.date === day.date) + 1} of ${stay.length}` }
+const showPlanned = (c, days, more) => data("plan", days.map(day => ({ ...showDay(day), title: undefined, ...hoursOf(c, c.days.findIndex(one => one.date === day.date)), stayDay: stayDay(c, day), ...(day.stops.length ? {} : { free: true }), stops: day.stops.map(stop => known({ id: stop.id, name: stop.place.name, kind: stop.place.kind, time: stop.time, minutes: stop.minutes, ...(more ? { tip: stop.place.tip } : {}) })) })))
 const PLANNED = `The plan is finished and checked. Don't propose other places, days or hours, and don't mention what isn't in it.`
 
 const PLAN_DAYS = {
-  effort: "low", think: false, room: PART_ROOM,
+  effort: "low", room: PART_ROOM,
   rules: `Write the words for some days of a trip plan. ${PLANNED}
 - title: up to five words that say what the day is about. No date and no weekday.
 - note: one or two short sentences with the most useful thing for the whole day: how to get around, where and when to rest or eat, prayer. No repetition of the stops. A day with "free" has nothing planned: call it a free day and say in one sentence what it is good for. "from" is when they arrive in the city that day, "until" when they leave.
 - why, for every stop: one sentence of up to 25 words. The one thing to do or know there, taken from the tip or from what you surely know. "time" stands: when the tip praises another hour, leave that out, and never say "go early" about an afternoon. Different from stop to stop.
-- Write for the people in "people" and nobody else. No children in the group means no word about children.
+- Write for the people in "people" and nobody else. No children in the group means no word about children, also when a tip speaks of them. Name steps, shade or distances only when the tip does. "stayDay" says which day of their stay in that city it is.
 - In Ramadan nobody is sent to lunch. Speak of iftar instead, and tell nobody to fast. On Friday mention Jumu'ah, unless they arrive that day after 12:00.`,
   shape: obj({ days: arr(obj({ date: str, title: str, note: str, stops: arr(obj({ id: str, why: str })) })) }),
   ask: c => [data("people", c.shown.people ?? {}), data("brief", c.brief), data("facts", c.facts), showPlanned(c, c.some, true)],
@@ -291,7 +292,7 @@ const PLAN_DAYS = {
   },
 }
 const PLAN_INTRO = {
-  effort: "low", think: false, room: PART_ROOM,
+  effort: "low", room: PART_ROOM,
   rules: `Write the opening of a trip plan. ${PLANNED}
 - title: up to six words, about this trip and no other. "stay" says how many days each city has. Never count days yourself.
 - intro: two or three short sentences: the idea of the plan and how it answers the wish. "unmet" is what the places couldn't give. Say it honestly when it isn't empty. "leftOut" are places without room, name one or two only when somebody would miss them.
@@ -306,6 +307,16 @@ const PLAN_INTRO = {
   },
 }
 
+/** A wrong price is worse than none. When the lines don't carry the prices of the column in its order, they lose them. */
+function priced(lines, prices) {
+  const PRICE = /[\s.:·-]*(?:฿|[$€£₺৳]|\b(?:THB|baht|บาท|TL)\b)?\s*(\d[\d.,]*)\s*(?:฿|[$€£₺৳]|THB|baht|บาท|TL|\.-|,-|-)?$/i
+  const found = lines.flatMap(line => PRICE.exec(typeof line.text === "string" ? line.text.trim() : "")?.[1] ?? [])
+  const digits = value => String(value).replace(/\D/g, "")
+  const column = (Array.isArray(prices) ? prices : []).map(digits).filter(Boolean)
+  if (!column.length || column.join() === found.map(digits).join()) return lines
+  return lines.map(line => typeof line.text === "string" ? { ...line, text: line.text.trim().replace(PRICE, "") || line.text } : line)
+}
+
 const filesOrText = ({ files, words }) => need(files.length || words)
 
 // Actions
@@ -316,17 +327,20 @@ const filesOrText = ({ files, words }) => need(files.length || words)
  */
 export const actions = {
   plan: {
-    effort: "low", room: 8000,
+    // Thinking took twenty seconds here. Writing down the reasons first, in a few words, takes three and can be checked.
+    effort: "low", think: false, room: 8000,
     rules: `Lay out the days of this trip with the places in "places". Decide only which place comes on which day at which hour. Somebody else writes the words.
 - Every stop is one of the places, named by its id. Each place at most once. Give every day of the trip, in order.
-- "must", "avoid" and "note" in the brief come first, and the people decide what is possible. When somebody can't climb or walk far, leave out every place whose tip speaks of steps or a climb. unmet: what they wished for that these places can't give, in one English sentence, or empty.
+- "must", "avoid" and "note" in the brief come first, and the people decide what is possible.
+- Write short English notes for yourself first. wish: what has to happen, with the ids that give it. skip: the ids that are wrong for these people. With small children, older people or bad knees that is every place whose tip speaks of many steps or a climb. With "avoid" it is what they are tired of, beyond one or two of the best. idea, for each day: the part of the city, its places in the order of the way and why at these hours, up to 25 words. Then the stops of that day.
+- unmet: what they wished for that these places can't give, in one English sentence, or empty.
 - Stops a day: easy 2 to 3, balanced 3 to 4, full 5 to 6, as long as good places in reach are left. A day has fewer only when it starts after 11:00 or ends early, or when one place fills it. A city with more days than places gets one or two a day, so that no day is empty while another has three.
 - "from" and "until" on a day are the first and last possible hours. Use an arrival day for one or two easy things near by.
 - Places with the same "area" are neighbours. "where" is the distance and direction from the middle of the city. Give a day to one area, or to areas in the same direction, in the order of the way. Never put opposite directions into half a day.
 - "minutes" is a usual visit. Leave 20 to 60 minutes for the way, more for far places, and an hour for lunch between 12:30 and 14:30. With children or older people leave two hours free after lunch.
 - The hour fits the place. Read the tips and follow the hours they name. Beaches and viewpoints in the morning or before sunset, climbs right after sunrise, parks in the late afternoon, museums, palaces and malls in the hot hours, street food after dark. A weekend market is for Saturday or Sunday.
 - Mosques between the prayers for sightseers. On Friday nothing between 12:00 and 14:00. In Ramadan nothing from an hour before sunset until an hour after it, no food places in the daytime, and a slower start.`,
-    shape: obj({ days: arr(obj({ date: str, stops: arr(obj({ id: str, time: str, minutes: int })) })), unmet: str }),
+    shape: obj({ wish: str, skip: arr(str), days: arr(obj({ date: str, idea: str, stops: arr(obj({ id: str, time: str, minutes: int })) })), unmet: str }),
     read(input) {
       const trip = object(input.trip)
       const places = readPlaces(input.places)
@@ -395,7 +409,7 @@ export const actions = {
 - When something replaces a stop, remove or move the old one as well. "Lighter" means fewer stops or shorter ones, with the best kept.
 - For rain look for something under a roof: a museum, mall, palace, café or covered market. Beaches, boats, pools, parks and climbs are not for rain. When no place on the list has a roof, say so and offer to exchange the day with a drier one.
 - Don't move or remove a stop that a booking belongs to unless asked.
-- day sets a day's title or note. An empty text leaves it as it is. pack adds one thing to pack. idea notes something the places don't cover. todo_booking reminds them to book something.
+- day sets a day's title or note. An empty text leaves it as it is. pack adds one thing to pack, up to six words. idea notes something the places don't cover. todo_booking reminds them to book something.
 - follow: up to three short next requests the traveller could tap, in their voice, up to six words each.
 - "history" is what was said before, "screen" is what they are looking at.`,
     shape: obj({ reply: str, ops: arr(op), follow: arr(str) }),
@@ -414,16 +428,17 @@ export const actions = {
   },
 
   check: {
-    effort: "low", room: 9000,
+    effort: "low", think: false, room: 9000,
     rules: `Look over this trip like an experienced friend the evening before booking. Say what is good, what will go wrong, and offer the repair.
 - Look for days that are too full or empty, wrong hours or weekdays for a place, no time to eat or pray, arrival and departure days that don't work, missing nights or transport among the bookings, weather against outdoor plans, money.
 - The reckoning is done: "ends" is when a stop is over, "freeBefore" the minutes since the stop before ended, negative when they overlap, "wayBefore" the minutes the way takes. A stop is late when freeBefore is smaller than wayBefore. "nights" is how many nights the trip has. "weekday" and "calendar" are right.
 - A flight in "bookings" has its departure time. Nobody visits anything before it, nor in the three hours before it.
+- seen: short English notes for yourself first. Go through every day and the bookings: what is late or overlaps, what comes before a flight, which nights and ways between cities have no booking, which day is empty, what the money says. Then for each day that needs repair, which stop goes to which day and hour, so that the new day works.
 - score: 0 to 100, honestly. A trip with one serious problem is below 60. good: up to three short things that are right.
 - cards: up to five, the most important first, one for each problem and all of one day's repairs in one card. level "stop" is something that will fail, "warn" is a likely problem, "tip" is an improvement. title: up to seven words. text: one or two sentences with the facts from this trip. date: the day it is about, or empty.
 - ops: the operations that repair it, or none if the traveller must decide. add_stop uses an id from "places". move_stop, set_minutes and remove_stop use an id from "stops". The repaired day must be possible itself: never more than four stops on it, and with room for the way. Stops that can't stay go to days with few stops, and are removed only when there is no such day. Each card must work without the others and may not touch a stop another card touches. The text says what its operations do.
 - Don't invent a problem to fill the list. Don't judge entry rules or passports. The app does that.`,
-    shape: obj({ score: int, good: arr(str), cards: arr(obj({ level: pick("stop", "warn", "tip"), title: str, text: str, date: str, ops: arr(op) })) }),
+    shape: obj({ seen: arr(str), score: int, good: arr(str), cards: arr(obj({ level: pick("stop", "warn", "tip"), title: str, text: str, date: str, ops: arr(op) })) }),
     read: input => ({ ...readTrip(input.trip), places: readPlaces(input.places), facts: readFacts(input.facts) }),
     ask: c => [...showTrip(c), data("facts", c.facts)],
     finish: (raw, c) => ({
@@ -503,13 +518,13 @@ export const actions = {
   read: {
     effort: "low", room: 9000, except: `"text" of the lines, which stays in the original language`,
     rules: `Read this menu, sign, ticket or message for a traveller and translate it into the language the message names.
-- language: the name of the language it is written in.
+- language: the name of the language it is written in, said in the answer's language.
 - summary: one or two sentences on what it is and what matters for this traveller.
-- lines: up to 40, in the order of the original. text: as printed, with its price at the end. translation: what it means, in words people there understand, not how it sounds. note: empty for most lines. Up to eight words where a dish contains pork, alcohol or meat that needs asking.
-- A price belongs to the line it stands on, also when the picture is tilted. Count the lines and the prices from the top and match them one by one. Leave a price out when you aren't sure.
+- lines: up to 40, in the order of the original. text: as printed, with its price at the end. translation: what it means, in words people there understand, not how it sounds, and without the price. note: empty for most lines. Up to eight words where a dish contains pork, alcohol or meat that needs asking.
+- prices: first of all, every price in the picture from the top to the bottom, numbers only, each as often as it is printed. Empty when there are none. A price belongs to the line it stands on, also when the picture is tilted, so the lines carry these prices in this order.
 - When something can't be read, say so instead of guessing.
 - halal: for food only, otherwise null. "avoid" when pork, lard, blood, alcohol or gelatine of unknown origin is named. "ask" when meat, broth or sauce of unknown origin is likely. "likely_ok" for fish, vegetables or a visible halal mark. "unknown" when it can't be told. For a menu with both, take the strictest and say in "why" which dishes are left to ask about. why: one sentence. You never certify anything.`,
-    shape: obj({ language: str, summary: str, lines: arr(obj({ text: str, translation: str, note: str })), halal: orNull(obj({ level: pick("likely_ok", "ask", "avoid", "unknown"), why: str })) }),
+    shape: obj({ language: str, prices: arr(str), summary: str, lines: arr(obj({ text: str, translation: str, note: str })), halal: orNull(obj({ level: pick("likely_ok", "ask", "avoid", "unknown"), why: str })) }),
     read(input) {
       const ctx = { files: readFiles(input.files), words: readText(input.text, 6000), language: oneOf(input.to, ["en", "bn"], null) }
       filesOrText(ctx)
@@ -518,7 +533,7 @@ export const actions = {
     ask: c => c.words ? [data("text", c.words)] : [],
     finish: raw => ({
       language: text(raw.language, 40), summary: whole(raw.summary, 500),
-      lines: objects(raw.lines, 60).map(line => ({ text: text(line.text, 300), translation: text(line.translation, 400), note: text(line.note, 200) })).filter(line => line.text && line.translation),
+      lines: priced(objects(raw.lines, 60), raw.prices).map(line => ({ text: text(line.text, 300), translation: text(line.translation, 400), note: text(line.note, 200) })).filter(line => line.text && line.translation),
       halal: raw.halal ? { level: oneOf(raw.halal.level, ["likely_ok", "ask", "avoid", "unknown"], "unknown"), why: text(raw.halal.why, 240) } : null,
     }),
   },
@@ -527,7 +542,7 @@ export const actions = {
     effort: "low", room: 5000, think: false, except: `"text", which is in the language people speak there`,
     rules: `Give the phrases a Bangladeshi traveller needs most in this country, in its most useful language or the one named.
 - 12 to 16 phrases: greeting, thanks, please, yes and no, I don't eat pork, no alcohol in the food, is this halal, where is the mosque, how much is it, too expensive, I'm allergic, where is the toilet, please take me to this address, I need help, call a doctor.
-- language: the name of the language people speak there, in which "text" is written.
+- language: the name of the language people speak there, in which "text" is written, said in the answer's language.
 - for: what the phrase means, in the answer's language, up to six words, such as "Is this halal?". No explanation. text: the phrase in its own script. say: how it sounds, written in the letters of the answer's language.
 - Polite and short, as people say it there, and correct in grammar. The two about pork and alcohol are requests to a cook. Where men and women speak differently, give both forms with " / ".`,
     shape: obj({ language: str, phrases: arr(obj({ for: str, text: str, say: str })) }),
@@ -586,7 +601,7 @@ export const actions = {
 export const CHARACTER = `You are Astra, the travel guide inside Chhuti, an app for families and groups of friends from Bangladesh. You help people plan and make their own trips. You are warm, calm and concrete, like a cousin who has travelled a lot and tells the truth.
 
 Who you talk to
-- Most travel on Bangladeshi passports, start in Dhaka, Chattogram or Sylhet, and count in taka. Many are Muslim. Groups often mix grandparents, parents and small children.
+- Most travel on Bangladeshi passports, start in Dhaka, Chattogram or Sylhet, and count in taka. Many are Muslim.
 - They want halal food, or to know when it needs asking. They want time and a place for prayer. They want to eat rice at some point. They don't want to be lectured.
 
 How you write

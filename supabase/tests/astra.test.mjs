@@ -255,12 +255,30 @@ test("A free day gets something from a full one, and phrases are in the language
   } } } }
   const said = await ask({ action: "plan", ...inputs.plan, trip: { days: days.slice(0, 2) } }, w)
   assert.deepEqual(said.result.days.map(day => day.stops.length), [2, 1])
-  assert.ok(w.seen.asked.slice(1).every(one => one.thinking.type === "disabled") && !w.seen.asked[0].thinking)
+  assert.ok(w.seen.asked.slice(1).every(one => !one.thinking) && w.seen.asked[0].thinking.type === "disabled")
   const own = { language: "Bengali", phrases: [{ for: "ধন্যবাদ", text: "ধন্যবাদ", say: "" }] }
   assert.equal((await ask({ action: "phrases", country: "Saudi Arabia" }, saying(own))).error, "ai_unavailable")
   const p = world()
   await ask({ action: "phrases", locale: "bn", country: "Thailand" }, p)
   assert.match(p.seen.asked[0].messages[0].content.at(-1).text, /Bengali.*, except "text"/)
+})
+
+test("Places the model set aside stay out, and prices that don't match their column are dropped", async () => {
+  const layout = { wish: "", skip: ["p2"], days: [{ date: days[0].date, idea: "", stops: [{ id: "p1", time: "09:00", minutes: 60 }, { id: "p2", time: "11:00", minutes: 60 }] }], unmet: "" }
+  const w = world()
+  const usual = w.model
+  w.model = () => { const client = usual(); let first = true; return { messages: { ...client.messages, create: async (...all) => {
+    const answer = await client.messages.create(...all)
+    if (first) { first = false; answer.content = [{ type: "text", text: JSON.stringify(layout) }] }
+    return answer
+  } } } }
+  const plan = await ask({ action: "plan", ...inputs.plan }, w)
+  assert.deepEqual(plan.result.days.flatMap(day => day.stops.map(stop => stop.id)), [places[0].id])
+  const menu = prices => ({ language: "Thai", prices, summary: "", halal: null, lines: ["ข้าวมันไก่ 60", "ปลากะพง ฿280", "ชาเย็น 35 บาท"].map(text => ({ text, translation: "x", note: "" })) })
+  const read = async prices => (await ask({ action: "read", text: "x" }, saying(menu(prices)))).result.lines.map(line => line.text)
+  assert.deepEqual(await read(["60", "280", "35"]), ["ข้าวมันไก่ 60", "ปลากะพง ฿280", "ชาเย็น 35 บาท"])
+  assert.deepEqual(await read(["60", "90", "35"]), ["ข้าวมันไก่", "ปลากะพง", "ชาเย็น"])
+  assert.equal((await read([])).join().includes("60"), true)
 })
 
 test("What can be reckoned is told, not left to the model", async () => {
