@@ -21,9 +21,9 @@
     "seed": { "enabled": false }
   },
 
-  // The app polls for changes. Nothing uses these services yet.
+  // The app polls for changes, so realtime stays off. Storage holds community and album photos.
   "realtime": { "enabled": false },
-  "storage": { "enabled": false },
+  "storage": { "enabled": true, "file_size_limit": "1MiB" },
   "studio": { "enabled": false },
   "analytics": { "enabled": false },
 
