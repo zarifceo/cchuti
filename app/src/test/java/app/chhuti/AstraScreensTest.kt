@@ -209,6 +209,26 @@ class AstraScreensTest : ScreenTest() {
         assertTrue(astra.seen.isEmpty() && !stage.astra.agreed.value)
     }
 
+    @Test fun anotherAnswerMakesAnotherPlan() {
+        lateinit var stage: Stage
+        show(desk = desk()) { stage = it; it.astra.agree(); DreamPage(Page.Dream(place = content.atlas.guide("sylhet")!!.place, from = "2027-03-05", to = "2027-03-06")) }
+        press(R.string.theme_nature); next(); next(); next(); next(); press(R.string.astra_make_plan)
+        sees(word(R.string.astra_create))
+        // Going back and on again without a change costs nothing.
+        press(R.string.back); press(R.string.astra_make_plan); sees(word(R.string.astra_create))
+        assertEquals(1, astra.asked("plan").size)
+        press(R.string.back); enter(R.string.astra_words_label, "No boats"); press(R.string.astra_make_plan)
+        sees(word(R.string.astra_create))
+        assertEquals(2, astra.asked("plan").size)
+        assertTrue("No boats" in astra.asked("plan").last().toString())
+        // A stop that must stay isn't taken by making the day lighter.
+        val first = stage.astra.draftNow!!.trip!!.stops
+        ui.runOnIdle { stage.astra.draft { d -> d.copy(locked = first.drop(1).map { it.id }.toSet()) } }
+        press(R.string.astra_lighter)
+        await { stage.astra.draftNow!!.trip!!.stops.size == first.size - 1 }
+        assertTrue(first.first().id !in stage.astra.draftNow!!.trip!!.stops.map { it.id })
+    }
+
     @Test fun startsAreSensible() {
         val today = LocalDate.parse("2026-12-26")
         assertEquals(LocalDate.parse("2027-02-12"), startIn(java.time.YearMonth.of(2027, 2), today))

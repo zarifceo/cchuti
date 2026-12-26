@@ -185,8 +185,8 @@
         <item quantity="one">%1$d দিন সাজাচ্ছি</item>
         <item quantity="other">%1$d দিন সাজাচ্ছি</item>
     </plurals>
-    <string name="astra_step_check">দূরত্ব আর সময় মেলাব</string>
-    <string name="astra_build_wait">মিনিটখানেক লাগে। চলে যেতে পারেন, আমি কাজ চালিয়ে যাব।</string>
+    <string name="astra_step_check">আপনার দিনের সঙ্গে মেলাব</string>
+    <string name="astra_build_wait">মিনিটখানেক লাগতে পারে। চলে যেতে পারেন, আমি কাজ চালিয়ে যাব।</string>
     <string name="astra_use_ready">আমাদের তৈরি প্ল্যান নিন</string>
     <string name="astra_use_empty">ফাঁকা দিন দিয়ে শুরু করুন</string>
     <string name="astra_ready_text">আমাদের গাইড থেকে বানানো। সবই বদলাতে পারবেন।</string>
@@ -272,7 +272,7 @@
     <string name="astra_fix">এটা করে দিন</string>
     <string name="astra_check_old">দেখার পরে প্ল্যান বদলেছে।</string>
     <string name="astra_check_again">আবার দেখুন</string>
-    <string name="astra_own_look">ইন্টারনেট ছাড়া যা দেখা যাচ্ছে</string>
+    <string name="astra_own_look">এমনিতেই যা দেখা যাচ্ছে</string>
     <string name="astra_own_full">প্রতিদিনই কিছু না কিছু আছে</string>
     <string name="astra_own_booked">আর কিছু বুকিং বাকি নেই</string>
     <string name="astra_camera">ছবি তুলুন</string>

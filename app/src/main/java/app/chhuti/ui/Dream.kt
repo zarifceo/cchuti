@@ -114,7 +114,11 @@ private fun Draft.journeys(atlas: Atlas): List<GuideRoute> = atlas.guideFor(plac
 
     fun go(step: String) = desk.draft { it.copy(step = step) }
     fun afterPlace(now: Draft) = if (now.step != WAY && now.journeys(atlas).isNotEmpty()) WAY else if (now.trip != null && now.planned == now.planKey) REVIEW else BUILD
-    fun next() = desk.draft { now -> asks.indexOf(now.step).let { i -> now.copy(step = if (i in 0 until asks.lastIndex) asks[i + 1] else afterPlace(now)) } }
+    fun next() {
+        desk.draft { now -> asks.indexOf(now.step).let { i -> now.copy(step = if (i in 0 until asks.lastIndex) asks[i + 1] else afterPlace(now)) } }
+        // Other answers need another plan, whatever became of the one before.
+        if (desk.draftNow?.step == BUILD) desk.planning.clear()
+    }
     fun back() {
         when {
             draft.step == BUILD && busy || at == 0 -> nav.back()
@@ -135,7 +139,7 @@ private fun Draft.journeys(atlas: Atlas): List<GuideRoute> = atlas.guideFor(plac
                 else -> {
                     val fit = results?.count { it.answer == Answer.YES }
                     Question(draft, step, title(step), ::back, { again = true }, {
-                        if (fit != null && draft.place == null && step != WORDS) Hint(many(R.plurals.astra_fit, fit), Modifier.fillMaxWidth().padding(bottom = 8.dp), align = TextAlign.Center, live = true)
+                        if (step == WHEN || fit != null && draft.place == null && step != WORDS) Hint(listOfNotNull(dates(draft.from, draft.to).takeIf { step == WHEN }, fit?.takeIf { draft.place == null }?.let { many(R.plurals.astra_fit, it) }).joinToString(" · "), Modifier.fillMaxWidth().padding(bottom = 8.dp), align = TextAlign.Center, live = true)
                         BigButton(t(if (step == WORDS) (if (draft.place == null) R.string.astra_find_places else R.string.astra_make_plan) else R.string.astra_next), onClick = ::next)
                     }) { item { Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
                         when (step) { FEEL -> FeelStep(draft); WHO -> WhoStep(draft); WHEN -> WhenStep(draft, today); FROM -> FromStep(draft); MONEY -> MoneyStep(draft); STYLE -> StyleStep(draft); WORDS -> WordsStep(draft) }
@@ -164,7 +168,7 @@ private fun Draft.journeys(atlas: Atlas): List<GuideRoute> = atlas.guideFor(plac
                 LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 14.dp, bottom = 28.dp), verticalArrangement = Arrangement.spacedBy(18.dp)) {
                     item(key = "title") {
                         Row(Modifier.padding(bottom = 4.dp), horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-                            Orb(42.dp)
+                            Orb(42.dp, Modifier.padding(top = 5.dp))
                             Text(title, Modifier.weight(1f).semantics { heading() }, style = MaterialTheme.typography.headlineLarge)
                         }
                     }
@@ -209,6 +213,8 @@ private val faces = mapOf("beach" to "krabi", "mountains" to "pokhara", "nature"
     val here = draft.place?.let { stage.atlas.guideFor(it)?.themes }
     val shown = themes.filter { it in (here ?: offered) }.ifEmpty { themes }
     val columns = if (LocalConfiguration.current.fontScale > 1.5f) 1 else 2
+    // No picture twice, or two feelings look the same.
+    val pictures = remember(stage.atlas, shown) { buildMap<String, Guide> { shown.forEach { theme -> put(theme, listOfNotNull(stage.atlas.guide(faces[theme])).plus(stage.atlas.guides.filter { theme in it.themes }).let { all -> all.firstOrNull { it !in values } ?: all.first() }) } } }
     Hint(t(R.string.astra_feel_help))
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         shown.chunked(columns).forEach { row ->
@@ -218,7 +224,7 @@ private val faces = mapOf("beach" to "krabi", "mountains" to "pokhara", "nature"
                     val shape = MaterialTheme.shapes.medium
                     Box(Modifier.weight(1f).height(if (columns == 1) 130.dp else 118.dp).lift(shape).clip(shape).then(if (on) Modifier.border(3.dp, MaterialTheme.colorScheme.secondary, shape) else Modifier)
                         .toggleable(on, role = Role.Checkbox) { stage.astra.draft { it.copy(themes = if (theme in it.themes) it.themes - theme else (it.themes + theme).takeLast(4)) } }) {
-                        val guide = stage.atlas.guide(faces[theme]) ?: stage.atlas.guides.first { theme in it.themes }
+                        val guide = pictures.getValue(theme)
                         Cover(guide, Modifier.matchParentSize())
                         Box(Modifier.matchParentSize().background(shade))
                         Text(t(themeName(theme)), Modifier.align(Alignment.BottomStart).caption().padding(12.dp), color = Color.White, style = MaterialTheme.typography.titleMedium)
@@ -432,7 +438,7 @@ private fun whereStep(draft: Draft, results: List<Suggestion>?, alone: Boolean, 
         Box(Modifier.fillMaxWidth().heightIn(min = 250.dp).clickable(role = Role.Button) { stage.nav.open(Page.OfGuide(item.guide.id)) }) {
             Cover(item.guide, Modifier.matchParentSize())
             Box(Modifier.matchParentSize().background(shade))
-            Column(Modifier.align(Alignment.BottomStart).caption(90.dp).padding(18.dp)) {
+            Column(Modifier.align(Alignment.BottomStart).caption(48.dp).padding(18.dp)) {
                 Text(flag(item.country.iso) + "  " + item.country.label(), color = Color.White, style = MaterialTheme.typography.labelLarge)
                 Text(item.guide.label(), color = Color.White, style = MaterialTheme.typography.displaySmall)
                 Text(pick?.headline?.ifBlank { null } ?: item.guide.line(), color = Color.White)
@@ -555,7 +561,7 @@ private fun whereStep(draft: Draft, results: List<Suggestion>?, alone: Boolean, 
                         RoundButton(Icons.AutoMirrored.Rounded.ArrowBack, t(R.string.back), onClick = back)
                         RoundButton(Icons.Rounded.RestartAlt, t(R.string.astra_again_yes), onClick = again)
                     }
-                    Column(Modifier.align(Alignment.BottomStart).caption(120.dp).padding(22.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Column(Modifier.align(Alignment.BottomStart).caption(48.dp).padding(22.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                         Text(trip.name, Modifier.semantics { heading() }, color = Color.White, style = MaterialTheme.typography.displayMedium)
                         Text(dates(trip.startDate, trip.endDate) + " · " + many(R.plurals.people, trip.travellers.size), color = Color.White, style = MaterialTheme.typography.titleMedium)
                     }

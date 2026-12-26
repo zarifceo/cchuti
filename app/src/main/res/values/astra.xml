@@ -185,8 +185,8 @@
         <item quantity="one">Arranging %1$d day</item>
         <item quantity="other">Arranging %1$d days</item>
     </plurals>
-    <string name="astra_step_check">Checking distances and times</string>
-    <string name="astra_build_wait">This takes about a minute. You can leave, I’ll keep going.</string>
+    <string name="astra_step_check">Checking it against your days</string>
+    <string name="astra_build_wait">This can take a minute. You can leave, I’ll keep going.</string>
     <string name="astra_use_ready">Use our ready plan</string>
     <string name="astra_use_empty">Start with empty days</string>
     <string name="astra_ready_text">Made from our guide. You can change everything.</string>
@@ -272,7 +272,7 @@
     <string name="astra_fix">Do this for me</string>
     <string name="astra_check_old">The plan has changed since I looked.</string>
     <string name="astra_check_again">Check again</string>
-    <string name="astra_own_look">What I can see without internet</string>
+    <string name="astra_own_look">What I can already see</string>
     <string name="astra_own_full">Every day has something planned</string>
     <string name="astra_own_booked">Nothing left to book</string>
     <string name="astra_camera">Take a photo</string>
@@ -330,7 +330,7 @@
     <string name="astra_reader_text">A menu, a sign, a message from the hotel. Take a photo and I’ll tell you what it says.</string>
     <string name="astra_use_phrases">Use ready phrases</string>
     <string name="astra_or_type">Or type the words</string>
-    <string name="astra_into">Into</string>
+    <string name="astra_into">Translate into</string>
     <string name="astra_halal_ok">Probably fine</string>
     <string name="astra_halal_avoid">Better not</string>
     <string name="astra_halal_ask">Ask before you order</string>

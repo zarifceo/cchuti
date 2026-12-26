@@ -168,7 +168,6 @@ private fun Stage.openTrips(dates: List<String>): List<Trip> = book.state?.trips
 @Composable private fun Found(brought: Brought, given: Trip?, again: () -> Unit) {
     val stage = stage()
     val found = brought.found
-    val dates = remember(found) { (found.bookings.map { it.date } + found.costs.map { it.date }).filter { Dates.parseOrNull(it) != null } }
     val trips = remember { stage.openTrips(found.bookings.map { it.date }) }
     val fits = trips.firstOrNull { trip -> found.bookings.any { it.date in trip.startDate..trip.endDate } }
     var target by rememberSaveable { mutableStateOf(given?.id ?: fits?.id ?: "new") }
@@ -194,6 +193,11 @@ private fun Stage.openTrips(dates: List<String>): List<Trip> = book.state?.trips
     val count = bookings.size + places.size + kept.size
     val said = many(R.plurals.astra_saved, count)
 
+    // Days of travelling are in the bookings. What was paid when only helps where there are none.
+    val used = (bookings.map { found.bookings[it].day(it) }.ifEmpty { kept.map { found.costs[it].date } }).filter { Dates.parseOrNull(it) != null }.sorted()
+    val start = used.firstOrNull() ?: Dates.format(LocalDate.now().plusDays(30))
+    val end = minOf(maxOf(used.lastOrNull() ?: Dates.format(Dates.parse(start).plusDays(3)), Dates.format(Dates.parse(start).plusDays((places.maxOfOrNull { brought.places[it].first.day ?: 1 } ?: 1).coerceIn(1, 60) - 1L))), Dates.format(Dates.parse(start).plusDays(59)))
+
     fun save() {
         val all = bookings.map { i -> found.bookings[i].copy(date = found.bookings[i].day(i)).toBooking(kinds[i]) }
         fun Trip.filled(): Trip {
@@ -204,9 +208,6 @@ private fun Stage.openTrips(dates: List<String>): List<Trip> = book.state?.trips
         }
         if (trip != null) { stage.change(trip.id, said) { it.filled() }; stage.nav.replace(Page.OfTrip(trip.id)) }
         else {
-            val used = (all.map { it.date } + kept.map { found.costs[it].date }.filter { all.isEmpty() }).filter { Dates.parseOrNull(it) != null }.sorted()
-            val start = used.firstOrNull() ?: Dates.format(LocalDate.now().plusDays(30))
-            val end = minOf(used.lastOrNull() ?: Dates.format(Dates.parse(start).plusDays(3)), Dates.format(Dates.parse(start).plusDays(59)))
             val made = Trip(newId(), newName, start, end, 0, listOf(Traveller(newId(), me, "Adult")), destination = city, countryId = stage.atlas.countryOf(city)?.id).onDates(start, end).filled()
             stage.book.put(made)
             stage.nav.replace(Page.OfTrip(made.id))
@@ -225,7 +226,7 @@ private fun Stage.openTrips(dates: List<String>): List<Trip> = book.state?.trips
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Section(t(R.string.astra_which_trip))
                     WrapChips(trips.take(6).map { it.id } + "new", listOf(target), single = true, label = { id -> trips.find { it.id == id }?.name ?: t(R.string.astra_new_trip) }) { target = it }
-                    if (trip == null) Hint(newName + dates.minOrNull()?.let { " · " + dates(it, dates.max()) }.orEmpty())
+                    if (trip == null) Hint(newName + " · " + dates(start, end))
                 }
             }
             if (found.bookings.isNotEmpty()) item(key = "b") { Text(t(R.string.astra_bookings), Modifier.padding(top = 10.dp).semantics { heading() }, style = MaterialTheme.typography.titleLarge) }

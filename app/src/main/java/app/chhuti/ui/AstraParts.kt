@@ -257,7 +257,7 @@ internal suspend fun Home.sightsNear(place: Place): List<Place> = try {
     val said = if (score == null) t(R.string.astra_no_score) else t(R.string.astra_score, score)
     Box(modifier.size(size * androidx.compose.ui.platform.LocalConfiguration.current.fontScale.coerceIn(1f, 1.5f)).semantics(mergeDescendants = true) { contentDescription = said }, Alignment.Center) {
         val back = scheme.surfaceContainerHigh
-        androidx.compose.foundation.Canvas(Modifier.fillMaxSize().padding(4.dp)) {
+        androidx.compose.foundation.Canvas(Modifier.fillMaxSize().padding(size * 0.06f)) {
             val line = androidx.compose.ui.graphics.drawscope.Stroke(this.size.minDimension * 0.1f, cap = androidx.compose.ui.graphics.StrokeCap.Round)
             drawArc(back, 0f, 360f, false, style = line)
             if (shown > 0f) drawArc(color, -90f, 360 * shown, false, style = line)

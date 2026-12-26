@@ -138,7 +138,7 @@ private fun needFor(kind: String) = when (kind) { "Flight" -> Need.FLIGHT; "Stay
             Text(line, color = when (piece.move) { Move.ADD -> scheme.secondary; Move.REMOVE -> scheme.error; Move.MOVE, Move.TIME -> scheme.tertiary; else -> scheme.onSurfaceVariant }, style = MaterialTheme.typography.labelMedium)
             if (piece.why.isNotBlank()) Hint(piece.why)
         }
-        if (choose) Checkbox(on, null)
+        if (choose) Checkbox(on, null, colors = CheckboxDefaults.colors(checkedColor = scheme.secondary, checkmarkColor = scheme.onSecondary))
     }
 }
 
@@ -242,7 +242,8 @@ private fun needFor(kind: String) = when (kind) { "Flight" -> Need.FLIGHT; "Stay
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) { ScoreRing(null, 60.dp); Column(Modifier.weight(1f)) { Strong(t(R.string.astra_check_whole)); Hint(t(R.string.astra_check_line)) }; Icon(Icons.Rounded.ChevronRight, null, tint = MaterialTheme.colorScheme.onSurfaceVariant) }
         }
         else -> Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
-            Row(Modifier.padding(vertical = 6.dp), Arrangement.spacedBy(18.dp), Alignment.CenterVertically) {
+            val wide = androidx.compose.ui.platform.LocalConfiguration.current.fontScale < 1.5f
+            FlowRow(Modifier.padding(vertical = 6.dp), Arrangement.spacedBy(18.dp), Arrangement.spacedBy(12.dp), Alignment.CenterVertically, maxItemsInEachRow = if (wide) 2 else 1) {
                 ScoreRing(checked.result.score, 104.dp)
                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     Text(t(when { checked.result.score >= 80 -> R.string.astra_score_high; checked.result.score >= 60 -> R.string.astra_score_mid; else -> R.string.astra_score_low }), Modifier.semantics { heading() }, style = MaterialTheme.typography.headlineSmall)

@@ -126,7 +126,7 @@ import java.time.temporal.ChronoUnit
         val guide = stage().atlas.guide(listOf("krabi", "pokhara", "kyoto", "istanbul")[LocalDate.now().dayOfYear % 4])
         if (guide != null) Cover(guide, Modifier.matchParentSize())
         Box(Modifier.matchParentSize().background(shade))
-        Column(Modifier.align(Alignment.BottomStart).caption(110.dp).padding(20.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        Column(Modifier.align(Alignment.BottomStart).caption(48.dp).padding(20.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Text(t(R.string.astra_plan_title), color = Color.White, style = MaterialTheme.typography.headlineLarge)
             Text(t(R.string.astra_plan_line), color = Color.White.copy(alpha = 0.95f))
             Row(Modifier.padding(top = 8.dp).background(Color.White, CircleShape).heightIn(min = 48.dp).padding(horizontal = 20.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {

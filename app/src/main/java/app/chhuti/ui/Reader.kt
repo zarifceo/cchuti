@@ -100,7 +100,7 @@ import app.chhuti.R
         }
         Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()), Arrangement.spacedBy(22.dp, Alignment.CenterVertically), Alignment.CenterHorizontally) {
             // Large for people with small text too, and not absurd for those with large.
-            val size = (if (text.length < 24) 52 else if (text.length < 70) 40 else 30) / androidx.compose.ui.platform.LocalConfiguration.current.fontScale.coerceIn(1f, 2f)
+            val size = (if (text.length < 24) 52 else if (text.length < 70) 40 else 30) / androidx.compose.ui.platform.LocalConfiguration.current.fontScale.coerceIn(1f, 1.4f)
             Text(text, Modifier.semantics { heading() }, color = ink, fontSize = size.sp, lineHeight = (size * 1.3f).sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
             if (say.isNotBlank()) Text(say, color = Color(0xFF07635D), style = MaterialTheme.typography.titleLarge, textAlign = TextAlign.Center)
             Text(meaning, color = Color(0xFF4C616B), style = MaterialTheme.typography.bodyLarge, textAlign = TextAlign.Center)
