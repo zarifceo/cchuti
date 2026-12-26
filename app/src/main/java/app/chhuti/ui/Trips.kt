@@ -1,11 +1,10 @@
 package app.chhuti.ui
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.*
 import androidx.compose.material3.*
@@ -20,7 +19,6 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import app.chhuti.*
 import app.chhuti.R
@@ -136,9 +134,27 @@ import java.util.UUID
     fun leave() { if (changed) leaving = true else stage.nav.back() }
 
     BackHandler(changed) { leaving = true }
-    Page(t(if (old == null) R.string.plan_a_trip else R.string.edit_trip), ::leave, bottom = { BigButton(t(if (old == null) R.string.create_trip else R.string.save_changes), onClick = ::submit) }) {
-        PickField(t(R.string.destination), place?.let { it.label() + if (it.area.isNotBlank()) ", " + it.area else "" } ?: t(R.string.choose_place), icon = Icons.Rounded.Place,
-            onClear = if (place != null) ({ place = null; route = null }) else null) { searching = true }
+    var naming by rememberSaveable { mutableStateOf(false) }
+    // A name or passport that is missing has to be seen.
+    val names = naming || people.any { it.passport.isBlank() } || tried && people.any { it.name.isBlank() }
+    Page(t(if (old == null) R.string.plan_a_trip else R.string.edit_trip), ::leave, bottom = { BigButton(t(if (old == null) R.string.create_trip else R.string.save_changes), onClick = ::submit) }, gap = 12.dp) {
+        Question(t(R.string.home_form_where))
+        val chosen = place
+        Box(Modifier.fillMaxWidth().heightIn(min = if (chosen == null) 132.dp else 200.dp).lift(MaterialTheme.shapes.large).clip(MaterialTheme.shapes.large).clickable(role = Role.Button) { searching = true }) {
+            if (chosen == null) Row(Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.secondaryContainer).heightIn(min = 132.dp).padding(20.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                Icon(Icons.Rounded.TravelExplore, null, Modifier.size(40.dp), tint = MaterialTheme.colorScheme.onSecondaryContainer)
+                Column(Modifier.weight(1f)) { Text(t(R.string.choose_place), color = MaterialTheme.colorScheme.onSecondaryContainer, style = MaterialTheme.typography.titleLarge); Hint(t(R.string.home_form_where_text), color = MaterialTheme.colorScheme.onSecondaryContainer) }
+            } else {
+                PlacePhoto(chosen, Modifier.matchParentSize(), 960)
+                Box(Modifier.matchParentSize().background(shade))
+                Column(Modifier.align(Alignment.BottomStart).caption(64.dp).padding(start = 18.dp, end = 18.dp, bottom = 16.dp)) {
+                    Text(chosen.label(), color = Color.White, style = MaterialTheme.typography.headlineLarge)
+                    Text((atlas.countryOf(chosen)?.label() ?: chosen.area).ifBlank { t(R.string.change) }, color = Color.White, style = MaterialTheme.typography.bodyMedium)
+                }
+                RoundButton(Icons.Rounded.Close, t(R.string.clear_field, t(R.string.destination)), Modifier.align(Alignment.TopEnd).padding(12.dp)) { place = null; route = null }
+            }
+        }
+        if (guide != null && people.any { it.passport == "BD" }) guide.shutDuring(from, to)?.let { Banner(t(R.string.shut_during, guide.label(), longDate(it.from), longDate(it.to)), tone = Tone.ERROR) }
         if (old == null && guide != null) {
             Switched(t(R.string.suggested_plan), suggested, t(R.string.suggested_plan_text)) { suggested = it }
             if (suggested && routes.isNotEmpty()) WrapChips(listOf(null) + routes, listOf(chosenRoute), single = true, label = { it?.let { r -> r.label() + " · " + many(R.plurals.days_or_more, r.guides.size * 2) } ?: t(R.string.only_here, guide.label()) }) { choice ->
@@ -146,30 +162,47 @@ import java.util.UUID
                 if (!datesChosen) to = Dates.format(Dates.parse(from).plusDays((choice?.days ?: guide.days) - 1L))
             }
         }
-        if (guide != null && people.any { it.passport == "BD" }) guide.shutDuring(from, to)?.let { Banner(t(R.string.shut_during, guide.label(), longDate(it.from), longDate(it.to)), tone = Tone.ERROR) }
-        Input(t(R.string.trip_name), name, limit = 120, help = suggestedName.takeIf { name.isBlank() && it.isNotBlank() }) { name = it }
-        PickField(t(R.string.dates), dates(from, to) + " · " + many(R.plurals.days, days)) { picking = true }
+
+        Question(t(R.string.home_form_when))
+        Card(onClick = { picking = true }, padding = 18.dp) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                DateBlock(t(R.string.home_form_leave), from, Modifier.weight(1f))
+                Tag(many(R.plurals.days, days), back = MaterialTheme.colorScheme.secondaryContainer, front = MaterialTheme.colorScheme.onSecondaryContainer)
+                DateBlock(t(R.string.home_form_return), to, Modifier.weight(1f), end = true)
+            }
+        }
         if (old != null && from != old.startDate && old.stops.any { it.date.isNotEmpty() }) Switched(t(R.string.move_plan), moving, t(R.string.move_plan_text)) { moving = it }
-        Input(t(R.string.budget_total), budget, typing = Typing.NUMBER, prefix = "৳", limit = 12, help = money?.let { taka(it) + " · " + t(R.string.per_person, taka(it / people.size.coerceAtLeast(1))) } ?: t(R.string.budget_help),
-            error = if (budget.isNotBlank() && money == null) t(R.string.need_budget) else null) { budget = it.asciiDigits().filter { c -> c.isDigit() } }
-        Section(t(R.string.travellers))
+
+        Question(t(R.string.home_form_who))
         fun count(kind: String, value: Int) {
             val current = people.count { it.kind == kind }
             people = ArrayList(if (value > current) people + newcomer(kind, people.size + 1) else people - people.last { it.kind == kind && it.id !in usedPeople })
         }
-        for ((kind, title) in listOf("Adult" to R.string.adults, "Child" to R.string.children)) {
-            val group = people.filter { it.kind == kind }
-            val free = group.count { it.id !in usedPeople }
-            Counter(t(title), group.size, (if (kind == "Adult") maxOf(1, group.size - free) else group.size - free)..(40 - people.size + group.size).coerceAtLeast(group.size), if (kind == "Child") t(R.string.children_help) else null) { count(kind, it) }
-        }
-        people.forEachIndexed { i, person ->
-            Card(padding = 12.dp, gap = 2.dp) {
+        Card(Modifier.animateContentSize(), gap = 4.dp) {
+            for ((kind, title) in listOf("Adult" to R.string.adults, "Child" to R.string.children)) {
+                val group = people.filter { it.kind == kind }
+                val free = group.count { it.id !in usedPeople }
+                Counter(t(title), group.size, (if (kind == "Adult") maxOf(1, group.size - free) else group.size - free)..(40 - people.size + group.size).coerceAtLeast(group.size), if (kind == "Child") t(R.string.children_help) else null) { count(kind, it) }
+            }
+            Row(Modifier.fillMaxWidth().clip(MaterialTheme.shapes.small).clickable(role = Role.Button) { naming = !naming }.heightIn(min = 52.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                Faces(people.map { it.name }, 30.dp)
+                Text(t(R.string.home_form_names), Modifier.weight(1f), style = MaterialTheme.typography.titleSmall)
+                Icon(if (names) Icons.Rounded.ExpandLess else Icons.Rounded.ExpandMore, null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+            if (names) people.forEachIndexed { i, person ->
                 Input(t(if (person.kind == "Child") R.string.child_name else R.string.person_name), person.name, typing = Typing.NAME, limit = 60, error = if (tried && person.name.isBlank()) t(R.string.need_people) else null) { value ->
                     people = ArrayList(people.toMutableList().apply { this[i] = person.copy(name = value) })
                 }
                 TextButton({ passportOf = person.id }) { Text(if (person.passport.isBlank()) t(R.string.passport_unset) else t(R.string.passport_is, countryName(person.passport))) }
             }
         }
+
+        Question(t(R.string.home_form_budget))
+        Input(t(R.string.budget_total), budget, typing = Typing.NUMBER, prefix = "৳", limit = 12, help = money?.let { taka(it) + " · " + t(R.string.per_person, taka(it / people.size.coerceAtLeast(1))) } ?: t(R.string.budget_help),
+            error = if (budget.isNotBlank() && money == null) t(R.string.need_budget) else null) { budget = it.asciiDigits().filter { c -> c.isDigit() } }
+
+        Question(t(R.string.home_form_name))
+        Input(t(R.string.trip_name), name, limit = 120, help = suggestedName.takeIf { name.isBlank() && it.isNotBlank() }) { name = it }
         if (tried) problems.forEach { Banner(it, tone = Tone.ERROR) }
     }
     if (searching) PlaceSearch(t(R.string.destination), null, { searching = false }) { found ->
@@ -189,6 +222,11 @@ import java.util.UUID
         CountryPicker({ passportOf = null }) { iso -> people = ArrayList(people.map { if (it.id == id) it.copy(passport = iso) else it }); passportOf = null }
     }
 }
+
+@Composable private fun Question(text: String) = Text(text, Modifier.padding(top = 14.dp).semantics { heading() }, style = MaterialTheme.typography.headlineSmall)
+
+@Composable private fun DateBlock(label: String, date: String, modifier: Modifier, end: Boolean = false) =
+    Column(modifier, horizontalAlignment = if (end) Alignment.End else Alignment.Start) { Hint(label); Text(shortDate(date), style = MaterialTheme.typography.titleLarge); Hint(Dates.show(Dates.parse(date), "yyyy", locale())) }
 
 private fun region(iso: String) = Locale.Builder().setRegion(iso).build()
 @Composable internal fun countryName(iso: String): String = region(iso).getDisplayCountry(locale()).ifBlank { iso }

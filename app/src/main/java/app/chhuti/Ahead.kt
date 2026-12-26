@@ -57,7 +57,10 @@ internal fun ideasFor(free: Break, atlas: Atlas, rules: (String) -> CountryFile?
         val visa = idea.visa
         idea.answer == Answer.YES && !idea.far && idea.advice == null && idea.season != Season.POOR &&
             (visa == null || visa.applyBy != null || !VisaEngine.needsApplication(visa.country) || free.from >= today.plusDays(UNKNOWN_VISA_DAYS))
-    }.take(8)
+    }.flatMap { idea ->
+        // At home nobody needs a border to be kind, so more than one place there can be named.
+        if (idea.country.id == HOME_COUNTRY) listOf(idea) + idea.also.map { Suggestion(idea.country, it, emptyList(), idea.answer, null, it.season(free.from, free.to), it.themes, idea.daily, idea.fare, idea.worth, idea.prices, homeAirports.getValue("DAC").distance(it.place), null, false, idea.score) } else listOf(idea)
+    }.take(9)
 
 /** The one thing to do next for a trip that hasn't started. */
 internal sealed interface Next {

@@ -21,8 +21,8 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.*
 import androidx.compose.ui.semantics.*
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import app.chhuti.*
 import app.chhuti.R
@@ -34,6 +34,9 @@ import java.time.LocalTime
 import java.time.temporal.ChronoUnit
 
 private val side = Modifier.padding(horizontal = 20.dp)
+
+/** Cards on a rail grow with the text in them, up to most of a narrow screen. */
+@Composable internal fun wide(width: Dp): Dp = width * LocalConfiguration.current.fontScale.coerceIn(1f, 1.45f)
 
 @Composable internal fun HomeTab() {
     val stage = stage()
@@ -51,8 +54,11 @@ private val side = Modifier.padding(horizontal = 20.dp)
         if (main == null && past.isEmpty()) item("first") { FirstTrip() }
         if (main != null) item("main") { tripView(main.id)?.let { MainTrip(it, side.padding(top = 6.dp)) } }
         item("doors") { Doors(main) }
-        if (ahead.size > 1) item("ahead") {
-            Rail(t(R.string.home_more_trips), Modifier.padding(top = 14.dp)) { items(ahead.drop(1), key = { it.id }) { SmallTrip(it, state.links[it.id], today) } }
+        if (ahead.size == 2) item("second") {
+            Section(t(R.string.home_more_trips), side.padding(top = 14.dp, bottom = 8.dp))
+            SmallTrip(ahead[1], state.links[ahead[1].id], today, side.fillMaxWidth().height(wide(180.dp)))
+        } else if (ahead.size > 2) item("ahead") {
+            Rail(t(R.string.home_more_trips), Modifier.padding(top = 14.dp)) { items(ahead.drop(1), key = { it.id }) { SmallTrip(it, state.links[it.id], today, Modifier.width(wide(212.dp)).height(wide(250.dp))) } }
         }
         if (fresh != null) item("fresh") { JustBack(fresh, side.padding(top = 22.dp)) }
         if (main != null || past.isNotEmpty()) item("new") { NewTrip(side.padding(top = 22.dp)) }
@@ -224,11 +230,12 @@ private class Doing(val icon: ImageVector, val tone: Tone, val title: String, va
             Hint(shortDate(today))
         }
         if (rest.isEmpty()) Text(t(if (route.isEmpty()) R.string.home_today_free else R.string.today_done), Modifier.padding(6.dp), color = MaterialTheme.colorScheme.onSurfaceVariant)
-        rest.take(3).forEachIndexed { i, item ->
+        val tomorrow = if (rest.isEmpty()) view.trip.stops.filter { it.date == Dates.format(view.today.plusDays(1)) }.let { timeline(it, emptyList()) }.take(1) else emptyList()
+        (rest.take(3) + tomorrow).forEachIndexed { i, item ->
             Row(Modifier.fillMaxWidth().clip(MaterialTheme.shapes.small).clickable(role = Role.Button) { stage.nav.open(Page.OfStop(view.id, item.stop.id)) }.padding(6.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 PlacePhoto(item.stop.place, Modifier.size(if (i == 0) 68.dp else 48.dp).clip(MaterialTheme.shapes.small), 240)
                 Column(Modifier.weight(1f)) {
-                    Hint(if (i == 0 && item.arrive <= minute) t(R.string.home_now) else clock(item.arrive), color = if (i == 0) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant)
+                    Hint(if (rest.isEmpty()) t(R.string.home_tomorrow) + " · " + clock(item.arrive) else if (i == 0 && item.arrive <= minute) t(R.string.home_now) else clock(item.arrive), color = if (i == 0) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant)
                     Text(item.stop.place.label(), style = if (i == 0) MaterialTheme.typography.titleMedium else MaterialTheme.typography.titleSmall, maxLines = 2, overflow = TextOverflow.Ellipsis)
                 }
                 if (i == 0) RoundButton(Icons.Rounded.Directions, t(R.string.directions_to, item.stop.place.label()), back = MaterialTheme.colorScheme.primary, front = MaterialTheme.colorScheme.onPrimary) { context.openPage(item.stop.place.directionsUrl("transit")) }
@@ -245,6 +252,7 @@ private class Doing(val icon: ImageVector, val tone: Tone, val title: String, va
 @Composable private fun Doors(trip: Trip?) {
     val stage = stage()
     val scheme = MaterialTheme.colorScheme
+    val door = Modifier.width(wide(84.dp))
     var asking by rememberSaveable { mutableStateOf(false) }
     val country = trip?.mainCountry(stage.atlas)?.takeIf { it != HOME_COUNTRY }
     fun book(need: String) = stage.nav.open(Page.Booking(need, trip?.id))
@@ -260,13 +268,12 @@ private class Doing(val icon: ImageVector, val tone: Tone, val title: String, va
         stage.atlas.countries.filter { it.id != HOME_COUNTRY }.map { it to it.label() }.sortedBy { it.second }.forEach { (land, name) -> Line(flag(land.iso) + "  " + name) { asking = false; stage.nav.open(Page.Phrases(land.id)) } }
     }
 }
-private val door = Modifier.width(84.dp)
 
 // Other trips
 
-@Composable private fun SmallTrip(trip: Trip, link: ShareLink?, today: LocalDate) {
+@Composable private fun SmallTrip(trip: Trip, link: ShareLink?, today: LocalDate, modifier: Modifier) {
     val stage = stage()
-    PhotoCard(trip.name, Modifier.width(212.dp).height(250.dp), route(trip), picture = { Cover(trip, stage.atlas, it) }, top = {
+    PhotoCard(trip.name, modifier, route(trip), picture = { Cover(trip, stage.atlas, it) }, top = {
         Row(Modifier.fillMaxWidth().padding(12.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             // A trip with nothing in it yet is still a draft.
             if (link != null && link.clashes.isNotEmpty()) Tag(many(R.plurals.clashes, link.clashes.size), back = MaterialTheme.colorScheme.tertiaryContainer, front = MaterialTheme.colorScheme.onTertiaryContainer)
@@ -278,7 +285,7 @@ private val door = Modifier.width(84.dp)
 
 @Composable private fun PastTrip(trip: Trip) {
     val stage = stage()
-    PhotoCard(trip.name, Modifier.width(158.dp).height(190.dp), dates(trip.startDate, trip.endDate), picture = { Cover(trip, stage.atlas, it) }) { stage.nav.open(Page.OfTrip(trip.id)) }
+    PhotoCard(trip.name, Modifier.width(wide(158.dp)).height(wide(190.dp)), dates(trip.startDate, trip.endDate), picture = { Cover(trip, stage.atlas, it) }) { stage.nav.open(Page.OfTrip(trip.id)) }
 }
 
 @Composable private fun JustBack(trip: Trip, modifier: Modifier) {
@@ -286,7 +293,7 @@ private val door = Modifier.width(84.dp)
     val stops = remember(trip) { trip.stops.filter { it.date.isNotEmpty() }.sortedByDescending { it.stars }.distinctBy { it.place.name }.take(3) }
     Card(modifier, { stage.nav.open(Page.Recap(trip.id)) }, color = MaterialTheme.colorScheme.secondaryContainer, padding = 14.dp) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-            Prints(maxOf(1, stops.size), Modifier.size(118.dp)) { i, m -> stops.getOrNull(i)?.let { PlacePhoto(it.place, m, 300) } ?: Cover(trip, stage.atlas, m) }
+            if (LocalConfiguration.current.fontScale <= 1.3f) Prints(maxOf(1, stops.size), Modifier.size(118.dp)) { i, m -> stops.getOrNull(i)?.let { PlacePhoto(it.place, m, 300) } ?: Cover(trip, stage.atlas, m) }
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Text(t(R.string.home_back_title, trip.basePlace()?.label() ?: trip.name), style = MaterialTheme.typography.titleLarge)
                 Text(t(R.string.home_back_text), style = MaterialTheme.typography.bodySmall)
@@ -300,7 +307,7 @@ private val door = Modifier.width(84.dp)
 @Composable private fun NewTrip(modifier: Modifier) {
     val stage = stage()
     FlowRow(modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        Button({ stage.nav.open(Page.NewTrip()) }, Modifier.weight(1f).heightIn(min = 54.dp), shape = MaterialTheme.shapes.medium) { Icon(Icons.Rounded.Add, null, Modifier.size(20.dp)); Spacer(Modifier.width(8.dp)); Text(t(R.string.plan_a_trip), textAlign = TextAlign.Center) }
+        SoftButton(t(R.string.plan_a_trip), Modifier.weight(1f).heightIn(min = 54.dp), icon = Icons.Rounded.Add) { stage.nav.open(Page.NewTrip()) }
         if (stage.desk.cloud != null) SoftButton(t(R.string.home_join), Modifier.heightIn(min = 54.dp), icon = Icons.Rounded.GroupAdd) { stage.nav.open(Page.Joining()) }
     }
 }
@@ -323,7 +330,7 @@ private val door = Modifier.width(84.dp)
     val stage = stage()
     Column(Modifier.padding(top = 4.dp), verticalArrangement = Arrangement.spacedBy(20.dp)) {
         Box(side.fillMaxWidth().heightIn(min = 390.dp).lift(MaterialTheme.shapes.extraLarge, 18.dp).clip(MaterialTheme.shapes.extraLarge)) {
-            Cover("krabi", "krabi", listOf("beach"), Modifier.matchParentSize())
+            Cover("pokhara", "pokhara", listOf("mountains"), Modifier.matchParentSize())
             Box(Modifier.matchParentSize().background(shade))
             Column(Modifier.align(Alignment.BottomStart).caption(120.dp).padding(start = 22.dp, end = 22.dp, bottom = 22.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(t(R.string.home_first_title), Modifier.semantics { heading() }, color = Color.White, style = MaterialTheme.typography.displaySmall)
@@ -337,14 +344,14 @@ private val door = Modifier.width(84.dp)
         }
         Rail(t(R.string.home_how)) {
             item { HowStep(1, "kyoto", t(R.string.home_how_1), t(R.string.home_how_1_text), Icons.Rounded.Forum) }
-            item { HowStep(2, "istanbul", t(R.string.home_how_2), t(R.string.home_how_2_text), Icons.Rounded.Badge) }
-            item { HowStep(3, "kathmandu", t(R.string.home_how_3), t(R.string.home_how_3_text), Icons.Rounded.Groups) }
+            item { HowStep(2, "japan-by-rail", t(R.string.home_how_2), t(R.string.home_how_2_text), Icons.Rounded.Badge) }
+            item { HowStep(3, "nepal-valley-and-lakes", t(R.string.home_how_3), t(R.string.home_how_3_text), Icons.Rounded.Groups) }
         }
     }
 }
 
 @Composable private fun HowStep(number: Int, cover: String, title: String, text: String, icon: ImageVector) {
-    Column(Modifier.width(236.dp).lift(MaterialTheme.shapes.medium).clip(MaterialTheme.shapes.medium).background(MaterialTheme.colorScheme.surfaceContainerLowest).semantics(mergeDescendants = true) {}) {
+    Column(Modifier.width(wide(236.dp)).lift(MaterialTheme.shapes.medium).clip(MaterialTheme.shapes.medium).background(MaterialTheme.colorScheme.surfaceContainerLowest).semantics(mergeDescendants = true) {}) {
         Box(Modifier.fillMaxWidth().height(124.dp)) {
             Cover(cover, cover, emptyList(), Modifier.fillMaxSize())
             Box(Modifier.padding(12.dp).size(40.dp).background(MaterialTheme.colorScheme.surfaceContainerLowest, CircleShape), Alignment.Center) { Icon(icon, null, Modifier.size(22.dp), tint = MaterialTheme.colorScheme.primary) }
@@ -385,9 +392,9 @@ private val door = Modifier.width(84.dp)
         val list = ideas
         if (list != null && list.isEmpty()) Text(t(R.string.home_free_none), side.padding(vertical = 14.dp))
         LazyRow(contentPadding = PaddingValues(horizontal = 20.dp, vertical = 12.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            if (list == null) items(3) { Loading(Modifier.width(190.dp).height(238.dp)) }
+            if (list == null) items(3) { Loading(Modifier.width(wide(190.dp)).height(wide(238.dp))) }
             else items(list, key = { it.guide.id }) { idea ->
-                PhotoCard(idea.guide.label(), Modifier.width(190.dp).height(238.dp), idea.country.label(), picture = { Cover(idea.guide, it) }, top = {
+                PhotoCard(idea.guide.label(), Modifier.width(wide(190.dp)).height(wide(238.dp)), idea.country.label(), picture = { Cover(idea.guide, it) }, top = {
                     val by = idea.visa?.applyBy
                     val soon = by != null && by <= today.plusDays(VisaEngine.CLOSE_DAYS)
                     Tag(if (idea.visa == null) t(R.string.home_no_passport) else if (by != null) t(R.string.home_apply_by, Dates.show(by, "d MMM", locale())) else t(visaName(idea.visa.country.visa.kind)), Modifier.padding(12.dp),
