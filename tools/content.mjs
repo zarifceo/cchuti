@@ -1,6 +1,6 @@
-// Checks the content files the app ships with. Used by content.test.mjs, and from the command line:
+// Checks the content files the app ships with. From the command line, and in CI:
 //   node tools/content.mjs countries/*.json countries/bn/*.json destinations/*.json
-import { readFileSync } from "node:fs"
+import { readFileSync, readdirSync } from "node:fs"
 import { basename, dirname, join } from "node:path"
 
 const slug = /^[a-z0-9]+(-[a-z0-9]+)*$/
@@ -200,10 +200,28 @@ export function checkBengaliCountry(base, bn) {
   return problems
 }
 
+/** The artwork that came with version 3.2 and still waits for a photo. Everything else needs a credit. */
+const artwork = ["istanbul", "kathmandu", "krabi", "male", "paris", "singapore"]
+
+/** Every cover photo names its author, licence and source, and every credit has its photo. */
+export function checkCredits(credits, covers) {
+  const problems = []
+  for (const id of covers) if (!credits[id] && !artwork.includes(id)) problems.push(`${id}.webp has no credit`)
+  for (const [id, c] of Object.entries(credits)) {
+    if (!covers.includes(id)) problems.push(`${id} has a credit but no picture`)
+    for (const key of ["title", "artist", "license", "licenseUrl", "source"]) if (typeof c[key] !== "string" || !c[key].trim()) problems.push(`${id} ${key} is missing`)
+    for (const key of ["licenseUrl", "source"]) if (!c[key]?.startsWith("https://")) problems.push(`${id} ${key} must use https`)
+    if (!/^(CC BY(-SA)? \d|CC0|Public domain)/i.test(c.license ?? "")) problems.push(`${id} has a licence we have not agreed to: ${c.license}`)
+    if ((c.artist ?? "").length > 70) problems.push(`${id} artist is not a name`)
+  }
+  return problems
+}
+
 export function checkFile(path) {
   const id = basename(path, ".json")
   let data
   try { data = JSON.parse(readFileSync(path, "utf8")) } catch (e) { return [`not valid JSON: ${e.message}`] }
+  if (id === "credits") return checkCredits(data, readdirSync(join(dirname(path), "covers")).map(name => basename(name, ".webp")))
   if (basename(dirname(path)) === "bn") return checkBengaliCountry(JSON.parse(readFileSync(join(dirname(dirname(path)), basename(path)), "utf8")), data)
   return (data.visa || basename(dirname(path)) === "countries" ? checkCountry : checkDestination)(data, id)
 }

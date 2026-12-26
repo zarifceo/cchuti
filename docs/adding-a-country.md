@@ -9,6 +9,12 @@ Chhuti keeps two kinds of content, one JSON file per country in each folder. The
 
 A guide never implies that entry rules were reviewed. A country can have a guide without a visa file, and the app then says that no visa guide exists.
 
+Three more places belong to a country:
+
+- `countries/bn/<id>.json` holds the Bengali words for a visa file. It repeats no facts, so a fee or a date can never differ between the languages.
+- `docs/evidence/<id>.md` says which official sentence supports each rule, and what was looked for and not found. Files under `docs/evidence/held/` belong to rules that are **not** good enough to ship. Oman and Cambodia are held there.
+- `data/` holds measured figures for the planner: usual weather, price levels and the UK government's travel advice. `node tools/update-data.mjs climate|prices|advice` refreshes them. Never type one in by hand.
+
 ## Visa files
 
 Wrong visa information can ruin a trip. Use official pages only: the destination’s immigration authority or foreign ministry, its embassy or high commission for Bangladesh, or the application centre that the embassy itself names. Search results, blogs, agencies and AI answers can help you find a page. They are never a source. If an official page does not say something, put that gap in `unconfirmed`.
@@ -86,12 +92,15 @@ Name the file after its id: `countries/sri-lanka.json`. Ids never change after r
 - `visa.status` is `open`, `limited` or `suspended`. Use `limited` when ordinary tourists can only apply in some cases, and `suspended` when an official page says tourist applications are not accepted. Explain it in `statusNote` with the date and issuer. The app never recommends a suspended destination.
 - `stayDays` may be `null` when no official page gives a number. Set `stayConfirmed` to `false` in that case.
 - `fee.currency` is the currency the authority publishes. If the mission publishes a taka amount, prefer `BDT`. If it publishes only an approximation, keep the original currency and add `approxBdtPerPerson`. Do not convert it yourself. The app converts with a rate the traveller can see and change.
+- `fee.amount` is `null` when no official page publishes a fee. Set `confirmed` to `false` too. The app then says so. It never shows an unknown fee as free.
+- `fee.childAmount` is the fee for a child under 12, if it differs.
+- `entries` is how many arrivals one visa covers. Leave it out for one. The app adds another fee when a route enters the country more often.
 - `fee.laterFeeBdt` is only for Nepal’s free first visa of the year.
 - `extraFees` lists unavoidable charges beside the visa fee, such as an application centre’s service charge.
 - `processing.weekend` is `fri_sat`, `sat_sun`, `sun` or `none`: the days the office that processes the visa is closed.
 - `applyLeadCalendarDays` is the official “apply at least N days before travel” figure. The app uses the earlier of this date and the processing-time date. Visa-free and on-arrival entries get no deadline.
 - `applyEarliestCalendarDays` is optional. Use it when the authority says not to apply more than N days before arrival.
-- `passportMonths` is the passport validity required from the arrival date. Leave it out if no official page gives it. If the rule counts from departure or the end of stay, say so in the passport document text.
+- `passportMonths` is the passport validity required from the arrival date. Leave it out if no official page gives it. If the rule counts from the day of leaving, add `passportFromDeparture: true`.
 - `arrival` lists forms every visitor completes around arrival. `openDays` is how many days before arrival the form opens.
 - Every source needs the URL and the date you opened it. `checkedOn` is the date you last read the official pages, not the date you edited a sentence.
 
@@ -173,6 +182,9 @@ Name the file after the country id: `destinations/thailand.json`. Use the same i
 
 ### Guide notes
 
+- `state` marks a guide that is closed or officially advised against, with the reason in `note`. It stays readable but is never suggested.
+- `shut` lists dated closures, such as `[{ "from": "2027-04-08", "to": "2027-05-21" }]` for Makkah around Hajj. It needs a `note`. The planner skips the guide on those days, and a trip that touches them shows a warning.
+
 - Guide and place ids are lowercase words joined by hyphens. Guide ids are unique across the whole app, and place ids are unique inside a guide. Never reuse or rename a released id.
 - Order places as a sensible route. The starter itinerary uses that order, two or three stops a day.
 - `themes` come from: `beach`, `nature`, `mountains`, `culture`, `city`, `food`, `shopping`, `family`, `faith`, `wildlife`, `adventure`, `romance`.
@@ -180,10 +192,10 @@ Name the file after the country id: `destinations/thailand.json`. Use the same i
 - Take coordinates from OpenStreetMap and keep the object in `osm` (`node/…`, `way/…` or `relation/…`). `node tools/check-destinations.mjs --suggest <file>` finds candidates, and the same command without `--suggest` checks every place.
 - `routes` are optional multi-city starters. `guides` lists guide ids in travel order, `mode` is how you travel between them (`Train`, `Flight`, `Car`, `Bus` or `Ferry`), and `days` is the total, with at least two days per guide.
 - Do not write prices, opening hours or “open now” claims in tips. They go stale and nobody rechecks them.
-- Covers are `destinations/covers/<guide or route id>.webp`, 760 pixels wide. A guide without one gets a drawn landscape. Record the author, license and source of every photo in `destinations/credits.json`.
+- Covers are `destinations/covers/<guide or route id>.webp`, 760 pixels wide. A guide without one gets a drawn landscape. Record the author, license and source of every photo in `destinations/credits.json`. The app shows them under Profile → Sources.
 
 ## After editing
 
-1. Run `node --test tools/*.test.mjs` and `./gradlew testDebugUnitTest`. They check ids, dates, sources, coordinates and required fields.
+1. Run `node tools/content.mjs countries/*.json countries/bn/*.json destinations/*.json` and `./gradlew testDebugUnitTest`. They check ids, dates, sources, coordinates and required fields.
 2. Open the country in the app and read “Could not confirm”. If that box is empty, you are claiming every listed rule was confirmed.
 3. Update `checkedOn` only after you have re-read the sources. The app asks travellers to recheck rules older than 60 days.

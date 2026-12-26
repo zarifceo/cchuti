@@ -181,7 +181,7 @@ private fun androidx.compose.foundation.lazy.LazyListScope.guides(list: List<Gui
 
 @Composable internal fun RouteCover(route: GuideRoute, modifier: Modifier) {
     val stage = stage()
-    val own = stage.content.credits.containsKey(route.id) || route.id == "japan-by-rail"
+    val own = stage.content.credits.containsKey(route.id)
     val first = stage.atlas.guide(route.guides.firstOrNull())
     if (own || first == null) Cover(route.id, route.id, emptyList(), modifier) else Cover(first, modifier)
 }

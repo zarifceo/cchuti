@@ -20,6 +20,7 @@ Apply the files in `supabase/migrations/` in the order of their names, once each
 | `202612250003_place_quota.sql` | Daily limit for Google listings |
 | `202612260001_hardening.sql` | Narrower grants, limits on backups, stable error codes |
 | `202612260002_shared_trips.sql` | Shared trips: members, roles, invitations, revisions and history |
+| `202612260003_shared_trip_privacy.sql` | Deletion clears a person's words from other people's trips, history starts when you join, a limit on nested data |
 
 Do not run them again over existing tables. Never run the files in `supabase/tests` on a live project, except `hosted-account.mjs` and `hosted-sharing.mjs`, which only use the public API with two disposable accounts.
 
@@ -57,6 +58,12 @@ LOCAL_SUPABASE_URL=http://127.0.0.1:54321 LOCAL_SUPABASE_KEY=<publishable key> .
 ```
 
 A **debug** build accepts `SUPABASE_URL=http://127.0.0.1:54321` (after `adb reverse tcp:54321 tcp:54321`) or `http://10.0.2.2:54321` on an emulator. A release build refuses anything but HTTPS. Emails of the local stack appear at <http://127.0.0.1:54324>.
+
+`GroupTest` plays a whole journey on the app's own screens against that stack: an invitation, a conflicting edit made offline, a bill in baht that leaves one person out, a vote, the settlement and a removal. It uses the same two variables. Add `CHHUTI_SCREENS=1` to keep pictures in `app/build/screens`.
+
+```sh
+CHHUTI_SCREENS=1 LOCAL_SUPABASE_URL=http://127.0.0.1:54321 LOCAL_SUPABASE_KEY=<publishable key> ./gradlew testDebugUnitTest --tests '*GroupTest*'
+```
 
 ## Check a hosted project
 

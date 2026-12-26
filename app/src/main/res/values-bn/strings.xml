@@ -244,7 +244,7 @@
     <string name="food">খাবার</string>
     <string name="before_you_go">যাওয়ার আগে</string>
     <string name="good_to_know">জেনে রাখুন</string>
-    <string name="photo_by">ছবি: %1$s, %2$s</string>
+    <string name="photo_by">ছবি: %1$s, %2$s, কাটছাঁট করা</string>
     <string name="for_bd_passports">বাংলাদেশি পাসপোর্ট</string>
     <string name="checked_on">যাচাই %1$s</string>
     <string name="fact_money">মুদ্রা</string>

@@ -245,7 +245,7 @@
     <string name="food">Food</string>
     <string name="before_you_go">Before you go</string>
     <string name="good_to_know">Good to know</string>
-    <string name="photo_by">Photo: %1$s, %2$s</string>
+    <string name="photo_by">Photo: %1$s, %2$s, cropped</string>
     <string name="for_bd_passports">Bangladeshi passport</string>
     <string name="checked_on">Checked %1$s</string>
     <string name="fact_money">Money</string>
