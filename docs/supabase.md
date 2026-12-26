@@ -1,6 +1,6 @@
 # Supabase setup
 
-Chhuti needs one Supabase project for accounts, backups and shared trips. A release build must contain both client settings, so that travellers only ever see sign-in.
+Chhuti needs one Supabase project for accounts, backups, shared trips, community, chat, shared photos and Astra. A release build must contain both client settings, so that travellers only ever see sign-in.
 
 | Build variable | Value |
 | --- | --- |
@@ -22,6 +22,12 @@ Apply the files in `supabase/migrations/` in the order of their names, once each
 | `202612260002_shared_trips.sql` | Shared trips: members, roles, invitations, revisions and history |
 | `202612260003_shared_trip_privacy.sql` | Deletion clears a person's words from other people's trips, history starts when you join, a limit on nested data |
 | `202612270001_astra.sql` | Astra: limits, daily budget, off switch, usage ledger |
+| `202612270002_community.sql` | Profiles, posts, comments, follows, saving, reports, blocking and the public bucket `community` |
+| `202612270003_trip_chat_album.sql` | Chat and shared photos of a trip, with the private bucket `album` |
+
+The last two put triggers on `storage.objects`. They hold the limits for uploads, so don't drop them.
+
+Deploy the function that removes files nothing points to any more with `supabase functions deploy tidy --no-verify-jwt`. It takes no instructions, and the database allows it to run twice a minute at most. The app calls it after an account is deleted. A daily call from outside is a good addition.
 
 Do not run them again over existing tables. Never run the files in `supabase/tests` on a live project, except `hosted-account.mjs` and `hosted-sharing.mjs`, which only use the public API with two disposable accounts.
 

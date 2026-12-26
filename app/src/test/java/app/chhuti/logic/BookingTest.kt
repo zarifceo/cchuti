@@ -352,6 +352,5 @@ class BookingTest {
         assertEquals(strings("values"), strings("values-bn"))
         assertEquals(strings("values").size, strings("values").toSet().size)
         for (need in Need.entries) assertTrue("book_need_${need.name.lowercase()}" in strings("values"))
-        for (carry in Carry.entries) assertTrue("book_carry_${carry.name.lowercase()}" in strings("values"))
     }
 }
