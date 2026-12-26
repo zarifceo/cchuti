@@ -27,7 +27,7 @@ import java.time.LocalDate
 
 /** The parts of an open trip, before, during and after it. */
 @Config(qualifiers = "w411dp-h891dp-420dpi")
-open class TripTest : ScreenTest() {
+abstract class TripTest : ScreenTest() {
     protected val people = listOf("Rafi", "Nila", "Tuli").mapIndexed { i, name -> Traveller("p$i", name, "Adult", member = "m$i") }
     private var stage: Stage? = null
     protected var picked: List<Uri> = emptyList()
