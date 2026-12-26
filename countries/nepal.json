@@ -1,17 +1,20 @@
 {
   "id": "nepal",
+  "iso": "NP",
   "name": "Nepal",
   "nameBn": "নেপাল",
   "hub": "Kathmandu",
   "tripIdea": "Kathmandu and a hill town, timed around the free SAARC tourist visa if this is the first visit of the year.",
   "passport": "Ordinary Bangladeshi passport",
-  "checkedOn": "2026-12-25",
+  "checkedOn": "2026-12-26",
   "visa": {
     "kind": "on_arrival",
+    "status": "open",
+    "statusNote": "",
     "headline": "Visa on arrival; first tourist visa of the year is free",
-    "summary": "The Embassy of Nepal in Dhaka says Bangladeshi nationals can get a tourist visa on arrival at Tribhuvan International Airport and other designated entry points. Tourist visas for SAARC nationals are free the first time in a visa year (1 January to 31 December). A later visa in the same year is charged.",
+    "summary": "The Embassy of Nepal in Dhaka says Bangladeshi nationals can get a tourist visa on arrival at Tribhuvan International Airport in Kathmandu and at other designated entry points. The first tourist visa in a visa year (1 January to 31 December) is free for SAARC nationals, for up to 30 days. A later visa in the same year is charged.",
     "stayDays": 30,
-    "stayNote": "The embassy’s free SAARC tourist visa is described as the first issue in a visa year. The embassy fee table lists 15, 30, and 90 day eTAs. Department of Immigration pages describe up to 30 days gratis for SAARC citizens once in a visa year. Confirm the stay you will actually be granted.",
+    "stayNote": "Nepal’s Department of Immigration gives SAARC citizens up to 30 days free, once in a calendar year. Paid visas are for 15, 30 or 90 days. You can extend in Kathmandu or Pokhara, up to 150 days in one visa year.",
     "stayConfirmed": true,
     "fee": {
       "label": "First tourist visa of the visa year",
@@ -20,45 +23,81 @@
       "perPerson": true,
       "confirmed": true,
       "laterFeeBdt": 6050,
-      "note": "Embassy of Nepal Dhaka: free the first time in a visa year. After that, 30-day multiple-entry eTA is TK 6,050; 15 days TK 3,630; 90 days TK 15,125. Revised fees effective 1 April 2026. Chhuti budgets the paid 30-day fee unless you mark that this is the first Nepal tourist visa of the year."
+      "note": "Embassy of Nepal, Dhaka: free the first time in a visa year. After that BDT 3,630 for 15 days, BDT 6,050 for 30 days or BDT 15,125 for 90 days, from 1 April 2026. Bought on arrival, the same visas cost US$30, US$50 or US$125. Children under 10 pay nothing for up to 30 days. Chhuti budgets the paid 30-day fee unless you mark that this is the first Nepal tourist visa of the year."
     },
     "processing": {
       "workingDaysMin": 0,
       "workingDaysMax": 2,
-      "weekend": "bangladesh",
+      "weekend": "fri_sat",
       "confirmed": true,
-      "note": "Visa on arrival needs no advance processing. If you apply for an eTA at the embassy in Dhaka, the embassy says processing takes two working days. Online forms are accepted Sunday to Thursday, 09:30 to 12:30."
+      "note": "A visa on arrival needs no advance processing. If you apply through the embassy in Dhaka, it says processing takes two working days. It accepts online forms on working days, Sunday to Thursday, 09:30 to 12:30."
     },
     "applyLeadCalendarDays": 0,
-    "applyLeadNote": "On arrival is allowed. An embassy eTA needs about two working days if you choose that route.",
+    "applyLeadNote": "No advance visa is needed if you take it on arrival. Allow two working days if you apply through the embassy first. If you go by road through India, get the Nepal visa earlier: the High Commission of India in Dhaka asks to see it before it gives a transit visa.",
     "applyUrl": "https://bd.nepalembassy.gov.np/pages/visa-1/",
-    "applyHow": "You may take visa on arrival, or apply for an eTA through the Embassy of Nepal in Dhaka. Bangladesh is not on the embassy’s list of nationalities that must get a visa before travel."
+    "applyHow": "On arrival: fill in the online form, pay at the bank counter if a fee applies, then go to the immigration desk. Nepal’s embassy in Seoul names Kakarvitta and Birgunj among the land offices that give this visa. Or apply before you travel, through the Embassy of Nepal in Dhaka or the Department of Immigration’s eTA portal. The embassy works Sunday to Thursday and takes two working days. The department says a visa must be used within six months of issue. Bangladesh is not on the embassy’s list of nationalities that must get a visa before travel.",
+    "passportMonths": 6
   },
+  "arrival": [
+    {
+      "name": "Online tourist visa form",
+      "url": "https://nepaliport.immigration.gov.np/on-arrival/IO01",
+      "openDays": 15,
+      "confirmed": true,
+      "note": "For a visa on arrival. Print the receipt with the barcode: it is valid for 15 days. You can also use a kiosk at Kathmandu airport. You fill in an arrival card too."
+    }
+  ],
   "documents": [
-    { "id": "passport", "text": "Passport. The embassy asks for a copy of the passport with the online application. Immigration pages ask for a passport with at least six months’ validity for arrival.", "confirmed": true },
-    { "id": "photo", "text": "Recent passport-size photograph for the eTA upload.", "confirmed": true },
-    { "id": "nid", "text": "National ID card or birth certificate.", "confirmed": true },
-    { "id": "ticket", "text": "Two-way flight booking.", "confirmed": true },
-    { "id": "hotel", "text": "Hotel booking.", "confirmed": true },
-    { "id": "job", "text": "Recommendation or no-objection letter from the employer for private-sector employees. Student ID or college letter for students.", "confirmed": true },
-    { "id": "voa-form", "text": "If using visa on arrival, complete the official online tourist visa form or the airport kiosk, and keep the receipt.", "confirmed": false }
+    { "id": "passport", "text": "Passport valid for at least six months. The embassy also asks for a copy with its online form.", "confirmed": true },
+    { "id": "photo", "text": "Recent passport-size photo with a white or light background.", "confirmed": true },
+    { "id": "nid", "text": "Copy of the National ID card or birth certificate, if you apply through the embassy.", "confirmed": true },
+    { "id": "ticket", "text": "Copy of the two-way flight booking, if you apply through the embassy.", "confirmed": true },
+    { "id": "hotel", "text": "Copy of the hotel booking, if you apply through the embassy.", "confirmed": true },
+    { "id": "job", "text": "If you apply through the embassy: a recommendation or no-objection letter from the employer for private-sector employees, or a student ID card or college letter for students.", "confirmed": true },
+    { "id": "voa-form", "text": "For a visa on arrival: the printed receipt of the online tourist visa form, or fill it in at the airport kiosk. The free visa needs the form too.", "confirmed": true },
+    { "id": "india-transit", "text": "Only if you go by road through India: an Indian transit visa. The High Commission of India in Dhaka asks for a valid visa for the country you are going to, a confirmed onward ticket and a hotel booking there. Its list says the stay in India is “3 days in India (both ways)”.", "confirmed": true }
   ],
   "unconfirmed": [
-    "The Department of Immigration site timed out when checked on 25 December 2026. Gratis-visa wording from that department was seen in search excerpts of official pages, but the live page could not be re-read. The Dhaka embassy page was read directly.",
-    "Whether children pay the later eTA fee. The embassy fee page does not publish a child rate. Immigration excerpts mention free visas for children below 10; that line was not re-read on the live Immigration site today.",
-    "The exact stay stamped on arrival if the trip is longer than 30 days.",
-    "Airport visa-on-arrival form steps, because the Immigration arrival page could not be fetched today."
+    "Which papers the visa-on-arrival counter asks Bangladeshis for. The embassy’s list is for applications sent to the embassy. The Department of Immigration names only the form, the payment receipt and the passport. Carry the full list to be safe.",
+    "Whether the free visa also applies if you enter Nepal from a third country, for example by road from India. A search result for another Nepali embassy suggests it may not, but that page would not open. The Dhaka embassy, the Department of Immigration and an older text of Nepal’s immigration rules mention no such limit. Carry enough money for the paid visa.",
+    "Whether the first 30 days stay free if you plan a first visit of more than 30 days.",
+    "Whether India gives a transit visa to someone who plans to get the Nepal visa on arrival. Its list asks for a valid visa first."
   ],
   "sources": [
     {
       "title": "Embassy of Nepal, Dhaka — Visa / eTA",
       "url": "https://bd.nepalembassy.gov.np/pages/visa-1/",
-      "checkedOn": "2026-12-25"
+      "checkedOn": "2026-12-26"
     },
     {
-      "title": "Department of Immigration Nepal — Visa on arrival (live page timed out on the check date; re-read before travel)",
-      "url": "https://www.immigration.gov.np/en/page/visa-on-arrival",
-      "checkedOn": "2026-12-25"
+      "title": "Department of Immigration, Nepal — Visa information and on-arrival steps",
+      "url": "https://immigration.gov.np/visa-information",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "Department of Immigration, Nepal — ETA visa, fees and free visas",
+      "url": "https://immigration.gov.np/eta-visa-nepal",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "Department of Immigration, Nepal — Immigration Rules 2051 in Nepali, older text (visa fees in Schedule 9)",
+      "url": "https://immigration.gov.np/doi-notice-file/Notices-202605082109391297.pdf",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "Nepal Tourism Board — Tourist visa",
+      "url": "https://ntb.gov.np/plan-your-trip/before-you-come/tourist-visa",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "Embassy of Nepal, Seoul — Visa, with the list of entry points",
+      "url": "https://kr.nepalembassy.gov.np/pages/visha-1/",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "High Commission of India, Dhaka — Transit visa documents, August 2026",
+      "url": "https://hcidhaka.gov.in/pdf/Visa_Category_Wise_Documents_Required_13082026.pdf",
+      "checkedOn": "2026-12-26"
     }
   ]
 }

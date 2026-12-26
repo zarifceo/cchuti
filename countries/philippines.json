@@ -1,0 +1,103 @@
+{
+  "id": "philippines",
+  "iso": "PH",
+  "name": "Philippines",
+  "nameBn": "ফিলিপাইন",
+  "hub": "Manila",
+  "tripIdea": "A beach trip to Cebu, Bohol or Palawan, with a stop in Manila.",
+  "passport": "Ordinary Bangladeshi passport",
+  "checkedOn": "2026-12-26",
+  "visa": {
+    "kind": "required_before_travel",
+    "status": "open",
+    "statusNote": "",
+    "headline": "Visa required before you travel",
+    "summary": "The official Philippine e-visa site says Bangladeshi citizens need a visa and may apply through any Philippine embassy or consulate. It lists the embassy in Dhaka with payment on site. The embassy’s own pages could not be opened to confirm the steps or the fee.",
+    "stayDays": null,
+    "stayNote": "Philippine authorities decide the length of stay for each visa. The e-visa site gives no number of days for Bangladeshi tourists, and says a stay on an e-visa cannot be extended.",
+    "stayConfirmed": false,
+    "fee": {
+      "label": "Tourist visa fee",
+      "amount": 0,
+      "currency": "BDT",
+      "perPerson": true,
+      "confirmed": false,
+      "note": "Fee not confirmed. There is a fee, but the e-visa site gave no amount without an account, and the embassy’s pages could not be opened. E-visa fees are not refunded, even if the visa is refused."
+    },
+    "processing": {
+      "workingDaysMin": 7,
+      "workingDaysMax": 12,
+      "weekend": "fri_sat",
+      "confirmed": false,
+      "note": "Not confirmed for Dhaka. The official e-visa FAQ says 7 to 12 working days for a single-entry e-visa and 15 to 21 for multiple entry. It has no date and speaks of all embassies in general. No page we could open gives a time for a paper application."
+    },
+    "applyLeadNote": "No official advice was found on how many days before travel to apply. The embassy may ask for an interview or original documents, so allow well over 12 working days.",
+    "applyUrl": "https://evisa.gov.ph/",
+    "applyHow": "Before you pay for anything, ask the Philippine Embassy in Dhaka which route to use. The e-visa site gives its address as House 10, Road 14, Dhaka 1212, and its phone number as +880 1915 477731. For the e-visa, create an account on evisa.gov.ph, fill in the form, upload the documents and choose the embassy in Dhaka. The site says an application not paid within 48 hours must be started again.",
+    "passportMonths": 6
+  },
+  "arrival": [
+    {
+      "name": "eTravel registration",
+      "url": "https://etravel.gov.ph/",
+      "openDays": 3,
+      "confirmed": true,
+      "note": "Free. Register within 72 hours before arrival. You must show the QR code to the airline before boarding."
+    }
+  ],
+  "documents": [
+    { "id": "form", "text": "Completed visa application form.", "confirmed": true },
+    { "id": "passport", "text": "Machine-readable or electronic passport, valid at least 6 months beyond the day you leave the Philippines.", "confirmed": true },
+    { "id": "ticket", "text": "Tickets or flight reservation showing entry and exit. For all visitors, the same page also lists confirmed tickets for the return or onward journey.", "confirmed": true },
+    { "id": "funds", "text": "Proof of funds, any one of these: bank statement for the last 6 months or tax payments, employment certificate showing pay, proof of business income, or a sponsor’s guarantee letter with proof of funds.", "confirmed": true },
+    { "id": "ties", "text": "Proof of ties to Bangladesh: an employment certificate or property documents.", "confirmed": true },
+    { "id": "itinerary", "text": "Itinerary.", "confirmed": true },
+    { "id": "hotel", "text": "Hotel booking or other proof of lodging.", "confirmed": true },
+    { "id": "minor", "text": "For a child travelling without a parent or guardian: a letter of permission from a parent or guardian.", "confirmed": true }
+  ],
+  "unconfirmed": [
+    "The visa fee, and whether the embassy adds other charges. News reports name an amount for the e-visa, but no official page we could open shows one.",
+    "Whether tourists from Bangladesh must now use the e-visa or can still apply on paper. Search results show a notice on the embassy’s site about starting the e-visa system in Bangladesh, but the page would not open.",
+    "How to pay in Dhaka. The e-visa FAQ describes bank transfer, while the site’s embassy list shows on-site payment for Dhaka.",
+    "How long an application through the embassy in Dhaka really takes.",
+    "How many days a tourist may stay.",
+    "Whether the embassy in Dhaka asks for more documents than the e-visa site lists."
+  ],
+  "sources": [
+    {
+      "title": "Philippine e-Visa, Department of Foreign Affairs — Entry for Bangladesh in the visa check (raw data)",
+      "url": "https://ws.evisa.gov.ph/api/v1/common/countries?q=Bangladesh&paginate=0&order_by=name&is_active=1",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "Philippine e-Visa, Department of Foreign Affairs — Embassy list, with payment on site for Dhaka (raw data)",
+      "url": "https://ws.evisa.gov.ph/api/v1/common/embassies",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "Philippine e-Visa, Department of Foreign Affairs — Visa policy and tourist requirements",
+      "url": "https://evisa.gov.ph/page/policy",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "Philippine e-Visa, Department of Foreign Affairs — FAQ",
+      "url": "https://evisa.gov.ph/frequently-ask-questions",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "Philippine e-Visa, Department of Foreign Affairs — Terms and conditions",
+      "url": "https://evisa.gov.ph/page/terms-and-conditions",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "Philippine e-Visa, Department of Foreign Affairs — Home page, visa check and steps to apply",
+      "url": "https://evisa.gov.ph/",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "eTravel, Government of the Philippines — FAQ",
+      "url": "https://etravel.gov.ph/frequently-asked-questions",
+      "checkedOn": "2026-12-26"
+    }
+  ]
+}

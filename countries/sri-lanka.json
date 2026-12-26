@@ -1,0 +1,122 @@
+{
+  "id": "sri-lanka",
+  "iso": "LK",
+  "name": "Sri Lanka",
+  "nameBn": "শ্রীলঙ্কা",
+  "hub": "Colombo",
+  "tripIdea": "Colombo, the hills around Kandy and a few days by the sea.",
+  "passport": "Ordinary Bangladeshi passport",
+  "checkedOn": "2026-12-26",
+  "visa": {
+    "kind": "eta",
+    "status": "open",
+    "statusNote": "",
+    "headline": "ETA needed before you travel",
+    "summary": "Bangladeshi visitors need an Electronic Travel Authorization (ETA) before they arrive in Sri Lanka. Since 25 May 2026 the tourist ETA is free for 40 countries, but Bangladesh is not on that list. Sri Lanka’s ETA site charges travellers from South Asian countries US$20 online. Children under 12 get theirs free.",
+    "stayDays": 30,
+    "stayNote": "The ETA allows up to 30 days from arrival, and you may enter twice within those 30 days. The ETA site says a stay can be extended, up to six months.",
+    "stayConfirmed": true,
+    "fee": {
+      "label": "Tourist ETA, applied for online",
+      "amount": 20,
+      "currency": "USD",
+      "perPerson": true,
+      "confirmed": true,
+      "note": "Sri Lanka’s ETA site: US$20 for South Asian countries, online, through a Sri Lankan mission or at the head office, and US$25 on arrival. Free for children under 12, for up to 30 days. The fee is not refunded."
+    },
+    "processing": {
+      "workingDaysMin": 0,
+      "workingDaysMax": 3,
+      "weekend": "sat_sun",
+      "confirmed": true,
+      "note": "The High Commission of Sri Lanka in Dhaka says approval can come within three working days. That is not a promise, so apply earlier. If nothing comes, check the status on the ETA site. The immigration head office is closed on Saturday, Sunday and public holidays."
+    },
+    "applyLeadNote": "No official minimum was found. Apply once your dates are fixed, but not more than three months ahead: the ETA site and the High Commission in Dhaka both say you must enter within three months of the issue date.",
+    "applyUrl": "https://eta.gov.lk/slvisa/",
+    "applyHow": "Apply and pay only on the official site, eta.gov.lk. The High Commission of Sri Lanka in Dhaka warns that other websites often charge more and are not authorised. Someone else may apply for you. If you get a “referral notice” instead of an approval, contact the High Commission in Dhaka or Sri Lanka’s immigration department before you travel. Do not plan on the ETA counter at Colombo airport: anyone refused there is sent back.",
+    "passportMonths": 6
+  },
+  "arrival": [],
+  "documents": [
+    { "id": "passport", "text": "Passport valid for at least six months from the day you arrive.", "confirmed": true },
+    { "id": "eta", "text": "A printed copy of your ETA approval to show on arrival.", "confirmed": true },
+    { "id": "ticket", "text": "Confirmed return ticket.", "confirmed": true },
+    { "id": "funds", "text": "Enough money for your stay. The ETA site gives no amount.", "confirmed": true },
+    { "id": "card", "text": "A Visa, Mastercard or American Express card for the online payment.", "confirmed": true },
+    { "id": "passport-scan", "text": "A JPG picture of the passport’s data page. The immigration department lists it, but the ETA site says no documents are needed.", "confirmed": false }
+  ],
+  "unconfirmed": [
+    "How long you have to use an ETA. The ETA site and the High Commission in Dhaka say you must enter within three months of issue, but the ETA site’s FAQ says an ETA is valid for six months. Go by the shorter time.",
+    "Whether you must upload a picture of the passport page. The two official sites disagree.",
+    "Whether an ETA bought on arrival is still an option for Bangladeshis. The ETA site asks for it before arrival, yet it lists a US$25 price on arrival. The immigration department says “restricted nationals” cannot get a tourist visa on arrival, but does not say who they are. The rule has also changed: it was withdrawn on 30 October 2025, and pages from May 2026 ask for the ETA first again. Look once more before you fly.",
+    "Whether you fill in an arrival card, on paper or online. No official page found asks tourists for one.",
+    "Whether a health form is still needed. The airport’s site has an undated page about one, but the form no longer opens. Sri Lanka’s embassy in Bangkok has a notice saying it is not required, with the old 2022 rule still printed under it."
+  ],
+  "sources": [
+    {
+      "title": "Sri Lanka ETA site — Fees, with the free list from 25 May 2026",
+      "url": "https://eta.gov.lk/slvisa/visainfo/fees.jsp?locale=en_US",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "Sri Lanka ETA site — What is an ETA",
+      "url": "https://www.eta.gov.lk/slvisa/visainfo/center.jsp?locale=en_US",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "Sri Lanka ETA site — How an ETA is issued",
+      "url": "https://www.eta.gov.lk/slvisa/visainfo/weta.jsp?locale=en_US",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "Sri Lanka ETA site — How to submit an ETA application",
+      "url": "https://www.eta.gov.lk/slvisa/visainfo/apply.jsp?locale=en_US",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "Sri Lanka ETA site — Short visits and double entry",
+      "url": "https://www.eta.gov.lk/slvisa/visainfo/shortvisit.jsp?locale=en_US",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "Sri Lanka ETA site — FAQ",
+      "url": "https://www.eta.gov.lk/slvisa/visainfo/faq.jsp?locale=en_US",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "High Commission of Sri Lanka, Dhaka — Visa service",
+      "url": "https://www.hc-dhaka.gov.lk/en/visa-service",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "Department of Immigration and Emigration, Sri Lanka — Visa fees",
+      "url": "https://www.immigration.gov.lk/pages_e.php?id=45",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "Department of Immigration and Emigration, Sri Lanka — Tourist visa",
+      "url": "https://www.immigration.gov.lk/pages_e.php?id=61",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "Department of Immigration and Emigration, Sri Lanka — Office hours and general information",
+      "url": "https://www.immigration.gov.lk/pages_e.php?id=14",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "Department of Immigration and Emigration, Sri Lanka — ETA notice, 30 October 2025",
+      "url": "https://www.immigration.gov.lk/newsdetails_e.php?nid=139",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "Airport and Aviation Services, Sri Lanka — Health declaration form (undated)",
+      "url": "https://www.airport.lk/passenger_guide/arrival_info/health_declaration_form",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "Embassy of Sri Lanka, Bangkok — Health declaration form not required",
+      "url": "https://bangkok.embassy.gov.lk/submission-of-health-declaration-form-is-not-required-for-all-arriving-passengers-at-sri-lanka-airports/",
+      "checkedOn": "2026-12-26"
+    }
+  ]
+}

@@ -102,7 +102,7 @@ internal class TripView(val stage: Stage, val trip: Trip, val link: ShareLink?, 
     /** The reviewed rules of every country on the route, in travel order. */
     val borders: List<CountryFile> = visits.map { it.country }.distinct().mapNotNull(content::country)
     /** Visa fees by country, null where a rate is still missing. */
-    val visaFees: Map<CountryFile, VisaCost> = borders.associateWith { trip.visaCost(it)!! }
+    val visaFees: Map<CountryFile, VisaCost> = borders.associateWith { trip.visaCost(it, visits)!! }
     val spent: Long = trip.costs.sumOf { it.amountBdt } + visaFees.values.sumOf { it.taka ?: 0 }
 
     fun assess(rules: CountryFile): Assessment = VisaEngine.assess(rules, trip, today, rates, visits.find { it.country == rules.id })

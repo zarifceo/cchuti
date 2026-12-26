@@ -1,0 +1,171 @@
+{
+  "id": "bhutan",
+  "iso": "BT",
+  "name": "Bhutan",
+  "nameBn": "ভুটান",
+  "hub": "Paro",
+  "tripIdea": "A short mountain trip to Paro and Thimphu, with the daily fee and a guide in the budget.",
+  "passport": "Ordinary Bangladeshi passport",
+  "checkedOn": "2026-12-26",
+  "visa": {
+    "kind": "on_arrival",
+    "status": "open",
+    "statusNote": "",
+    "headline": "Visa on arrival, or apply online first",
+    "summary": "Bangladeshi passport holders need a visa for Bhutan. Bhutan’s Department of Immigration says they can get it on arrival with no visa fee. It and the Department of Tourism both advise applying online first, because the wait on arrival can be long. Tourists must travel with a licensed guide and pay a daily fee. The daily fee for Bangladeshis is not certain: it may be US$15 or US$100 a night for each person.",
+    "stayDays": 90,
+    "stayNote": "The Department of Tourism says a visa allows up to 90 days from entry. Bhutan’s immigration rules of 2023 allow the length of your trip or 90 days, whichever is shorter. You pay the daily fee for the stay you plan, so fix your dates first. If you got the visa on arrival, you extend it at an immigration office.",
+    "stayConfirmed": true,
+    "fee": {
+      "label": "Visa fee, if you get the visa on arrival",
+      "amount": 0,
+      "currency": "USD",
+      "perPerson": true,
+      "confirmed": true,
+      "note": "Bhutan’s Department of Immigration says Bangladeshis get the visa on arrival without a visa fee (FAQ updated 13 November 2026). The general fee for a tourist visa is US$40 per person, not refundable. No page says whether Bangladeshis who apply online first pay that US$40, so look at the amount before you pay."
+    },
+    "extraFees": [
+      {
+        "label": "Sustainable Development Fee, at the Bangladesh rate",
+        "amount": 15,
+        "currency": "USD",
+        "confirmed": false,
+        "note": "Charged for every night. The Department of Tourism’s FAQ, which has no date, gives US$15 or Nu 1,200 per person per day to the first 15,000 guests from Bangladesh. The usual rate for visitors from outside India is US$100 a night, and the Department of Immigration’s FAQ mentions no lower rate for Bangladesh. Children under 6 pay nothing. Up to 24 hours inside a border town such as Phuentsholing is free.",
+        "perNight": true
+      }
+    ],
+    "processing": {
+      "workingDaysMin": 0,
+      "workingDaysMax": 5,
+      "weekend": "sat_sun",
+      "confirmed": true,
+      "note": "The Department of Tourism says an online application is reviewed within five working days. The Department of Immigration says three, once the papers and the payment are complete. A visa on arrival needs no application in advance, but the wait can be long."
+    },
+    "applyLeadNote": "The Department of Immigration’s general rule is to apply at least 15 days before you arrive (FAQ of June 2024), though Bangladeshis may also apply on arrival. If you go by road through India, get the Bhutan visa earlier: the High Commission of India in Dhaka asks to see it before it gives a transit visa.",
+    "applyUrl": "https://immi.gov.bt/",
+    "applyHow": "Apply and pay on Bhutan’s immigration portal, or let your tour operator or hotel apply for you. The Department of Immigration’s general advice is to do this at least 15 days before you arrive. You can also apply at your point of entry with a passport-size photo. The Royal Bhutanese Embassy in Dhaka does not issue visas to visitors.",
+    "passportMonths": 6
+  },
+  "arrival": [
+    {
+      "name": "Bhutan Digital Arrival Card (check if you need it)",
+      "url": "https://immi.gov.bt/BDAC-tourist/",
+      "confirmed": false,
+      "note": "Bhutan’s immigration portal asks tourists to complete this card before they travel and to pay the daily fee in it. It does not say who must use it or since when, and it can refuse some nationalities. Ask the Department of Immigration first, and check the daily fee before you pay."
+    }
+  ],
+  "documents": [
+    {
+      "id": "passport",
+      "text": "Passport valid for six months after the day you plan to leave Bhutan. The online form needs a digital copy.",
+      "confirmed": true
+    },
+    {
+      "id": "photo",
+      "text": "A recent digital passport photo for the online form, or a passport-size photo if you apply on arrival.",
+      "confirmed": true
+    },
+    {
+      "id": "dates",
+      "text": "Your arrival and departure dates. The daily fee is paid for the stay you plan.",
+      "confirmed": true
+    },
+    {
+      "id": "payment",
+      "text": "A bank card for the online payment. Tell your bank first, because some banks block payments to Bhutan.",
+      "confirmed": true
+    },
+    {
+      "id": "guide",
+      "text": "A licensed guide for the whole trip, including the drive from Paro airport. The Department of Tourism repeated this rule on 8 April 2026. At the Phuentsholing land border, visitors without a guide can register for one online from 6 pm the evening before.",
+      "confirmed": true
+    },
+    {
+      "id": "hotel",
+      "text": "Accommodation certified by the Department of Tourism. Its 2024 rules also ask tourists to arrange transport, including airport pick-up.",
+      "confirmed": true
+    },
+    {
+      "id": "india-transit",
+      "text": "Only if you go by road through India: an Indian transit visa. The High Commission of India in Dhaka asks for a valid visa for the country you are going to, a confirmed onward ticket and a hotel booking there. Its list says the stay in India is “3 days in India (both ways)”.",
+      "confirmed": true
+    }
+  ],
+  "unconfirmed": [
+    "Whether a Bangladeshi family will get the US$15 daily fee. The FAQ that gives it is undated and does not say whether the 15,000 guests are counted per year or how many places are left. A press release of 1 November 2026 and the Department of Immigration’s FAQ give US$100 a night for visitors from outside India and do not mention Bangladesh. Ask the Department of Tourism before you set a budget.",
+    "Whether Bangladeshis who apply online before the trip pay the general US$40 visa fee. Only the visa on arrival is said to have no fee.",
+    "The daily fee for Bangladeshi children aged 6 to 11. Other visitors of that age pay half.",
+    "What a guide costs. No official price was found, and it is extra.",
+    "Whether India gives a transit visa to someone who plans to get the Bhutan visa on arrival. Its list asks for a valid visa first.",
+    "Which days the immigration office in Bhutan is closed. Saturday and Sunday are assumed, as at Bhutan’s embassy in New Delhi.",
+    "Whether Bangladeshi tourists must fill in the Bhutan Digital Arrival Card. The form is on the immigration portal, but no official notice about it was found. The Department of Immigration’s main site, doi.gov.bt, could not be opened.",
+    "Whether there is a separate health form. No page mentions one."
+  ],
+  "sources": [
+    {
+      "title": "Department of Tourism, Bhutan — FAQs",
+      "url": "https://bhutan.travel/faqs",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "Department of Tourism, Bhutan — Visa",
+      "url": "https://bhutan.travel/visa",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "Department of Immigration, Bhutan — Immigration services portal",
+      "url": "https://immi.gov.bt/home/",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "Department of Immigration, Bhutan — FAQ, visa answer updated 13 November 2026",
+      "url": "https://immi.gov.bt/faq/",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "Department of Immigration, Bhutan — Immigration Rules and Regulations 2023",
+      "url": "https://s3.immi.gov.bt/doi/common-data/2026/forms/Immigration%20Rules%20and%20Regulation%20.pdf",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "Department of Immigration, Bhutan — Digital Arrival Card for tourists",
+      "url": "https://immi.gov.bt/BDAC-tourist/",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "Department of Tourism, Bhutan — Press release on the daily fee, 1 November 2026",
+      "url": "https://a.storyblok.com/f/171618/x/2be308eb0d/press-release_-department-of-tourism.pdf",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "Department of Tourism, Bhutan — Notice on compulsory guides, 8 April 2026",
+      "url": "https://a.storyblok.com/f/171618/x/d7788a48d0/notification-on-mandatory-tour-guide-requiremement.pdf",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "Department of Tourism, Bhutan — Announcements, including the Phuentsholing guide notice of 11 September 2026",
+      "url": "https://bhutan.travel/announcements",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "Department of Tourism, Bhutan — Tourism Rules and Regulations 2024",
+      "url": "https://a.storyblok.com/f/171618/x/9719dbf6e7/trr_2024-final.pdf",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "Royal Bhutanese Embassy, Dhaka",
+      "url": "https://www.mfa.gov.bt/rbedhaka/",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "Royal Bhutanese Embassy, New Delhi — Opening days",
+      "url": "https://www.mfa.gov.bt/rbedelhi/online-visa-application-system/",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "High Commission of India, Dhaka — Transit visa documents, August 2026",
+      "url": "https://hcidhaka.gov.in/pdf/Visa_Category_Wise_Documents_Required_13082026.pdf",
+      "checkedOn": "2026-12-26"
+    }
+  ]
+}

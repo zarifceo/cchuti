@@ -1,0 +1,205 @@
+{
+  "id": "china",
+  "iso": "CN",
+  "name": "China",
+  "nameBn": "চীন",
+  "hub": "Beijing",
+  "tripIdea": "The Great Wall and the Forbidden City from Beijing, or a shorter trip to Guangzhou or Kunming.",
+  "passport": "Ordinary Bangladeshi passport",
+  "checkedOn": "2026-12-26",
+  "visa": {
+    "kind": "embassy",
+    "status": "open",
+    "statusNote": "",
+    "headline": "Visa required; apply through the Dhaka visa centre",
+    "summary": "An ordinary Bangladeshi passport needs a visa before entering mainland China. China’s visa-free lists do not cover it. The only tourist exceptions we found are some organised group tours by cruise ship or from Hong Kong or Macao. Since 11 April 2024 applications go to the Chinese visa centre in Banani, Dhaka, not to the embassy. Hong Kong and Macao need their own visas.",
+    "stayDays": null,
+    "stayNote": "The consular officer decides the length of stay, the validity and the number of entries for each person. The official pages we read give no standard number of days for tourists.",
+    "stayConfirmed": false,
+    "fee": {
+      "label": "Single-entry visa, regular service, 2026 rate",
+      "amount": 2400,
+      "currency": "BDT",
+      "perPerson": true,
+      "confirmed": false,
+      "note": "Not confirmed for 2027. This is the embassy’s reduced rate until 31 December 2026, from its fee table dated 14 May 2026. In 2026, double entry is BDT 3,600 and express single entry is BDT 5,100. The visa centre’s service charge is extra."
+    },
+    "extraFees": [
+      {
+        "label": "Visa centre service charge, October to December 2026",
+        "amount": 4530,
+        "currency": "BDT",
+        "confirmed": false,
+        "note": "Not confirmed for 2027. The centre’s table ends in December 2026, and it says the charge changes with exchange rates. Regular service, tax included. A child pays the same charge. Express service is BDT 6,796."
+      }
+    ],
+    "processing": {
+      "workingDaysMin": 4,
+      "workingDaysMax": 4,
+      "weekend": "fri_sat",
+      "confirmed": true,
+      "note": "Embassy notice, 12 September 2025: regular service usually takes 4 working days from the day the passport is handed in. The online check before that usually takes one working day. Some applications take longer. In 2027 the centre is closed on 1 to 3 January, 5 to 13 February, 5 April, 30 April to 4 May, 9 June, 15 September and 1 to 7 October."
+    },
+    "applyLeadCalendarDays": 30,
+    "applyLeadNote": "The visa centre advises applying one month before entry, and not earlier than three months before. It says the visa is typically valid for three months.",
+    "applyEarliestCalendarDays": 90,
+    "applyUrl": "https://www.visaforchina.cn/DAC4_EN/",
+    "applyHow": "Fill in the form on the visa centre’s website and wait for the online check. When the status is “Passport to be submitted”, hand in the passport and papers at 3rd floor, Praasad Trade Center, 6 Kemal Ataturk Avenue, Banani, Dhaka, Sunday to Thursday, 9:00 to 15:00. If the status is still “Under review” after 24 hours, the centre says to take the passport and printed form to the embassy in Baridhara for an interview. Queue tickets are given out there from 8:30 to 9:30. A travel agency with IATA accreditation may also submit for you.",
+    "passportMonths": 6
+  },
+  "arrival": [
+    {
+      "name": "China arrival card",
+      "url": "https://s.nia.gov.cn/ArrivalCardFillingPC/",
+      "confirmed": true,
+      "note": "Free. Fill it in online before travel, or on arrival by phone, at a machine or on paper. China’s immigration authority warns of fake sites that charge a fee."
+    }
+  ],
+  "documents": [
+    { "id": "form", "text": "Online application form. Print the first and last pages, and sign and date the last page.", "confirmed": true },
+    { "id": "passport", "text": "Original passport with at least six months of validity and blank visa pages, and a photocopy of its information page. If you had a Chinese visa in an older passport, bring photocopies of that passport’s information page and that visa too. The page does not say from which date the six months count.", "confirmed": true },
+    { "id": "photo", "text": "Recent colour photo, 48 x 33 mm, white background, facing forward, bareheaded. It must be the same photo you upload with the form.", "confirmed": true },
+    { "id": "invitation", "text": "Invitation letter from a travel company registered in mainland China.", "confirmed": true },
+    { "id": "hotel", "text": "Hotel reservation, fully paid.", "confirmed": true },
+    { "id": "itinerary", "text": "Itinerary in China.", "confirmed": true },
+    { "id": "ticket", "text": "Round-trip air tickets. The visa centre’s FAQ advises buying tickets only after the visa is issued, so ask whether a booking is enough.", "confirmed": true },
+    { "id": "bank", "text": "Bank statement showing at least USD 100 for each day in China.", "confirmed": true },
+    { "id": "past-trips", "text": "Only for a double or multiple-entry visa: proof of earlier trips to China, such as visas or entry stamps.", "confirmed": true }
+  ],
+  "unconfirmed": [
+    "The visa fee from 1 January 2027. The embassy in Dhaka showed no new notice on 26 December 2026. The Chinese embassies in India and Nepal have extended their own reduced fees to 31 December 2027.",
+    "The visa centre’s service charge from January 2027. Its current table covers October to December.",
+    "How many days a tourist visa allows in China.",
+    "Whether a flight booking is enough when you apply, or a paid ticket is needed.",
+    "How to pay. The visa centre’s procedure page says cash, its fee page says cash or bank transfer, and an older embassy page says card only.",
+    "Whether Dhaka will go on without fingerprints in 2027. Its own notice ends on 31 December 2026. The Chinese embassy in Nepal says the exemption for stays of 180 days or less continues at all Chinese visa offices abroad until 31 December 2027.",
+    "Whether a headscarf worn for religious reasons is accepted in the visa photo. The photo rule only says bareheaded."
+  ],
+  "sources": [
+    {
+      "title": "Embassy of China in Bangladesh — Introduction to Chinese Visa, 1 June 2025",
+      "url": "https://bd.china-embassy.gov.cn/eng/lsyw/Chinese_Visa/202506/t20250601_11638523.htm",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "Embassy of China in Bangladesh — Consular Information, visa centre from 11 April 2024",
+      "url": "https://bd.china-embassy.gov.cn/eng/lsyw/lsxx/",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "Embassy of China in Bangladesh — Fees, table dated 14 May 2026",
+      "url": "https://bd.china-embassy.gov.cn/eng/lsyw/Fees/",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "Embassy of China in Bangladesh — Extension of Visa-Fee Reduction, 7 January 2026",
+      "url": "https://bd.china-embassy.gov.cn/eng/lsyw/Chinese_Visa/202601/t20260107_11807957.htm",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "Embassy of China in Bangladesh — Important Notices for Chinese Visa Application, 12 September 2025",
+      "url": "https://bd.china-embassy.gov.cn/eng/lsyw/Chinese_Visa/202509/t20250912_11707745.htm",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "Embassy of China in Bangladesh — Processing Time and Fees, 1 June 2025",
+      "url": "https://bd.china-embassy.gov.cn/eng/lsyw/Chinese_Visa/202506/t20250601_11638526.htm",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "Chinese Visa Application Service Center, Dhaka — Visa fees, October to December",
+      "url": "https://bio.visaforchina.cn/DAC4_EN/qianzhengyewu/jichuzhishi/feiyongbiaozhunjishixian",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "Chinese Visa Application Service Center, Dhaka — (L) Tourism documents, 24 August 2026",
+      "url": "https://bio.visaforchina.cn/DAC4_EN/qianzhengyewu/jichuzhishi/banliliucheng/551675378498932757.html",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "Chinese Visa Application Service Center, Dhaka — Application Procedure, 24 August 2026",
+      "url": "https://bio.visaforchina.cn/DAC4_EN/tongzhigonggao/551675378498932782.html",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "Chinese Visa Application Service Center, Dhaka — FAQ",
+      "url": "https://bio.visaforchina.cn/DAC4_EN/qianzhengyewu/jichuzhishi/changjianwenti",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "Chinese Visa Application Service Center, Dhaka — Office hours and address",
+      "url": "https://bio.visaforchina.cn/DAC4_EN/guanyuwomen/bangongshijianjidizhi",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "Chinese Visa Application Service Center, Dhaka — Unchanged status of online applications, 23 November 2026",
+      "url": "https://bio.visaforchina.cn/DAC4_EN/tongzhigonggao/551675378507321386.html",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "Chinese Visa Application Service Center, Dhaka — Fingerprint exemption for short-term visas, to 31 December 2026",
+      "url": "https://bio.visaforchina.cn/DAC4_EN/tongzhigonggao/551675378507321388.html",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "Chinese Visa Application Service Center, Dhaka — Visa application agencies, 4 July 2026",
+      "url": "https://bio.visaforchina.cn/DAC4_EN/tongzhigonggao/551675378507321393.html",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "Embassy of China in Bangladesh — Online arrival card, 3 December 2025",
+      "url": "https://bd.china-embassy.gov.cn/eng/lsyw/lsxx/202512/t20251203_11765548.htm",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "National Immigration Administration of China — Fraudulent arrival card websites, 5 December 2025",
+      "url": "https://en.nia.gov.cn/n147418/n147463/c191530/content.html",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "National Immigration Administration of China — 50 visa-free countries, 3 December 2026 (Bangladesh is not listed)",
+      "url": "https://en.nia.gov.cn/n147418/n147463/c243408/content.html",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "National Immigration Administration of China — Mutual visa exemption agreements, 14 April 2025 (Bangladesh: not for ordinary passports)",
+      "url": "https://en.nia.gov.cn/n147418/n147463/c181470/content.html",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "National Immigration Administration of China — Regional visa-free entry, 20 August 2026 (group tours)",
+      "url": "https://en.nia.gov.cn/n147418/n147463/c180637/content.html",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "Embassy of China in Bangladesh — Apply for Ordinary Visas, 1 June 2025",
+      "url": "https://bd.china-embassy.gov.cn/eng/lsyw/Chinese_Visa/202506/t20250601_11638524.htm",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "Chinese Visa Application Service Center, Dhaka — FAQ on changing a visa and buying tickets, 24 August 2026",
+      "url": "https://bio.visaforchina.cn/DAC4_EN/qianzhengyewu/jichuzhishi/changjianwenti/551675378507321364.html",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "Chinese Visa Application Service Center, Dhaka — Closing days in 2027, in Chinese, 17 December 2026",
+      "url": "https://bio.visaforchina.cn/DAC4_ZH/tongzhigonggao/551675410866376742.html",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "Embassy of China in Nepal — Fingerprint exemption to 31 December 2027, 10 December 2026",
+      "url": "https://np.china-embassy.gov.cn/eng/News/202612/t20261210_12076994.htm",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "Embassy of China in Nepal — Reduced visa fees to 31 December 2027, 10 December 2026",
+      "url": "https://np.china-embassy.gov.cn/eng/News/202612/t20261210_12076990.htm",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "Embassy of China in India — Reduced visa fees to 31 December 2027, 16 December 2026",
+      "url": "https://in.china-embassy.gov.cn/eng/lsfw/202612/t20261216_12080956.htm",
+      "checkedOn": "2026-12-26"
+    }
+  ]
+}

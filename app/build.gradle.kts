@@ -15,7 +15,8 @@ android {
         targetSdk = 36
         val projectUrl = providers.environmentVariable("SUPABASE_URL").orNull.orEmpty().trim().trimEnd('/')
         val publicKey = providers.environmentVariable("SUPABASE_PUBLISHABLE_KEY").orNull.orEmpty().trim()
-        require(projectUrl.isEmpty() || projectUrl.matches(Regex("https://[a-z0-9-]+[.]supabase[.]co"))) {
+        // Debug builds may also use `supabase start` on this computer. A release build refuses that address when it runs.
+        require(projectUrl.isEmpty() || projectUrl.matches(Regex("https://[a-z0-9-]+[.]supabase[.]co|http://(127[.]0[.]0[.]1|10[.]0[.]2[.]2):[0-9]{2,5}"))) {
             "Use the HTTPS project URL for SUPABASE_URL."
         }
         require(publicKey.isEmpty() || publicKey.matches(Regex("sb_publishable_[A-Za-z0-9_-]+"))) {
@@ -106,6 +107,12 @@ val copyContent = tasks.register<Sync>("copyContent") {
 
 tasks.named("preBuild").configure {
     dependsOn(copyContent)
+}
+
+// A release that can't sign anybody in must not leave this computer by accident.
+val releaseUrl = providers.environmentVariable("SUPABASE_URL").orElse("")
+tasks.matching { it.name == "preReleaseBuild" }.configureEach {
+    doFirst { require(!releaseUrl.get().startsWith("http://")) { "A release needs the hosted project's HTTPS address in SUPABASE_URL." } }
 }
 
 dependencies {

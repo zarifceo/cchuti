@@ -1,17 +1,20 @@
 {
   "id": "maldives",
+  "iso": "MV",
   "name": "Maldives",
   "nameBn": "মালদ্বীপ",
   "hub": "Malé",
   "tripIdea": "A short island stay. The visa is free; the hotels usually are not.",
   "passport": "Ordinary Bangladeshi passport",
-  "checkedOn": "2026-12-25",
+  "checkedOn": "2026-12-26",
   "visa": {
     "kind": "on_arrival",
-    "headline": "Tourist visa on arrival, no fee stated for the first 30 days",
-    "summary": "Maldives Immigration grants a tourist visa on arrival. Travellers do not need pre-approval, but they must meet the entry rules. The Immigration Act says a visiting foreign national may remain up to 30 days from entry without paying a fee. Entry is still at the officer’s discretion.",
+    "status": "open",
+    "statusNote": "",
+    "headline": "Free tourist visa on arrival for up to 30 days",
+    "summary": "Maldives Immigration grants a tourist visa on arrival. You do not need approval before you travel, but every traveller must send a free online declaration first and meet the entry rules. The Maldives Immigration Act lets a visitor stay up to 30 days from entry without paying a fee. The immigration officer makes the final decision.",
     "stayDays": 30,
-    "stayNote": "Maldives Immigration Act: up to 30 days from entry without payment of any fees. A longer stay needs permission and a fee.",
+    "stayNote": "Maldives Immigration Act, section 10: up to 30 days from entry without any fee. A stay of up to 90 days needs permission and a fee. Tourists apply for an extension on the IMUGA portal.",
     "stayConfirmed": true,
     "fee": {
       "label": "Tourist visa on arrival, up to 30 days",
@@ -19,7 +22,7 @@
       "currency": "BDT",
       "perPerson": true,
       "confirmed": true,
-      "note": "No visa fee for the initial tourist stay of up to 30 days. The IMUGA Traveller Declaration is free. Use only the official portal."
+      "note": "No visa fee for a tourist stay of up to 30 days. The IMUGA Traveller Declaration is free too. Maldives Immigration warns about other websites that charge for it."
     },
     "processing": {
       "workingDaysMin": 0,
@@ -31,37 +34,75 @@
     "applyLeadCalendarDays": 0,
     "applyLeadNote": "No visa to apply for in advance. The declaration opens 96 hours before the flight.",
     "applyUrl": "https://imuga.immigration.gov.mv/",
-    "applyHow": "Complete the free Traveller Declaration on the official IMUGA portal within 96 hours before arrival. Each traveller, including children, submits their own declaration."
+    "applyHow": "Complete the free Traveller Declaration on the official IMUGA portal within 96 hours before arrival. Each traveller, including children, submits their own declaration. Give an email address you can open on the trip: Maldives Immigration sends the visa details there, with how long you may stay. Show the declaration to the immigration officer when you land.",
+    "passportMonths": 1
   },
+  "arrival": [
+    {
+      "name": "IMUGA Traveller Declaration",
+      "url": "https://imuga.immigration.gov.mv/traveller",
+      "openDays": 4,
+      "confirmed": true,
+      "note": "Free. Every traveller, including children, submits one within 96 hours before arrival."
+    }
+  ],
   "documents": [
     { "id": "passport", "text": "Passport or travel document with a machine-readable zone and at least 1 month’s validity. Passports with an extended validity are not accepted.", "confirmed": true },
     { "id": "ticket", "text": "Confirmed return journey tickets.", "confirmed": true },
-    { "id": "hotel", "text": "Prepaid confirmed booking at a registered facility, or sufficient funds, or approved sponsorship.", "confirmed": true },
-    { "id": "funds", "text": "Sufficient funds to cover the stay, unless sponsored.", "confirmed": true },
+    { "id": "hotel", "text": "Prepaid, confirmed booking at a registered facility, unless you have a sponsorship approved by Maldives Immigration.", "confirmed": true },
+    { "id": "sponsor", "text": "Only if you stay with someone instead of a hotel: a Sponsorship Declaration approved before you arrive. The sponsor must be a Maldivian citizen or a foreigner with a Professional category Work Visa. It normally takes five working days, and you must enter within 30 days of approval. Buy tickets only after it is approved.", "confirmed": true },
+    { "id": "funds", "text": "Enough money for the stay, as well as the booking, unless you have an approved sponsorship.", "confirmed": true },
     { "id": "imuga", "text": "IMUGA Traveller Declaration for every traveller, submitted within 96 hours before arrival.", "confirmed": true },
     { "id": "yf", "text": "Yellow fever certificate if arriving from, or recently travelling through, a country with risk of yellow fever. Children under one year are exempt.", "confirmed": true },
-    { "id": "child-passport", "text": "Children and minors need their own passport.", "confirmed": true }
+    { "id": "child-passport", "text": "Children and minors need their own passport.", "confirmed": true },
+    { "id": "onward", "text": "Whatever your next destination asks for, such as a visa or a longer passport validity.", "confirmed": true }
   ],
   "unconfirmed": [
-    "The tourist-visa page checked on 25 December 2026 lists entry rules but does not itself print the 30-day figure. The Maldives Immigration Act, hosted by Maldives Immigration, says a visiting foreign national may remain up to 30 days from entry without paying a fee. That Act text was re-read on 25 December 2026.",
-    "Whether a Bangladeshi passport needs any extra paper beyond the general tourist rules. The immigration page does not list a Bangladesh-specific extra requirement.",
-    "The Maldives Ministry of Foreign Affairs visa page could not be re-read on the later check on 25 December 2026. The Immigration tourist-visa page and the Immigration Act were re-read."
+    "Whether a Bangladeshi passport needs any extra paper. The general rules list none, and the Maldives High Commission in Dhaka has no page on travelling to the Maldives.",
+    "How much money counts as enough. Maldives Immigration gives no amount. The Maldives embassy in the UAE mentions US$100 plus US$50 a day.",
+    "Whether you must send another declaration when you leave. The IMUGA home page says “arrival or departure”, but the declaration page speaks only of arrival.",
+    "Whether the Maldives Ministry of Foreign Affairs adds anything. Its visa page would not open for this check."
   ],
   "sources": [
     {
       "title": "Maldives Immigration — Tourist visa on arrival, page updated 10 September 2026",
       "url": "https://www.immigration.gov.mv/visa/tourist-visa",
-      "checkedOn": "2026-12-25"
+      "checkedOn": "2026-12-26"
     },
     {
       "title": "Maldives Immigration Act 2007, English text hosted by Maldives Immigration",
       "url": "https://www.immigration.gov.mv/downloads/act-regulations/Acts/The-Maldives_Immigration-Act-2007-English.pdf",
-      "checkedOn": "2026-12-25"
+      "checkedOn": "2026-12-26"
     },
     {
-      "title": "Maldives Ministry of Foreign Affairs — Maldives visa",
-      "url": "https://www.foreign.gov.mv/index.php/en/consular/for-foreigners-visiting-maldives/maldives-visa",
-      "checkedOn": "2026-12-25"
+      "title": "Maldives Immigration — IMUGA Traveller Declaration",
+      "url": "https://imuga.immigration.gov.mv/traveller",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "Maldives Immigration — IMUGA home page",
+      "url": "https://imuga.immigration.gov.mv/",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "Maldives Immigration — Visa details sent by email, 24 November 2026",
+      "url": "https://www.immigration.gov.mv/news/8842",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "Maldives Immigration — Sponsorship Declaration, page updated 10 September 2026",
+      "url": "https://www.immigration.gov.mv/visa/sponsorship-declaration",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "Maldives Immigration — Tourist visa extensions, 24 April 2026",
+      "url": "https://www.immigration.gov.mv/news/8510",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "Embassy of the Maldives, UAE — Tourist visa, 6 July 2026",
+      "url": "https://mdvmission.gov.mv/ae/articles/tourist-visa-16",
+      "checkedOn": "2026-12-26"
     }
   ]
 }

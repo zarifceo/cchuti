@@ -1,0 +1,136 @@
+{
+  "id": "oman",
+  "iso": "OM",
+  "name": "Oman",
+  "nameBn": "ওমান",
+  "hub": "Muscat",
+  "tripIdea": "Muscat and the old fort at Nizwa, with a night in the desert.",
+  "passport": "Ordinary Bangladeshi passport",
+  "checkedOn": "2026-12-26",
+  "visa": {
+    "kind": "required_before_travel",
+    "status": "limited",
+    "statusNote": "No official page we opened confirms that ordinary Bangladeshi tourists can get a visa now. Bangladesh is not on the Royal Oman Police list of countries that can apply without a sponsor, nor on the visa-free lists of the police and the foreign ministry, all read on 26 December 2026. On 22 May 2026 the ministry said its ambassador in Dhaka had discussed how to receive applications for “exempted visas” for business and tourism. It did not say who qualifies.",
+    "headline": "Visa required before you travel",
+    "summary": "An ordinary Bangladeshi passport needs a visa before travel. Bangladesh is not on Oman’s visa-free list or on the list of countries whose tourists can apply without a sponsor. No official page we opened confirms that Bangladeshi tourists can get a visa now, so ask the Omani embassy in Dhaka before you pay anyone.",
+    "stayDays": 30,
+    "stayNote": "A Royal Oman Police page last changed in July 2018 says a tourist visa allows up to one month. No current figure could be confirmed.",
+    "stayConfirmed": false,
+    "fee": {
+      "label": "Tourist visa through a sponsor",
+      "amount": 20,
+      "currency": "OMR",
+      "perPerson": true,
+      "confirmed": false,
+      "note": "Fee not confirmed. OMR 20 comes from a Royal Oman Police page last changed in July 2018. The police e-visa site shows the current fee only after you answer its questions. A tour company may add its own charge."
+    },
+    "processing": {
+      "workingDaysMin": 0,
+      "workingDaysMax": 0,
+      "weekend": "fri_sat",
+      "confirmed": false,
+      "note": "No processing time is published for Bangladeshi applicants. The police e-visa FAQ says only that times vary with each application."
+    },
+    "applyLeadNote": "The police e-visa FAQ recommends applying at least 4 days ahead. That is general advice, not a time for Bangladeshi applicants, so get the visa before you pay for flights or hotels.",
+    "applyUrl": "https://evisa.rop.gov.om/en/visa-eligibility",
+    "applyHow": "Start with the Omani embassy: Plot 1, Road 68, Gulshan 2, Dhaka, phone +880 2 984 0398. The police e-visa site has an eligibility check that shows the visas, fee and stay offered for your passport. An older police page says that a licensed Omani tour company or hotel applies as sponsor for countries outside its list. Paying for a visa does not guarantee one. The foreign ministry says the husband, wife and children of a visitor from a visa-free country can also enter without a visa for 14 days, even with another nationality.",
+    "passportMonths": 6
+  },
+  "arrival": [],
+  "documents": [
+    {
+      "id": "passport",
+      "text": "Passport valid for at least 6 months when you enter Oman.",
+      "confirmed": true
+    },
+    {
+      "id": "scans",
+      "text": "Scan of the passport and a photo for the online form, no larger than 512 KB.",
+      "confirmed": true
+    },
+    {
+      "id": "sponsor",
+      "text": "A licensed tour company or hotel in Oman that applies and takes responsibility for you.",
+      "confirmed": false
+    },
+    {
+      "id": "sponsor-letter",
+      "text": "The sponsor’s signed and stamped letter, with copies of its business papers.",
+      "confirmed": false
+    },
+    {
+      "id": "photos",
+      "text": "Two photos, 4 x 6 cm.",
+      "confirmed": false
+    },
+    {
+      "id": "evisa",
+      "text": "The electronic visa, which is sent to the email address registered for the application.",
+      "confirmed": true
+    }
+  ],
+  "unconfirmed": [
+    "Whether a stop on new visas for Bangladeshis, reported by news outlets in October 2023, is still in force, and who is exempt from it. No official page about it could be opened.",
+    "Who qualifies for the “exempted visas” discussed in Dhaka on 22 May 2026, and whether VFS Global takes these applications. On 17 June 2026 the ministry said flights for tourist groups from Bangladesh had been discussed, without giving visa rules.",
+    "Whether Bangladeshis can use the free 14-day tourist visa announced on 3 August 2026. The announcement did not name the countries.",
+    "The current fee, length of stay and processing time. The eligibility check on the police e-visa site may show the first two, but it was not filled in for this review.",
+    "Whether the sponsor papers and photo size on the 2018 police page still apply, and what bookings, bank papers or insurance a tourist has to show."
+  ],
+  "sources": [
+    {
+      "title": "Royal Oman Police — e-visa portal",
+      "url": "https://evisa.rop.gov.om/",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "Royal Oman Police — Visa eligibility check, with the list of eligible countries",
+      "url": "https://evisa.rop.gov.om/en/visa-eligibility",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "Royal Oman Police — e-visa help, eligibility check",
+      "url": "https://evisa.rop.gov.om/widget/help/-/onlinehelp_WAR_evisacontentpublishportlet?articleId=307",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "Royal Oman Police — e-visa FAQ",
+      "url": "https://evisa.rop.gov.om/Evisa-home-theme/faq_pages/faq_en.html",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "Oman Foreign Ministry — Entry visas, updated 22 September 2026",
+      "url": "https://www.fm.gov.om/en/visitors/entry-visas/",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "Royal Oman Police — Countries that do not need a tourist visa",
+      "url": "https://www.rop.gov.om/english/VisaExempt.aspx",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "Oman Foreign Ministry — Embassy in Dhaka",
+      "url": "https://www.fm.gov.om/dhaka/",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "Oman Foreign Ministry — Ambassador in Dhaka meets VFS Global, 22 May 2026 (Arabic)",
+      "url": "https://www.fm.gov.om/ar/46375/",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "Oman Foreign Ministry — Ambassador in Dhaka meets SalamAir, 17 June 2026",
+      "url": "https://www.fm.gov.om/en/48489/",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "Oman Foreign Ministry — Free 14-day tourist visa, 3 August 2026 (Arabic)",
+      "url": "https://www.fm.gov.om/ar/52255/",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "Royal Oman Police — Tourist visit visa, last changed July 2018 (Arabic)",
+      "url": "https://www.rop.gov.om/newmobilesite/arabic/dg_pr_visas_tourist.html",
+      "checkedOn": "2026-12-26"
+    }
+  ]
+}

@@ -1,0 +1,137 @@
+{
+  "id": "indonesia",
+  "iso": "ID",
+  "name": "Indonesia",
+  "nameBn": "ইন্দোনেশিয়া",
+  "hub": "Bali",
+  "tripIdea": "A relaxed week in Bali, or a few days around the temples of Yogyakarta.",
+  "passport": "Ordinary Bangladeshi passport",
+  "checkedOn": "2026-12-26",
+  "visa": {
+    "kind": "embassy",
+    "status": "limited",
+    "statusNote": "On 26 December 2026 the visa site of the Indonesian Embassy in Dhaka was closed for maintenance. Its notice says the embassy will “implement new regulations effective January 2027” and gives no details. Every visa application must be registered on that site and the embassy no longer takes walk-in applications, so no new one could be started that day. Ask the embassy before you pay for flights or hotels.",
+    "headline": "Visa required; new embassy rules from January 2027",
+    "summary": "An ordinary Bangladeshi passport needs a visa before travelling to Indonesia. Tourists apply at the Indonesian Embassy in Dhaka by appointment, but its visa site was closed on 26 December 2026. Bangladesh is not on Indonesia’s visa-free list of July 2026, or on the visa-on-arrival list that the Indonesian Embassy in Moscow updated in January 2025. Immigration’s own e-Visa site does not accept a personal application from a Bangladeshi passport and says a guarantor must apply.",
+    "stayDays": 60,
+    "stayNote": "The embassy’s fee list describes a single-entry visit visa for at most 60 days. Indonesia’s Immigration also gives 60 days for its tourist visa, counted from the day you arrive. It says the visa must be used within 90 days of issue.",
+    "stayConfirmed": true,
+    "fee": {
+      "label": "Tourist visa, single entry",
+      "amount": 8000,
+      "currency": "BDT",
+      "perPerson": true,
+      "confirmed": false,
+      "note": "The embassy’s visa page still showed this fee on 26 December 2026 (decision of 21 January 2025). New rules start in January 2027 and the embassy has not said whether the price changes. Its older notice says there are no extra fees. Foreign tourists in Bali also pay the province’s levy of 150,000 rupiah per person, once and not in cash, on its Love Bali site or at a counter on arrival."
+    },
+    "processing": {
+      "workingDaysMin": 7,
+      "workingDaysMax": 10,
+      "weekend": "fri_sat",
+      "confirmed": false,
+      "note": "The embassy’s older notice, with fees dated 1 February 2025, says 7 to 10 working days. Immigration’s tourist visa page says five working days after payment at Indonesian missions. The January 2027 rules may change this. The embassy closes on Friday and Saturday."
+    },
+    "applyLeadCalendarDays": 30,
+    "applyLeadNote": "The embassy advises applying one month before departure (its notice with fees dated 1 February 2025). New rules are on the way, so allow more time if you can.",
+    "applyUrl": "https://indonesiavisa-dhaka.org/",
+    "applyHow": "Register on the embassy’s visa site and book an appointment, then bring your papers to the embassy in Dhaka from Sunday to Thursday, 09:00 to 13:00. While the site is closed, the embassy gives +880 2222281640 for questions. If a travel agent hands in your papers, you must provide an authorisation letter and a statement that you know where in Indonesia you will go.",
+    "passportMonths": 6
+  },
+  "arrival": [
+    {
+      "name": "All Indonesia arrival card",
+      "url": "https://allindonesia.imigrasi.go.id/",
+      "openDays": 3,
+      "confirmed": true,
+      "note": "Free. Every traveller fills it in, from 3 days before arriving. It covers immigration, customs, health and quarantine in one form. Keep the QR code to show on arrival. It is not a visa."
+    }
+  ],
+  "documents": [
+    { "id": "form", "text": "Completed visa application form and two passport-size photos with a white background.", "confirmed": false },
+    { "id": "passport", "text": "Original passport and a copy. It must be valid for at least 6 months on the day you plan to arrive and have 2 blank pages.", "confirmed": true },
+    { "id": "letter", "text": "Your own letter saying why you are travelling and where in Indonesia you will go.", "confirmed": false },
+    { "id": "funds", "text": "Bank statements for the last 3 months showing at least USD 2,000, as Immigration asks. The embassy’s older notice writes “2 Lac” and adds an original bank cheque with a copy.", "confirmed": true },
+    { "id": "ticket", "text": "Flight booking. The embassy says a confirmed ticket is advisable.", "confirmed": false },
+    { "id": "hotel", "text": "Hotel booking or details of where you will stay. The embassy says a confirmed booking is advisable.", "confirmed": false },
+    { "id": "insurance", "text": "Travel insurance.", "confirmed": false },
+    { "id": "family", "text": "Copy of the marriage certificate, or proof of identity, if you travel with your husband or wife.", "confirmed": false },
+    { "id": "work", "text": "Recommendation or no-objection letter from your employer or institution. Business owners add a copy of the trade licence.", "confirmed": false }
+  ],
+  "unconfirmed": [
+    "What the January 2027 rules change: the fee, the papers, the way to apply, or whether tourists will need a guarantor. The embassy’s notice gives no details.",
+    "The current list of papers. Since January 2026 the embassy keeps it on its visa site, which is closed. The papers marked as not confirmed come from its older notice, with fees dated 1 February 2025.",
+    "How long the visa takes now. The embassy’s older notice says 7 to 10 working days and Immigration says five.",
+    "When the embassy’s visa site reopens, and what happens to applications already registered there.",
+    "Who may act as guarantor on Immigration’s e-Visa site, and whether a tourist can use that route.",
+    "Whether Indonesia has changed its visa-on-arrival list since January 2025. Immigration’s own list page no longer shows the countries, so this check used the list of its embassy in Moscow.",
+    "Whether a child pays the full visa fee. No child rate is published.",
+    "Whether children pay the Bali tourist levy. The province lists who is exempt and does not mention age."
+  ],
+  "sources": [
+    {
+      "title": "Indonesian Embassy Dhaka — visa application site, with the January 2027 notice",
+      "url": "https://indonesiavisa-dhaka.org/",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "Indonesian Embassy Dhaka — Single-entry visit visa",
+      "url": "https://kemlu.go.id/en/dhaka/pelayanan-perwakilan/layanan-visa/visa-kunjungan-satu-kali-perjalanan",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "Indonesian Embassy Dhaka — Visa and consular fees, decision of 21 January 2025",
+      "url": "https://kemlu.go.id/en/dhaka/pelayanan-perwakilan/tarif-pelayanan-imigrasi-dan-konsuler",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "Indonesian Embassy Dhaka — Rules and procedures for Bangladesh passport holders",
+      "url": "https://kemlu.go.id/en/dhaka/pelayanan-perwakilan/prosedur-dan-peraturan/aturan--prosedur-permohonan-visa-untuk-mengunjungi-indonesia",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "Indonesian Embassy Dhaka — Applications only through the visa site, 31 December 2025",
+      "url": "https://kemlu.go.id/en/dhaka/pelayanan-perwakilan/layanan-visa/pengumuman-aplikasi-visa-appointment",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "Indonesian Embassy Dhaka — Holidays 2026 and weekly closing days",
+      "url": "https://kemlu.go.id/en/dhaka/tentang-perwakilan/informasi/hari-libur-tahun-2026",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "Indonesian Immigration — e-Visa selection page",
+      "url": "https://evisa.imigrasi.go.id/web/visa-selection",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "Indonesian Immigration — C1 tourist visa",
+      "url": "https://www.imigrasi.go.id/en/detail-visa/c1-visa-kunjungan-wisata",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "Indonesian Immigration — Before entering Indonesia",
+      "url": "https://www.imigrasi.go.id/en/sebelum-masuk-wilayah-indonesia",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "Indonesian Embassy Wellington — Visa-free countries under the regulation of 7 July 2026",
+      "url": "https://kemlu.go.id/en/wellington/pelayanan-perwakilan/visa/bebas-visa-kunjungan---a1",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "Indonesian Embassy Moscow — Visa-on-arrival countries, updated 24 January 2025",
+      "url": "https://kemlu.go.id/en/moscow/pelayanan-perwakilan/visa/visa-on-arrival-voa",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "Indonesian Embassy Prague — All Indonesia arrival declaration",
+      "url": "https://kemlu.go.id/en/praha/pelayanan-perwakilan/prosedur-dan-peraturan/all-indonesia--deklarasi-kedatangan-digital",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "Bali Provincial Government — Tourist levy questions and answers",
+      "url": "https://lovebali.baliprov.go.id/faq",
+      "checkedOn": "2026-12-26"
+    }
+  ]
+}

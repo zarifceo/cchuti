@@ -63,6 +63,8 @@ data class ExtraFee(
     val currency: String,
     val confirmed: Boolean,
     val note: String = "",
+    /** Charged again for every night in the country. */
+    val perNight: Boolean = false,
 )
 
 @Serializable
@@ -72,6 +74,8 @@ data class ArrivalForm(
     val openDays: Int? = null,
     val confirmed: Boolean,
     val note: String = "",
+    /** Charged again for every night in the country. */
+    val perNight: Boolean = false,
 )
 
 @Serializable

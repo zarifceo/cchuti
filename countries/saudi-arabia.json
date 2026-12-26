@@ -1,0 +1,165 @@
+{
+  "id": "saudi-arabia",
+  "iso": "SA",
+  "name": "Saudi Arabia",
+  "nameBn": "সৌদি আরব",
+  "hub": "Jeddah",
+  "tripIdea": "Umrah in Makkah and a visit to Madinah, with time in old Jeddah by the Red Sea.",
+  "passport": "Ordinary Bangladeshi passport",
+  "checkedOn": "2026-12-26",
+  "visa": {
+    "kind": "required_before_travel",
+    "status": "limited",
+    "statusNote": "The ordinary tourist eVisa is for 72 countries and Bangladesh is not one of them. A page on the Saudi tourism site, last changed on 20 December 2026, offers Bangladeshi passport holders a Package Visa if they buy a flight and hotel package from an approved provider. The Saudi Press Agency called it a pilot on 6 July 2026. The other routes are a Saudi embassy and the Umrah visa. People with a used US, UK or Schengen visa, or certain residence permits, have more choices.",
+    "headline": "Visa required before you travel",
+    "summary": "An ordinary Bangladeshi passport needs a visa. For tourism there is the Package Visa, issued online when you buy a flight and hotel package, or a visa from a Saudi embassy. For Umrah there is also the Umrah visa, through the Nusuk platform or an approved agent. A Muslim visitor may perform Umrah on any of these with a Nusuk permit, but not Hajj. People on a tourist or other visit visa may not enter or stay in Makkah from 8 April to 21 May 2027.",
+    "stayDays": 88,
+    "stayNote": "A Package Visa is for one trip, for the length of your package: 2 to 88 days. It is valid for three months from the planned departure date. For an embassy visa, the tourism site says stays of up to 90 days, while the 2022 rules say one month for a single-entry visa. An Umrah visa allows up to 90 days. A one-year Umrah visa for several trips, launched in July 2026, also allows 90 days in total.",
+    "stayConfirmed": true,
+    "fee": {
+      "label": "Package Visa, health insurance included",
+      "amount": 402.21,
+      "currency": "SAR",
+      "perPerson": true,
+      "confirmed": true,
+      "note": "Published on the Saudi tourism site. The visa and insurance charges are not refunded, even if the visa is refused. The package is paid separately: at least SAR 2,000 for each adult for the first two days, then SAR 400 for each extra day. Under 18s are exempt from the SAR 2,000 minimum. Embassy and Umrah visas have their own prices."
+    },
+    "processing": {
+      "workingDaysMin": 0,
+      "workingDaysMax": 2,
+      "weekend": "none",
+      "confirmed": true,
+      "note": "Package Visa only. The tourism site says the visa is issued electronically and that processing is finished within 48 hours of the purchase. No time could be confirmed for the embassy or Umrah routes."
+    },
+    "applyLeadCalendarDays": 2,
+    "applyLeadNote": "A package must be bought at least 48 hours before departure. That is the official minimum, so leave more time. Umrah also needs a vaccine at least 10 days before arrival. The tourism site says visit visa holders may not enter or stay in Makkah from 8 April to 21 May 2027. For Umrah visas this season, the last day of issue is 9 March 2027, the last entry is 23 March 2027 and the last departure is 7 April 2027.",
+    "applyUrl": "https://www.visitsaudi.com/en/campaigns/package-visa",
+    "applyHow": "Open the Package Visa page and choose one of the providers it lists: Reserval, Almosafer, webook.com or Almatar. Buy the package and upload your passport details and photo. Check them first, because the visa cannot be changed later, and cancelling the package cancels the visa. For a visa without a package, contact the Saudi embassy. For an Umrah visa, buy a package on the Nusuk Umrah platform or use an agent approved for it. Check the eVisa at ksavisa.sa first (SAR 339.44 plus insurance) if you hold a valid, already used tourist or business visa from the USA, the UK or a Schengen country, permanent residence in the USA, the UK or the EU, or residence in a Gulf country.",
+    "passportMonths": 6
+  },
+  "arrival": [],
+  "documents": [
+    {
+      "id": "passport",
+      "text": "Passport valid for at least 6 months beyond the day you enter Saudi Arabia.",
+      "confirmed": true
+    },
+    {
+      "id": "photo",
+      "text": "Personal photo, uploaded with the passport details.",
+      "confirmed": true
+    },
+    {
+      "id": "package",
+      "text": "Package Visa: a package from an approved provider with a confirmed return flight and a licensed hotel of at least 3 stars for the whole stay.",
+      "confirmed": true
+    },
+    {
+      "id": "insurance",
+      "text": "Health insurance. It is included in the Package Visa fee, but not in an embassy visa.",
+      "confirmed": true
+    },
+    {
+      "id": "children",
+      "text": "Children: up to 5 people under 18 can be added to a package. Under 18s must travel with a guardian or a safe companion. For an embassy visa the tourism site names a parent, a grandparent or an adult brother or sister. The Nusuk Umrah platform does not sell flight tickets for children under 5.",
+      "confirmed": true
+    },
+    {
+      "id": "biometrics",
+      "text": "Biometrics, such as fingerprints, registered during the application or on arrival. If an Umrah visa asks for fingerprints, the Nusuk Umrah platform says to use the Visa Bio app.",
+      "confirmed": true
+    },
+    {
+      "id": "embassy-papers",
+      "text": "Embassy visa: return ticket with the flight plan, the address where you will stay, proof of where you live, proof of employment, bank statement and ID.",
+      "confirmed": true
+    },
+    {
+      "id": "umrah",
+      "text": "For Umrah: a permit from Nusuk, whichever visa you hold, and an insurance document. Tourist visa holders may not perform Umrah during the Hajj season.",
+      "confirmed": true
+    },
+    {
+      "id": "umrah-vaccine",
+      "text": "For Umrah: a vaccination certificate. Nusuk says everyone aged 1 or over must have had a meningococcal vaccine at least 10 days and no more than 5 years before arrival.",
+      "confirmed": true
+    }
+  ],
+  "unconfirmed": [
+    "Which of the listed providers are selling Package Visas to Bangladeshi passport holders now, and at what total price.",
+    "Whether the tourism ministry sets a higher minimum for the hotel or the package price. Its own FAQ could not be opened, and some news reports from July to September 2026 give higher figures.",
+    "Whether the SAR 400 for each extra day is for each adult or for the whole package.",
+    "Whether the Saudi embassy in Dhaka takes tourist applications without a package, and its price and waiting time. Its pages could not be opened.",
+    "The price of an Umrah visa for Bangladeshi passport holders.",
+    "Whether some Umrah visitors must show proof of a COVID-19 vaccine. The health ministry’s rules for 1447H (2026) ask for it from people over 65, pregnant women and people with some long-term illnesses. Nusuk, updated on 25 December 2026, only recommends it.",
+    "Where people in Bangladesh give fingerprints for a tourist visa if they are asked for them before travel.",
+    "Whether children pay the same visa fee as adults."
+  ],
+  "sources": [
+    {
+      "title": "Saudi eVisa site — Eligible countries",
+      "url": "https://visa.visitsaudi.com/",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "Visit Saudi — Package Visa, last changed 20 December 2026",
+      "url": "https://www.visitsaudi.com/en/campaigns/package-visa",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "Visit Saudi — Visa rules, visa finder and Makkah dates, last changed 19 November 2026",
+      "url": "https://www.visitsaudi.com/en/plan-your-trip/visa-regulations",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "KSA Visa — Official visa platform",
+      "url": "https://ksavisa.sa/",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "Saudi Press Agency — Package Visa pilot, 6 July 2026",
+      "url": "https://www.spa.gov.sa/en/N2628490",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "Saudi Ministry of Tourism — Tourist Visa Regulations, 2022 (PDF)",
+      "url": "https://cdn.mt.gov.sa/mtportal/mt-fe-production/content/policies-regulations/documents/tourism-regulations/Tourist-Visa-Regulations-En-V012.pdf",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "Nusuk — Umrah visa and permit",
+      "url": "https://www.nusuk.sa/en/coming-for-umrah/visa-and-permit/",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "Nusuk — Health requirements for Umrah, updated 25 December 2026",
+      "url": "https://www.nusuk.sa/en/coming-for-umrah/health-requirements/",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "Saudi Ministry of Health — Umrah health requirements, 1447H (2026) (PDF)",
+      "url": "https://www.moh.gov.sa/en/HealthAwareness/Pilgrims-Health/Documents/Health-Regulations-Umrah-EN.pdf",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "Nusuk Umrah platform — Countries served",
+      "url": "https://umrah.nusuk.sa/ServicedCountries",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "Nusuk Umrah platform — Frequently asked questions",
+      "url": "https://umrah.nusuk.sa/FAQ",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "Saudi Press Agency — Umrah season calendar, 17 May 2026",
+      "url": "https://www.spa.gov.sa/en/N2587540",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "Saudi Press Agency — One-year Umrah visa, 20 July 2026",
+      "url": "https://www.spa.gov.sa/en/N2637600",
+      "checkedOn": "2026-12-26"
+    }
+  ]
+}

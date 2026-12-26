@@ -1,0 +1,187 @@
+{
+  "id": "india",
+  "iso": "IN",
+  "name": "India",
+  "nameBn": "ভারত",
+  "hub": "Kolkata",
+  "tripIdea": "Kolkata and one more city, booked only after the visa is in the passport.",
+  "passport": "Ordinary Bangladeshi passport",
+  "checkedOn": "2026-12-26",
+  "visa": {
+    "kind": "embassy",
+    "status": "limited",
+    "statusNote": "India’s Ministry of External Affairs says tourist visas for Bangladesh resumed on 28 June 2026 (country brief, 30 July 2026). The visa centres’ booking rules, in force since 16 August 2026, list Tourist, but only when a slot is free. An undated notice on the centres’ site still speaks of limited slots for urgent medical and emergency travel. Find a tourist slot before you pay for anything else.",
+    "headline": "Visa required before you travel",
+    "summary": "A Bangladeshi passport needs an Indian visa before travel. You fill in India’s online form, book one of the limited slots, and hand in your papers at an Indian Visa Application Centre (IVAC) in Dhaka, Chattogram, Rajshahi, Sylhet or Khulna. There is no visa fee for Bangladeshi passports. IVAC charges BDT 1,500 per person.",
+    "stayDays": 90,
+    "stayNote": "An older IVAC page says tourist visas are normally given for a stay of up to 90 days. No newer figure for Bangladeshis was found. Follow the dates and the entry and exit points on your own visa. India’s Bureau of Immigration says a tourist visa cannot be extended or changed to another type.",
+    "stayConfirmed": false,
+    "fee": {
+      "label": "Visa fee for Bangladeshi passports",
+      "amount": 0,
+      "currency": "BDT",
+      "perPerson": true,
+      "confirmed": true,
+      "note": "IVAC says Bangladeshi passport holders pay no visa fee. Its own processing fee is charged separately."
+    },
+    "extraFees": [
+      {
+        "label": "IVAC visa processing fee",
+        "amount": 1500,
+        "currency": "BDT",
+        "confirmed": true,
+        "note": "For each applicant, at all five centres, since 10 August 2025. It is non-refundable. IVAC says no other payment is needed to get a slot or to speed one up."
+      }
+    ],
+    "processing": {
+      "workingDaysMin": 5,
+      "workingDaysMax": 10,
+      "weekend": "fri_sat",
+      "confirmed": false,
+      "note": "The High Commission’s Bangla FAQ says 5 to 10 working days, depending on the type of visa. That page also shows an old BDT 800 charge, so it may be out of date. India’s visa site says a mission needs at least three working days. The High Commission is closed on Friday and Saturday."
+    },
+    "applyLeadNote": "No official minimum was found. IVAC opens slots once a week, on Thursday or the last working day, and only for the next two weeks. You cannot book for the same day. Allow time to find a slot, and then time for the visa.",
+    "applyUrl": "https://www.ivacbd.com/",
+    "applyHow": "Fill in the form at indianvisaonline.gov.in and save the PDF, called the Webfile. Choose the Indian mission with care: it decides which IVAC you can book. A finished form cannot be corrected, so a mistake means a new one. Within 30 days, book and pay for a slot at appointment.ivacbd.com. Booking is open 12 noon to 5 pm from Sunday to Thursday and 10 am to 12 noon on Saturday, and you have 15 minutes to finish. One account can hold four people, and a booking cannot be moved or cancelled. Hand in your papers at that IVAC on the day. The High Commission does not take forms itself, and IVAC authorises no agents.",
+    "passportMonths": 6
+  },
+  "arrival": [
+    {
+      "name": "e-Arrival card",
+      "url": "https://indianvisaonline.gov.in/earrival/",
+      "openDays": 3,
+      "confirmed": true,
+      "note": "Free. India’s Bureau of Immigration says foreigners must send it online within 72 hours before arrival."
+    },
+    {
+      "name": "Air Suvidha health declaration",
+      "url": "https://airsuvidha.civilaviation.gov.in/",
+      "openDays": 1,
+      "confirmed": true,
+      "note": "India’s visa site says all passengers must fill it in before they reach the immigration counter. A government notice of 25 June 2026 says from 24 hours before arrival. It was brought in because of Ebola."
+    }
+  ],
+  "documents": [
+    { "id": "passport", "text": "Original passport, valid for at least six months on the day you apply, with at least two blank pages.", "confirmed": true },
+    { "id": "old-passports", "text": "All your old passports, handed in with the form.", "confirmed": true },
+    { "id": "photo", "text": "One recent passport-size colour photo (2x2), full face, white background.", "confirmed": true },
+    { "id": "nid", "text": "Copy of the National ID card or birth certificate.", "confirmed": true },
+    { "id": "address", "text": "Proof of address: a copy of an electricity, gas or landline phone bill.", "confirmed": true },
+    { "id": "funds", "text": "Proof of money, one of these: a bank statement for the last six months; a foreign currency endorsement worth US$200 per applicant, from a bank and not a money changer, no more than three months old; or a copy of an international credit or travel card with its statement.", "confirmed": true },
+    { "id": "job", "text": "Proof of work or study: government order, employer’s certificate, business registration with an English translation, student ID card, or retirement papers.", "confirmed": true },
+    { "id": "undertaking", "text": "Signed IVAC visa undertaking form. For a child, both parents sign.", "confirmed": true },
+    { "id": "webfile", "text": "Printed copy of the online application form (the Webfile).", "confirmed": true }
+  ],
+  "unconfirmed": [
+    "Whether you can get a tourist slot soon. The booking rules list Tourist, but the undated IVAC notice speaks only of urgent and emergency travel, and no page says how many tourist slots open each week.",
+    "How long a tourist visa takes now. The only official figure found, 5 to 10 working days, is on a High Commission page that looks out of date.",
+    "The stay, validity and number of entries Bangladeshi tourists get now. The 90-day figure comes from an older IVAC page.",
+    "Whether an e-Visa can be used for a holiday. India’s e-Visa site lists Bangladesh as eligible, but its e-Tourist fee table of 8 September 2026 leaves Bangladesh out, while the medical e-Visa table includes it. Do not plan a holiday around an e-Visa.",
+    "How old the papers may be. The High Commission’s August 2026 list says the utility bill must be “not less than 6 months old”, while an older IVAC page asks for the latest bill. That older page also accepts a currency endorsement for only one month, not three.",
+    "When the Air Suvidha form opens, and whether you need it if you arrive by road or rail. The government notice says 24 hours before arrival. The form’s own site says 72 hours and speaks of air travellers.",
+    "Whether one family member may hand in everyone’s papers. IVAC’s FAQ allows it for up to four close relatives. The High Commission’s older FAQ asks each applicant to come in person.",
+    "Whether you will be asked for more papers. The High Commission says its list is not final and that it may ask for others."
+  ],
+  "sources": [
+    {
+      "title": "India’s Ministry of External Affairs — Brief on relations with Bangladesh, as on 30 July 2026",
+      "url": "https://www.mea.gov.in/Portal/ForeignRelation/Bangladesh.pdf",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "IVAC Bangladesh — Appointment booking FAQ, effective 16 August 2026",
+      "url": "https://www.ivacbd.com/faq/appointment-management-system",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "IVAC Bangladesh — Advisory on limited appointment slots (undated)",
+      "url": "https://ivacbd.com/advisory-1",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "IVAC Bangladesh — Visa fees for Bangladeshi nationals",
+      "url": "https://www.ivacbd.com/For-Bangladeshi-Nationals",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "IVAC Bangladesh — Advisory on touts and extra payments",
+      "url": "https://ivacbd.com/advisory-3",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "High Commission of India, Dhaka — Visa documents by category, August 2026",
+      "url": "https://hcidhaka.gov.in/pdf/Visa_Category_Wise_Documents_Required_13082026.pdf",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "High Commission of India, Dhaka — Visa FAQ in Bangla (older page)",
+      "url": "https://hcidhaka.gov.in/pages?id=eyJpdiI6IkhEa091RTlBb1RMKy81bVhtWVhQYnc9PSIsInZhbHVlIjoicFNoYmVDbFlzZjJRdk1tbENVNUFFUT09IiwibWFjIjoiNDMyMzg5MzU0YTQ3MjkwMWY3ZTI0YmIzZDBmMTg3MzRkZDE0Y2M4YjFjNzE2ZjAxZWI2MjRkZDMwYmRkY2M4ZSIsInRhZyI6IiJ9&subid=eyJpdiI6IkluL1FaVlRYdFRlSEpGV2lQY0dCQVE9PSIsInZhbHVlIjoiY2RnZG1KWFN0OURUSjZBOGd6M0NvUT09IiwibWFjIjoiOGRiMGNlNzZkZDRlNmM1MTM2YzQ2ZGQxMTJjYzJhNzAwNTBmNmJmYjc4NDhiMWQ3NTQ1NTc5M2NhMTYxMzBmMCIsInRhZyI6IiJ9",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "High Commission of India, Dhaka — Dollar endorsement notice in Bangla, 2017",
+      "url": "https://hcidhaka.gov.in/pages?id=eyJpdiI6Impsc245ZWU5Y29NZ2pIYnYweWpJcGc9PSIsInZhbHVlIjoiOFBEYkVQSGJXQmhYc3BnaVBLSEJQdz09IiwibWFjIjoiMTU4MjE3NzUwNjExM2E3ZDBiMjJhMWE2ZmYxNjkyYmE2NTcyNjJkOGEyNTRjNDZjOTc4YzgyOWZlOTk4OWJhNyIsInRhZyI6IiJ9&subid=eyJpdiI6IlJWMStEWDIySDZtSEpDQjdWRmkrNHc9PSIsInZhbHVlIjoiZU9JQnRKdzdxN1hLdVZaaVhvT0Q4dz09IiwibWFjIjoiNjBmMDkwYTIwMGI4MDEyYTFkMWVlYmU3OWQ3YTcxMDQxMGMwMTVkMTJmMjVkNDZkZWU5ZmZlMDA5MjUzZWU2MiIsInRhZyI6IiJ9&nextid=eyJpdiI6Ijk0T2Fpc3ZLQjNuNHBheXBrWEZTelE9PSIsInZhbHVlIjoiQnBueWlrYWJVeVh4dWlpMDB5bXRqdz09IiwibWFjIjoiYmY2YjI2YjJlNjEyMjk3YWIxYmJiOGE0MzJjOWU1NTUwZDg4YWJjZDUxZTkwODMwZWI4OGRkNjZiOTBjMTJiNCIsInRhZyI6IiJ9",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "IVAC Bangladesh — Kinds of visas and documents (older page)",
+      "url": "https://www.ivacbd.com/kind-of-visas-documents",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "IVAC Bangladesh — General FAQ",
+      "url": "https://www.ivacbd.com/faq/general",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "IVAC Bangladesh — Online application FAQ",
+      "url": "https://www.ivacbd.com/faq/online",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "IVAC Bangladesh — Other forms, including the visa undertaking form",
+      "url": "https://www.ivacbd.com/Other-Forms",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "High Commission of India, Dhaka — Form to add entry or exit points to a visa",
+      "url": "https://hcidhaka.gov.in/pdf/Endorsement_of_additional_port_application_form.pdf",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "Bureau of Immigration, India — General guidelines for travelling to India",
+      "url": "https://boi.gov.in/boi/contents/travelling-to-india/general-guidelines",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "Bureau of Immigration, India — Tourism in India",
+      "url": "https://boi.gov.in/boi/contents/travelling-to-india/foreigners/tourism-in-india",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "Indian Visa Online — Visa processing time",
+      "url": "https://indianvisaonline.gov.in/visa/visa-processing.html",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "Indian Visa Online — Notices on the e-Arrival card and Air Suvidha",
+      "url": "https://indianvisaonline.gov.in/",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "Press Information Bureau, India — Air Suvidha 2.0, 25 June 2026",
+      "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2277648&reg=48&lang=1",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "Indian Visa Online — e-Visa country list",
+      "url": "https://indianvisaonline.gov.in/evisa/tvoa.html",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "Indian Visa Online — e-Tourist visa fee table",
+      "url": "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf",
+      "checkedOn": "2026-12-26"
+    }
+  ]
+}

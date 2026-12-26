@@ -1,0 +1,100 @@
+{
+  "id": "cambodia",
+  "iso": "KH",
+  "name": "Cambodia",
+  "nameBn": "কম্বোডিয়া",
+  "hub": "Phnom Penh",
+  "tripIdea": "The temples of Angkor near Siem Reap, with a day or two in Phnom Penh.",
+  "passport": "Ordinary Bangladeshi passport",
+  "checkedOn": "2026-12-26",
+  "visa": {
+    "kind": "required_before_travel",
+    "status": "limited",
+    "statusNote": "On 26 December 2026 we found no official page that shows how a tourist in Bangladesh applies. The Cambodian foreign ministry’s site refused to open and the official e-visa site could not be read. This is our own caution, not an official restriction.",
+    "headline": "Visa needed; ask a Cambodian embassy how to apply",
+    "summary": "Cambodia’s visa exemption list of 28 February 2025 covers Bangladeshi diplomatic and official passports, not ordinary ones, so a visa is needed. The Cambodian Embassy in Paris says Bangladeshi passport holders applying there must have the visa before departure. We found no official page for people applying from Bangladesh, so do not count on a visa on arrival or an e-visa until a Cambodian embassy confirms it.",
+    "stayDays": 30,
+    "stayNote": "The Cambodian Embassy in Paris says a tourist visa allows a stay of 30 days, with a single entry, and is valid for 3 months from issue. We could not check this with an office that serves Bangladesh.",
+    "stayConfirmed": false,
+    "fee": {
+      "label": "Tourist visa fee",
+      "amount": 0,
+      "currency": "USD",
+      "perPerson": true,
+      "confirmed": false,
+      "note": "Fee not confirmed. There is a fee, but the official e-visa site could not be opened on 26 December 2026 and no official page gave the fee for applications from Bangladesh. The embassy in Paris charges EUR 35 in all for applications made there and does not refund it."
+    },
+    "processing": {
+      "workingDaysMin": 0,
+      "workingDaysMax": 0,
+      "weekend": "sat_sun",
+      "confirmed": false,
+      "note": "No official page we opened gives a time for applications from Bangladesh. The Cambodian Embassy in London publishes 3 working days for applications made there in person, but it does not serve Bangladesh."
+    },
+    "applyLeadNote": "No official page we opened says how early to apply from Bangladesh. Settle the visa route before you pay for flights or hotels.",
+    "applyUrl": "https://ambcambodgeparis.info/visas-cambodia-english-version",
+    "applyHow": "First ask a Cambodian embassy which office takes tourist applications from Bangladesh. The embassies in London and Paris name evisa.gov.kh as the official e-visa site. We could not read it on 26 December 2026, so before paying there, check that it accepts a Bangladeshi passport.",
+    "passportMonths": 6
+  },
+  "arrival": [
+    {
+      "name": "Cambodia e-Arrival",
+      "url": "https://arrival.gov.kh/",
+      "openDays": 7,
+      "confirmed": true,
+      "note": "Free. Submit it within 7 days before arrival. The immigration department says it can also be submitted on arrival. It is not a visa and does not replace one."
+    }
+  ],
+  "documents": [
+    { "id": "passport", "text": "Passport valid at least 6 months after the day you leave Cambodia.", "confirmed": true },
+    { "id": "form", "text": "Completed visa application form.", "confirmed": true },
+    { "id": "photo", "text": "Recent passport-size photo. The embassy in London asks for 35 x 45 mm, taken within the last 6 months.", "confirmed": true },
+    { "id": "ticket", "text": "Return or onward ticket. The Cambodian Embassy in Paris says a traveller without one may be refused boarding or entry.", "confirmed": true },
+    { "id": "copies", "text": "Copies to hand in with the application. The embassy in Paris asks Bangladeshi passport holders for the return ticket or booking, the hotel booking, the passport photo page, both sides of the identity card and a proof of address.", "confirmed": false }
+  ],
+  "unconfirmed": [
+    "Whether the official e-visa accepts ordinary Bangladeshi passports. Other websites disagree on this.",
+    "Whether a Bangladeshi passport can get a visa on arrival. Only the embassy in Paris says the visa must come before departure, on a page without a date. It adds that some airlines do not board travellers who have no visa.",
+    "Which Cambodian embassy takes applications from Bangladesh. Search results for the foreign ministry’s site name the one in New Delhi, but the page refused to open.",
+    "The visa fee, the processing time and the length of stay for an applicant in Bangladesh.",
+    "Whether embassies now send an electronic visa instead of a sticker. Search results for the Cambodian missions in Berlin and Geneva describe this change from 3 October 2026, but their pages refused to open.",
+    "Whether the copies asked for in Paris are also needed when applying from Bangladesh."
+  ],
+  "sources": [
+    {
+      "title": "Royal Embassy of Cambodia in Paris — Visas, English version (undated)",
+      "url": "https://ambcambodgeparis.info/visas-cambodia-english-version",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "Royal Embassy of Cambodia in London — Visa exemption list, as of 28 February 2025",
+      "url": "https://www.cambodiaembassyuk.org/visa-exemption/",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "Royal Embassy of Cambodia in London — Visa exemption table (image)",
+      "url": "https://www.cambodiaembassyuk.org/wp-content/uploads/2025/05/Visa-Exemption-Between-Cambodia-and-Other-Countries-scaled-e1746215386936.png",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "Royal Embassy of Cambodia in London — Visa and consular services",
+      "url": "https://www.cambodiaembassyuk.org/visa-cosular-services/",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "Royal Embassy of Cambodia in London — Apply e-visa",
+      "url": "https://www.cambodiaembassyuk.org/visa-cosular-services/apply-e-visa/",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "Kingdom of Cambodia — Cambodia e-Arrival",
+      "url": "https://arrival.gov.kh/",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "General Department of Immigration of Cambodia — Home page, e-Arrival notice",
+      "url": "https://immigration.gov.kh/",
+      "checkedOn": "2026-12-26"
+    }
+  ]
+}

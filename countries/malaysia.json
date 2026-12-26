@@ -1,17 +1,20 @@
 {
   "id": "malaysia",
+  "iso": "MY",
   "name": "Malaysia",
   "nameBn": "মালয়েশিয়া",
   "hub": "Kuala Lumpur",
   "tripIdea": "A family city break in Kuala Lumpur, with a side trip if the 30-day stay allows.",
   "passport": "Ordinary Bangladeshi passport",
-  "checkedOn": "2026-12-25",
+  "checkedOn": "2026-12-26",
   "visa": {
-    "kind": "required_before_travel",
+    "kind": "evisa",
+    "status": "open",
+    "statusNote": "",
     "headline": "eVISA required before you travel",
-    "summary": "Malaysian Immigration lists Bangladesh among countries that need a visa. The High Commission in Dhaka says a regular Bangladeshi passport needs a visa and may stay not more than 30 days. Social visits use the official eVISA portal.",
+    "summary": "Malaysia’s Immigration Department lists Bangladesh among the countries that need a visa. The High Commission in Dhaka says an ordinary Bangladeshi passport needs one and may stay not more than 30 days. Tourists apply on the official eVISA site. An approved eVISA does not guarantee entry, because the officer at the border decides.",
     "stayDays": 30,
-    "stayNote": "Stay not more than 30 days for a social visit.",
+    "stayNote": "High Commission in Dhaka: not more than 30 days. Expect a visa for one entry: since 1 September 2026 multiple-entry visas are only for cruise, business, medical and wedding trips, not for ordinary tourism. The High Commission says a single-entry visa becomes invalid as soon as you enter, so plan on a new visa if you leave for Singapore or Thailand and want to come back. Enter within 3 months of issue, and before the expiry date printed on your eVISA note. The eVISA terms say 6 months, but the High Commission and the Immigration Department say 3.",
     "stayConfirmed": true,
     "fee": {
       "label": "eVISA visa fee plus processing fee",
@@ -20,59 +23,135 @@
       "perPerson": true,
       "confirmed": true,
       "approxBdtPerPerson": 3100,
-      "note": "Dhaka mission: visa fee RM 20 (about BDT 600) plus processing fee RM 105 (about BDT 2,500). Card convenience fee is extra: 0.8% for e-Commerce/Mastercard, 1.7% for some e-wallets. The taka figures are the mission’s approximations, not a live rate."
+      "note": "High Commission in Dhaka: visa fee RM 20 (about BDT 600) plus processing fee RM 105 (about BDT 2,500). Paying online adds a small charge: 0.8% for e-Commerce or Mastercard, 1.7% for some e-wallets. Nothing is refunded, even if the visa is refused. If you use a visa agency, it sets its own extra charge. The taka figures are the mission’s approximations, not a live rate."
     },
     "processing": {
       "workingDaysMin": 2,
       "workingDaysMax": 7,
-      "weekend": "malaysia",
+      "weekend": "fri_sat",
       "confirmed": true,
-      "note": "Official eVISA terms: 2 to 7 working days after payment and a complete submission, excluding weekends and Malaysian public holidays. Incomplete files, document requests, and interviews are outside that window. The clock can reset."
+      "note": "eVISA terms, updated 1 December 2026: 2 to 7 working days after payment and a complete application, not counting weekends and public holidays. If you are asked for more papers, the time starts again once you upload them. The Malaysian mission in the applicant’s country decides, and the one in Dhaka closes on Friday and Saturday."
     },
     "applyLeadCalendarDays": 30,
-    "applyLeadNote": "MYVISA terms say applications must be made 14 days before travel. The Malaysian mission in Dhaka recommends applying at least 30 days before departure. Chhuti uses 30 days as the planning deadline.",
+    "applyLeadNote": "The High Commission in Dhaka recommends applying at least 30 days before departure (notice of 15 February 2026). The eVISA terms ask for 14 days before travel. Chhuti uses 30 days as the planning deadline.",
     "applyUrl": "https://malaysiavisa.imi.gov.my/",
-    "applyHow": "Apply online at the official MYVISA portal from the country of residence. Print the approved eVISA on A4 paper and carry it to the checkpoint."
+    "applyHow": "Apply and pay online at the official eVISA site while you are in Bangladesh. If you are asked for more papers, answer within 5 days or the application is rejected. An application left unfinished or unpaid for more than 7 working days expires. Print the approved eVISA on A4 paper and show it on arrival.",
+    "passportMonths": 6
   },
+  "arrival": [
+    {
+      "name": "Malaysia Digital Arrival Card (MDAC)",
+      "url": "https://imigresen-online.imi.gov.my/mdac/main",
+      "openDays": 3,
+      "confirmed": true,
+      "note": "Free. The Immigration Department says every foreign visitor must complete it within 3 days before arrival. From 1 January 2027 it recommends its MyNIISe phone app, which also asks health questions, but this web page stays valid. Show the registration with your passport at the immigration counter. A Malaysian embassy warns of fake sites that charge a fee."
+    }
+  ],
   "documents": [
-    { "id": "photo", "text": "Passport-sized studio photo.", "confirmed": true },
-    { "id": "passport", "text": "Passport biodata page, valid at least more than 6 months from the travel date.", "confirmed": true },
-    { "id": "ticket", "text": "Confirmed return ticket, if applicable.", "confirmed": true },
-    { "id": "hotel", "text": "Proof of paid accommodation.", "confirmed": true },
-    { "id": "minor", "text": "Birth certificate for applicants under 18.", "confirmed": true },
-    { "id": "other", "text": "Other supporting documents if the mission asks. The portal lists this as a requirement without a fixed extra checklist.", "confirmed": true },
-    { "id": "print", "text": "Printed approved eVISA, passport, return ticket, and paid accommodation for the entry checkpoint.", "confirmed": true }
+    { "id": "photo", "text": "Studio photo, 35 x 50 mm, on a plain white background, taken within the last 6 months. Selfies and scanned photos are not allowed. The eVISA site’s main page allows a religious head covering if the whole face shows. A photo that breaks the rules leads to rejection.", "confirmed": true },
+    { "id": "passport", "text": "Passport data page, valid for more than 6 months from your travel date, plus the page that shows your previous passport number. The passport needs at least 3 blank pages. An older High Commission notice says 3 in a row.", "confirmed": true },
+    { "id": "ticket", "text": "Round-trip flight ticket or other proof of the journey.", "confirmed": true },
+    { "id": "hotel", "text": "Proof of paid accommodation or a hotel booking. If you stay with a friend or relative, write a cover letter with their details and address.", "confirmed": true },
+    { "id": "funds", "text": "Proof that you can pay for the trip. The eVISA site mentions bank statements for the last 3 months. The High Commission in Dhaka lists 6 months and a bank solvency letter, so prepare the longer set.", "confirmed": true },
+    { "id": "minor", "text": "Birth certificate for every applicant under 18.", "confirmed": true },
+    { "id": "other", "text": "Other supporting documents if you are asked. Where they apply, the High Commission lists an invitation letter, a business registration and a marriage certificate. Travel medical cover is recommended but not required.", "confirmed": true },
+    { "id": "print", "text": "To carry on arrival: printed eVISA, passport, return ticket and proof of paid accommodation.", "confirmed": true }
   ],
   "unconfirmed": [
-    "The Dhaka mission page also lists bank statements, solvency letters, and invitation letters under visa headings. It is not fully clear which of those the eVISA upload screen will demand for a tourist trip. Check the portal before you apply.",
-    "Malaysian public holidays are not built into the date calculator. Add extra days around holidays.",
-    "Whether a child pays the same RM 20 + RM 105. The fee note does not publish a child discount."
+    "How long you have to enter after the visa is issued. The High Commission in Dhaka and the Immigration Department say 3 months, and the eVISA terms say 6 months. Go by the date on your eVISA note.",
+    "Whether you can always apply without an agency. The eVISA site strongly advises people to apply themselves, and the High Commission’s current page says applications are made online. Its older rules from March 2022, posted again on 7 July 2026, accept them only through authorised agencies.",
+    "Whether you can come back to Malaysia on the same visa after a short side trip. No official page read describes an exception to the single-entry rule.",
+    "Which bank papers a tourist must upload. The eVISA site and the High Commission describe different sets.",
+    "Whether a headscarf is always accepted in the photo. The eVISA site’s main page allows religious head coverings, but its photo help page says “without any headgear”.",
+    "Whether a child pays the same RM 20 and RM 105. No child rate is published.",
+    "Whether the MyNIISe app accepts a passport without a chip, and whether the web page will ask the same health questions. The Immigration notices of 24 December 2026 do not say.",
+    "Public holidays in Malaysia and Bangladesh are not built into the date calculator. Add extra days around them."
   ],
   "sources": [
     {
       "title": "Immigration Department of Malaysia — Visa requirement by country",
       "url": "https://www.imi.gov.my/index.php/en/main-services/visa/visa-requirement-by-country/",
-      "checkedOn": "2026-12-25"
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "Immigration Department of Malaysia — Types of visas",
+      "url": "https://www.imi.gov.my/index.php/en/main-services/visa/types-of-visas/",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "Immigration Department of Malaysia — Visa fees by country",
+      "url": "https://www.imi.gov.my/index.php/en/main-services/visa/visa-fees/",
+      "checkedOn": "2026-12-26"
     },
     {
       "title": "Ministry of Foreign Affairs Malaysia, Dhaka — Visa requirements for foreigners",
       "url": "https://www.kln.gov.my/web/bgd_dhaka/requirement_foreigner",
-      "checkedOn": "2026-12-25"
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "Malaysian mission Dhaka — opening days",
+      "url": "https://www.kln.gov.my/web/bgd_dhaka/home",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "Malaysian mission Dhaka — eVISA processing time, 15 February 2026",
+      "url": "https://www.kln.gov.my/web/bgd_dhaka/post/for-information-",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "MYVISA — document list, photo rules and announcements",
+      "url": "https://malaysiavisa.imi.gov.my/",
+      "checkedOn": "2026-12-26"
     },
     {
       "title": "MYVISA terms and conditions, updated 1 December 2026",
       "url": "https://malaysiavisa.imi.gov.my/terms-and-conditions/",
-      "checkedOn": "2026-12-25"
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "MYVISA — questions and answers, updated 1 December 2026",
+      "url": "https://malaysiavisa.imi.gov.my/faq",
+      "checkedOn": "2026-12-26"
     },
     {
       "title": "MYVISA — documents required before applying",
       "url": "https://malaysiavisa.imi.gov.my/assets/faq/requirements.html",
-      "checkedOn": "2026-12-25"
+      "checkedOn": "2026-12-26"
     },
     {
-      "title": "Malaysian mission Dhaka — eVISA processing time",
-      "url": "https://www.kln.gov.my/web/bgd_dhaka/post/for-information-",
-      "checkedOn": "2026-12-25"
+      "title": "MYVISA — how to prepare the photo",
+      "url": "https://malaysiavisa.imi.gov.my/assets/faq/howto-photo-upload.html",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "Immigration Department of Malaysia — Digital Arrival Card",
+      "url": "https://imigresen-online.imi.gov.my/mdac/main",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "Immigration Department of Malaysia — Arrival card by app or web from 1 January 2027, notice of 24 December 2026",
+      "url": "https://www.imi.gov.my/index.php/pengumuman/malaysia-digital-arrival-card-mdac-3/",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "Immigration Department of Malaysia — Health declaration in the app, notice of 24 December 2026",
+      "url": "https://www.imi.gov.my/index.php/en/pengumuman/malaysia-digital-arrival-card-mdac-4/",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "Malaysian Embassy Belgrade — The arrival card is free, 3 December 2026",
+      "url": "https://www.kln.gov.my/web/srb_belgrade/post/-13",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "Immigration Department of Malaysia — Multiple-entry visa change, notice of 30 November 2026",
+      "url": "https://www.imi.gov.my/index.php/en/pengumuman/multiple-entry-visa-mev-policy-change/",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "Malaysian mission Dhaka — Visa rules from March 2022, posted again on 7 July 2026",
+      "url": "https://www.kln.gov.my/web/bgd_dhaka/post/requirements-for-visa-application",
+      "checkedOn": "2026-12-26"
     }
   ]
 }

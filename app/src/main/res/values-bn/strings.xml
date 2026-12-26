@@ -307,7 +307,9 @@
     <string name="rate_of">১ %1$s = কত টাকা</string>
     <string name="rate_wrong">শূন্যের চেয়ে বড় সংখ্যা দিন।</string>
     <string name="apply_by">%1$s তারিখের মধ্যে আবেদন করুন।</string>
-    <string name="apply_by_passed">নিরাপদে আবেদনের শেষ দিন ছিল %1$s।</string>
+    <string name="apply_by_better">%1$s তারিখের মধ্যে আবেদন করুন, সম্ভব হলে এক সপ্তাহ আগে।</string>
+    <string name="apply_by_passed">প্রকাশিত সময় ধরলে আবেদনের শেষ দিন ছিল %1$s।</string>
+    <string name="per_night">রাতপ্রতি %1$s</string>
     <string name="apply_from">আবেদন শুরু %1$s তারিখে।</string>
     <string name="no_deadline_known">কত দিন লাগে তার সরকারি তথ্য নেই, তাই আগেভাগে আবেদন করুন।</string>
     <string name="no_application">যাওয়ার আগে কোনো আবেদন লাগে না।</string>

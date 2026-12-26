@@ -1,0 +1,144 @@
+{
+ "source": "World Bank, World Development Indicators: PPP conversion factor for household consumption and official exchange rate (CC BY 4.0)",
+ "url": "https://data.worldbank.org/indicator/PA.NUS.PRVT.PP",
+ "checkedOn": "2026-12-26",
+ "comparedWith": "BD",
+ "levels": {
+  "AE": {
+   "level": 2.4,
+   "year": 2025
+  },
+  "AU": {
+   "level": 3.29,
+   "year": 2025
+  },
+  "AZ": {
+   "level": 1.11,
+   "year": 2025
+  },
+  "BD": {
+   "level": 1,
+   "year": 2025
+  },
+  "CA": {
+   "level": 3.15,
+   "year": 2025
+  },
+  "CH": {
+   "level": 4.47,
+   "year": 2025
+  },
+  "CN": {
+   "level": 1.68,
+   "year": 2025
+  },
+  "DE": {
+   "level": 2.83,
+   "year": 2025
+  },
+  "EG": {
+   "level": 0.55,
+   "year": 2025
+  },
+  "ES": {
+   "level": 2.4,
+   "year": 2025
+  },
+  "FR": {
+   "level": 2.89,
+   "year": 2025
+  },
+  "GB": {
+   "level": 3.22,
+   "year": 2025
+  },
+  "GE": {
+   "level": 1.38,
+   "year": 2025
+  },
+  "GR": {
+   "level": 2.29,
+   "year": 2025
+  },
+  "ID": {
+   "level": 1.07,
+   "year": 2025
+  },
+  "IN": {
+   "level": 0.79,
+   "year": 2025
+  },
+  "IT": {
+   "level": 2.54,
+   "year": 2025
+  },
+  "JP": {
+   "level": 2.41,
+   "year": 2025
+  },
+  "KH": {
+   "level": 1.28,
+   "year": 2025
+  },
+  "KR": {
+   "level": 2.16,
+   "year": 2025
+  },
+  "LA": {
+   "level": 1,
+   "year": 2025
+  },
+  "MA": {
+   "level": 1.48,
+   "year": 2025
+  },
+  "MY": {
+   "level": 1.17,
+   "year": 2025
+  },
+  "NL": {
+   "level": 3.03,
+   "year": 2025
+  },
+  "OM": {
+   "level": 1.65,
+   "year": 2025
+  },
+  "PH": {
+   "level": 1.25,
+   "year": 2025
+  },
+  "PK": {
+   "level": 0.81,
+   "year": 2025
+  },
+  "QA": {
+   "level": 2.64,
+   "year": 2024
+  },
+  "SA": {
+   "level": 1.74,
+   "year": 2025
+  },
+  "SG": {
+   "level": 2.73,
+   "year": 2025
+  },
+  "TH": {
+   "level": 1.13,
+   "year": 2025
+  },
+  "TR": {
+   "level": 1.57,
+   "year": 2025
+  },
+  "US": {
+   "level": 3.49,
+   "year": 2025
+  },
+  "VN": {
+   "level": 1.03,
+   "year": 2024
+  }
+ }
+}

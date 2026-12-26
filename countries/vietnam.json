@@ -1,0 +1,128 @@
+{
+  "id": "vietnam",
+  "iso": "VN",
+  "name": "Vietnam",
+  "nameBn": "ভিয়েতনাম",
+  "hub": "Hanoi",
+  "tripIdea": "A few days in Hanoi with a trip out to Ha Long Bay.",
+  "passport": "Ordinary Bangladeshi passport",
+  "checkedOn": "2026-12-26",
+  "visa": {
+    "kind": "evisa",
+    "status": "open",
+    "statusNote": "",
+    "headline": "Visa required; apply online for an e-visa",
+    "summary": "An ordinary Bangladeshi passport needs a visa before travelling to Vietnam. The government opened its e-visa to citizens of every country in August 2023 (Resolution 127), and the Immigration Department’s e-visa form lists Bangladesh. The visa exemption shown there for Bangladesh covers only diplomatic and official passports.",
+    "stayDays": 90,
+    "stayNote": "The e-visa site says an e-visa is valid for at most 90 days, for one or several entries. You choose the first and last day when you apply. Under the immigration law the stay matches the visa’s own dates, so plan to leave by its last day.",
+    "stayConfirmed": true,
+    "fee": {
+      "label": "E-visa, single entry",
+      "amount": 25,
+      "currency": "USD",
+      "perPerson": true,
+      "confirmed": true,
+      "note": "Vietnam’s e-visa site: USD 25 for a single-entry visa and USD 50 for multiple entry, paid online. The fee is not refunded, even if the visa is refused. If you send the same application twice, both are charged."
+    },
+    "processing": {
+      "workingDaysMin": 3,
+      "workingDaysMax": 15,
+      "weekend": "sat_sun",
+      "confirmed": true,
+      "note": "Vietnam’s e-visa site: typically within 3 working days once you have paid and your details are complete. If the police need to verify the application, 3 to 15 working days. Weekends and public holidays do not count. If you have to correct something, the time starts again from the correction."
+    },
+    "applyLeadNote": "The official pages read set no last day to apply. Chhuti counts back 15 working days, the longest time the e-visa site gives.",
+    "applyUrl": "https://evisa.gov.vn/",
+    "applyHow": "Apply on the Immigration Department’s own site, evisa.gov.vn, before you go to Vietnam. Fill in the form in English, upload your photo and passport page, and pay by card. Check the result on the same site and print the e-visa. It works only at the border gates on the official list, which includes the airports Noi Bai (Hanoi), Tan Son Nhat (Ho Chi Minh City), Da Nang, Cam Ranh and Phu Quoc."
+  },
+  "arrival": [
+    {
+      "name": "Pre-arrival information form (optional)",
+      "url": "https://prearrival.immigration.gov.vn/",
+      "openDays": 2,
+      "confirmed": true,
+      "note": "Optional, though Vietnam’s Immigration Department recommends it. The Ministry of Public Security said so in May 2026, and Vietnam’s embassy in Dhaka said on 30 September 2026 that it is a voluntary trial at Tan Son Nhat, Noi Bai, Da Nang, Cam Ranh and Phu Quoc airports. The form accepts an arrival date of today or the next 2 days. The embassy warns that fake copies of the site take card payments."
+    }
+  ],
+  "documents": [
+    { "id": "passport", "text": "Passport valid for at least 30 days after the last day of the e-visa dates you choose.", "confirmed": true },
+    { "id": "passport-scan", "text": "Clear picture of the passport’s data page, with no corners cut off.", "confirmed": true },
+    { "id": "photo", "text": "Recent 4 x 6 cm photo as a JPG file under 2 MB: white background, face straight ahead, formal clothes, no hat and no glasses.", "confirmed": true },
+    { "id": "trip-details", "text": "Your travel dates, the border gates where you will enter and leave, and an address in Vietnam. The form asks for all of them.", "confirmed": true },
+    { "id": "card", "text": "Credit or debit card for the online payment.", "confirmed": true },
+    { "id": "print", "text": "Printed e-visa for entering and leaving Vietnam.", "confirmed": true },
+    { "id": "minor", "text": "A child under 14 must travel with a parent, a guardian or an adult they have authorised. A child with their own passport is not added to a parent’s form, so make a separate application.", "confirmed": true }
+  ],
+  "unconfirmed": [
+    "Whether a headscarf is accepted in the e-visa photo. The site says “no hat” and does not mention religious head coverings.",
+    "Whether an airline or border officer will expect more passport validity than the 30 days that the law and the e-visa site ask for.",
+    "Whether the optional pre-arrival form will become compulsory. Vietnam plans to extend it to more places, and Singapore’s consulate in Ho Chi Minh City called it mandatory at Tan Son Nhat in April 2026. Check again just before you fly.",
+    "Whether travellers from Bangladesh must make a health declaration on your date. Since 1 July 2026 it is not routine for everyone, but the health minister can require it for a particular disease.",
+    "Whether a child pays the full fee. The e-visa site gives no child rate. The embassy in Dhaka lists USD 25 for children under 14, for a visa of any length.",
+    "How to get a visa from the Vietnamese embassy in Dhaka instead. Its site has a fee table from 2016, posted on 28 September 2026, with the same USD 25 and USD 50, but no procedure, list of papers or opening hours.",
+    "Whether a trip only to Phu Quoc island is possible without a visa. The law allows exemptions for some special zones, but no immigration page read says that one covers Bangladeshi visitors there.",
+    "Vietnamese public holidays are not in the date calculator. Add extra days around them."
+  ],
+  "sources": [
+    {
+      "title": "Vietnam Immigration Department — e-Visa site: rules, fee, form and border gates",
+      "url": "https://evisa.gov.vn/",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "Vietnam e-Visa site — notes shown at the payment step (raw text)",
+      "url": "https://api.evisa.gov.vn/client-service/public/bai-viet/get-all",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "Vietnam Immigration Department — home page, which names evisa.gov.vn",
+      "url": "https://immigration.gov.vn/",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "Vietnam e-Visa — earlier portal page with the application steps",
+      "url": "https://evisa.immigration.gov.vn/en_US/web/guest/khai-thi-thuc-dien-tu/cap-thi-thuc-dien-tu",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "Government of Vietnam — Resolution 127/NQ-CP, 14 August 2023 (e-visas for every nationality)",
+      "url": "https://congbaocdn.chinhphu.vn/CongBaoCP/VanBan/2023/8/39998/46224-1-2023957-958127-nq-cp.pdf",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "Official Gazette of Vietnam no. 196, 10 April 2026 — immigration law, consolidated text",
+      "url": "https://congbaocdn.chinhphu.vn/180507251028987904/2026/4/10/469192-1775620625_v1_1775783105_signed.pdf",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "Embassy of Vietnam in Dhaka — Pre-arrival form notice, 30 September 2026",
+      "url": "https://vnembassy-dhaka.mofa.gov.vn/en/tin-chi-tiet/chi-tiet/ung-dung-khai-bao-thong-tin-truoc-khi-nhap-canh-pre-arrival-information-pai--62529-1440.html",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "Embassy of Vietnam in Dhaka — Visa fees (2016 circular), posted 28 September 2026",
+      "url": "https://vnembassy-dhaka.mofa.gov.vn/en/tin-chi-tiet/chi-tiet/phi-va-le-phi-thong-tu-264-btc-62413-1440.html",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "Vietnam Ministry of Public Security — Pre-arrival form is optional, 13 May 2026",
+      "url": "https://en.mps.gov.vn/article/immigration-department-launches-pre-arrival-information-system-1778670404",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "Government of Vietnam — Health declaration rules from 1 July 2026",
+      "url": "https://en.baochinhphu.vn/health-declaration-not-mandatory-for-all-intl-travelers-from-july-1-111260701111332151.htm",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "Consulate-General of Singapore in Ho Chi Minh City — Pre-arrival declaration at Tan Son Nhat, 20 April 2026",
+      "url": "https://hochiminhcity.mfa.gov.sg/mission-updates/tan-son-nhat-airport-introduces-pre-arrival-declaration-for-foreigners/",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "Vietnam Immigration Department — Pre-arrival information form",
+      "url": "https://prearrival.immigration.gov.vn/",
+      "checkedOn": "2026-12-26"
+    }
+  ]
+}

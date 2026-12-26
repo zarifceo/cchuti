@@ -140,7 +140,7 @@ private fun airportName(code: String) = when (code) { "CGP" -> R.string.city_cha
 
 @Composable private fun visaLine(item: Suggestion): Pair<String, Tone> {
     val visa = item.visa ?: return (if (item.answer == Answer.YES) t(R.string.home_country) else t(R.string.no_rules_yet)) to (if (item.answer == Answer.YES) Tone.GOOD else Tone.WARN)
-    val by = visa.applyBy?.let { " " + t(R.string.apply_by, longDate(Dates.format(it))) }.orEmpty()
+    val by = visa.applyBy?.let { " " + applyText(visa, it) }.orEmpty()
     val tone = when { visa.fit == Fit.TIGHT || visa.fit == Fit.LIMITED || visa.country.visa.kind !in setOf("visa_free", "on_arrival", "eta", "evisa") -> Tone.WARN; visa.fit == Fit.CAN_GO || visa.fit == Fit.NEEDS_RATE -> Tone.GOOD; else -> Tone.ERROR }
     return t(visaName(visa.country.visa.kind)) + "." + by to tone
 }

@@ -13,9 +13,14 @@ import kotlinx.serialization.json.*
 internal class ServiceError(val status: Int, val code: String = "", val detail: String = "") : Exception("HTTP $status $code")
 
 internal class Project(val url: String, val key: String) {
-    val valid get() = url.matches(Regex("https://[a-z0-9-]+[.]supabase[.]co")) &&
+    val valid get() = (url.matches(Regex("https://[a-z0-9-]+[.]supabase[.]co")) || BuildConfig.DEBUG && url.matches(LOCAL)) &&
         key.matches(Regex("sb_publishable_[A-Za-z0-9_-]+"))
     val host get() = url.substringAfter("://")
+
+    private companion object {
+        /** `supabase start` on the developer's own computer, which only a debug build may talk to. */
+        val LOCAL = Regex("http://(127[.]0[.]0[.]1|10[.]0[.]2[.]2):[0-9]{2,5}")
+    }
 }
 
 /** [seconds] is how long [access] is good for, counted from when it arrived. */

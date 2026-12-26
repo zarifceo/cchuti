@@ -1,0 +1,147 @@
+{
+  "id": "south-korea",
+  "iso": "KR",
+  "name": "South Korea",
+  "nameBn": "দক্ষিণ কোরিয়া",
+  "hub": "Seoul",
+  "tripIdea": "Palaces and markets in Seoul, then the coast at Busan or Jeju island.",
+  "passport": "Ordinary Bangladeshi passport",
+  "checkedOn": "2026-12-26",
+  "visa": {
+    "kind": "embassy",
+    "status": "open",
+    "statusNote": "",
+    "headline": "Visa required; book the Dhaka visa centre",
+    "summary": "An ordinary Bangladeshi passport needs a visa before travel, including for Jeju island. K-ETA, the permit for visa-free visitors, is not an option because Bangladesh is not on its country list. Since 2 September 2026 the embassy takes general visa applications only through the Korea Visa Application Center in Banani, Dhaka, by appointment.",
+    "stayDays": null,
+    "stayNote": "No official page we opened says how many days a tourist on a single-entry visa may stay. The visa centre’s page says such a visa is valid for 90 days from issue, but its next line says over 90 days. Check the dates on your visa.",
+    "stayConfirmed": false,
+    "fee": {
+      "label": "Single-entry visa, less than 90 days",
+      "amount": 5000,
+      "currency": "BDT",
+      "perPerson": true,
+      "confirmed": true,
+      "note": "Visa centre’s taka amount for the USD 40 fee. Double entry is BDT 8,750 and multiple entry is BDT 11,250. The embassy says the fee is not refunded if the visa is refused or the application is cancelled."
+    },
+    "extraFees": [
+      {
+        "label": "Visa centre service charge",
+        "amount": 2150,
+        "currency": "BDT",
+        "confirmed": true,
+        "note": "For each application, on top of the visa fee. The embassy’s notice of 27 August 2026 says to pay it online in advance. On 21 December 2026 the centre said online payment was down and fees could be paid at the centre, which lists cash as the way to pay."
+      }
+    ],
+    "processing": {
+      "workingDaysMin": 10,
+      "workingDaysMax": 10,
+      "weekend": "fri_sat",
+      "confirmed": false,
+      "note": "The visa centre says 10 working days minimum and calls this indicative only. It gives no maximum, so 10 days is the shortest time to expect, not a promise."
+    },
+    "applyLeadNote": "No fixed number of days is published. The visa centre says to apply well in advance. Appointments open every Monday, 9:00 to 10:00, for the following week, and extra ones are released daily in the same hour. Add that wait to the 10 working days. After a refusal, the centre advises waiting at least 3 months before you apply again.",
+    "applyUrl": "https://www.visaforkorea-bd.com/schedule-an-appointment.html",
+    "applyHow": "Fill in the e-Form on the Korea Visa Portal, visa.go.kr, and book an appointment for each person on the visa centre’s site. Then apply in person at B&T Nehaleeya Tower, 2nd floor, Plot 80, Block B, Kemal Ataturk Avenue, Banani, Dhaka, Sunday to Thursday, 9:00 to 14:00. The centre said on 17 December 2026 that some portal services are restricted and that the form may be filled in by hand. Anyone who misses an appointment without cancelling it first cannot book again for one month.",
+    "passportMonths": 6
+  },
+  "arrival": [
+    {
+      "name": "Korea e-Arrival card",
+      "url": "https://www.e-arrivalcard.go.kr/",
+      "openDays": 2,
+      "confirmed": true,
+      "note": "The online card is down from 14 December 2026 to 6 January 2027, and its site says the dates may change. Until it works again, fill in a paper arrival card on the plane or at the airport. The online card is free. For arrival on 31 March it can be sent on 29, 30 or 31 March, and it lapses if you do not arrive within 72 hours. You need an arrival card even with a visa."
+    }
+  ],
+  "documents": [
+    { "id": "form", "text": "Visa application form, 5 pages, completed and signed. If you fill it in online, the centre also asks for two copies of the barcode sheets.", "confirmed": true },
+    { "id": "photo", "text": "Two passport-size colour photos, white background, taken within the last 6 months.", "confirmed": true },
+    { "id": "passport", "text": "Passport with at least 6 months of validity and at least 2 blank pages, and two photocopies. The checklist does not say from which date the 6 months count.", "confirmed": true },
+    { "id": "letter", "text": "Cover letter from the applicant.", "confirmed": true },
+    { "id": "itinerary", "text": "Detailed tour plan for Korea, with a hotel reservation slip and an air ticket booking slip.", "confirmed": true },
+    { "id": "bank", "text": "Personal bank statement for the last 6 months, with a solvency certificate.", "confirmed": true },
+    { "id": "tax", "text": "Tax papers for the last two years: tax certificate, acknowledgement receipt and challan copy.", "confirmed": true },
+    { "id": "work", "text": "Employment certificate if available, and a copy of the office ID card. Business owners: company certificate or trade licence, if available, with copies of the first and the current one. Students: recommendation letter from the institute.", "confirmed": true },
+    { "id": "invitation", "text": "Invitation letter and notarised affidavit of support, only if you have them. They are valid for one month.", "confirmed": true }
+  ],
+  "unconfirmed": [
+    "How many days a tourist may stay on a single-entry visa, and how long the visa can be used after it is issued. The visa centre gives a stay, 30 days, only for a double-entry visa.",
+    "How long applications really take. The visa centre gives only a minimum.",
+    "Whether online payment is working again, and so whether the service charge must be paid online before you go.",
+    "Whether every tourist must give fingerprints at the visa centre. Its general page says an application without them will not be processed, but the tourist checklist does not mention them.",
+    "Whether the online e-Arrival card will be back after 6 January 2027 as planned."
+  ],
+  "sources": [
+    {
+      "title": "Embassy of the Republic of Korea in Bangladesh — Opening of the visa centre in Dhaka, 27 August 2026",
+      "url": "https://www.mofa.go.kr/bd-en/brd/m_2124/view.do?seq=760105",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "Embassy of the Republic of Korea in Bangladesh — Tourist visa notice, 22 September 2024",
+      "url": "https://www.mofa.go.kr/bd-en/brd/m_23302/view.do?seq=14",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "Korea Visa Application Center, Dhaka — Visa types, fees and processing time",
+      "url": "https://www.visaforkorea-bd.com/visa-type.html",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "Korea Visa Application Center, Dhaka — Tourist visa (C-3-9) checklist, December 2026",
+      "url": "https://www.visaforkorea-bd.com/assets/pdfs/short-term/Tourist%20Visa%20(C-3-9).pdf",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "Korea Visa Application Center, Dhaka — Address, hours and service charge",
+      "url": "https://www.visaforkorea-bd.com/Dhaka.html",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "Korea Visa Application Center, Dhaka — Book an appointment",
+      "url": "https://www.visaforkorea-bd.com/schedule-an-appointment.html",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "Korea Visa Application Center, Dhaka — Important update, 17 December 2026",
+      "url": "https://www.visaforkorea-bd.com/news/important-update.html",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "Korea Visa Application Center, Dhaka — Online payment disruption, 21 December 2026",
+      "url": "https://www.visaforkorea-bd.com/news/vac-closure.html",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "Korea Visa Application Center, Dhaka — What happens at the centre",
+      "url": "https://www.visaforkorea-bd.com/what-happens-at-centre.html",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "K-ETA, Ministry of Justice of Korea — Eligible countries, in Korean (Bangladesh is not listed)",
+      "url": "https://www.k-eta.go.kr/portal/guide/viewetaalification.do",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "Korea e-Arrival card — Maintenance notice, 14 December 2026 to 6 January 2027",
+      "url": "https://www.e-arrivalcard.go.kr/err/503_eac.html",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "Embassy of the Republic of Korea in Singapore — Visa-Free Entry to Jeju Island, 2 January 2026 (Bangladesh is excluded)",
+      "url": "https://www.mofa.go.kr/sg-en/brd/m_2435/view.do?seq=761394",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "Embassy of the Republic of Korea in Bangladesh — Korea Electronic Arrival Card notice",
+      "url": "https://www.mofa.go.kr/bd-en/brd/m_2124/view.do?seq=760074",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "Ministry of Justice of Korea — Press release on the e-Arrival card, in use from 24 February 2025",
+      "url": "https://www.immigration.go.kr/bbs/immigration_eng/229/478022/download.do",
+      "checkedOn": "2026-12-26"
+    }
+  ]
+}

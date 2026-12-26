@@ -14,7 +14,7 @@ internal data class Reminder(val key: String, val trip: Trip, val kind: Nudge, v
 internal fun EntryStep.key() = "step:" + kind.name.lowercase() + if (name.isEmpty()) "" else ":$name"
 
 /** Days before an application deadline on which to say something. */
-private val notice = listOf(14L, 5L, 1L)
+private val notice = listOf(21L, 8L, 1L)
 
 /** Everything worth saying at [now]. Nights are left in peace. */
 internal fun remindersFor(trips: List<Trip>, atlas: Atlas, catalog: CountryCatalog, today: LocalDate, now: LocalTime): List<Reminder> {

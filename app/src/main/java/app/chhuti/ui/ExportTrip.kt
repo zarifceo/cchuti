@@ -105,7 +105,7 @@ internal object ExportTrip {
 
         if (trip.checklist.isNotEmpty()) { put(Piece.Kind.HEADING, words(R.string.packing)); trip.checklist.forEach { put(Piece.Kind.CHECK, it.name + (home[it.who]?.let { who -> " ($who)" } ?: ""), done = it.done) } }
 
-        val fees = borders.associateWith { trip.visaCost(it)!! }
+        val fees = borders.associateWith { trip.visaCost(it, visits)!! }
         if (trip.costs.isNotEmpty() || fees.isNotEmpty()) {
             put(Piece.Kind.HEADING, words(R.string.part_money))
             fees.forEach { (rules, fee) -> put(Piece.Kind.PRICED, words(R.string.export_visa_fee, if (words.bengali) rules.nameBn else rules.name), fee.taka?.let { words.taka(it) } ?: words(R.string.export_no_rate)) }

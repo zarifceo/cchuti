@@ -1,0 +1,156 @@
+{
+  "id": "qatar",
+  "iso": "QA",
+  "name": "Qatar",
+  "nameBn": "কাতার",
+  "hub": "Doha",
+  "tripIdea": "A short Doha break with Souq Waqif, the museums and a day in the desert.",
+  "passport": "Ordinary Bangladeshi passport",
+  "checkedOn": "2026-12-26",
+  "visa": {
+    "kind": "evisa",
+    "status": "open",
+    "statusNote": "",
+    "headline": "eVisa needed before you travel",
+    "summary": "An ordinary Bangladeshi passport needs a visa before travel. Tourists apply online for the Hayya Tourist Visa (A1). It costs QAR 100, allows one entry and a stay of 30 days, and is not refunded. Visit Qatar’s visa checker says Bangladeshis need a hotel booked through Discover Qatar, or a host in Qatar. Qatar’s health ministry says visitors who need a visa in advance must also buy health insurance before the visa is granted.",
+    "stayDays": 30,
+    "stayNote": "Visit Qatar’s visa checker gives 30 days for a Bangladeshi passport. Hayya says the visa is for one entry. Check the stay printed on your own visa.",
+    "stayConfirmed": true,
+    "fee": {
+      "label": "Hayya Tourist Visa (A1)",
+      "amount": 100,
+      "currency": "QAR",
+      "perPerson": true,
+      "confirmed": true,
+      "note": "Published by Hayya and by Visit Qatar. You pay online after approval, within 14 days, or the application is cancelled. It is not refunded, even if you do not travel."
+    },
+    "extraFees": [
+      {
+        "label": "Visitor health insurance, 30 days",
+        "amount": 50,
+        "currency": "QAR",
+        "confirmed": true,
+        "note": "Health ministry price for each person for each month. The shortest policy is 30 days. A policy from an international insurer that the ministry has approved is also accepted."
+      }
+    ],
+    "processing": {
+      "workingDaysMin": 0,
+      "workingDaysMax": 0,
+      "weekend": "fri_sat",
+      "confirmed": false,
+      "note": "Hayya gives no number of days. Its guide to this visa says processing time may vary, and its FAQ says there is no fixed time for any visa."
+    },
+    "applyLeadNote": "No official page gives a number of days. Hayya’s FAQ recommends applying well in advance. It also says to consider booking your flight after the visa is approved.",
+    "applyUrl": "https://hayya.qa/",
+    "applyHow": "Create an account on hayya.qa or in the Hayya To Qatar app, choose the Tourist Visa (A1) and upload the documents. Hayya says a hotel booking through Discover Qatar needs initial approval, so wait for that before you book. When Hayya asks for your accommodation details you have 30 days to send them. Pay after approval. People with a valid visa or residence permit from the USA, the UK, Canada, Australia, New Zealand or a Schengen country can choose the A3 visa instead, and Gulf residents the A2 visa, for the same fee.",
+    "passportMonths": 3
+  },
+  "arrival": [],
+  "documents": [
+    {
+      "id": "passport",
+      "text": "Passport copy. The passport must be valid for at least 3 months from the day you arrive.",
+      "confirmed": true
+    },
+    {
+      "id": "names",
+      "text": "Your name typed the way Hayya’s guide for Bangladeshi passports shows: given names first, then the surname, then your father’s name. The last part of your father’s name goes in the last name box.",
+      "confirmed": true
+    },
+    {
+      "id": "photo",
+      "text": "A recent personal photo.",
+      "confirmed": true
+    },
+    {
+      "id": "accommodation",
+      "text": "A hotel booked through Discover Qatar, or a host in Qatar, for every night of the trip. A host must be a Qatar resident with a valid Qatar ID and must sign up on Hayya.",
+      "confirmed": true
+    },
+    {
+      "id": "ticket",
+      "text": "Return flight ticket.",
+      "confirmed": true
+    },
+    {
+      "id": "insurance",
+      "text": "Health insurance for Qatar for the whole stay, from a company registered with or approved by its health ministry.",
+      "confirmed": true
+    },
+    {
+      "id": "children",
+      "text": "Children need a visa too. Those under 18 can be added to a parent’s application.",
+      "confirmed": true
+    },
+    {
+      "id": "visa-copy",
+      "text": "A clear copy of the approved visa, shown with your passport.",
+      "confirmed": true
+    }
+  ],
+  "unconfirmed": [
+    "How long Hayya takes to decide.",
+    "What Discover Qatar charges for a hotel, and whether it pays the money back if the visa is refused. Its website could not be opened.",
+    "When the insurance has to be bought. The health ministry says before the visa is granted, but Hayya’s own list for this visa leaves it out and Visit Qatar says it can be bought on arrival.",
+    "Whether a ticket has to be bought before approval. Hayya lists a return ticket as a requirement and also says to consider booking the flight after approval.",
+    "Whether the A3 visa needs a hotel booking. Visit Qatar says it does not, but Hayya’s steps for it include confirming your accommodation.",
+    "Whether the Qatar embassy in Dhaka gives any other advice. Its website could not be opened safely."
+  ],
+  "sources": [
+    {
+      "title": "Visit Qatar — Visas",
+      "url": "https://visitqatar.com/intl-en/plan-your-trip/visas",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "Visit Qatar — Visa checker, answer for Bangladesh (page data)",
+      "url": "https://visitqatar.com/bin/api/visas.v1.json?code=bd",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "Hayya — Official visa portal",
+      "url": "https://hayya.qa/",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "Hayya — Frequently asked questions",
+      "url": "https://hayya.qa/en/faq",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "Hayya — How to apply for the Tourist Visa (A1), updated 25 May 2026 (PDF)",
+      "url": "https://beta-cms.hayya.qa/wp-content/uploads/2023/10/Tourist-Visa-A1-1.pdf",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "Hayya — Name guide for Bangladeshi passports, September 2025 (PDF)",
+      "url": "https://beta-cms.hayya.qa/wp-content/uploads/2025/10/Bangladesh-Passport-edits-v05.pdf",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "Qatar Ministry of Interior — Visit visas",
+      "url": "https://portal.moi.gov.qa/qatarvisas/",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "Qatar Ministry of Public Health — Visitors’ health insurance",
+      "url": "https://www.moph.gov.qa/english/departments/ministeroffice/hfid/Pages/Health-Insurance-Scheme.aspx",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "Qatar Ministry of Public Health — Health insurance FAQs",
+      "url": "https://www.moph.gov.qa/english/departments/ministeroffice/hfid/Pages/FAQs.aspx",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "Qatar Ministry of Public Health — Visitor guide to medical care, March 2025 (PDF)",
+      "url": "https://www.moph.gov.qa/english/departments/ministeroffice/hfid/Documents/Visitor-Guide-to-Medical-Care-in-Qatar-English.pdf",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "Visit Qatar — Health insurance policy",
+      "url": "https://visitqatar.com/intl-en/plan-your-trip/healthcare/health-insurance",
+      "checkedOn": "2026-12-26"
+    }
+  ]
+}

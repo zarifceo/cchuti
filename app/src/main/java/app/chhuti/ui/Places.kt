@@ -310,7 +310,7 @@ private fun t0(context: android.content.Context, id: Int) = context.getString(id
     val fee = rules.visa.fee
     Card {
         Hint(t(R.string.cost))
-        val cost = view?.trip?.visaCost(rules)
+        val cost = view?.trip?.visaCost(rules, view.visits)
         if (cost?.taka != null) {
             Strong(t(R.string.for_group, taka(cost.taka)))
         }
@@ -320,22 +320,22 @@ private fun t0(context: android.content.Context, id: Int) = context.getString(id
         if (fee.note.isNotBlank()) Text(fee.note, style = MaterialTheme.typography.bodySmall)
         rules.visa.extraFees.forEach { extra ->
             HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
-            FeeLine(extra.label, extra.amount, extra.currency, extra.confirmed)
+            FeeLine(extra.label, extra.amount, extra.currency, extra.confirmed, extra.perNight)
             if (extra.note.isNotBlank()) Text(extra.note, style = MaterialTheme.typography.bodySmall)
         }
     }
     if (view != null && view.canEdit) {
         if (fee.laterFeeBdt != null) Switched(t(R.string.first_visit), view.trip.nepalFirstVisitThisYear) { on -> view.edit { it.copy(nepalFirstVisitThisYear = on) } }
-        view.trip.visaCost(rules)?.let { cost ->
+        view.trip.visaCost(rules, view.visits)?.let { cost ->
             (listOf(fee.currency) + rules.visa.extraFees.map { it.currency }).filter { it != "BDT" && (it in cost.missingRates || it in view.trip.rates) }.distinct().forEach { code -> RateField(view, code) }
         }
     }
 }
 
-@Composable private fun FeeLine(label: String, amount: Double, currency: String, confirmed: Boolean) {
+@Composable private fun FeeLine(label: String, amount: Double, currency: String, confirmed: Boolean, perNight: Boolean = false) {
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
         Text(label, Modifier.weight(1f))
-        Text(if (amount == 0.0) t(R.string.free) else num(plainAmount(amount)) + " " + currency, style = MaterialTheme.typography.titleSmall)
+        Text(if (amount == 0.0) t(R.string.free) else (num(plainAmount(amount)) + " " + currency).let { if (perNight) t(R.string.per_night, it) else it }, style = MaterialTheme.typography.titleSmall)
     }
     if (!confirmed) Unsure()
 }
@@ -356,9 +356,13 @@ internal fun plainAmount(amount: Double): String = amount.toBigDecimal().stripTr
     Banner(verdictText(result), modifier, fitTone(result.fit), t(fitName(result.fit)))
 }
 
+/** Published processing times are often the shortest ones, so while there is still time this asks for a week more. */
+@Composable internal fun applyText(result: Assessment, by: LocalDate): String =
+    t(when { Issue.DEADLINE_PASSED in result.issues -> R.string.apply_by_passed; Issue.DEADLINE_CLOSE in result.issues -> R.string.apply_by; else -> R.string.apply_by_better }, longDate(Dates.format(by)))
+
 @Composable internal fun verdictText(result: Assessment): String = buildList {
     val visa = result.country.visa
-    result.applyBy?.let { add(t(if (Issue.DEADLINE_PASSED in result.issues) R.string.apply_by_passed else R.string.apply_by, longDate(Dates.format(it)))) }
+    result.applyBy?.let { add(applyText(result, it)) }
     if (Issue.NOT_OPEN_YET in result.issues) result.applyFrom?.let { add(t(R.string.apply_from, longDate(Dates.format(it)))) }
     if (result.applyBy == null && VisaEngine.needsApplication(result.country)) add(t(R.string.no_deadline_known))
     if (!VisaEngine.needsApplication(result.country)) add(t(if (visa.kind == "visa_free") R.string.no_application else R.string.at_border))

@@ -1,0 +1,136 @@
+{
+  "id": "turkiye",
+  "iso": "TR",
+  "name": "Türkiye",
+  "nameBn": "তুরস্ক",
+  "hub": "Istanbul",
+  "tripIdea": "Istanbul’s mosques and bazaars, then a few days in Cappadocia.",
+  "passport": "Ordinary Bangladeshi passport",
+  "checkedOn": "2026-12-26",
+  "visa": {
+    "kind": "embassy",
+    "status": "open",
+    "statusNote": "",
+    "headline": "Visa required before you travel",
+    "summary": "An ordinary Bangladeshi passport needs a visa. Most tourists apply in person at the Mosaic Visa centre in Banani, Dhaka, and the Turkish consulate decides. The centre says this usually takes around 45 days. A one-month e-Visa is only for people who hold a valid visa or residence permit from a Schengen country, the USA, the UK or Ireland and meet the other conditions.",
+    "stayDays": null,
+    "stayNote": "The consulate decides how long you may stay. Turkish rules allow at most 90 days in any 180 days. The e-Visa is for one trip by air of up to 30 days.",
+    "stayConfirmed": false,
+    "fee": {
+      "label": "Single-entry visa, 3 months",
+      "amount": 25740,
+      "currency": "BDT",
+      "perPerson": true,
+      "confirmed": true,
+      "note": "Visa centre price list, read on 26 December 2026. It does not say whether the centre’s service fee and the insurance are included. A multiple-entry visa for 3 months is BDT 41,340, and there is no refund if the consulate gives a single-entry visa instead. Paid in cash in taka, and not refunded if the visa is refused."
+    },
+    "processing": {
+      "workingDaysMin": 20,
+      "workingDaysMax": 30,
+      "weekend": "fri_sat",
+      "confirmed": false,
+      "note": "The consulate decides how long it takes. The visa centre’s home page says up to 4 to 6 weeks, counted here as 20 to 30 working days. Its FAQ says usually around 45 days, and sometimes longer."
+    },
+    "applyLeadCalendarDays": 45,
+    "applyLeadNote": "Apply as close to 90 days before travel as you can. The visa centre’s document page says no more than 90 days before, while its FAQ advises at least 90 days before. Chhuti uses 45 days as the latest date, because the centre says a decision usually takes around 45 days. It can take longer. The foreign ministry’s general advice is at least one month.",
+    "applyEarliestCalendarDays": 90,
+    "applyUrl": "https://mosaicvisa.com/dhaka/?lang=en",
+    "applyHow": "Book a free appointment on the Mosaic Visa site, then apply in person at House 77, Block M, Road 11, Banani, Dhaka, Sunday to Thursday, 9:00 to 16:00. The centre’s news page says by appointment only; its FAQ says you can come without one for a lounge charge of BDT 8,223. Fingerprints are taken from age 11. The consulate may ask for an interview. An application cannot be withdrawn while a decision is pending. If you qualify for the e-Visa, apply on www.evisa.gov.tr.",
+    "passportMonths": 8
+  },
+  "arrival": [],
+  "documents": [
+    {
+      "id": "passport",
+      "text": "Passport valid for at least 8 months beyond your travel date, with at least 2 empty pages. Bring your previous passports and 3 copies of the photo page.",
+      "confirmed": true
+    },
+    {
+      "id": "photos",
+      "text": "3 biometric photos, size 2x2, with a white background, on matte paper, taken in the last 6 months.",
+      "confirmed": true
+    },
+    {
+      "id": "identity",
+      "text": "Copy of the national ID card and a proof of address, such as an electricity bill, each attested by a notary public.",
+      "confirmed": true
+    },
+    {
+      "id": "insurance",
+      "text": "Travel health insurance for Türkiye. The centre includes it in its package fee and says only it can arrange it.",
+      "confirmed": true
+    },
+    {
+      "id": "flight",
+      "text": "Flight reservation in your full legal name. The centre says not to buy tickets until the visa is issued and your passport is back.",
+      "confirmed": true
+    },
+    {
+      "id": "hotel",
+      "text": "Hotel reservation in your name for the whole stay, with the same dates as the flights.",
+      "confirmed": true
+    },
+    {
+      "id": "bank",
+      "text": "Original bank statement for the last 3 months and an original bank solvency certificate. The centre says individual applicants aged 18 or over must use their own. Only parents can sponsor under 18s.",
+      "confirmed": true
+    },
+    {
+      "id": "work",
+      "text": "Covering letter and work papers. Employees: original no-objection certificate (NOC), visiting card and office ID. Business owners: trade licence in English and company papers. Both: income tax return or TIN. Doctors, lawyers and retired people: professional certificate or retirement letter. All but the covering letter, NOC and cards must be attested by a notary public.",
+      "confirmed": true
+    },
+    {
+      "id": "children",
+      "text": "Under 18s: written approval from both parents. The centre wants it signed in front of its staff, and its FAQ says the form must be stamped by the municipality.",
+      "confirmed": true
+    }
+  ],
+  "unconfirmed": [
+    "Which 90-day rule the visa centre applies. Its FAQ says to apply at least 90 days before travel, and its document page says no more than 90 days before.",
+    "How long a decision takes. The centre’s home page says up to 4 to 6 weeks and its FAQ says around 45 days.",
+    "How many days the consulate gives a tourist.",
+    "The e-Visa fee and its full conditions. The official e-Visa site could not be read.",
+    "Whether the BDT 25,740 includes the centre’s service charge and the insurance.",
+    "Whether one adult’s bank papers can cover a husband, wife or other adult in the family.",
+    "Whether you can still come without an appointment. The centre’s FAQ says yes, for the lounge charge, but its news page says by appointment only.",
+    "The embassy’s own notice about the visa centre. The embassy website could not be opened safely, so ask the embassy whether Mosaic Visa is still its centre before you pay."
+  ],
+  "sources": [
+    {
+      "title": "Turkish Foreign Ministry — Visa information by country",
+      "url": "https://www.mfa.gov.tr/visa-information-for-foreigners.en.mfa",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "Turkish Foreign Ministry — General information about visas",
+      "url": "https://www.mfa.gov.tr/general-information-about-turkish-visas.en.mfa",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "Mosaic Visa Dhaka — Türkiye visa application centre",
+      "url": "https://mosaicvisa.com/dhaka/?lang=en",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "Mosaic Visa Dhaka — Required documents",
+      "url": "https://mosaicvisa.com/dhaka/visa-required-documents.php?lang=en",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "Mosaic Visa Dhaka — Visa and service charges",
+      "url": "https://mosaicvisa.com/dhaka/general-visa-service-charges.php?lang=en",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "Mosaic Visa Dhaka — Frequently asked questions",
+      "url": "https://mosaicvisa.com/dhaka/faq.php?lang=en",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "Mosaic Visa Dhaka — News and notifications",
+      "url": "https://mosaicvisa.com/dhaka/general-news.php?lang=en",
+      "checkedOn": "2026-12-26"
+    }
+  ]
+}

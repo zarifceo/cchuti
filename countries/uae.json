@@ -1,0 +1,156 @@
+{
+  "id": "uae",
+  "iso": "AE",
+  "name": "United Arab Emirates",
+  "nameBn": "সংযুক্ত আরব আমিরাত",
+  "hub": "Dubai",
+  "tripIdea": "Old and new Dubai, with a day trip to the Sheikh Zayed Grand Mosque in Abu Dhabi.",
+  "passport": "Ordinary Bangladeshi passport",
+  "checkedOn": "2026-12-26",
+  "visa": {
+    "kind": "required_before_travel",
+    "status": "limited",
+    "statusNote": "The UAE government portal, updated on 23 December 2026, says UAE embassies do not issue tourist visas and that an airline, hotel or tour company applies for you. No official page we opened says whether applications for ordinary Bangladeshi passports are being approved now. Get a written answer from the company before you pay.",
+    "headline": "Visa required before you travel",
+    "summary": "The UAE foreign ministry lists Bangladesh as needing a visa. For the usual tourist visa, a UAE airline, hotel or licensed tour company applies for you. A five-year visa needs no sponsor but asks for a bank balance of USD 4,000. A relative or friend living in the UAE can also apply for a visit visa. No official page we opened says whether Bangladeshi applications are being approved now, so ask before you pay.",
+    "stayDays": 30,
+    "stayNote": "This is the one-month visa. The immigration authority also lists stays of 60 and 90 days, so ask for one of those visas if your trip is longer. You must enter within 60 days of issue. The five-year visa allows up to 90 days a visit and 180 days a year.",
+    "stayConfirmed": true,
+    "fee": {
+      "label": "Immigration charges, one month, single entry",
+      "amount": 300,
+      "currency": "AED",
+      "perPerson": true,
+      "confirmed": false,
+      "note": "Fee not confirmed. The immigration authority lists AED 100 for the application, AED 100 for one month and AED 100 for the smart service. The airline, hotel or agent that applies may ask for a different price. The authority also lists a deposit of AED 1,000, which can be refunded after you leave, and a deposit charge of AED 20. Its May 2024 guide says a tourist’s children under 18 are exempt from the deposit. For the five-year visa that guide lists AED 700 in charges and a deposit of AED 3,000."
+    },
+    "processing": {
+      "workingDaysMin": 2,
+      "workingDaysMax": 4,
+      "weekend": "sat_sun",
+      "confirmed": false,
+      "note": "The immigration authority lists 2 days, and its FAQ says 48 hours once all requirements are met. An undated Abu Dhabi government page says three to four business days. No figure is published for Bangladeshi applicants, and the company that applies needs its own time, so no latest date is worked out here."
+    },
+    "applyLeadNote": "No official page gives a number of days. Ask the airline, hotel or agent how long approval is taking for Bangladeshi passports before you buy anything that cannot be refunded. Abu Dhabi’s tourism site, read on 26 December 2026, also mentions flight disruptions and says to check with your airline.",
+    "applyUrl": "https://u.ae/en/information-and-services/visa-and-emirates-id/Types-of-visas/tourist-visa",
+    "applyHow": "Ask the UAE airline you will fly with, the UAE hotel you will stay in, or a licensed tour company to apply. The government portal names Emirates, Etihad, flydubai and Air Arabia. The company sends it to the federal immigration authority (ICP) or to Dubai’s own immigration office. The portal says not to pay or send passport copies until you are sure an agent is genuine, and that the UAE embassy can help you check: House 191, Road 69, Gulshan 2, Dhaka, phone +880 2 2222 84295. Check the finished visa online: on the site of Dubai’s immigration office if Dubai issued it, or on the ICP site if not.",
+    "passportMonths": 6
+  },
+  "arrival": [],
+  "documents": [
+    {
+      "id": "passport",
+      "text": "Passport valid for at least 6 months from the day you enter the UAE, and a copy of it.",
+      "confirmed": true
+    },
+    {
+      "id": "photo",
+      "text": "Colour photo with a white background.",
+      "confirmed": true
+    },
+    {
+      "id": "ticket",
+      "text": "A return ticket, or a ticket onwards to another country.",
+      "confirmed": true
+    },
+    {
+      "id": "insurance",
+      "text": "Health insurance that is valid in the UAE.",
+      "confirmed": true
+    },
+    {
+      "id": "sponsor",
+      "text": "A booking with whoever applies for you. Airlines ask you to fly with them. Hotels and agents ask for a ticket and a room booking made through them.",
+      "confirmed": true
+    },
+    {
+      "id": "tour-programme",
+      "text": "Tour programme statement, if a tour company applies.",
+      "confirmed": true
+    },
+    {
+      "id": "five-year-visa",
+      "text": "Five-year visa only: proof of a bank balance of USD 4,000, or the same in another currency, over the last 6 months, and 180 days of health insurance.",
+      "confirmed": true
+    },
+    {
+      "id": "relative",
+      "text": "If a relative or friend in the UAE applies: proof of how you are related, and a monthly salary of at least AED 4,000 for a parent, husband, wife or child, AED 8,000 for other close relatives, or AED 15,000 for a friend.",
+      "confirmed": true
+    }
+  ],
+  "unconfirmed": [
+    "Whether the UAE is giving tourist visas to ordinary Bangladeshi passport holders now. Unofficial reports about limits disagree with each other, and no official page we opened mentions any.",
+    "What an airline, hotel or agent charges, and whether the traveller has to pay the AED 1,000 deposit.",
+    "Dubai’s own fees and rules. The website of Dubai’s immigration office could not be opened.",
+    "The visa terms of Emirates, Etihad, flydubai and Air Arabia for passengers from Bangladesh. Their pages could not be opened.",
+    "How long approval takes for Bangladeshi applicants."
+  ],
+  "sources": [
+    {
+      "title": "UAE government portal — Tourist visa, updated 23 December 2026",
+      "url": "https://u.ae/en/information-and-services/visa-and-emirates-id/Types-of-visas/tourist-visa",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "UAE government portal — Who needs a visa, and passport validity, updated 13 July 2026",
+      "url": "https://u.ae/en/information-and-services/visa-and-emirates-id/Visa-information/do-you-need-an-entry-permit-or-a-visa-to-enter-the-uae",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "UAE government portal — Avoiding visa fraud, updated 10 November 2026",
+      "url": "https://u.ae/en/information-and-services/visa-and-emirates-id/Visa-information/tips-to-avoid-labour-and-visa-fraud",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "UAE Ministry of Foreign Affairs — Visa rules by nationality",
+      "url": "https://www.mofa.gov.ae/en/visa-exemptions-for-non-citizen",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "UAE Ministry of Foreign Affairs — Visa on arrival for six nationalities, 25 June 2026",
+      "url": "https://www.mofa.gov.ae/en/mediahub/news/2026/6/25/uae-grants-visa-on-arrival",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "UAE Embassy in Dhaka",
+      "url": "https://www.mofa.gov.ae/en/missions/dhaka",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "UAE immigration authority (ICP) — Visa service terms, fees and documents",
+      "url": "https://icp.gov.ae/en/services-details/?serviceid=64afe3c1035448005bd52e60",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "UAE immigration authority (ICP) — Frequently asked questions",
+      "url": "https://icp.gov.ae/en/faq/",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "UAE immigration authority (ICP) — Services guide, May 2024 (PDF)",
+      "url": "https://icp.gov.ae/wp-content/themes/ica_v3/assets/images/servicesGuideEN2024.pdf",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "UAE government portal — Fact sheet, working days",
+      "url": "https://u.ae/en/about-the-uae/fact-sheet",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "Abu Dhabi Residents Office — Visas (undated)",
+      "url": "https://adro.gov.ae/Visas",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "Visit Abu Dhabi — Getting a visa, with a notice about flights",
+      "url": "https://visitabudhabi.ae/en/plan-your-trip/travelling-to-abu-dhabi/getting-a-visa",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "Visit Abu Dhabi — Travel advisory",
+      "url": "https://visitabudhabi.ae/en/plan-your-trip/essential-info/travel-advisory",
+      "checkedOn": "2026-12-26"
+    }
+  ]
+}

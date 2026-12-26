@@ -87,7 +87,7 @@ internal fun suggest(wish: Wish, atlas: Atlas, rules: (String) -> CountryFile?, 
         val fare = wish.fares[country.id]
         val fees = if (visa == null) 0L.takeIf { home } else visa.cost.taka
         val daily = if (wish.budget <= 0 || fees == null || wish.people == 0) null else (wish.budget - fees - (fare ?: 0) * wish.people) / wish.people / wish.days
-        val level = if (home) 1.0 else prices[country.id]?.level
+        val level = if (home) 1.0 else prices[country.iso]?.level
         val worth = if (daily != null && level != null && level > 0) (daily / level).roundToLong() else null
         val answer = when (visa?.fit) {
             null -> if (home) Answer.YES else Answer.UNKNOWN

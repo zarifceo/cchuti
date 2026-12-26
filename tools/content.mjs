@@ -1,7 +1,7 @@
 // Checks the content files the app ships with. Used by content.test.mjs, and from the command line:
-//   node tools/content.mjs countries/*.json destinations/*.json
+//   node tools/content.mjs countries/*.json countries/bn/*.json destinations/*.json
 import { readFileSync } from "node:fs"
-import { basename, dirname } from "node:path"
+import { basename, dirname, join } from "node:path"
 
 const slug = /^[a-z0-9]+(-[a-z0-9]+)*$/
 const day = /^20\d\d-\d\d-\d\d$/
@@ -63,7 +63,7 @@ export function checkCountry(data, id) {
   money(v.fee, "visa.fee", c)
   need(typeof v.fee?.perPerson === "boolean", "visa.fee.perPerson is missing")
   maybe(v.fee?.approxBdtPerPerson, "visa.fee.approxBdtPerPerson", count)
-  for (const fee of v.extraFees ?? []) money(fee, "visa.extraFees", c)
+  for (const fee of v.extraFees ?? []) { money(fee, "visa.extraFees", c); maybe(fee.perNight, "visa.extraFees.perNight", v => typeof v === "boolean") }
   const p = v.processing ?? {}
   need(count(p.workingDaysMin) && count(p.workingDaysMax) && p.workingDaysMin <= p.workingDaysMax, "visa.processing days are invalid")
   need(weekends.includes(p.weekend), `visa.processing.weekend is unknown: ${p.weekend}`)
@@ -142,10 +142,61 @@ export function checkDestination(data, id) {
   return c.problems
 }
 
+const words = { one: 1, once: 1, two: 2, twice: 2, both: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12, half: 0.5, fifteen: 15, twenty: 20, thirty: 30, ninety: 90 }
+/** The numbers in a text, whichever digits it uses. "১,৫০০" and "1,500" are the same number. */
+export function numbers(text) {
+  const plain = text.replace(/[০-৯]/g, d => String.fromCharCode(d.charCodeAt(0) - 0x09e6 + 48))
+  return (plain.match(/\d+(?:[,.]\d+)*/g) ?? []).map(n => Number(n.replace(/,/g, "").replace(/^(\d+)\.(\d+)\..*$/, "$1.$2")))
+}
+
+/** Every text a reader sees in a country file, by its place in the file. Names, dates, amounts and links stay in the English file. */
+export function countryTexts(data) {
+  const v = data.visa ?? {}
+  const found = { tripIdea: data.tripIdea, passport: data.passport }
+  for (const key of ["headline", "summary", "statusNote", "stayNote", "applyLeadNote", "applyHow"]) found[`visa.${key}`] = v[key]
+  for (const key of ["label", "note"]) found[`visa.fee.${key}`] = v.fee?.[key]
+  found["visa.processing.note"] = v.processing?.note
+  ;(v.extraFees ?? []).forEach((fee, i) => { for (const key of ["label", "note"]) found[`visa.extraFees.${i}.${key}`] = fee[key] })
+  ;(data.arrival ?? []).forEach((form, i) => { found[`arrival.${i}.note`] = form.note })
+  ;(data.documents ?? []).forEach((paper, i) => { found[`documents.${i}.text`] = paper.text })
+  ;(data.unconfirmed ?? []).forEach((text, i) => { found[`unconfirmed.${i}`] = text })
+  return Object.fromEntries(Object.entries(found).filter(([, text]) => typeof text === "string" && text.trim()))
+}
+
+function leaves(value, path = "") {
+  if (value !== null && typeof value === "object") return Object.entries(value).flatMap(([key, inner]) => leaves(inner, path ? `${path}.${key}` : key))
+  return [[path, value]]
+}
+
+/** The Bengali text beside a country file: the same shape, nothing but text, nothing missing and no number changed. */
+export function checkBengaliCountry(base, bn) {
+  const problems = []
+  const wanted = countryTexts(base)
+  const given = Object.fromEntries(leaves(bn))
+  for (const list of ["visa.extraFees", "arrival", "documents", "unconfirmed"]) {
+    const [a, b] = [base, bn].map(file => list.split(".").reduce((at, key) => at?.[key], file)?.length ?? 0)
+    if (a !== b) problems.push(`${list} has ${b} entries instead of ${a}`)
+  }
+  for (const path of Object.keys(given)) if (!(path in wanted)) problems.push(`${path} does not belong here`)
+  for (const [path, english] of Object.entries(wanted)) {
+    const text = given[path]
+    if (typeof text !== "string" || !bengali.test(text)) { problems.push(`${path} is missing or not Bengali`); continue }
+    const from = numbers(english), to = numbers(text)
+    const spelled = english.toLowerCase().match(/[a-z]+/g)?.flatMap(word => words[word] ?? []) ?? []
+    const lost = from.filter(n => !to.includes(n)), extra = to.filter(n => !from.includes(n) && !spelled.includes(n))
+    if (lost.length) problems.push(`${path} lost the number ${lost.join(", ")}`)
+    if (extra.length) problems.push(`${path} has a number the English text doesn't: ${extra.join(", ")}`)
+    if (/[\u0980-\u09ff]\.(\s|$)/.test(text)) problems.push(`${path} ends a sentence with a full stop instead of ।`)
+  }
+  if ((given["visa.headline"] ?? "").length > 90) problems.push("visa.headline is too long for a card")
+  return problems
+}
+
 export function checkFile(path) {
   const id = basename(path, ".json")
   let data
   try { data = JSON.parse(readFileSync(path, "utf8")) } catch (e) { return [`not valid JSON: ${e.message}`] }
+  if (basename(dirname(path)) === "bn") return checkBengaliCountry(JSON.parse(readFileSync(join(dirname(dirname(path)), basename(path)), "utf8")), data)
   return (data.visa || basename(dirname(path)) === "countries" ? checkCountry : checkDestination)(data, id)
 }
 

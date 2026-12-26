@@ -1,0 +1,104 @@
+{
+  "id": "japan",
+  "iso": "JP",
+  "name": "Japan",
+  "nameBn": "জাপান",
+  "hub": "Tokyo",
+  "tripIdea": "Tokyo and Kyoto by train, with temples, gardens and city food.",
+  "passport": "Ordinary Bangladeshi passport",
+  "checkedOn": "2026-12-26",
+  "visa": {
+    "kind": "embassy",
+    "status": "open",
+    "statusNote": "",
+    "headline": "Visa required; apply through the visa centre",
+    "summary": "An ordinary Bangladeshi passport needs a visa before travel. Japan’s foreign ministry says the visa-free arrangement with Bangladesh has been suspended since 1989. Tourists apply at the Japan visa centre in Bangladesh, run by VFS Global for the Embassy of Japan. The centre’s page says Bangladeshi nationals pay no visa fee, only a service charge of BDT 2,090. That page was last changed on 19 May 2026, so ask the centre to confirm the fee before you apply.",
+    "stayDays": 90,
+    "stayNote": "The visa centre says a tourist visa is for a stay of up to 90 days. That is the maximum. Japan’s tourism organization says some nationalities may be given 15 or 30 days, so check the number of days on the visa.",
+    "stayConfirmed": false,
+    "fee": {
+      "label": "Tourist visa fee, Bangladeshi nationals",
+      "amount": 0,
+      "currency": "BDT",
+      "perPerson": true,
+      "confirmed": false,
+      "note": "Fee not confirmed. The visa centre’s page says there is no visa fee for Bangladeshi nationals, but it was last changed on 19 May 2026 and the embassy’s own site could not be opened to check it. Ask before you pay."
+    },
+    "extraFees": [
+      {
+        "label": "Visa centre service charge",
+        "amount": 2090,
+        "currency": "BDT",
+        "confirmed": true,
+        "note": "For each application, tax included. Paid in cash and not refunded. It applies even when there is no visa fee."
+      }
+    ],
+    "processing": {
+      "workingDaysMin": 5,
+      "workingDaysMax": 5,
+      "weekend": "fri_sat",
+      "confirmed": false,
+      "note": "The visa centre says it usually takes five working days and calls this indicative only. It gives no maximum, and some cases take longer, for example when there is an interview. Do not plan on five days."
+    },
+    "applyLeadNote": "No fixed number of days is published. The visa centre says to apply in advance, and that an application more than three months before travel may not be accepted. Ask the centre how long the wait for an appointment is, and start early.",
+    "applyEarliestCalendarDays": 90,
+    "applyUrl": "https://www.vfsglobal.com/one-pager/japan/bangladesh/english/index.html",
+    "applyHow": "Submit the form and documents at the Japan visa centre run by VFS Global. Its visa page has the tourist checklist, the form and a link to the centre’s main site. We could not open that main site on 26 December 2026. Check it for the address, hours and booking steps."
+  },
+  "arrival": [
+    {
+      "name": "Visit Japan Web",
+      "url": "https://services.digital.go.jp/en/visit-japan-web",
+      "confirmed": true,
+      "note": "Optional. You can fill in the immigration and customs forms online before travel and show a 2D code on arrival. The customs declaration itself is required for every passenger, and paper forms are available on the plane or at customs."
+    }
+  ],
+  "documents": [
+    { "id": "passport", "text": "Valid passport. The checklist does not give a minimum validity.", "confirmed": true },
+    { "id": "form", "text": "One visa application form.", "confirmed": true },
+    { "id": "photo", "text": "One photo, 2 x 1.4 inches, taken within the last 6 months.", "confirmed": true },
+    { "id": "flight", "text": "Flight itinerary with the flight number and the arrival and departure dates. Neither a booking nor a paid ticket is required when you apply.", "confirmed": true },
+    { "id": "funds", "text": "If you pay for the trip yourself, one of these: an income certificate or tax return issued by a public agency, or a bank statement or balance certificate.", "confirmed": true },
+    { "id": "itinerary", "text": "Itinerary in Japan: what you plan to do, and the name, address and phone number of each hotel. Neither a booking nor payment is required when you apply.", "confirmed": true },
+    { "id": "extra", "text": "The embassy may ask for more documents while it processes the visa.", "confirmed": true }
+  ],
+  "unconfirmed": [
+    "Whether Bangladeshi nationals still pay no visa fee. Japan is reported to have raised its visa fees on 1 July 2026, after the visa centre’s page was last changed. Search results for other Japanese embassies still show Bangladesh as exempt, but no Japanese government visa page could be opened to check.",
+    "How long the whole process takes. Search results for the embassy’s site mention 7 working days, and a wait of more than a month for an appointment in busy seasons. Its pages would not open, and the results may be out of date.",
+    "How many days the embassy gives a Bangladeshi tourist.",
+    "The visa centre’s address, opening hours and booking steps.",
+    "How much passport validity is needed beyond the trip."
+  ],
+  "sources": [
+    {
+      "title": "VFS Global for the Embassy of Japan in Bangladesh — Visa information, Sightseeing / Tourism, last changed 19 May 2026",
+      "url": "https://www.vfsglobal.com/one-pager/japan/bangladesh/english/index.html",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "VFS Global for the Embassy of Japan in Bangladesh — Short-term stay checklist, tourism",
+      "url": "https://www.vfsglobal.com/one-pager/japan/bangladesh/english/pdf/Short_Term_Checklist_Update_tourism.pdf",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "Japan National Tourism Organization — Visa information",
+      "url": "https://www.japan.travel/en/plan/visa-info/",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "Digital Agency, Government of Japan — Visit Japan Web",
+      "url": "https://services.digital.go.jp/en/visit-japan-web",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "Ministry of Foreign Affairs of Japan — Overseas safety page on Bangladesh, in Japanese, 14 January 2026",
+      "url": "https://www.anzen.mofa.go.jp/info/pcsafetymeasure_012.html",
+      "checkedOn": "2026-12-26"
+    },
+    {
+      "title": "Japan Customs — Customs declaration for passengers",
+      "url": "https://www.customs.go.jp/english/summary/passenger.htm",
+      "checkedOn": "2026-12-26"
+    }
+  ]
+}

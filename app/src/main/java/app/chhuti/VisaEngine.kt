@@ -8,7 +8,7 @@ import java.time.temporal.ChronoUnit
 
 /** One charge, in the currency its authority publishes. [taka] is for the whole group and stays null until a rate is known. */
 data class VisaCharge(val label: String, val each: Double, val currency: String, val people: Int, val taka: Long?,
-                      val confirmed: Boolean, val approximate: Boolean = false)
+                      val confirmed: Boolean, val approximate: Boolean = false, val nights: Int = 1)
 
 data class VisaCost(val charges: List<VisaCharge>) {
     val taka: Long? = if (charges.any { it.taka == null }) null else charges.sumOf { it.taka ?: 0 }
@@ -26,7 +26,7 @@ data class Assessment(
     val country: CountryFile,
     val fit: Fit,
     val tripDays: Int,
-    /** The last safe day to apply, and the first day applications are accepted. Null when the rules don't set one. */
+    /** The last day to apply by the published times, and the first day applications are accepted. Null when the rules don't set one. */
     val applyBy: LocalDate?,
     val applyFrom: LocalDate?,
     val cost: VisaCost,
@@ -44,11 +44,11 @@ object VisaEngine {
     const val OLD_DAYS = 60L
 
     fun assess(country: CountryFile, start: LocalDate, end: LocalDate, travellers: List<Traveller>, budgetBdt: Long, today: LocalDate,
-               firstVisitThisYear: Boolean = false, rates: Map<String, BigDecimal> = emptyMap()): Assessment {
+               firstVisitThisYear: Boolean = false, rates: Map<String, BigDecimal> = emptyMap(), nights: Int? = null): Assessment {
         val visa = country.visa
         val days = ChronoUnit.DAYS.between(start, end).toInt() + 1
         val (reviewed, others) = travellers.partition { it.passport == "BD" }
-        val cost = cost(country, reviewed.size, firstVisitThisYear, rates)
+        val cost = cost(country, reviewed.size, firstVisitThisYear, rates, nights ?: (days - 1))
         val applyBy = latestApplyDate(country, start)
         val applyFrom = earliestApplyDate(country, start)
         val taka = cost.taka
@@ -83,7 +83,7 @@ object VisaEngine {
     /** Judges the days actually spent in the country when it is on the route, and the whole trip when it is only being considered. */
     fun assess(country: CountryFile, trip: Trip, today: LocalDate, reference: Map<String, BigDecimal> = emptyMap(), visit: Visit? = null) =
         assess(country, Dates.parse(visit?.first ?: trip.startDate), Dates.parse(visit?.last ?: trip.endDate), trip.travellers, trip.budgetBdt, today,
-            trip.nepalFirstVisitThisYear, reference + trip.takaRates())
+            trip.nepalFirstVisitThisYear, reference + trip.takaRates(), visit?.let { trip.nights(it) })
 
     /** What the group has to do about entry, and when. Used for the preparation list and for reminders. */
     fun steps(country: CountryFile, start: LocalDate): List<EntryStep> = buildList {
@@ -113,7 +113,7 @@ object VisaEngine {
     fun earliestApplyDate(country: CountryFile, departure: LocalDate): LocalDate? =
         country.visa.applyEarliestCalendarDays?.takeIf { it > 0 }?.let { departure.minusDays(it.toLong()) }
 
-    fun cost(country: CountryFile, people: Int, firstVisitThisYear: Boolean, rates: Map<String, BigDecimal>): VisaCost {
+    fun cost(country: CountryFile, people: Int, firstVisitThisYear: Boolean, rates: Map<String, BigDecimal>, nights: Int = 1): VisaCost {
         val fee = country.visa.fee
         val group = if (fee.perPerson) people else minOf(people, 1)
         val main = when {
@@ -126,13 +126,13 @@ object VisaEngine {
                 fee.approxBdtPerPerson.toLong() * group, fee.confirmed, approximate = true)
             else -> charge(fee.label, fee.amount, fee.currency, group, fee.confirmed, rates)
         }
-        return VisaCost(listOf(main) + country.visa.extraFees.map { charge(it.label, it.amount, it.currency, people, it.confirmed, rates) })
+        return VisaCost(listOf(main) + country.visa.extraFees.map { charge(it.label, it.amount, it.currency, people, it.confirmed, rates, if (it.perNight) maxOf(nights, 1) else 1) })
     }
 
-    private fun charge(label: String, amount: Double, currency: String, people: Int, confirmed: Boolean, rates: Map<String, BigDecimal>): VisaCharge {
+    private fun charge(label: String, amount: Double, currency: String, people: Int, confirmed: Boolean, rates: Map<String, BigDecimal>, nights: Int = 1): VisaCharge {
         val rate = if (amount == 0.0 || currency == "BDT") BigDecimal.ONE else rates[currency]
-        val taka = rate?.let { (amount.toBigDecimal() * it * people.toBigDecimal()).setScale(0, RoundingMode.HALF_UP).toLong() }
-        return VisaCharge(label, amount, currency, people, taka, confirmed)
+        val taka = rate?.let { (amount.toBigDecimal() * it * people.toBigDecimal() * nights.toBigDecimal()).setScale(0, RoundingMode.HALF_UP).toLong() }
+        return VisaCharge(label, amount, currency, people, taka, confirmed, nights = nights)
     }
 
     fun subtractWorkingDays(from: LocalDate, workingDays: Int, weekend: String): LocalDate {
@@ -178,9 +178,14 @@ fun Trip.visits(atlas: Atlas): List<Visit> {
     return result.filter { it.country != HOME_COUNTRY }
 }
 
-/** Visa fees as they count towards this trip's budget. Null when the country has no reviewed file. */
-fun Trip.visaCost(country: CountryFile?): VisaCost? =
-    country?.let { VisaEngine.cost(it, travellers.count { person -> person.passport == "BD" }, nepalFirstVisitThisYear, takaRates()) }
+/** Nights spent on this visit. The night after the trip's last day is at home. */
+fun Trip.nights(visit: Visit): Int = (ChronoUnit.DAYS.between(Dates.parse(visit.first), Dates.parse(visit.last)).toInt() + if (visit.last == endDate) 0 else 1).coerceAtLeast(0)
+
+/** Visa fees as they count towards this trip's budget, for its [visits] to that country. Null when the country has no reviewed file. */
+fun Trip.visaCost(country: CountryFile?, visits: List<Visit> = emptyList()): VisaCost? = country?.let {
+    val nights = visits.filter { visit -> visit.country == it.id }.ifEmpty { listOf(Visit(it.id, startDate, endDate)) }.sumOf(::nights)
+    VisaEngine.cost(it, travellers.count { person -> person.passport == "BD" }, nepalFirstVisitThisYear, takaRates(), nights)
+}
 
 /** Switches the trip to a country chosen from the visa comparison, with its first guide city as the base. */
 internal fun Trip.chooseDestination(id: String, atlas: Atlas): Trip = copy(

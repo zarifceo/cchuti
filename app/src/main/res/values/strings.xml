@@ -308,7 +308,9 @@
     <string name="rate_of">Taka for 1 %1$s</string>
     <string name="rate_wrong">Enter a number above zero.</string>
     <string name="apply_by">Apply by %1$s.</string>
-    <string name="apply_by_passed">The last safe day to apply was %1$s.</string>
+    <string name="apply_by_better">Apply by %1$s, better a week earlier.</string>
+    <string name="apply_by_passed">Going by the published times, the last day to apply was %1$s.</string>
+    <string name="per_night">%1$s a night</string>
     <string name="apply_from">Applications open on %1$s.</string>
     <string name="no_deadline_known">No official processing time is known, so apply early.</string>
     <string name="no_application">Nothing to apply for before you travel.</string>

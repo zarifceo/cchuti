@@ -1,0 +1,57 @@
+# Singapore: evidence for the entry rules
+
+Read on 25 and 26 December 2026. One line per fact: what it says | the exact words of the official page | its address.
+
+- ICA: a Bangladeshi travel document needs a visa | You will need a visa to enter Singapore if you are holding a travel document issued by this country. | https://www.ica.gov.sg/information-and-e-services/entry-and-departure/entering-singapore/visa-guidelines/visa-guideline-detail/bangladesh
+- High Commission: ordinary passports need a visa before arrival | Visitors holding ordinary Bangladeshi passports will need to apply for an entry visa prior to their arrival in Singapore. | https://dhaka.mfa.gov.sg/consular-services/visa-information/visa-application/
+- Diplomatic and official passports are exempt | Holders of Bangladeshi Diplomatic and Official passports are exempted from visa requirements. | https://dhaka.mfa.gov.sg/consular-services/visa-information/visa-application/
+- Apply through an authorised agent | Applications must be submitted on-line through one of the High Commission’s Authorised Visa Agents in Dhaka. | https://dhaka.mfa.gov.sg/consular-services/visa-information/visa-application/
+- The High Commission’s page lists the agents | The list of Authorised Visa Agents is appended below. | https://dhaka.mfa.gov.sg/consular-services/visa-information/visa-application/
+- The High Commission’s page was updated on 6 October 2026 | Last updated on 6 October 2026 | https://dhaka.mfa.gov.sg/consular-services/visa-information/visa-application/
+- ICA’s Bangladesh page was updated on 26 October 2026 | Last updated 26 Oct 2026 | https://www.ica.gov.sg/information-and-e-services/entry-and-departure/entering-singapore/visa-guidelines/visa-guideline-detail/bangladesh
+- A visa is not a guarantee of entry | Possession of a valid visa alone does not guarantee entry into Singapore. | https://dhaka.mfa.gov.sg/consular-services/visa-information/visa-application/
+- Length of stay is not tied to the visa | The period of stay granted is shown on the visit pass endorsement given on your passport and it is not tied to the validity of your visa. | https://dhaka.mfa.gov.sg/consular-services/visa-information/visa-application/
+- Stay is decided at the checkpoint | Your period of stay is determined by the electronic visit pass (e-Pass) issued to you at the checkpoint. | https://www.ica.gov.sg/information-and-e-services/entry-and-departure/entering-singapore/visa-guidelines
+- Fee: SGD 30 in taka, without the agent’s fee | Bangladesh Taka equivalent SGD$30/- per Applicant excluding Agent’s Fee. | https://dhaka.mfa.gov.sg/consular-services/visa-information/visa-application/
+- Fee is non-refundable | A S$30 non-refundable processing fee is payable online using a Visa or MasterCard credit/debit card. | https://www.ica.gov.sg/information-and-e-services/entry-and-departure/entering-singapore/visa-guidelines/visa-guideline-detail/bangladesh
+- Processing: at least 5 working days | The processing time for complete visa applications is at least 5 working days (excluding the day of submission). | https://dhaka.mfa.gov.sg/consular-services/visa-information/visa-application/
+- It can take longer | Some applications may take longer to process, especially during peak periods. | https://dhaka.mfa.gov.sg/consular-services/visa-information/visa-application/
+- ICA’s own figure is 3 working days | Your visa application will be processed within three working days (excluding the day of submission). | https://www.ica.gov.sg/information-and-e-services/entry-and-departure/entering-singapore/visa-guidelines/visa-guideline-detail/bangladesh
+- Apply within 30 days before arrival | You are advised to apply for an entry visa within 30 days prior to arrival in Singapore. | https://www.ica.gov.sg/information-and-e-services/entry-and-departure/entering-singapore/visa-guidelines/visa-guideline-detail/bangladesh
+- No applications at ICA counters | ICA does not accept submission of visa applications over the immigration counters. | https://www.ica.gov.sg/information-and-e-services/entry-and-departure/entering-singapore/visa-guidelines
+- Passport six months from arrival | Valid passport with at least six months validity from the date of arrival in Singapore. | https://dhaka.mfa.gov.sg/consular-services/visa-information/visa-application/
+- Form 14A | 1 set of application form, duly completed (Form 14A) | https://dhaka.mfa.gov.sg/consular-services/visa-information/visa-application/
+- Letter of Introduction from a citizen or permanent resident | For Social Visitors, any Singapore Citizen or Singapore Permanent Resident, who is at least 21 years old, can act as a local contact. | https://dhaka.mfa.gov.sg/consular-services/visa-information/visa-application/
+- The letter rule repeated on the High Commission’s own page of 6 November 2025 | Letter of Introduction (LOI) to be issued by local contact in Singapore | https://dhaka.mfa.gov.sg/consular-services/visa-information/letter-of-introduction-loi/
+- Business visitors use a company | For Business Visitors, a Singapore registered company / organisation can act as a local contact. | https://dhaka.mfa.gov.sg/consular-services/visa-information/visa-application/
+- Letter from an embassy accepted when there is no local contact | LOIs issued by your Embassy can also be accepted, if you are unable to secure an LOI from a local contact to support your visa application for social and business visits. | https://www.ica.gov.sg/information-and-e-services/entry-and-departure/entering-singapore/visa-guidelines/visa-guideline-detail/bangladesh
+- Photo age | The photograph must be taken within the past 3 months | https://dhaka.mfa.gov.sg/consular-services/visa-information/visa-application/
+- Photo background and finish | must be taken against a white background with a Matt or semi-Matt finish | https://dhaka.mfa.gov.sg/consular-services/visa-information/visa-application/
+- Religious headgear | headgear worn in accordance with religious or racial customs is acceptable but must not hide the facial features | https://dhaka.mfa.gov.sg/consular-services/visa-information/visa-application/
+- Face size in the photo | The facial image must be between 25 mm and 35 mm from chin to crown. | https://dhaka.mfa.gov.sg/consular-services/visa-information/visa-application/
+- Copy of the biodata page | Photocopy of the bio-data page of the applicant’s passport. | https://dhaka.mfa.gov.sg/consular-services/visa-information/visa-application/
+- More papers may be asked for | Additional supporting documents may be required on a case-by-case basis. | https://www.ica.gov.sg/information-and-e-services/entry-and-departure/entering-singapore/visa-guidelines/visa-guideline-detail/bangladesh
+- Translations | You will need to provide original documents and official translations (for documents in languages other than English) | https://www.ica.gov.sg/information-and-e-services/entry-and-departure/entering-singapore/visa-guidelines/visa-guideline-detail/bangladesh
+- SG Arrival Card for all travellers | All travellers must submit the SGAC with electronic health declaration before arriving in Singapore | https://www.ica.gov.sg/information-and-e-services/entry-and-departure/entering-singapore/sg-arrival-card-with-electronic-health-declaration
+- SG Arrival Card within 3 days, counting the arrival day | within 3 days (including the day of arrival) before you arrive in Singapore . For example, if you are arriving in Singapore on 30 June, you can submit your declaration from 28 June onwards. | https://www.ica.gov.sg/information-and-e-services/entry-and-departure/entering-singapore/sg-arrival-card-with-electronic-health-declaration
+- SG Arrival Card timing repeated in ICA’s travel advisory | electronically within three days prior to the date of your arrival in Singapore. | https://www.ica.gov.sg/about-ica/news-and-publications/public-advisories/visiting-singapore
+- SG Arrival Card is free | Submitting the SGAC is free | https://www.ica.gov.sg/information-and-e-services/entry-and-departure/entering-singapore/sg-arrival-card-with-electronic-health-declaration
+- SG Arrival Card is not a visa | The SGAC is not a visa. | https://www.ica.gov.sg/information-and-e-services/entry-and-departure/entering-singapore/sg-arrival-card-with-electronic-health-declaration
+
+
+## Second reader
+
+Checked on 26 December 2026: every source reopened. Visa need, agent route, SGD 30, 5 working days, six-month passport rule, 30-day window and arrival card were found again.
+Changed: the summary now names the letter. The stay note now follows ICA: the pass is emailed and nothing is stamped. Added the entry rule on ticket, funds and next visa, Form V39A, the online route through a contact, and the source for opening days. Stated that 5 working days is a minimum with no published upper limit.
+
+- Pass by email, no stamp | There will not be any endorsement on your passport. The e-Pass notification will indicate your allowed period of stay and your last day in Singapore. | https://www.ica.gov.sg/information-and-e-services/entry-and-departure/entering-singapore/visa-guidelines
+- Working email needed | You must provide a valid email address when submitting your SG Arrival Card | https://www.ica.gov.sg/information-and-e-services/entry-and-departure/entering-singapore/visa-guidelines
+- Onward ticket | Confirmed onward or return tickets (if applicable) | https://www.mfa.gov.sg/visiting-singapore/check-if-you-need-a-singapore-visa/
+- Next country’s visa and money | Entry facilities, including visas, to the next destination; Sufficient funds to maintain themselves during their stay in Singapore | https://www.mfa.gov.sg/visiting-singapore/check-if-you-need-a-singapore-visa/
+- Six months "at the time of departure" | Valid travel document (minimum validity of 6 months at the time of departure) | https://www.mfa.gov.sg/visiting-singapore/check-if-you-need-a-singapore-visa/
+- A contact can apply | You may also wish to apply for a visa through a local contact in Singapore who is a Singapore citizen or a Permanent Resident in possession of a “SingPass” account. | https://www.mfa.gov.sg/visiting-singapore/check-if-you-need-a-singapore-visa/
+- Form V39A | A completed Form V39A … (Letter of Introduction for Visa Application (LOI)), which may be issued by a local contact | https://www.ica.gov.sg/information-and-e-services/entry-and-departure/entering-singapore/visa-guidelines/visa-guideline-detail/bangladesh
+- Printing the e-Visa | your local contact, strategic partner or authorised visa agent can use the e-Service to print a copy of your e-Visa for you. | https://www.ica.gov.sg/information-and-e-services/entry-and-departure/entering-singapore/visa-guidelines/visa-guideline-detail/bangladesh
+- Tourism agency letters | Can I apply for medical visa or business visa with tourism agency letter of invitation (LOI)? A: No. | https://isomer-user-content.by.gov.sg/210/5e591a35-f570-4451-b262-8fffa025b406/Singapore%20Visa%20Application%20FAQ-%20Dhaka%2001012025.pdf
+- Number of entries | Applicant will not be guaranteed with the MJV applied for. | https://isomer-user-content.by.gov.sg/210/5e591a35-f570-4451-b262-8fffa025b406/Singapore%20Visa%20Application%20FAQ-%20Dhaka%2001012025.pdf
+- Sunday to Thursday | operating hours will be from 9.00 am to 5.00pm, Sundays to Thursdays | https://www.mfa.gov.sg/newsroom/press-statements-transcripts-and-photos/upgrade-of-singapore-diplomatic-representation-in-dhaka-bangladesh-21-sep-2023/
