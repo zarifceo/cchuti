@@ -188,6 +188,54 @@ class TripPartsTest : TripTest() {
         await { now().photos.size == 1 }
         press(many(3)); await { now().stops.any { it.stars == 3 } }
     }
+    @Test fun picturesKeepComingWhenTheTabIsLeft() {
+        openTrip(trip(LocalDate.now().minusDays(9)))
+        part(R.string.trip_part_memories)
+        picked = List(12) { picture("tokyo.jpg") }
+        press(R.string.trip_add_photos)
+        part(R.string.part_plan)
+        await { now().photos.size == 12 }
+    }
+
+    @Test fun picturesWithTheSameNameOrAnOddDayStillOpen() {
+        val start = LocalDate.now().minusDays(9)
+        openTrip(trip(start).copy(photos = listOf(DayPhoto("one", Dates.format(start)), DayPhoto("one", Dates.format(start)), DayPhoto("two", "soon"))))
+        part(R.string.trip_part_memories)
+        press(word(R.string.trip_photo_number, 1))
+        sees(word(R.string.trip_photo_number, 2))
+    }
+
+    @Test fun aDragEndsCleanlyWhenTheDayChangesUnderIt() {
+        openTrip(trip(LocalDate.now().plusDays(60)).let { t -> t.copy(bookings = emptyList(), stops = t.stops.map { it.copy(notes = "") }) })
+        part(R.string.part_plan)
+        val names = now().stops.filter { it.id.startsWith("s") }.map { it.place.name }
+        val list = ui.onAllNodes(hasScrollToNodeAction()).onLast()
+        list.performScrollToNode(hasText(names[1]))
+        fun card(i: Int) = ui.onNode(hasText(names[i]) and hasClickAction())
+        card(0).performTouchInput { down(center); advanceEventTime(700); repeat(10) { moveBy(androidx.compose.ui.geometry.Offset(0f, 45f)) } }
+        ui.waitForIdle()
+        // Somebody else's change arrives.
+        ui.runOnIdle { here().book.editTrip("t") { t -> t.copy(stops = t.stops.map { if (it.id == "s2") it.copy(notes = "Closed on Monday") else it }) } }
+        ui.waitForIdle()
+        card(0).performTouchInput { up() }
+        ui.waitForIdle()
+        assertTrue(card(0).fetchSemanticsNode().positionInRoot.y < card(1).fetchSemanticsNode().positionInRoot.y)
+    }
+
+    @Test fun theDayTurnsWhileATripIsOpen() {
+        val zone = java.util.TimeZone.getDefault()
+        try {
+            // Always at least a day apart, like before and after midnight, or before and after a long flight.
+            java.util.TimeZone.setDefault(java.util.TimeZone.getTimeZone("Etc/GMT+12"))
+            val today = LocalDate.now()
+            var phase: Phase? = null
+            show(listOf(trip(today.minusDays(4)))) { phase = tripView("t")?.phase }
+            await { phase == Phase.DURING }
+            java.util.TimeZone.setDefault(java.util.TimeZone.getTimeZone("Pacific/Kiritimati"))
+            ui.mainClock.advanceTimeBy(61_000)
+            await { phase == Phase.AFTER }
+        } finally { java.util.TimeZone.setDefault(zone) }
+    }
     private fun many(stars: Int) = app.resources.getQuantityString(R.plurals.stars, stars, stars) + ", " + now().stops.first().place.name
 }
 

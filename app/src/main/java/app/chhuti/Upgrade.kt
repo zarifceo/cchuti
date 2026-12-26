@@ -8,6 +8,8 @@ private const val KEEP_DELETED_MS = 30L * 24 * 60 * 60 * 1000
 
 private fun stableId(vararg parts: Any?) = UUID.nameUUIDFromBytes(parts.joinToString("\u0000").toByteArray()).toString()
 
+private val photoName = Regex("[A-Za-z0-9-]+")
+
 /**
  * Brings a trip from an earlier version, a backup or another phone into the shape every screen relies on.
  * The result only depends on the input, so two phones repairing the same shared trip agree.
@@ -49,6 +51,8 @@ internal fun Trip.repaired(): Trip {
         checklist = checklist.mapIndexed { i, it -> it.copy(id = it.id.ifEmpty { stableId(id, "item", i, it.name) }) }.distinctBy { it.id },
         polls = polls.distinctBy { it.id },
         comments = comments.distinctBy { it.id },
+        // The id is also the name of a file, so nothing that could point elsewhere may pass.
+        photos = photos.filter { it.id.matches(photoName) }.distinctBy { it.id }.map { if (Dates.parseOrNull(it.date) == null) it.copy(date = Dates.format(start)) else it },
         rates = if (sgdToBdt != null && sgdToBdt > 0 && "SGD" !in rates) rates + ("SGD" to sgdToBdt.toBigDecimal().toPlainString()) else rates,
         sgdToBdt = null,
     )

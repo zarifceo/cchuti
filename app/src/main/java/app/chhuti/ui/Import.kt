@@ -132,7 +132,7 @@ import java.time.LocalDate
     }
 }
 
-private fun by(receipt: Boolean, trip: Trip?, nav: Nav) = if (trip == null) nav.home(Tab.HOME) else nav.replace(if (receipt) Page.OfBill(trip.id) else Page.OfTrip(trip.id, "prepare"))
+private fun by(receipt: Boolean, trip: Trip?, nav: Nav) = if (trip == null) nav.home(Tab.HOME) else nav.replace(if (receipt) Page.OfBill(trip.id) else Page.OfTrip(trip.id, "book"))
 
 /** The trips somebody may add to, the one the dates belong to first. */
 private fun Stage.openTrips(dates: List<String>): List<Trip> = book.state?.trips.orEmpty().filter { trip -> book.link(trip.id).let { it == null || it.ended.isNotEmpty() || it.role != "viewer" } }

@@ -159,7 +159,7 @@ data class KeptNote(val name: String, val stars: Int = 0, val reflection: String
 
 /** A picture on this phone, kept as [id].jpg in the account's own folder. */
 @Serializable
-data class DayPhoto(val id: String, val date: String = "", val at: Long = 0)
+data class DayPhoto(val id: String = "", val date: String = "", val at: Long = 0)
 
 @Serializable
 data class PackingItem(

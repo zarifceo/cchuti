@@ -1,7 +1,9 @@
 package app.chhuti.logic
 
 import app.chhuti.*
-import kotlinx.serialization.json.Json
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.runBlocking
+import kotlinx.serialization.json.*
 import org.junit.Assert.*
 import org.junit.Rule
 import org.junit.Test
@@ -149,6 +151,55 @@ class UpgradeTest {
         assertEquals("", trip.costs.single().date)
         assertTrue(trip.payments.all { it.date.isEmpty() })
         assertNull(Dates.parseOrNull("+999999999-12-31"))
+    }
+
+    /** Written by the code of 4.0: a shared trip with changes still to send, one that may only be looked at, a private one, and one in the bin. */
+    @Test fun everythingFrom40IsStillThere() = runBlocking<Unit> {
+        val source = File("src/test/fixtures/trips-4.0.json")
+        val written = tripJson.parseToJsonElement(source.readText())
+        val file = File(folder.root, "phone.json").also { source.copyTo(it) }
+        // The bin is emptied after thirty days.
+        val then = 1_790_000_400_000
+        val state = TripStore(file).load().upgraded(then)
+        TripStore(file).save(state)
+        // Everything is written again, under the names 4.0 looks for. New fields only come on top.
+        fun holds(old: JsonElement, new: JsonElement?, at: String): Unit = when (old) {
+            is JsonObject -> old.forEach { (key, value) -> holds(value, (new as? JsonObject)?.get(key), "$at.$key") }
+            is JsonArray -> { assertEquals(at, old.size, (new as? JsonArray)?.size); old.forEachIndexed { i, value -> holds(value, new!!.jsonArray[i], "$at[$i]") } }
+            else -> assertEquals(at, old, new)
+        }
+        holds(written, tripJson.parseToJsonElement(file.readText()), "")
+        assertEquals(state, TripStore(file).load().upgraded(then))
+
+        // The changes that waited reach the group, and nothing private goes along.
+        val trip = state.trips.first { it.id == "shared-trip" }
+        val link = state.links.getValue(trip.id)
+        val server = FakeServer()
+        server.rows[trip.id] = FakeServer.Row(7, link.base!!, "m1", link.members.associateBy { it.id }.toMutableMap())
+        val book = TripBook(TripStore(file), { it.upgraded() }, Dispatchers.Unconfined)
+        book.opened()
+        assertEquals(TripSync.Outcome.DONE, TripSync(book, server.Client("m0")) { 1000 }.sync(trip.id))
+        val doc = server.rows.getValue(trip.id).doc
+        assertEquals("Gate 6", doc.text("memo"))
+        assertEquals(2, doc.getValue("costs").jsonArray.size)
+        for (word in listOf("photos", "kept", "checkedDocuments", "Before the crowds", "Blossoms")) assertFalse(word, word in doc.toString())
+        assertEquals(trip.copy(updatedAt = 0), book.trip(trip.id)!!.copy(updatedAt = 0))
+        assertEquals(1, book.link(trip.id)!!.clashes.size)
+        // Looking alone uploads nothing, although the group's document was written without the new fields.
+        server.rows["watched-trip"] = FakeServer.Row(3, state.links.getValue("watched-trip").base!!, "m0", mutableMapOf("m1" to Member("m1", "owner", "Nila"), "m0" to Member("m0", "viewer", "Rahim")))
+        for (id in listOf(trip.id, "watched-trip")) assertEquals(TripSync.Outcome.DONE, TripSync(book, server.Client("m0")) { 1000 }.sync(id))
+        assertEquals(1, server.pushes)
+        assertEquals(state.trips.size, book.state!!.trips.size)
+        book.close()
+    }
+
+    @Test fun brokenPicturesDontTakeTheTripWithThem() {
+        val file = File(folder.root, "phone.json")
+        file.writeText("""{"format":4,"trips":[{"id":"a","name":"Krabi","startDate":"2027-02-08","endDate":"2027-02-09","budgetBdt":5,"travellers":[{"id":"1","name":"A","kind":"Adult"}],
+            "photos":[{"id":"one","date":"2027-02-08","at":1},{"id":"one","date":"2027-02-09"},{"date":"2027-02-08"},{"id":"../../device","date":"2027-02-08"},{"id":"two","date":"soon"},{"id":"three","date":"2027-03-01"}]}]}""")
+        val trip = TripStore(file).load().upgraded().trips.single()
+        assertEquals(listOf("one" to "2027-02-08", "two" to "2027-02-08", "three" to "2027-03-01"), trip.photos.map { it.id to it.date })
+        assertEquals(trip, trip.repaired())
     }
 }
 

@@ -163,6 +163,15 @@ class AstraScreensTest : ScreenTest() {
         assertEquals(Page.OfTrip("t"), stage.nav.top.page)
     }
 
+    @Test fun aBookingThatCantBeReadIsWrittenWhereBookingsAre() {
+        val desk = desk(listOf(trip()))
+        lateinit var stage: Stage
+        astra.trouble = java.io.IOException("offline")
+        show(desk = desk) { stage = it; it.astra.agree(); ImportPage(Page.Import("t", "Your booking BG 388")) }
+        press(R.string.astra_read_it); press(R.string.astra_by_hand)
+        assertEquals(Page.OfTrip("t", "book"), stage.nav.top.page)
+    }
+
     @Test fun aReceiptBecomesABillToCheck() {
         val desk = desk(listOf(trip()))
         lateinit var stage: Stage

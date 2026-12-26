@@ -43,7 +43,7 @@ private val side = Modifier.padding(horizontal = 20.dp)
     val stage = stage()
     val shelf by stage.book.view.collectAsState()
     val state = (shelf as? Shelf.Open)?.state ?: return
-    val today = LocalDate.now()
+    val today = today()
     val now = Dates.format(today)
     val ahead = remember(state.trips, now) { state.trips.filter { it.endDate >= now }.sortedWith(compareBy({ it.startDate }, { it.name })) }
     val past = remember(state.trips, now) { state.trips.filter { it.endDate < now }.sortedByDescending { it.endDate } }

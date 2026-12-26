@@ -27,6 +27,8 @@ class MainActivity : ComponentActivity() {
     /** What somebody tapped outside the app. It waits here while they still have to sign in. */
     private val opened = mutableStateOf<Opened?>(null)
 
+    private val installed by lazy { packageManager.getPackageInfo(packageName, 0).lastUpdateTime }
+
     override fun attachBaseContext(base: Context) {
         super.attachBaseContext(base)
         val language = Settings(base).language
@@ -35,8 +37,9 @@ class MainActivity : ComponentActivity() {
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        opened.value = if (savedInstanceState == null) intent.opened() else savedInstanceState.getStringArray(OPENED)?.let { Opened(it[0], it[1], it[2], it.drop(3).filterNotNull()) }
+        // After an update the screens start afresh, because the old version may have remembered them in another shape.
+        super.onCreate(savedInstanceState?.takeIf { it.getLong(INSTALLED) == installed })
+        opened.value = if (savedInstanceState == null) intent.opened() else savedInstanceState.getStringArray(OPENED)?.let { Opened(it.getOrNull(0), it.getOrNull(1), it.getOrNull(2), it.drop(3).filterNotNull()) }
         Reminders.schedule(this)
         setContent {
             val theme by home.settings.theme.collectAsState()
@@ -55,6 +58,7 @@ class MainActivity : ComponentActivity() {
 
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
+        outState.putLong(INSTALLED, installed)
         opened.value?.let { outState.putStringArray(OPENED, arrayOf(it.invite, it.trip, it.text, *it.files.toTypedArray())) }
     }
 
@@ -78,5 +82,6 @@ class MainActivity : ComponentActivity() {
     internal companion object {
         const val TRIP = "trip"
         private const val OPENED = "opened"
+        private const val INSTALLED = "installed"
     }
 }

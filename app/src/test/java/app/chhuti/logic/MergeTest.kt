@@ -127,6 +127,15 @@ class MergeTest {
         assertTrue(mine.privateCopy("Copy").photos.isEmpty())
     }
 
+    @Test fun aReasonFromAstraSurvivesAnEditOnAPhoneWith40() {
+        val shared = base.copy(stops = base.stops.map { it.copy(why = "Quiet before nine") })
+        // 4.0 writes a stop without the field it doesn't know.
+        val edited = shared.copy(stops = shared.stops.map { it.copy(notes = "Bring water") }).sharedDoc()
+        val old = JsonObject(edited + ("stops" to JsonArray(edited.getValue("stops").jsonArray.map { JsonObject(it.jsonObject - "why") })))
+        val after = base.withShared(Merge.merge(shared.sharedDoc(), old, shared.sharedDoc()).doc)
+        assertTrue(after.stops.all { it.why == "Quiet before nine" && it.notes == "Bring water" })
+    }
+
     @Test fun postgresNumberFormattingIsNotAnEdit() {
         val doc = base.copy(stops = listOf(stop("a").copy(place = Place("x", "", 0.00001, 100.0)))).sharedDoc()
         val rewritten = Json.parseToJsonElement(doc.toString().replace("1.0E-5", "0.000010").replace("100.0", "100")).jsonObject

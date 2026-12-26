@@ -1,6 +1,8 @@
 package app.chhuti
 
+import androidx.compose.runtime.mutableStateOf
 import app.chhuti.ui.Entry
+import app.chhuti.ui.Nav
 import app.chhuti.ui.Page
 import kotlinx.serialization.json.Json
 import org.junit.Assert.assertEquals
@@ -14,5 +16,15 @@ class PagesTest {
             Page.Compare("t"), Page.OfTrip("t"), Page.EditTrip("t"), Page.OfStop("t", "s"), Page.OfBill("t", "b"), Page.Together("t"), Page.History("t"))
         val entries = pages.mapIndexed(::Entry)
         assertEquals(entries, Json.decodeFromString<List<Entry>>(Json.encodeToString(entries)))
+    }
+
+    @Test fun nothingAboutADeletedTripStaysOpen() {
+        val nav = Nav(mutableStateOf(listOf(Entry(0, Page.Tabs))), mutableStateOf(0), mutableStateOf(0))
+        listOf(Page.OfTrip("t"), Page.Booking("STAY", "t"), Page.OfTrip("t", "book")).forEach(nav::open)
+        nav.leave("t")
+        assertEquals(Page.Tabs, nav.top.page)
+        listOf(Page.OfTrip("other"), Page.OfTrip("t")).forEach(nav::open)
+        nav.leave("t")
+        assertEquals(Page.OfTrip("other"), nav.top.page)
     }
 }

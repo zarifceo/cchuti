@@ -90,7 +90,7 @@ internal class TripBook(
         val found = state.deleted.find { it.trip.id == id } ?: return@edit state
         // A shared trip can have been downloaded again since.
         val trip = if (state.trips.none { it.id == id }) found.trip else found.trip.copy(id = UUID.randomUUID().toString())
-        state.copy(trips = state.trips + trip, deleted = state.deleted - found)
+        state.copy(trips = state.trips + trip.repaired(), deleted = state.deleted - found)
     }
 
     fun retry() { scope.launch { write() } }

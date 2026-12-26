@@ -101,6 +101,8 @@ internal class Home(private val app: Application, val fetch: Fetch = ::fetchData
     val router = Router(File(app.cacheDir, "routes.json"), fetch = fetch)
     val weather = Weather(fetch)
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
+    /** For work that goes on when the page it was started from closes. */
+    fun carryOn(work: suspend () -> Unit) { scope.launch { work() } }
 
     private val contents = HashMap<Boolean, Deferred<Content>>()
     fun content(bengali: Boolean): Deferred<Content> = synchronized(contents) {

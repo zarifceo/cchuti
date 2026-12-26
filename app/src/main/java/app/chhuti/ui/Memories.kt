@@ -36,7 +36,6 @@ import androidx.compose.ui.window.DialogProperties
 import app.chhuti.*
 import app.chhuti.R
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.IOException
 
@@ -62,7 +61,6 @@ import java.io.IOException
     val stage = stage()
     val trip = view.trip
     val context = LocalContext.current
-    val scope = rememberCoroutineScope()
     val store = ownPhotos()
     var target by rememberSaveable { mutableStateOf<String?>(null) }
     var looking by rememberSaveable { mutableStateOf<String?>(null) }
@@ -75,7 +73,7 @@ import java.io.IOException
         if (picked.size > room) stage.say(full)
         val list = picked.take(room)
         busy += list.size
-        scope.launch {
+        stage.home.carryOn {
             var lost = 0
             list.forEach { uri ->
                 try {

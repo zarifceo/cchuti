@@ -6,8 +6,12 @@ import androidx.compose.material3.SnackbarResult
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.Saver
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.repeatOnLifecycle
 import app.chhuti.*
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.serialization.Serializable
 import java.math.BigDecimal
@@ -81,8 +85,9 @@ internal class Nav(private val stack: MutableState<List<Entry>>, private val cur
     fun back() { if (deep) stack.value = stack.value.dropLast(1) }
     fun replace(page: Page) { stack.value = stack.value.dropLast(1) + next(page) }
     fun home(tab: Tab = this.tab) { stack.value = stack.value.take(1); current.value = tab.ordinal }
-    /** Closes every screen about a trip that is no longer here. */
-    fun leave(trip: String) { while (deep && (top.page as? Page.InTrip)?.trip == trip) back() }
+    /** Closes every screen about a trip that is no longer here, also those below. */
+    fun leave(trip: String) { stack.value = stack.value.filter { it.page.trip() != trip } }
+    private fun Page.trip() = when (this) { is Page.InTrip -> trip; is Page.Booking -> trip; is Page.Import -> trip; is Page.OfPlace -> trip; is Page.OfCountry -> trip; else -> null }
 }
 
 @Composable internal fun rememberNav(): Nav {
@@ -120,7 +125,7 @@ internal val LocalStage = staticCompositionLocalOf<Stage> { error("No stage") }
 
 /** One trip as the screens show it. */
 @Stable
-internal class TripView(val stage: Stage, val trip: Trip, val link: ShareLink?, val rates: Map<String, BigDecimal>) {
+internal class TripView(val stage: Stage, val trip: Trip, val link: ShareLink?, val rates: Map<String, BigDecimal>, val today: LocalDate = LocalDate.now()) {
     val id get() = trip.id
     val content get() = stage.content
     val rules: CountryFile? = content.rulesFor(trip)
@@ -128,7 +133,6 @@ internal class TripView(val stage: Stage, val trip: Trip, val link: ShareLink?, 
     val me: String? = stage.desk.who?.user.takeIf { link != null }
     val shared get() = link != null && link.ended.isEmpty()
     val canEdit = link == null || link.ended.isNotEmpty() || link.role != "viewer"
-    val today: LocalDate = LocalDate.now()
     val phase = when { today < Dates.parse(trip.startDate) -> Phase.BEFORE; today > Dates.parse(trip.endDate) -> Phase.AFTER; else -> Phase.DURING }
     val visits: List<Visit> = trip.visits(content.atlas)
     /** The reviewed rules of every country on the route, in travel order. */
@@ -146,6 +150,12 @@ internal class TripView(val stage: Stage, val trip: Trip, val link: ShareLink?, 
 
 internal enum class Phase { BEFORE, DURING, AFTER }
 
+/** The day it is, also after midnight or a flight. */
+@Composable internal fun today(): LocalDate {
+    val life = LocalLifecycleOwner.current.lifecycle
+    return produceState(LocalDate.now(), life) { life.repeatOnLifecycle(Lifecycle.State.STARTED) { while (true) { value = LocalDate.now(); delay(20_000) } } }.value
+}
+
 /** The trip an open page is about, or null when it was deleted meanwhile. */
 @Composable internal fun tripView(id: String): TripView? {
     val stage = stage()
@@ -154,5 +164,6 @@ internal enum class Phase { BEFORE, DURING, AFTER }
     val trip = state.trips.find { it.id == id }
     val link = state.links[id]
     val rates by stage.home.rates.table.collectAsState()
-    return remember(stage, trip, link, rates) { trip?.let { TripView(stage, it, link, rates?.taka.orEmpty()) } }
+    val today = today()
+    return remember(stage, trip, link, rates, today) { trip?.let { TripView(stage, it, link, rates?.taka.orEmpty(), today) } }
 }
