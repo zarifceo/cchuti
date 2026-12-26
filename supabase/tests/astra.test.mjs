@@ -4,7 +4,7 @@
 import test, { beforeEach } from "node:test"
 import assert from "node:assert/strict"
 import { execFileSync } from "node:child_process"
-import { readFileSync } from "node:fs"
+import { readdirSync, readFileSync } from "node:fs"
 import { cost, forgetKey, handle } from "../functions/astra/astra.mjs"
 import { actions, CHARACTER, data, text } from "../functions/astra/actions.mjs"
 import { arrivals, between, checkOps, gathered, layDay, minutesOf, season, untangled } from "../functions/astra/schedule.mjs"
@@ -296,6 +296,33 @@ test("A long boat trip never runs into the dark", () => {
   // A night market has nothing to see in the morning, and nothing at all on a day that ends before dark.
   assert.deepEqual(plan({}, [["p3", "09:00"], ["p1", "10:00"]]), [["rail", "10:00"], ["market", "18:30"]])
   assert.deepEqual(plan({ leave: "15:00" }, [["p1", "08:00"], ["p3", "09:30"]]), [["rail", "08:00"]])
+  krabi[2].name = "ক্রাবি ওয়াকিং স্ট্রিট"
+  assert.deepEqual(plan({}, [["p3", "09:00"], ["p1", "10:00"]]), [["rail", "10:00"], ["market", "18:30"]])
+})
+
+test("The saved real answers still have the shapes the function promises", () => {
+  const folder = new URL("../../app/src/test/resources/astra/", import.meta.url)
+  const names = readdirSync(folder)
+  const seen = new Set()
+  for (const name of names) {
+    const { result, left } = JSON.parse(readFileSync(new URL(name, folder), "utf8"))
+    const [action, locale] = [name.split("-")[0], name.slice(-7, -5)]
+    seen.add(action)
+    assert.deepEqual(Object.keys(left), ["actions", "plans", "scans"], name)
+    // A plan's words are written in parts, and the prices of a menu only help to check it.
+    const promised = action === "plan" ? ["title", "intro", "tips", "packing", "days"] : Object.keys(actions[action].shape.properties).filter(key => key !== "prices")
+    assert.deepEqual(Object.keys(result).sort(), promised.sort(), name)
+    assert.equal(/[\u0980-\u09ff]/.test(JSON.stringify(result)), locale === "bn", name)
+  }
+  assert.deepEqual([...seen].sort(), Object.keys(actions).filter(action => action !== "review").sort())
+})
+
+test("Sounds are spelled in letters the reader knows", () => {
+  const c = locale => ({ ...actions.phrases.read({ country: "Thailand" }), locale })
+  const answer = say => ({ language: "Thai", phrases: [{ for: "ধন্যবাদ", text: "ขอบคุณ", say }] })
+  assert.equal(actions.phrases.finish(answer("খপ খুন"), c("bn")).phrases.length, 1)
+  assert.equal(actions.phrases.finish(answer("khop khun"), c("en")).phrases.length, 1)
+  assert.throws(() => actions.phrases.finish(answer("khop khun"), c("bn")))
 })
 
 test("What can be reckoned is told, not left to the model", async () => {

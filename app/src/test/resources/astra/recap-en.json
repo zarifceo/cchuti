@@ -1,0 +1,16 @@
+{
+ "result": {
+  "title": "Sea with Ma in Cox's Bazar",
+  "story": "We went to Cox's Bazar in December, three days by the sea. On the first day we walked to Laboni Beach, and Ma put her feet in the sea for the first time in twenty years. Later we ate lunch at Poushee Restaurant. The bhorta was great, but we waited 50 minutes for it. On the second day we drove along Marine Drive and stopped at Himchari. We liked it less than we hoped. In the afternoon we reached Inani Beach, where Tuli found a crab and named it Boss. On the last day we visited the Burmese Market. It was too crowded for us, but we bought pickles to take home.",
+  "highlights": [
+   "Ma put her feet in the sea at Laboni Beach for the first time in twenty years",
+   "Inani Beach, where Tuli found a crab and named it Boss",
+   "Poushee Restaurant, the bhorta was great"
+  ]
+ },
+ "left": {
+  "actions": 59,
+  "plans": 12,
+  "scans": 25
+ }
+}

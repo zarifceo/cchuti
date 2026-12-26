@@ -1,0 +1,28 @@
+{
+ "result": {
+  "about": "Railay West is a beach on a peninsula near Krabi Town, on the Andaman coast of Thailand. No road reaches it, so people arrive by longtail boat and stay for limestone cliffs, swimming and quiet beach days.",
+  "tips": [
+   "Come by longtail boat with a dry bag, since there is no road and you will get wet on the way in.",
+   "Check the time of the last boat back before you settle in, and ask before you go.",
+   "Bring cash and water, as the beach has few shops and prices should be checked before you buy."
+  ],
+  "eat": [
+   "Pad kra pao, stir-fried basil with rice",
+   "Khao man gai, chicken rice",
+   "Fresh grilled seafood from the stalls"
+  ],
+  "halal": "Krabi has a large Muslim community, so halal stalls and restaurants are easy to find in Ao Nang and Krabi Town. On Railay itself there are fewer choices, so eat in town before the boat or ask at your resort. Ask whether a dish has pork or pork fat, and whether the cooking oil is shared.",
+  "best": "Visit between November and April in the dry season, and go in the morning before the afternoon heat and the crowds.",
+  "avoid": "Do not assume the last boat runs late, as schedules change and the return can end early in the evening, so check it before you go to the beach.",
+  "phrase": {
+   "text": "ไม่ใส่หมู ได้ไหม",
+   "say": "Mai sai mu, dai mai?",
+   "meaning": "No pork, is that possible?"
+  }
+ },
+ "left": {
+  "actions": 59,
+  "plans": 12,
+  "scans": 25
+ }
+}

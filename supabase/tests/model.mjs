@@ -77,7 +77,7 @@ const answers = {
   receipt: () => ({ merchant: "Krua Halal", date: "2027-02-09", currency: "THB", total: 480, category: "Food", items: [{ name: "Fried rice", amount: 240 }, { name: "Fish soup", amount: 240 }], unclear: "" }),
   place: body => ({ about: words(body).long, tips: [words(body).long], eat: ["Khao mok"], halal: words(body).long, best: words(body).short, avoid: "", phrase: { text: "ฮาลาลไหม", say: "halal mai", meaning: "Is it halal?" } }),
   read: body => ({ language: "Thai", summary: words(body).long, lines: [{ text: "ข้าวผัดกุ้ง", translation: words(body).short, note: "" }], halal: { level: "ask", why: words(body).long } }),
-  phrases: body => ({ language: "Thai", phrases: [{ for: words(body).short, text: "ขอบคุณ", say: "khop khun" }] }),
+  phrases: body => ({ language: "Thai", phrases: [{ for: words(body).short, text: "ขอบคุณ", say: /[\u0980-\u09ff]/.test(words(body).short) ? "খপ খুন" : "khop khun" }] }),
   recap: body => ({ title: words(body).short, story: words(body).long, highlights: frames(body).trip.stops.slice(0, 3).map(stop => stop.name) }),
   review(body) {
     const bad = /whatsapp|\+?880\d{8,}/i.test(JSON.stringify(frames(body)))

@@ -1,0 +1,52 @@
+{
+ "result": {
+  "score": 52,
+  "good": [
+   "Money is inside the budget: 148000 paid of 210000 planned, against a limit of 320000 BDT.",
+   "Bangkok arrival day is light and the flight from Dhaka leaves time before the hotel check-in and the mall visit.",
+   "Hong Island and the Krabi Walking Street visit have enough free time and travel time between them."
+  ],
+  "cards": [
+   {
+    "level": "stop",
+    "title": "No way from Krabi to Bangkok before the flight",
+    "text": "The Tiger Cave Temple visit is in Krabi on 13 January, but the only flight that day leaves Bangkok at 20:30 and no Krabi to Bangkok leg is booked. Book a flight or bus from Krabi to Bangkok that lands well before 17:30, or move the temple to another day.",
+    "date": "2027-01-13",
+    "ops": []
+   },
+   {
+    "level": "warn",
+    "title": "Only one night and no way into Krabi booked",
+    "text": "The trip has 5 nights but only the Sukhumvit hotel is booked, and no transport from Bangkok to Krabi on 11 January is booked. Book hotels for the nights of 9, 10, 11 and 12 January and a way from Bangkok to Krabi on 11 January.",
+    "date": "2027-01-11",
+    "ops": []
+   },
+   {
+    "level": "warn",
+    "title": "Saturday in Bangkok has five stops",
+    "text": "Grand Palace, Wat Pho, Wat Arun, Pratunam and Benjakitti all fall on 9 January, and the day is too full for the walking. Moving Benjakitti Forest Park to Sunday 10 January at 16:00 leaves four stops on Saturday and fits the way from Pratunam.",
+    "date": "2027-01-09",
+    "ops": [
+     {
+      "type": "move_stop",
+      "stop": "00000000-0000-4000-8000-000000000007",
+      "date": "2027-01-10",
+      "time": "16:00"
+     }
+    ]
+   },
+   {
+    "level": "tip",
+    "title": "Dress properly for the Grand Palace",
+    "text": "The Grand Palace does not admit visitors in sleeveless tops, shorts, mini skirts or tight or torn trousers, so pack trousers and covered shoulders. Check the opening hours before you go, as they are not in this trip.",
+    "date": "2027-01-09",
+    "ops": []
+   }
+  ]
+ },
+ "left": {
+  "actions": 59,
+  "plans": 12,
+  "scans": 25
+ }
+}

@@ -1,0 +1,40 @@
+{
+ "result": {
+  "bookings": [
+   {
+    "kind": "Flight",
+    "name": "Sample Air ZZ 321 Dhaka (DAC) to Bangkok (BKK)",
+    "date": "2027-01-08",
+    "time": "09:10",
+    "address": "Dhaka DAC, Terminal 1",
+    "details": "Arrives Bangkok 12:40. Economy (Q). Baggage 30 kg. Check-in closes 60 minutes before departure.",
+    "code": "K7QZ4M"
+   },
+   {
+    "kind": "Flight",
+    "name": "Sample Air ZZ 322 Bangkok (BKK) to Dhaka (DAC)",
+    "date": "2027-01-13",
+    "time": "20:30",
+    "address": "Bangkok BKK",
+    "details": "Arrives Dhaka 22:00. Economy (Q). Baggage 30 kg. Check-in closes 60 minutes before departure.",
+    "code": "K7QZ4M"
+   }
+  ],
+  "places": [],
+  "costs": [
+   {
+    "label": "Return flights for 4 adults, total paid (base fare BDT 118,400 plus taxes and charges BDT 29,600)",
+    "amount": 148000,
+    "currency": "BDT",
+    "date": "2026-12-02",
+    "category": "Transport"
+   }
+  ],
+  "unclear": []
+ },
+ "left": {
+  "actions": 59,
+  "plans": 12,
+  "scans": 24
+ }
+}

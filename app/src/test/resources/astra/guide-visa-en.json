@@ -1,0 +1,23 @@
+{
+ "result": {
+  "reply": "I can't check visas here, so please confirm entry rules in the app's travel documents section. I also can't book a hotel in Krabi, but I can add a reminder to book a stay there for the nights of 11 to 13 January.",
+  "ops": [
+   {
+    "type": "todo_booking",
+    "kind": "Stay",
+    "name": "Krabi hotel",
+    "date": "2027-01-11"
+   }
+  ],
+  "follow": [
+   "Add a rainy-day option in Krabi",
+   "Show lighter days in Bangkok",
+   "What to pack for Krabi beaches"
+  ]
+ },
+ "left": {
+  "actions": 59,
+  "plans": 12,
+  "scans": 25
+ }
+}

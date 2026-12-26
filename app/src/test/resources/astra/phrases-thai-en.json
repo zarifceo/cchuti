@@ -1,0 +1,92 @@
+{
+ "result": {
+  "language": "Thai",
+  "phrases": [
+   {
+    "for": "Hello",
+    "text": "สวัสดี ครับ / สวัสดี ค่ะ",
+    "say": "sa-wat-dee krap / sa-wat-dee ka"
+   },
+   {
+    "for": "Thank you",
+    "text": "ขอบคุณ ครับ / ขอบคุณ ค่ะ",
+    "say": "khop-khun krap / khop-khun ka"
+   },
+   {
+    "for": "Please",
+    "text": "กรุณา",
+    "say": "ga-ru-na"
+   },
+   {
+    "for": "Yes",
+    "text": "ใช่ ครับ / ใช่ ค่ะ",
+    "say": "chai krap / chai ka"
+   },
+   {
+    "for": "No",
+    "text": "ไม่ ครับ / ไม่ ค่ะ",
+    "say": "mai krap / mai ka"
+   },
+   {
+    "for": "I don't eat pork",
+    "text": "ผม / ฉัน ไม่ทานหมู",
+    "say": "pom / chan mai tan mu"
+   },
+   {
+    "for": "No alcohol in the food",
+    "text": "ขอไม่ใส่เหล้าในอาหาร",
+    "say": "kho mai sai lao nai a-han"
+   },
+   {
+    "for": "Is this halal?",
+    "text": "อันนี้ ฮาลาล ไหม",
+    "say": "an-ni ha-lal mai"
+   },
+   {
+    "for": "Where is the mosque?",
+    "text": "มัสยิดอยู่ที่ไหน",
+    "say": "mat-sa-yit yu thi nai"
+   },
+   {
+    "for": "How much is it?",
+    "text": "อันนี้ ราคาเท่าไหร่",
+    "say": "an-ni ra-kha thao-rai"
+   },
+   {
+    "for": "Too expensive",
+    "text": "แพง ไป",
+    "say": "paeng pai"
+   },
+   {
+    "for": "I'm allergic",
+    "text": "ผม / ฉัน แพ้",
+    "say": "pom / chan pae"
+   },
+   {
+    "for": "Where is the toilet?",
+    "text": "ห้องน้ำอยู่ที่ไหน",
+    "say": "hong nam yu thi nai"
+   },
+   {
+    "for": "Please take me to this address",
+    "text": "กรุณาพาไปที่อยู่นี้",
+    "say": "ga-ru-na pha pai thi yu ni"
+   },
+   {
+    "for": "I need help",
+    "text": "ผม / ฉัน ต้องการความช่วยเหลือ",
+    "say": "pom / chan tong-gan khwam chuay-luea"
+   },
+   {
+    "for": "Call a doctor",
+    "text": "ช่วยเรียกหมอ",
+    "say": "chuay riak mo"
+   }
+  ]
+ },
+ "left": {
+  "actions": 59,
+  "plans": 12,
+  "scans": 25
+ }
+}
