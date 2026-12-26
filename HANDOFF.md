@@ -59,7 +59,7 @@ Last run on 26 December 2026.
 
 | Check | Result |
 |---|---|
-| Unit and screen tests, with the local backend | @@TESTS@@ |
+| Unit and screen tests, with the local backend | 711 tests, 0 failed, 7 skipped (they need the internet or an extra switch) |
 | Reviews of every area by separate readers | Their findings are fixed and have tests. What stayed open is in section 6. |
 | Content checks, lint, database and backend tests, builds | Passed |
 | **Update from 4.0 on an emulator**, release build | Still signed in, trip unchanged |
@@ -120,6 +120,9 @@ Decisions worth knowing:
 - At twice the text size a few lines end in "…".
 
 **Content that needs a second look**
+
+- **Cover photos:** somebody who knows Saint Martin's should confirm its picture. The place is known only from the photo's own title. Interlaken and Phuket have no cover in the app yet and load one from the web.
+
 
 Rules change. The app warns after 60 days. These are known to be open:
 
