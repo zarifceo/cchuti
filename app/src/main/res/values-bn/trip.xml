@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="trip_ask_short">আমাকে বলুন</string>
     <string name="trip_part_book">বুকিং</string>
     <string name="trip_part_memories">স্মৃতি</string>
     <string name="trip_chat">দলের আড্ডা</string>

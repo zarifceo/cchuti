@@ -277,6 +277,7 @@ private fun nights(trip: Trip, stay: Stay) = trip.nights(stay)?.let { (a, b) -> 
     val stays = remember(trip.days, trip.destination) { trip.stays() }
     val adults = trip.travellers.count { it.kind != "Child" }
     val said = t(R.string.route_changed)
+    val snug = snug()
     fun shift(index: Int, more: Boolean) = view.edit(said) { old ->
         val move = old.movingNight(index, more) ?: return@edit old
         // What was planned that day belongs to the other city. It waits with the ideas until it has a day again.
@@ -289,8 +290,15 @@ private fun nights(trip: Trip, stay: Stay) = trip.nights(stay)?.let { (a, b) -> 
             val booked = trip.bookings.filter { it.kind == "Stay" && it.date in trip.days[stay.first].date..trip.days[stay.last].date }
             val name = stay.city?.label() ?: t(R.string.no_place_yet)
             val change = t(R.string.trip_change_named, name)
+            @Composable fun stepper() {
+                val count = nights(trip, stay)
+                if (stays.size > 1 && view.canEdit) Nights(name, count, trip.movingNight(i, false) != null, trip.movingNight(i, true) != null) { more ->
+                    val date = trip.movingNight(i, more)?.date
+                    if (trip.stops.any { it.date == date }) moving = i to more else shift(i, more)
+                } else Tag(many(R.plurals.trip_nights, count), icon = Icons.Rounded.Bedtime)
+            }
             Row(Modifier.fillMaxWidth().clip(MaterialTheme.shapes.medium).then(if (view.canEdit) Modifier.clickable(onClickLabel = change, role = Role.Button) { editing = i } else Modifier).padding(vertical = 4.dp), Arrangement.spacedBy(14.dp), Alignment.CenterVertically) {
-                CityPhoto(stay.city, trip.name, Modifier.size(if (stays.size == 1) 104.dp else 84.dp).lift(MaterialTheme.shapes.medium, 8.dp).clip(MaterialTheme.shapes.medium))
+                CityPhoto(stay.city, trip.name, Modifier.size(if (snug) 64.dp else if (stays.size == 1) 104.dp else 84.dp).lift(MaterialTheme.shapes.medium, 8.dp).clip(MaterialTheme.shapes.medium))
                 Column(Modifier.weight(1f)) {
                     Strong(name, lines = 2)
                     Hint(dates(trip.days[stay.first].date, trip.days[stay.last].date))
@@ -298,12 +306,9 @@ private fun nights(trip: Trip, stay: Stay) = trip.nights(stay)?.let { (a, b) -> 
                     val span = trip.nights(stay)
                     if (stay.city != null && span != null && booked.isEmpty() && view.phase != Phase.AFTER) Text(t(R.string.find_stay), Modifier.clip(MaterialTheme.shapes.extraSmall).clickable(role = Role.Button) { context.openPage(stay.city.hotelsUrl(span.first, span.second, adults, trip.travellers.size - adults)) }.heightIn(min = 44.dp).wrapContentHeight(),
                         color = MaterialTheme.colorScheme.secondary, style = MaterialTheme.typography.labelLarge)
+                    if (snug) stepper()
                 }
-                val count = nights(trip, stay)
-                if (stays.size > 1 && view.canEdit && !tight()) Nights(name, count, trip.movingNight(i, false) != null, trip.movingNight(i, true) != null) { more ->
-                    val date = trip.movingNight(i, more)?.date
-                    if (trip.stops.any { it.date == date }) moving = i to more else shift(i, more)
-                } else Tag(many(R.plurals.trip_nights, count), icon = Icons.Rounded.Bedtime)
+                if (!snug) stepper()
             }
         }
     }
@@ -332,7 +337,7 @@ private fun nights(trip: Trip, stay: Stay) = trip.nights(stay)?.let { (a, b) -> 
 @Composable private fun Hop(from: Place?, to: Stay) {
     val line = MaterialTheme.colorScheme.outline
     val mode = to.arriveBy.takeIf { it.isNotBlank() && it != "None" }
-    Row(Modifier.fillMaxWidth().padding(start = 41.dp), verticalAlignment = Alignment.CenterVertically) {
+    Row(Modifier.fillMaxWidth().padding(start = if (snug()) 31.dp else 41.dp), verticalAlignment = Alignment.CenterVertically) {
         Canvas(Modifier.width(2.dp).height(38.dp)) { drawLine(line, Offset(1f, 0f), Offset(1f, size.height), 2.dp.toPx(), StrokeCap.Round, PathEffect.dashPathEffect(floatArrayOf(2f, 14f))) }
         Row(Modifier.padding(start = 16.dp), Arrangement.spacedBy(7.dp), Alignment.CenterVertically) {
             Icon(if (mode == null) Icons.Rounded.MoreVert else transportIcon(mode), null, Modifier.size(17.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)

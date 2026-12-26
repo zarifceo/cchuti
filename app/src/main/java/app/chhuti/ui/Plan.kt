@@ -81,7 +81,7 @@ internal const val UNPLANNED = -1
                     if (index == UNPLANNED) Box(Modifier.fillMaxSize().background(scheme.tertiaryContainer), Alignment.Center) { Icon(Icons.Rounded.Bookmark, null, Modifier.size(21.dp), tint = scheme.onTertiaryContainer) }
                     else {
                         DayCover(trip, date, Modifier.fillMaxSize())
-                        Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.4f)), Alignment.Center) { Text(Dates.show(Dates.parse(date), "d", locale()), color = Color.White, style = MaterialTheme.typography.titleMedium) }
+                        Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.4f)), Alignment.Center) { Text(Dates.show(Dates.parse(date), "d", locale()), color = Color.White, style = MaterialTheme.typography.titleMedium.fitted()) }
                     }
                 }
                 Text(if (index == UNPLANNED) t(R.string.unplanned_short, stops) else Dates.show(Dates.parse(date), "EEE", locale()), style = MaterialTheme.typography.labelMedium, color = if (on) scheme.onSurface else scheme.onSurfaceVariant, fontWeight = if (on) FontWeight.SemiBold else null)
@@ -221,7 +221,7 @@ internal const val UNPLANNED = -1
 @Composable private fun Thread(at: Int, more: Boolean) {
     val scheme = MaterialTheme.colorScheme
     Column(Modifier.width(30.dp).fillMaxHeight().clearAndSetSemantics { }, horizontalAlignment = Alignment.CenterHorizontally) {
-        Box(Modifier.padding(top = 14.dp).size(30.dp).background(scheme.primary, CircleShape), Alignment.Center) { Text(num(at + 1), color = scheme.onPrimary, style = MaterialTheme.typography.labelLarge) }
+        Box(Modifier.padding(top = 14.dp).size(30.dp).background(scheme.primary, CircleShape), Alignment.Center) { Text(num(at + 1), color = scheme.onPrimary, style = MaterialTheme.typography.labelLarge.fitted()) }
         if (more) Box(Modifier.padding(top = 6.dp).width(2.dp).weight(1f).background(scheme.outlineVariant))
     }
 }
@@ -250,7 +250,7 @@ internal const val UNPLANNED = -1
                 if (weather.rain != null && weather.rain >= 40) Tag(t(R.string.percent, weather.rain), icon = Icons.Rounded.Umbrella, back = back)
                 Dates.minutes(weather.sunset)?.let { Tag(t(R.string.sunset, clock(it)), icon = Icons.Rounded.WbTwilight, back = back) }
             }
-            Row(Modifier.align(Alignment.BottomStart).caption(60.dp).padding(start = 18.dp, end = 14.dp, bottom = 16.dp), Arrangement.spacedBy(10.dp), Alignment.Bottom) {
+            Row(Modifier.align(Alignment.BottomStart).caption(60.dp * LocalConfiguration.current.fontScale).padding(start = 18.dp, end = 14.dp, bottom = 16.dp), Arrangement.spacedBy(10.dp), Alignment.Bottom) {
                 Column(Modifier.weight(1f)) {
                     Text(t(R.string.day_number, index + 1) + " · " + shortDate(day.date) + (city?.let { " · " + it.label() } ?: ""), color = Color.White, style = MaterialTheme.typography.labelLarge)
                     Text(day.title.ifBlank { t(if (view.canEdit) R.string.name_this_day else R.string.trip_a_day) }, Modifier.semantics { heading() }, color = Color.White, style = MaterialTheme.typography.headlineMedium, maxLines = 3, overflow = TextOverflow.Ellipsis)

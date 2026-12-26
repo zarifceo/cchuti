@@ -23,6 +23,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.layout.LastBaseline
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.graphics.PathEffect
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -86,8 +87,9 @@ import java.time.temporal.ChronoUnit
         }
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             val days = if (view.phase == Phase.DURING) ChronoUnit.DAYS.between(view.today, Dates.parse(trip.endDate)).toInt() + 1 else trip.days.size
-            if (left > 0 && view.phase != Phase.AFTER) Tag(t(if (view.phase == Phase.DURING) R.string.per_day_rest else R.string.per_day_left, taka(left / days)), icon = Icons.Rounded.CalendarMonth)
-            if (trip.travellers.size > 1) Tag(t(R.string.each_person, taka(view.spent / trip.travellers.size)), icon = Icons.Rounded.Person)
+            @Composable fun fact(icon: ImageVector, text: String) = Row(horizontalArrangement = Arrangement.spacedBy(7.dp), verticalAlignment = Alignment.CenterVertically) { Icon(icon, null, Modifier.size(18.dp), tint = scheme.secondary); Text(text, style = MaterialTheme.typography.labelLarge) }
+            if (left > 0 && view.phase != Phase.AFTER) fact(Icons.Rounded.CalendarMonth, t(if (view.phase == Phase.DURING) R.string.per_day_rest else R.string.per_day_left, taka(left / days)))
+            if (trip.travellers.size > 1) fact(Icons.Rounded.Person, t(R.string.each_person, taka(view.spent / trip.travellers.size)))
         }
     }
 }
@@ -156,7 +158,7 @@ private val receiptShape = GenericShape { size, _ ->
                     Icon(costIcon(bill.category), null, Modifier.size(20.dp), tint = MaterialTheme.colorScheme.secondary)
                     Column(Modifier.weight(1f)) {
                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) { Leading(bill.label, Modifier.weight(1f).alignBy(LastBaseline)); Text(taka(bill.amountBdt), Modifier.alignBy(LastBaseline), style = MaterialTheme.typography.titleSmall) }
-                        Row { Hint(detail, Modifier.weight(1f)); if (bill.currency != "BDT") Hint(num(bill.original) + " " + bill.currency) }
+                        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) { Hint(detail, Modifier.weight(1f)); if (bill.currency != "BDT") Hint(num(bill.original) + " " + bill.currency) }
                     }
                 }
             }
@@ -183,7 +185,7 @@ private val receiptShape = GenericShape { size, _ ->
             Row(Modifier.semantics(mergeDescendants = true) {}, Arrangement.spacedBy(10.dp), Alignment.CenterVertically) {
                 Avatar(transfer.from.name, 46.dp)
                 Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
-                    Text(taka(transfer.amount), color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.titleLarge)
+                    Text(taka(transfer.amount), color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.titleLarge.fitted(1.3f), maxLines = 1)
                     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) { HorizontalDivider(Modifier.weight(1f), 2.dp, MaterialTheme.colorScheme.primary); Icon(Icons.AutoMirrored.Rounded.ArrowForward, null, Modifier.size(18.dp), tint = MaterialTheme.colorScheme.primary) }
                     Text(t(R.string.pays, transfer.from.name, transfer.to.name), Modifier.padding(top = 3.dp), style = MaterialTheme.typography.labelLarge, textAlign = TextAlign.Center)
                 }

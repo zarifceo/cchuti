@@ -74,7 +74,7 @@ internal val LocalMapCanvas = staticCompositionLocalOf<MapCanvas> { { picture, p
         LocalMapCanvas.current(picture, picked, fit, events, Modifier.fillMaxSize().semantics { contentDescription = said })
         Column(Modifier.align(Alignment.TopCenter).fillMaxWidth()) {
             DayPills(trip, index, pick = pick)
-            Column(Modifier.align(Alignment.End).padding(horizontal = 12.dp), Arrangement.spacedBy(10.dp)) {
+            FlowColumn(Modifier.align(Alignment.End).padding(horizontal = 12.dp).heightIn(max = if (tight()) 60.dp else 220.dp), Arrangement.spacedBy(10.dp), Arrangement.spacedBy(10.dp)) {
                 RoundButton(Icons.Rounded.CenterFocusStrong, t(R.string.map_fit), Modifier.lift(CircleShape, 8.dp)) { picked = null; fit++ }
                 if (view.canEdit) RoundButton(Icons.Rounded.Add, t(R.string.add_place), Modifier.lift(CircleShape, 8.dp)) { adding = true }
                 if (city != null) RoundButton(Icons.Rounded.NearMe, t(R.string.tool_nearby), Modifier.lift(CircleShape, 8.dp)) { around = true }
@@ -83,7 +83,7 @@ internal val LocalMapCanvas = staticCompositionLocalOf<MapCanvas> { { picture, p
         Column(Modifier.align(Alignment.BottomCenter).fillMaxWidth().padding(bottom = (LocalRoom.current - 10.dp).coerceAtLeast(0.dp))) {
             // The licences of the map data ask for this line, with a way to read more.
             Text(t(R.string.map_credit), Modifier.padding(start = 12.dp).clip(MaterialTheme.shapes.extraSmall).clickable(role = Role.Button) { context.openPage("https://www.openstreetmap.org/copyright") }.padding(vertical = 8.dp)
-                .background(MaterialTheme.colorScheme.surface.copy(alpha = 0.88f), MaterialTheme.shapes.extraSmall).padding(horizontal = 8.dp, vertical = 5.dp), style = MaterialTheme.typography.labelSmall)
+                .background(MaterialTheme.colorScheme.surface.copy(alpha = 0.88f), MaterialTheme.shapes.extraSmall).padding(horizontal = 8.dp, vertical = 5.dp), style = MaterialTheme.typography.labelSmall.fitted())
             if (route.isEmpty()) Card(Modifier.padding(horizontal = 12.dp), gap = 3.dp) {
                 Text(t(R.string.map_empty), style = MaterialTheme.typography.titleSmall)
                 if (view.canEdit) Hint(t(R.string.map_empty_text))
@@ -91,7 +91,7 @@ internal val LocalMapCanvas = staticCompositionLocalOf<MapCanvas> { { picture, p
             LazyRow(state = cards, contentPadding = PaddingValues(horizontal = 12.dp, vertical = 4.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 itemsIndexed(route, key = { _, stop -> stop.id }) { i, stop ->
                     val timed = plan.getOrNull(i)
-                    val detail = if (timed != null) clock(timed.arrive) + " · " + duration(stop.minutes) else if (stop.date.isEmpty()) t(R.string.unplanned) else shortDate(stop.date)
+                    val detail = if (timed != null) clock(timed.arrive) + if (snug()) "" else " · " + duration(stop.minutes) else if (stop.date.isEmpty()) t(R.string.unplanned) else shortDate(stop.date)
                     MapCard(stop, labels[i], detail, stop.id == picked, { stage.nav.open(Page.OfStop(trip.id, stop.id)) }) { if (stop.id == picked) stage.nav.open(Page.OfStop(trip.id, stop.id)) else picked = stop.id }
                 }
             }
@@ -114,7 +114,7 @@ internal val LocalMapCanvas = staticCompositionLocalOf<MapCanvas> { { picture, p
                 PlacePhoto(stop.place, Modifier.matchParentSize(), 280)
                 Box(Modifier.padding(7.dp).size(27.dp).background(if (on) scheme.secondary else if (label.isEmpty()) scheme.outline else scheme.primary, CircleShape), Alignment.Center) {
                     if (label.isEmpty()) Icon(Icons.Rounded.Bookmark, null, Modifier.size(15.dp), tint = scheme.surface)
-                    else Text(label, color = if (on) scheme.onSecondary else scheme.onPrimary, style = MaterialTheme.typography.labelMedium)
+                    else Text(label, color = if (on) scheme.onSecondary else scheme.onPrimary, style = MaterialTheme.typography.labelMedium.fitted())
                 }
             }
             Column(Modifier.weight(1f).heightIn(min = 84.dp).padding(start = 12.dp, top = 8.dp, bottom = 8.dp), Arrangement.Center) {

@@ -12,6 +12,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.*
 import androidx.compose.ui.text.style.TextOverflow
@@ -82,7 +83,7 @@ internal fun momentOf(plan: List<TimedStop>, now: Int): Moment {
             Tag(t(if (here) R.string.trip_now else R.string.trip_next), back = MaterialTheme.colorScheme.primary, front = MaterialTheme.colorScheme.onPrimary)
             weather?.let { Sky(it) }
         }
-        Row(Modifier.align(Alignment.BottomStart).caption(72.dp).padding(18.dp), Arrangement.spacedBy(12.dp), Alignment.Bottom) {
+        Row(Modifier.align(Alignment.BottomStart).caption(72.dp * LocalConfiguration.current.fontScale).padding(18.dp), Arrangement.spacedBy(12.dp), Alignment.Bottom) {
             Column(Modifier.weight(1f)) {
                 Text(if (here) t(R.string.trip_until, clock(item.leave)) else clock(item.arrive) + " · " + t(R.string.trip_in, duration((item.arrive - now).coerceAtLeast(1))), color = Color.White, style = MaterialTheme.typography.titleSmall)
                 Text(name, color = Color.White, style = MaterialTheme.typography.headlineLarge, maxLines = 3, overflow = TextOverflow.Ellipsis)

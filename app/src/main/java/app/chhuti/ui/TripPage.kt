@@ -38,6 +38,7 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.*
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntSize
@@ -60,6 +61,12 @@ private fun icon(part: Part) = when (part) {
 /** A phone this low, or text this large, has no room to spare for extras around the content. */
 @Composable internal fun tight(): Boolean = LocalConfiguration.current.let { it.screenHeightDp < 700 || it.fontScale > 1.35f }
 
+/** Words beside a picture and a control need about this much room. With less, the control goes below them. */
+@Composable internal fun snug(): Boolean = LocalConfiguration.current.let { it.screenWidthDp / it.fontScale < 300 }
+
+/** For a figure in a circle of a fixed size: it grows with the phone's text only as far as it fits. */
+@Composable internal fun TextStyle.fitted(most: Float = 1.15f): TextStyle = LocalConfiguration.current.fontScale.let { if (it <= most) this else copy(fontSize = fontSize * (most / it), lineHeight = lineHeight * (most / it)) }
+
 @Composable internal fun TripPage(view: TripView) {
     val stage = stage()
     val trip = view.trip
@@ -70,8 +77,10 @@ private fun icon(part: Part) = when (part) {
     var day by rememberSaveable { mutableStateOf(trip.days.indexOfFirst { it.date == Dates.format(view.today) }.coerceAtLeast(0)) }
     val tight = tight()
     val top = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
-    val low = top + barHeight()
-    val high = low + if (tight) 130.dp else 236.dp
+    // Large text leaves the countdown out of the bar, so the bar needs no second line.
+    val roof = if (LocalConfiguration.current.fontScale > 1.35f) 76.dp else barHeight()
+    val low = top + roof
+    val high = low + if (LocalConfiguration.current.fontScale > 1.35f) 186.dp else if (tight) 140.dp else 236.dp
     val way = with(density) { (high - low).toPx() }
     // How far the cover is pushed up, from 0 to 1. Only the overview has room for the whole picture.
     var pushed by rememberSaveable { mutableFloatStateOf(0f) }
@@ -119,7 +128,7 @@ private fun icon(part: Part) = when (part) {
                 AnimatedVisibility(asking && !tight && part != Part.MAP && asks.prompts.isNotEmpty()) {
                     Row(Modifier.padding(bottom = 10.dp).horizontalScroll(rememberScrollState()).padding(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) { asks.prompts.forEach { text -> Pill(text) { ask(text) } } }
                 }
-                AstraBar(asks.hint, Modifier.padding(horizontal = 16.dp).onSizeChanged { with(density) { bar = it.height.toDp() + 10.dp } }) { ask("") }
+                AstraBar(if (tight) t(R.string.trip_ask_short) else asks.hint, Modifier.padding(horizontal = 16.dp).onSizeChanged { with(density) { bar = it.height.toDp() + 10.dp } }) { ask("") }
             }
         }
     }
@@ -145,13 +154,13 @@ private fun icon(part: Part) = when (part) {
             Text(countdown(trip, view.today), color = Color.White, style = MaterialTheme.typography.titleSmall)
             Text(trip.name, Modifier.semantics { heading() }, color = Color.White, style = if (large) MaterialTheme.typography.titleLarge else MaterialTheme.typography.displaySmall, maxLines = if (large) 1 else 2, overflow = TextOverflow.Ellipsis)
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                Text(listOf(dates(trip.startDate, trip.endDate), cities).filter { it.isNotBlank() }.joinToString(" · "), Modifier.weight(1f), color = Color.White, style = MaterialTheme.typography.labelLarge, maxLines = if (large) 1 else 2, overflow = TextOverflow.Ellipsis)
+                Text(listOf(dates(trip.startDate, trip.endDate), cities).filter { it.isNotBlank() }.joinToString(" · "), Modifier.weight(1f), color = Color.White, style = MaterialTheme.typography.labelLarge, maxLines = 2, overflow = TextOverflow.Ellipsis)
                 val said = many(R.plurals.people, trip.travellers.size)
-                Box(Modifier.clearAndSetSemantics { contentDescription = said }) { Faces(trip.travellers.map { it.name }, 30.dp) }
+                if (!large) Box(Modifier.clearAndSetSemantics { contentDescription = said }) { Faces(trip.travellers.map { it.name }, 30.dp) }
             }
         }
         if (pushed > 0.6f) Box(Modifier.fillMaxSize().alpha(((pushed - 0.6f) / 0.4f)).background(MaterialTheme.colorScheme.background))
-        Row(Modifier.fillMaxWidth().statusBarsPadding().height(barHeight()).padding(horizontal = 14.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Row(Modifier.fillMaxWidth().statusBarsPadding().height(if (large) 76.dp else barHeight()).padding(horizontal = 14.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             RoundButton(Icons.AutoMirrored.Rounded.ArrowBack, t(R.string.back)) { stage.nav.back() }
             if (pushed >= 0.6f) Column(Modifier.weight(1f).alpha((pushed - 0.6f) / 0.4f)) {
                 Text(trip.name, Modifier.semantics { heading() }, style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
