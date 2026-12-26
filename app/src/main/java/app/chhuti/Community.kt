@@ -43,11 +43,21 @@ private fun Trip.privateWords(): Set<String> =
 private fun String.names(words: Set<String>) = split(wordEdges).any { part ->
     part.lowercase().let { it in words || words.any { word -> word.any { c -> c in '\u0980'..'\u09ff' } && it.startsWith(word) } } }
 
-/** Places that sound like somebody's own, such as "Zubaida's flat". Bundled guide places never do. */
-internal fun Trip.personalStops(): Set<String> {
-    val words = privateWords()
-    return stops.filter { it.place.guide == null && "${it.place.name} ${it.place.area}".names(words) }.map { it.id }.toSet()
-}
+private val ownPlace = Regex(listOf(
+    "^(the |my |our |amar |amader )?(home|house|flat|apartment|basa|bari)$", "\\b(my|our|his|her|their|amar|amader)\\b.*\\b(home|house|flat|apartment|place|room|basa|bari)$",
+    "\\p{L}['’]s? (home|house|flat|apartment|place)$", "\\b(nan|dad)(a|i|u|ar|ir|ur) (basa|bari)$",
+    // An address with a number, or a number to call.
+    "\\b(house|flat|apt|apartment|road|block|sector|holding)[ .]*(no\\b)?[ .:#]*\\d", "\\d[\\d -]{6,}\\d|@|://|www\\.",
+    "^((আমার|আমাদের) )?(বাসা|বাড়ি|বাড়ী|ফ্ল্যাট)$", "(আমার|আমাদের) .*(বাসা|বাড়ি|বাড়ী|ফ্ল্যাট)$", "র (বাসা|ফ্ল্যাট)$", "(নান|দাদ|মাম|চাচ|খাল|ফুপ|ভাই|আপ|বোন|বন্ধ|শ্বশুর)[^ ]* (বাড়ি|বাড়ী)$", "(বাসা|বাড়ি|বাড়ী|ফ্ল্যাট|রোড)[ .]*(নং|নম্বর)?[ .:#]*\\d",
+).joinToString("|").nfc(), RegexOption.IGNORE_CASE)
+/** Some Bengali letters can be written in two ways. */
+private fun String.nfc() = java.text.Normalizer.normalize(this, java.text.Normalizer.Form.NFC)
+
+/** Whether it sounds like somebody's own, such as "Zubaida's flat", "Home" or a house number. Bundled guide places never do. */
+private fun Place.personal(words: Set<String>) = guide == null && ("$name $area".names(words) || ownPlace.containsMatchIn(name.trim().asciiDigits().nfc()))
+
+/** The stops that are left out unless somebody asks for them. */
+internal fun Trip.personalStops(): Set<String> { val words = privateWords(); return stops.filter { it.place.personal(words) }.map { it.id }.toSet() }
 
 /**
  * The part of a trip that other people may see: places, day numbers and the hours of the day. Day titles that name a
@@ -58,12 +68,14 @@ internal fun Trip.published(leaveOut: Set<String> = personalStops()): PublishedT
     val words = privateWords()
     val number = trip.days.withIndex().associate { (i, day) -> day.date to i + 1 }
     fun Place.shown() = Place(name.take(120), area.take(120), lat, lon, country, guide)
+    fun Place.city() = takeUnless { it.personal(words) }?.shown()
     return PublishedTrip(
         days = trip.days.size,
-        destination = trip.destination?.shown(),
+        destination = trip.destination?.city(),
         plan = trip.days.mapIndexedNotNull { i, day ->
             val title = day.title.trim().take(80).takeUnless { telling.containsMatchIn(it.asciiDigits()) || it.names(words) }.orEmpty()
-            if (title.isEmpty() && day.city == null && day.transport.isEmpty()) null else PublishedDay(i + 1, title, day.city?.shown(), day.transport)
+            val city = day.city?.city()
+            if (title.isEmpty() && city == null && day.transport.isEmpty()) null else PublishedDay(i + 1, title, city, day.transport)
         },
         stops = trip.stops.filter { it.id !in leaveOut }.take(MOST_STOPS).map { PublishedStop(it.place.shown(), number[it.date] ?: 0, it.time, it.minutes, it.by) },
     )

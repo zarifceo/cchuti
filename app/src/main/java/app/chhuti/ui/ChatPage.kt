@@ -50,6 +50,17 @@ private fun mark(me: String, trip: String) = "$me/$trip"
 internal fun Context.chatRead(me: String, trip: String): Long = readMarks().getLong(mark(me, trip), -1)
 internal fun Context.chatRead(me: String, trip: String, seq: Long) { if (seq > chatRead(me, trip)) readMarks().edit { putLong(mark(me, trip), seq) } }
 
+/** The same, once the chat has been asked. A trip that is shared anew under its old id counts its messages from 1 again. */
+internal fun Context.chatRead(me: String, trip: String, chat: ChatState): Long {
+    val read = chatRead(me, trip)
+    if (!chat.loaded || read <= chat.last) return read
+    readMarks().edit { putLong(mark(me, trip), 0) }
+    return 0
+}
+
+/** For a trip that isn't shared any more. */
+internal fun Context.chatForget(me: String, trip: String) = readMarks().edit { remove(mark(me, trip)) }
+
 internal fun ChatState.unread(after: Long) = messages.count { it.seq > after && !it.mine && !it.deleted }
 
 /** How many messages wait in a trip's chat, for the badge on its button. Asks once a minute while the screen is open. */
@@ -65,7 +76,7 @@ internal fun ChatState.unread(after: Long) = messages.count { it.seq > after && 
             while (true) { try { chat.refresh() } catch (_: SignedOut) { return@repeatOnLifecycle } catch (_: ServiceError) { } catch (_: java.io.IOException) { }; delay(60_000) }
         }
     }
-    return state.unread(context.chatRead(circle.me, view.id))
+    return state.unread(context.chatRead(circle.me, view.id, state))
 }
 
 // The chat
@@ -73,7 +84,8 @@ internal fun ChatState.unread(after: Long) = messages.count { it.seq > after && 
 /** One line of the conversation as it is drawn. The list runs from the newest to the oldest. */
 private sealed interface ChatRow {
     val key: String
-    class Day(val date: LocalDate) : ChatRow { override val key get() = "day$date" }
+    /** Two messages sent at once around midnight can stand in the wrong order, and then a date comes twice. */
+    class Day(val date: LocalDate, val before: String) : ChatRow { override val key get() = "day-$before" }
     data object New : ChatRow { override val key = "new" }
     /** [first] and [last] of a few lines by the same person in a row. */
     class Said(val message: ChatMessage, val first: Boolean, val last: Boolean) : ChatRow { override val key get() = message.id }
@@ -86,7 +98,7 @@ private fun rows(state: ChatState, read: Long, zone: ZoneId): List<ChatRow> = bu
     fun together(a: ChatMessage?, b: ChatMessage?) = a != null && b != null && a.author == b.author && day(a) == day(b) && java.time.Duration.between(instant(a.at) ?: Instant.EPOCH, instant(b.at) ?: Instant.EPOCH).toMinutes() < 10
     val new = list.firstOrNull { it.seq > read && !it.mine && !it.deleted }?.takeIf { read >= 0 && it != list.first() }
     list.forEachIndexed { i, m ->
-        if (i == 0 && !state.older || i > 0 && day(m) != day(list[i - 1])) add(ChatRow.Day(day(m)))
+        if (i == 0 && !state.older || i > 0 && day(m) != day(list[i - 1])) add(ChatRow.Day(day(m), m.id))
         if (m == new) add(ChatRow.New)
         add(ChatRow.Said(m, !together(list.getOrNull(i - 1), m) || m == new, !together(m, list.getOrNull(i + 1)) || list.getOrNull(i + 1) == new))
     }
@@ -122,12 +134,12 @@ private fun rows(state: ChatState, read: Long, zone: ZoneId): List<ChatRow> = bu
     // Back online: what waited goes out by itself.
     LaunchedEffect(state.offline) { if (!state.offline && state.loaded) state.sending.filter { it.failed }.forEach { waiting -> circle.scope.launch { try { chat.retry(waiting.id) } catch (e: CancellationException) { throw e } catch (e: Exception) { trouble = trouble(e) } } } }
     val newest = state.messages.lastOrNull()
-    LaunchedEffect(newest?.seq, list.firstVisibleItemIndex < 2) { if (newest != null && list.firstVisibleItemIndex < 2) context.chatRead(circle.me, view.id, newest.seq) }
+    LaunchedEffect(newest?.seq, list.firstVisibleItemIndex < 2) { if (newest != null && list.firstVisibleItemIndex < 2) { context.chatRead(circle.me, view.id, state); context.chatRead(circle.me, view.id, newest.seq) } }
     val rows = remember(state, read) { rows(state, read, ZoneId.systemDefault()) }
     // Whoever reads the end sees new lines come in. Whoever has scrolled up stays where they are.
     var top by remember { mutableStateOf<String?>(null) }
     LaunchedEffect(rows.firstOrNull()?.key) { val now = rows.firstOrNull(); if (top != null && (list.firstVisibleItemIndex < 3 || now is ChatRow.Going)) list.animateScrollToItem(0); top = now?.key }
-    LaunchedEffect(chat) { snapshotFlow { chat.state.value.older && (list.layoutInfo.visibleItemsInfo.lastOrNull()?.index ?: 0) >= list.layoutInfo.totalItemsCount - 4 && list.layoutInfo.totalItemsCount > 0 }.collect { near -> if (near) try { chat.loadOlder() } catch (_: ServiceError) { } catch (_: java.io.IOException) { } } }
+    LaunchedEffect(chat, state.offline) { snapshotFlow { chat.state.value.older && (list.layoutInfo.visibleItemsInfo.lastOrNull()?.index ?: 0) >= list.layoutInfo.totalItemsCount - 4 && list.layoutInfo.totalItemsCount > 0 }.collect { near -> if (near) try { chat.loadOlder() } catch (_: ServiceError) { } catch (_: java.io.IOException) { } } }
 
     fun say(action: suspend () -> Unit) { circle.scope.launch { try { action() } catch (e: CancellationException) { throw e } catch (e: Exception) { trouble = trouble(e) } } }
     fun send() { val words = text.trim(); if (words.isEmpty()) return; val to = answering; trouble = null; text = ""; answering = null; say { chat.send(words, to) } }

@@ -68,7 +68,9 @@ private const val MOST_PHOTOS = 8
     var title by rememberSaveable { mutableStateOf(first) }
     var body by rememberSaveable { mutableStateOf("") }
     var country by rememberSaveable { mutableStateOf(trip?.mainCountry(stage.atlas)) }
-    var out by rememberSaveable { mutableStateOf(ArrayList(trip?.personalStops().orEmpty())) }
+    /** What this person decided about a stop. The others follow what they sound like, also one that arrives while this page is open. */
+    var picked by rememberSaveable { mutableStateOf(HashMap<String, Boolean>()) }
+    val out = remember(trip, picked) { trip?.run { personalStops().let { own -> stops.map { it.id }.filterNot { picked[it] ?: (it !in own) } } }.orEmpty().toSet() }
     val titles = rememberSaveable(saver = androidx.compose.runtime.saveable.mapSaver({ it.toMap() }, { map -> mutableStateMapOf<String, String>().apply { map.forEach { (k, v) -> put(k, v as String) } } })) { mutableStateMapOf<String, String>() }
     var choosing by rememberSaveable { mutableStateOf(false) }
     var leaving by rememberSaveable { mutableStateOf(false) }
@@ -83,12 +85,18 @@ private const val MOST_PHOTOS = 8
     }
     // Exactly what will be sent: the same function makes the preview and the post.
     val edited = trip?.copy(days = trip.days.map { day -> titles[day.date]?.let { day.copy(title = it) } ?: day })
-    val shown = remember(edited, out) { edited?.published(out.toSet()) }
+    val shown = remember(edited, out) { edited?.published(out) }
     val ready = when (kind) { "trip" -> title.trim().length >= 3 && shown?.stops?.isNotEmpty() == true; "tip" -> title.trim().length >= 3 && body.isNotBlank(); else -> body.isNotBlank() || photos.isNotEmpty() }
-    val touched = body.isNotBlank() || photos.isNotEmpty() || title != first
+    val touched = body.isNotBlank() || photos.isNotEmpty() || title != first || tried != null
     val print = listOf(title.trim(), body.trim(), country, photos.map { it.id }, shown).toString()
 
-    fun leave() { if (touched && sent == null) leaving = true else { circle.chosen.remove(id); stage.nav.back() } }
+    fun discard() {
+        circle.chosen.remove(id)
+        // A try without an answer may have arrived all the same. Whoever gives up doesn't want it public.
+        if (tried != null) circle.scope.launch { task.stop(); try { circle.community.deletePost(id); circle.startOver() } catch (_: ServiceError) { } catch (_: java.io.IOException) { } }
+        stage.nav.back()
+    }
+    fun leave() { if (touched && sent == null) leaving = true else discard() }
     BackHandler { leave() }
     sent?.let { post -> Outcome(circle, post) { circle.chosen.remove(id); stage.nav.replace(it) }; return }
 
@@ -109,7 +117,7 @@ private const val MOST_PHOTOS = 8
         // Asked for in the background, so leaving this page doesn't stop it. The next look at the post has the answer.
         if (post.status == "review") circle.scope.launch {
             val answer = circle.community.review("post", post.id, bengali)
-            circle.posts[post.id]?.let { circle.keep(listOf(it.copy(status = answer ?: "waiting"))) }
+            circle.posts[post.id]?.takeIf { it.status == "review" }?.let { circle.keep(listOf(it.copy(status = answer ?: "waiting"))) }
             if (answer != null) try { circle.keep(listOf(circle.community.post(post.id))) } catch (e: kotlinx.coroutines.CancellationException) { throw e } catch (_: Exception) { }
         }
     }
@@ -128,13 +136,13 @@ private const val MOST_PHOTOS = 8
         val land = country?.let { stage.atlas.country(it) }
         PickField(t(R.string.people_country), land?.let { flag(it.iso) + " " + it.label() } ?: t(R.string.people_choose_country), icon = Icons.Rounded.Public, onClear = if (country != null) ({ country = null }) else null) { choosing = true }
         if (trip != null && shown != null) {
-            WhatShows(trip, shown, out.toSet(), titles) { stop -> out = ArrayList(if (stop in out) out - stop else out + stop) }
+            WhatShows(trip, shown, out, titles) { stop -> picked = HashMap(picked + (stop to (stop in out))) }
             StaysPrivate(trip)
         }
         Hint(t(R.string.people_publish_text))
     }
     if (choosing) CountrySheet(t(R.string.people_country), { choosing = false }) { country = it; choosing = false }
-    if (leaving) Ask(t(R.string.discard_title), t(R.string.discard_text), t(R.string.discard), danger = true, no = t(R.string.keep_editing), dismiss = { leaving = false }) { leaving = false; circle.chosen.remove(id); stage.nav.back() }
+    if (leaving) Ask(t(R.string.discard_title), t(R.string.discard_text), t(R.string.discard), danger = true, no = t(R.string.keep_editing), dismiss = { leaving = false }) { leaving = false; discard() }
 }
 
 /** The chosen photos in a row. The first one is the cover, and a tap on another makes it the first. */
@@ -209,7 +217,9 @@ private const val MOST_PHOTOS = 8
 @Composable private fun Outcome(circle: Circle, id: String, leave: (Page) -> Unit) {
     val stage = stage()
     val post = circle.posts[id]
-    val status = post?.status ?: "live"
+    // After a restart nothing is known about it until the server has been asked.
+    LaunchedEffect(circle, id) { if (circle.posts[id] == null) try { circle.keep(listOf(circle.community.post(id))) } catch (_: ServiceError) { } catch (_: java.io.IOException) { } }
+    val status = post?.status ?: "review"
     val again = rememberCoroutineScope()
     val bengali = bengali()
     Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).systemBarsPadding().verticalScroll(rememberScrollState()).padding(24.dp), Arrangement.spacedBy(18.dp, Alignment.CenterVertically), Alignment.CenterHorizontally) {

@@ -45,7 +45,7 @@ private val wide = Modifier.padding(horizontal = 20.dp)
         trouble = null
         try { circle.keep(circle.community.profile(id)); feed.refresh() }
         catch (e: CancellationException) { throw e }
-        catch (e: Exception) { if (e is ServiceError && e.code == "profile_not_found") gone = true else trouble = trouble(e) }
+        catch (e: Exception) { if (e is ServiceError && e.code == "profile_not_found") { gone = true; circle.startOver(id) } else trouble = trouble(e) }
     }
     if (person == null) {
         Page("", stage.nav::back) {
@@ -99,7 +99,8 @@ private val wide = Modifier.padding(horizontal = 20.dp)
                 row.forEachIndexed { i, post -> Small(post, Modifier.weight(if (row.size == 1) 1f else if ((i + turn) % 2 == 0) 1.25f else 1f)) }
             }
         }
-        if (feed.more) item(key = "more") { TextButton({ scope.launch { feed.loadMore() } }, wide) { Text(t(R.string.people_older)) } }
+        feed.trouble?.let { word -> item(key = "trouble") { Banner(t(word), wide.padding(top = 12.dp), Tone.WARN, action = t(R.string.try_again)) { scope.launch { if (feed.atEnd) feed.loadMore() else feed.refresh() } } } }
+        if (feed.more && feed.trouble == null) item(key = "more") { TextButton({ scope.launch { feed.loadMore() } }, wide) { Text(t(R.string.people_older)) } }
     }
     side?.let { which -> PeopleSheet(circle, person, which) { side = null } }
 }

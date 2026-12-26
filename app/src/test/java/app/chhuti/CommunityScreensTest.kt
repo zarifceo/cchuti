@@ -14,6 +14,7 @@ import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import app.chhuti.ui.*
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.json.*
 import org.junit.Assert.*
@@ -30,6 +31,11 @@ import java.util.UUID
 /** A community that only exists in the memory of a test. The people in it are made up and appear nowhere in the app. */
 internal class SmallServer(val me: String) {
     @Volatile var offline = false
+    /** The server does what it was asked, but its answer never arrives. */
+    @Volatile var lost = false
+    /** A project that hasn't got the community yet. */
+    @Volatile var missing = false
+    @Volatile var fails: String? = null
     val calls = mutableListOf<Pair<String, JsonObject>>()
     val people = linkedMapOf<String, Profile>()
     val posts = linkedMapOf<String, Post>()
@@ -47,8 +53,10 @@ internal class SmallServer(val me: String) {
     fun person(id: String) = people.getValue(id).let { Person(it.id, it.handle, it.name, it.avatar, it.followed) }
     fun called(name: String) = calls.filter { it.first == name }.map { it.second }
 
-    fun answer(path: String, body: JsonObject): JsonElement {
-        if (offline) throw IOException("offline")
+    fun answer(path: String, body: JsonObject): JsonElement = reply(path, body).also { if (lost) throw IOException("answer lost") }
+    private fun reply(path: String, body: JsonObject): JsonElement {
+        if (offline || fails != null && path.endsWith("chhuti_$fails")) throw IOException("offline")
+        if (missing) throw ServiceError(404, if ("/rpc/" in path) "PGRST202" else "")
         val name = path.substringAfterLast('/').removePrefix("chhuti_")
         calls += name to body
         val id = body.word("id")
@@ -475,6 +483,131 @@ open class CommunityScreensTest : ScreenTest() {
         sees(word(R.string.people_album_empty))
         sees(word(R.string.people_album_together))
         shot("$look-h3-album-empty")
+    }
+
+    // When something else happens in between
+
+    @Test fun aServerWithoutTheCommunitySaysSoOnEveryPage() {
+        server.missing = true
+        lateinit var go: (Page) -> Unit
+        val desk = desk(trip(), shared = true)
+        val at = visit(Page.Tabs, desk) { val nav = stage().nav; go = nav::open; key(nav.top.id) { when (val page = nav.top.page) {
+            is Page.OfPost -> PostPage(page.id); is Page.OfPerson -> PersonPage(page.id); is Page.Compose -> ComposePage(page); Page.EditPerson -> EditPersonPage()
+            is Page.Chat -> tripView(page.trip)?.let { ChatPage(it) }
+            is Page.OfTrip -> tripView(page.trip)?.let { Column { androidx.compose.material3.Text("unread ${chatUnread(it)}"); Album(it) } }
+            else -> CommunityTab() } } }
+        sees(word(R.string.error_not_set_up))
+        for (page in listOf(Page.OfPost("p1"), Page.OfPerson(rafi), Page.Compose("trip", "t1"), Page.EditPerson, Page.Chat("t1"), Page.OfTrip("t1"))) {
+            ui.runOnIdle { go(page) }
+            await { at() == page }
+            sees(word(R.string.error_not_set_up))
+        }
+        sees("unread 0")
+    }
+
+    @Test fun givingUpAfterALostAnswerDoesNotLeaveThePostPublic() {
+        profiles()
+        val at = visit(Page.Compose("moment"))
+        enter(R.string.people_story, "Rain on a tin roof")
+        server.lost = true
+        press(R.string.people_publish)
+        sees(word(R.string.error_offline))
+        assertEquals(1, server.posts.size)
+        server.lost = false
+        press(R.string.back)
+        press(R.string.discard)
+        await { at() == Page.Tabs }
+        await { server.posts.isEmpty() }
+    }
+
+    @Test fun aPostThatStillWaitsIsNeverCalledReported() {
+        profiles()
+        server.verdict = null
+        visit(Page.Compose("tip"))
+        enter(R.string.people_title, "Carry small notes")
+        enter(R.string.people_tip_body, "Boatmen never have change.")
+        press(R.string.people_publish)
+        sees(word(R.string.people_waiting))
+        // The page of the post can't be refreshed now and shows what is known.
+        server.offline = true
+        press(R.string.people_see_post)
+        sees(word(R.string.people_checking_text), part = true)
+        assertFalse(shows(word(R.string.people_hidden_text), part = true))
+    }
+
+    @Test fun whatWasJustSavedStandsUnderSaved() {
+        profiles(); posts()
+        visit(Page.Tabs)
+        press(R.string.people_saved)
+        sees(word(R.string.people_none_saved))
+        press(R.string.people_latest)
+        to("Four slow days")
+        press(R.string.people_save)
+        await { server.posts.values.any { it.saved } }
+        ui.waitForIdle()
+        to(word(R.string.people_latest))
+        press(R.string.people_saved)
+        await { !shows(word(R.string.people_none_saved)) }
+    }
+
+    @Test fun aPersonWhoBlockedMeDisappearsAlsoWhenTheyWereLoadedBefore() {
+        profiles(); posts()
+        lateinit var go: (Page) -> Unit
+        lateinit var back: () -> Unit
+        visit(Page.OfPerson(rafi)) { val nav = stage().nav; go = nav::open; back = nav::back; key(nav.top.id) { (nav.top.page as? Page.OfPerson)?.let { PersonPage(it.id) } } }
+        sees("@rafi_goes")
+        ui.runOnIdle { back() }
+        server.people.remove(rafi); server.posts.values.removeAll { it.author.id == rafi }
+        ui.runOnIdle { go(Page.OfPerson(rafi)) }
+        sees(word(R.string.people_person_gone))
+        assertFalse(shows("@rafi_goes"))
+    }
+
+    @Test fun aProfileWhosePostsDidNotArriveSaysSo() {
+        profiles(); posts()
+        server.fails = "feed"
+        visit(Page.OfPerson(rafi))
+        sees("@rafi_goes")
+        to(word(R.string.error_offline))
+        server.fails = null
+        press(R.string.try_again)
+        to("Four slow days")
+    }
+
+    @Test fun messagesOutOfOrderAroundMidnightDoNotEndTheApp() {
+        profiles()
+        val midnight = LocalDate.now().atStartOfDay(java.time.ZoneId.systemDefault()).toInstant()
+        for ((i, second) in listOf(1L, -1L, 2L).withIndex()) server.chat += ChatMessage("m$i", i + 1L, rafi, "Rafi", "Line $i", at = midnight.plusSeconds(second).toString())
+        visit(Page.Chat("t1"), desk(trip(), shared = true))
+        for (i in 0..2) to("Line $i")
+    }
+
+    @Test fun aNewChatUnderAnOldTripIdCountsFromTheStart() {
+        profiles()
+        app.chatRead(me, "t1", 57)
+        server.chat += ChatMessage("m1", 1, rafi, "Rafi", "Hello again", at = ago(5))
+        alone(desk(trip(), shared = true)) { tripView("t1")?.let { androidx.compose.material3.Text("unread ${chatUnread(it)}") } }
+        sees("unread 1")
+    }
+
+    @Test fun aPrivateStopSomebodyAddsMeanwhileIsNotPublished() {
+        profiles()
+        val desk = desk(trip())
+        visit(Page.Compose("trip", "t1"), desk)
+        sees(word(R.string.people_publish))
+        ui.runOnIdle { desk.book.editTrip("t1") { it.copy(stops = it.stops + Stop(Place("My house", "Uttara", 23.87, 90.4), it.startDate, "06:00", id = "late")) } }
+        ui.waitForIdle()
+        press(R.string.people_publish)
+        sees(word(R.string.people_live))
+        assertFalse("My house" in server.called("publish").single().toString())
+    }
+
+    @Test fun signingOutStopsWhatWasStillOnItsWay() {
+        lateinit var circle: Circle
+        alone(desk(trip())) { circle = circle()!! }
+        val work = circle.scope.launch { kotlinx.coroutines.awaitCancellation() }
+        ui.runOnIdle { forgetPeople(app) }
+        assertTrue(work.isCancelled)
     }
 
     /** A form scrolls as a whole, not as a list. */
