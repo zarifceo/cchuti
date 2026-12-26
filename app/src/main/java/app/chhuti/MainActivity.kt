@@ -4,6 +4,7 @@ import android.content.Context
 import android.content.Intent
 import android.content.res.Configuration
 import android.graphics.Color
+import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -15,6 +16,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.core.content.IntentCompat
 import app.chhuti.ui.App
 import app.chhuti.ui.ChhutiTheme
 import app.chhuti.ui.Opened
@@ -34,13 +36,14 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        opened.value = if (savedInstanceState == null) intent.opened() else savedInstanceState.getStringArray(OPENED)?.let { Opened(it[0], it[1]) }
+        opened.value = if (savedInstanceState == null) intent.opened() else savedInstanceState.getStringArray(OPENED)?.let { Opened(it[0], it[1], it[2], it.drop(3).filterNotNull()) }
         Reminders.schedule(this)
         setContent {
             val theme by home.settings.theme.collectAsState()
+            val black by home.settings.black.collectAsState()
             val dark = when (theme) { "light" -> false; "dark" -> true; else -> isSystemInDarkTheme() }
             LaunchedEffect(dark) { SystemBarStyle.auto(Color.TRANSPARENT, Color.TRANSPARENT) { dark }.let { enableEdgeToEdge(it, it) } }
-            ChhutiTheme(theme) { App(home, opened) }
+            ChhutiTheme(theme, black) { App(home, opened) }
         }
     }
 
@@ -52,14 +55,24 @@ class MainActivity : ComponentActivity() {
 
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
-        opened.value?.let { outState.putStringArray(OPENED, arrayOf(it.invite, it.trip)) }
+        opened.value?.let { outState.putStringArray(OPENED, arrayOf(it.invite, it.trip, it.text, *it.files.toTypedArray())) }
     }
 
     private fun Intent.opened(): Opened? {
         // Coming back through the list of recent apps repeats the intent the app was first opened with.
         if (flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY != 0) return null
         getStringExtra(TRIP)?.let { return Opened(trip = it) }
+        if (action == Intent.ACTION_SEND || action == Intent.ACTION_SEND_MULTIPLE) return shared()
         return data?.takeIf { it.scheme == "chhuti" && it.host == "join" }?.let { Opened(invite = it.lastPathSegment.orEmpty().filter(Char::isLetterOrDigit).take(10)) }
+    }
+
+    /** A confirmation shared from mail, a gallery or a file manager. Addresses inside this app are refused: another app must not make it read its own files. */
+    private fun Intent.shared(): Opened? {
+        val files = (if (action == Intent.ACTION_SEND) listOfNotNull(IntentCompat.getParcelableExtra(this, Intent.EXTRA_STREAM, Uri::class.java))
+            else IntentCompat.getParcelableArrayListExtra(this, Intent.EXTRA_STREAM, Uri::class.java).orEmpty())
+            .filter { it.scheme == "content" && it.authority?.substringAfterLast('@')?.startsWith(packageName) == false }.map { it.toString() }.take(3)
+        val text = getCharSequenceExtra(Intent.EXTRA_TEXT)?.toString()?.trim()?.take(30_000)?.ifEmpty { null }
+        return if (files.isEmpty() && text == null) null else Opened(text = text, files = files)
     }
 
     internal companion object {

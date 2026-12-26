@@ -1,6 +1,7 @@
 package app.chhuti.logic
 
 import app.chhuti.*
+import app.chhuti.ui.privateCopy
 import kotlinx.serialization.json.*
 import org.junit.Assert.*
 import org.junit.Test
@@ -109,6 +110,21 @@ class MergeTest {
         assertEquals("hi", merged.memo)
         assertEquals(listOf("passport"), merged.checkedDocuments)
         assertTrue(merged.stops.all { it.stars == 5 && it.reflection == "Loved it" })
+    }
+
+    @Test fun ownPicturesStayOnThePhone() {
+        val mine = base.copy(photos = listOf(DayPhoto("picture-1", base.startDate, 5)))
+        assertFalse("picture-1" in mine.sharedDoc().toString() || "photos" in mine.sharedDoc())
+        val merged = mine.withShared(merge(mine, base.copy(memo = "hi")).doc)
+        assertEquals("hi", merged.memo)
+        assertEquals(mine.photos, merged.photos)
+        // Nobody can put one here through the group either.
+        assertEquals(mine.photos, mine.withShared(JsonObject(mine.sharedDoc() + ("photos" to JsonArray(emptyList())))).photos)
+        val removed = mine.copy(photos = emptyList())
+        assertEquals(mine.photos, removed.undo(mine, removed).photos)
+        assertEquals("A picture added since then stays", listOf("new"), mine.copy(photos = listOf(DayPhoto("new"))).undo(mine, mine.copy(name = "x")).photos.map { it.id })
+        assertTrue(mine.restoredCopy().photos.isEmpty())
+        assertTrue(mine.privateCopy("Copy").photos.isEmpty())
     }
 
     @Test fun postgresNumberFormattingIsNotAnEdit() {

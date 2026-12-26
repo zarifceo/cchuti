@@ -40,7 +40,7 @@ class PicturesTest {
 
     @Test fun missingFilesAndNamesAreNoProblem() {
         val empty = parseGallery(null, null)
-        assertNull(empty.guide("osaka")); assertNull(empty.place("osaka", null)); assertNull(empty.country(null)); assertEquals(emptyList<Dish>(), empty.dishes("japan"))
+        assertNull(empty.guide("osaka")); assertNull(empty.place(null)); assertNull(empty.country(null)); assertEquals(emptyList<Dish>(), empty.food("japan"))
     }
 
     @Test fun everyPhotoBelongsSomewhereAndMostPlacesHaveOne() {
@@ -48,15 +48,15 @@ class PicturesTest {
         val known = countries.map { "country:${it.id}" } + guides.flatMap { g -> listOf(g.id) + g.places.map { "${g.id}/${it.id}" } }
         assertEquals(emptySet<String>(), gallery.photos.keys - known.toSet())
         assertTrue(guides.count { gallery.guide(it.id) != null } >= guides.size * 9 / 10)
-        assertTrue(guides.sumOf { g -> g.places.count { gallery.place(g.id, it.id) != null } } >= guides.sumOf { it.places.size } * 2 / 3)
-        countries.forEach { assertEquals(it.id, 6, gallery.dishes(it.id).size) }
-        (gallery.photos.values + gallery.food.values.flatten().mapNotNull { it.photo }).forEach { assertTrue(it.f, it.a.isNotBlank() && it.licenceUrl.startsWith("https://")) }
+        assertTrue(guides.sumOf { g -> g.places.count { gallery.place("${g.id}/${it.id}") != null } } >= guides.sumOf { it.places.size } * 2 / 3)
+        countries.forEach { assertEquals(it.id, 6, gallery.food(it.id).size) }
+        (gallery.photos.values + gallery.dishes.values.flatten().mapNotNull { it.photo }).forEach { assertTrue(it.f, it.a.isNotBlank() && it.licenceUrl.startsWith("https://")) }
     }
 
     /** The oddest names we ship must really open. Slow on purpose: Wikimedia is a shared service. */
     @Test fun oddNamesOpenOnWikimedia() {
         assumeTrue(System.getenv("CHHUTI_ONLINE_TESTS") == "1")
-        val shots = gallery.photos.values + gallery.food.values.flatten().mapNotNull { it.photo }
+        val shots = gallery.photos.values + gallery.dishes.values.flatten().mapNotNull { it.photo }
         val odd = listOf<(Shot) -> Boolean>({ ',' in it.f }, { '\'' in it.f || '"' in it.f }, { s -> s.f.any { it.code > 0x2ff } }, { '(' in it.f }, { it.w != null }, { it.f.endsWith(".png", true) })
             .mapNotNull { shots.firstOrNull(it) } + shots.maxBy { it.f.toByteArray().size }
         for (shot in odd) for (width in listOf(330, 1280)) assertEquals(shot.url(width), 200, status(shot.url(width)))

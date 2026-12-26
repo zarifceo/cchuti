@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="art_globe">পৃথিবীর গোলক</string>
+    <plurals name="art_countries"><item quantity="one">%sটি দেশ ঘোরা হয়েছে</item><item quantity="other">%sটি দেশ ঘোরা হয়েছে</item></plurals>
+    <string name="art_places">জায়গা: %s</string>
+    <plurals name="art_flights"><item quantity="one">%sটি ফ্লাইট</item><item quantity="other">%sটি ফ্লাইট</item></plurals>
+    <string name="art_open">%s খুলুন</string>
+    <string name="art_east">পুব দিকে ঘোরান</string>
+    <string name="art_west">পশ্চিম দিকে ঘোরান</string>
+    <string name="art_closer">কাছে আনুন</string>
+    <string name="art_further">দূরে নিন</string>
+    <string name="art_stamp">স্ট্যাম্প: %1$s, %2$s, %3$s</string>
+    <string name="art_sticker">স্টিকার: %s</string>
+    <string name="art_from">কোথা থেকে</string>
+    <string name="art_to">কোথায়</string>
+    <string name="art_when">কবে</string>
+    <plurals name="art_days"><item quantity="one">দিন</item><item quantity="other">দিন</item></plurals>
+    <plurals name="art_travellers"><item quantity="one">ভ্রমণসঙ্গী</item><item quantity="other">ভ্রমণসঙ্গী</item></plurals>
+    <plurals name="art_stops"><item quantity="one">জায়গা</item><item quantity="other">জায়গা</item></plurals>
+    <plurals name="art_cities"><item quantity="one">শহর</item><item quantity="other">শহর</item></plurals>
+    <string name="art_distance">দূরত্ব</string>
+    <string name="art_km">%s কিমি</string>
+    <string name="art_pass">ছুটির পাস</string>
+    <string name="art_keepsake">স্মৃতি হিসেবে রাখার জন্য, এটি টিকিট বা ভ্রমণের কাগজ নয়</string>
+    <string name="art_greetings">থেকে শুভেচ্ছা</string>
+    <string name="art_route">আমাদের পথ</string>
+    <string name="art_map_note">এক শহর থেকে আরেক শহরে সোজা রেখা। মানচিত্র: Natural Earth</string>
+    <string name="art_made">ছুটি অ্যাপে সাজানো</string>
+    <string name="art_share">ছবি শেয়ার করুন</string>
+    <string name="art_failed">ছবিটি তৈরি করা যায়নি। ফোনে একটু জায়গা খালি করে আবার চেষ্টা করুন।</string>
+    <string name="art_card">শেয়ার করার ছবি: %1$s, %2$s</string>
+    <string name="art_more">আরও %sটি</string>
+    <string name="art_style_pass">ছুটির পাস</string>
+    <string name="art_style_postcard">পোস্টকার্ড</string>
+    <string name="art_style_route">পথের মানচিত্র</string>
+</resources>

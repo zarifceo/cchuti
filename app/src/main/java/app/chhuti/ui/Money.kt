@@ -1,10 +1,10 @@
 package app.chhuti.ui
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.shape.GenericShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowForward
 import androidx.compose.material.icons.automirrored.rounded.ReceiptLong
@@ -18,6 +18,15 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.*
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.layout.LastBaseline
+import androidx.compose.ui.text.TextLayoutResult
+import androidx.compose.ui.graphics.PathEffect
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import app.chhuti.*
@@ -29,12 +38,13 @@ import java.time.temporal.ChronoUnit
     val stage = stage()
     val trip = view.trip
     var converting by rememberSaveable { mutableStateOf(false) }
-    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(start = 20.dp, end = 20.dp, top = 14.dp, bottom = 32.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+    Scrolling {
         BudgetCard(view)
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            if (view.canEdit) BigButton(t(R.string.add_bill), Modifier.weight(1f), icon = Icons.Rounded.Add) { stage.nav.open(Page.OfBill(trip.id)) }
-            SoftButton(t(R.string.tool_converter), Modifier.heightIn(min = 54.dp), icon = Icons.Rounded.CurrencyExchange) { converting = true }
-        }
+        if (view.canEdit) Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            BigButton(t(R.string.add_bill), Modifier.weight(1f), icon = Icons.Rounded.Add) { stage.nav.open(Page.OfBill(trip.id)) }
+            FilledTonalIconButton({ stage.nav.open(Page.Import(trip.id)) }, Modifier.size(54.dp), shape = MaterialTheme.shapes.medium) { Icon(Icons.Rounded.DocumentScanner, t(R.string.trip_scan)) }
+            FilledTonalIconButton({ converting = true }, Modifier.size(54.dp), shape = MaterialTheme.shapes.medium) { Icon(Icons.Rounded.CurrencyExchange, t(R.string.tool_converter)) }
+        } else SoftButton(t(R.string.tool_converter), icon = Icons.Rounded.CurrencyExchange) { converting = true }
         val missing = view.visaFees.values.flatMap { it.missingRates }.distinct()
         // A rate counts from its first digit, so its field stays for as long as this page does.
         var asked by rememberSaveable { mutableStateOf(listOf<String>()) }
@@ -61,17 +71,52 @@ import java.time.temporal.ChronoUnit
     val trip = view.trip
     val left = trip.budgetBdt - view.spent
     val scheme = MaterialTheme.colorScheme
-    Card(padding = 20.dp) {
+    val used = if (trip.budgetBdt > 0) view.spent.toFloat() / trip.budgetBdt else 0f
+    @Composable fun words() {
         Hint(t(if (view.phase == Phase.BEFORE) R.string.planned_so_far else R.string.spent_so_far))
         Text(taka(view.spent), style = MaterialTheme.typography.displaySmall)
-        if (trip.budgetBdt > 0) {
-            Meter(view.spent.toFloat() / trip.budgetBdt, color = if (left < 0) scheme.error else scheme.secondary)
-            Text(if (left >= 0) t(R.string.left_of, taka(left), taka(trip.budgetBdt)) else t(R.string.over_by, taka(-left), taka(trip.budgetBdt)), style = MaterialTheme.typography.titleSmall, color = if (left < 0) scheme.error else scheme.onSurface)
-            val days = if (view.phase == Phase.DURING) ChronoUnit.DAYS.between(view.today, Dates.parse(trip.endDate)).toInt() + 1 else trip.days.size
-            if (left > 0 && view.phase != Phase.AFTER) Hint(t(if (view.phase == Phase.DURING) R.string.per_day_rest else R.string.per_day_left, taka(left / days)))
-        } else if (view.canEdit) SoftButton(t(R.string.set_budget)) { stage.nav.open(Page.EditTrip(trip.id)) }
-        Hint(t(R.string.each_person, taka(view.spent / trip.travellers.size.coerceAtLeast(1))))
+        if (trip.budgetBdt > 0) Text(if (left >= 0) t(R.string.left_of, taka(left), taka(trip.budgetBdt)) else t(R.string.over_by, taka(-left), taka(trip.budgetBdt)), style = MaterialTheme.typography.titleSmall, color = if (left < 0) scheme.error else scheme.onSurface)
     }
+    Column(Modifier.padding(top = 4.dp), Arrangement.spacedBy(12.dp)) {
+        if (trip.budgetBdt > 0 && !tight()) Row(horizontalArrangement = Arrangement.spacedBy(18.dp), verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f)) { words() }
+            Ring(used, Modifier.clearAndSetSemantics { }, if (left < 0) scheme.error else scheme.secondary) { Text(t(R.string.trip_percent, (used * 100).toInt()), style = MaterialTheme.typography.titleMedium) }
+        } else {
+            Column { words() }
+            if (trip.budgetBdt > 0) Meter(used, color = if (left < 0) scheme.error else scheme.secondary) else if (view.canEdit) SoftButton(t(R.string.set_budget)) { stage.nav.open(Page.EditTrip(trip.id)) }
+        }
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            val days = if (view.phase == Phase.DURING) ChronoUnit.DAYS.between(view.today, Dates.parse(trip.endDate)).toInt() + 1 else trip.days.size
+            @Composable fun fact(icon: ImageVector, text: String) = Row(horizontalArrangement = Arrangement.spacedBy(7.dp), verticalAlignment = Alignment.CenterVertically) { Icon(icon, null, Modifier.size(18.dp), tint = scheme.secondary); Text(text, style = MaterialTheme.typography.labelLarge) }
+            if (left > 0 && view.phase != Phase.AFTER) fact(Icons.Rounded.CalendarMonth, t(if (view.phase == Phase.DURING) R.string.per_day_rest else R.string.per_day_left, taka(left / days)))
+            if (trip.travellers.size > 1) fact(Icons.Rounded.Person, t(R.string.each_person, taka(view.spent / trip.travellers.size)))
+        }
+    }
+}
+
+/** The foot of a paper receipt, torn in small round bites. */
+private val receiptShape = GenericShape { size, _ ->
+    val bite = size.width / (size.width / 34f).toInt().coerceAtLeast(8)
+    val round = bite * 0.36f
+    moveTo(0f, 0f); lineTo(size.width, 0f); lineTo(size.width, size.height - round)
+    var x = size.width
+    while (x > bite * 0.5f) { quadraticTo(x - bite / 2, size.height + round, x - bite, size.height - round); x -= bite }
+    close()
+}
+@Composable private fun Receipt(body: @Composable ColumnScope.() -> Unit) =
+    Surface(Modifier.fillMaxWidth().lift(receiptShape, 10.dp), receiptShape, MaterialTheme.colorScheme.surfaceContainerLowest) { Column(Modifier.padding(start = 18.dp, end = 18.dp, top = 16.dp, bottom = 26.dp), content = body) }
+
+/** What was bought, with dots from its last word to the price beside it. */
+@Composable private fun Leading(text: String, modifier: Modifier) {
+    val ink = MaterialTheme.colorScheme.outline
+    var laid by remember { mutableStateOf<TextLayoutResult?>(null) }
+    Text(text, modifier.drawBehind {
+        val lines = laid ?: return@drawBehind
+        val last = lines.lineCount - 1
+        val y = lines.getLineBaseline(last) - 1.dp.toPx()
+        val from = lines.getLineRight(last) + 8.dp.toPx()
+        if (from < size.width) drawLine(ink, Offset(from, y), Offset(size.width, y), 1.8.dp.toPx(), StrokeCap.Round, PathEffect.dashPathEffect(floatArrayOf(0.1f, 6.dp.toPx())))
+    }, style = MaterialTheme.typography.titleSmall, maxLines = 2, overflow = TextOverflow.Ellipsis, onTextLayout = { laid = it })
 }
 
 /** Where the money goes, largest first. One colour, because length already says how much. */
@@ -82,15 +127,14 @@ import java.time.temporal.ChronoUnit
     if (parts.isEmpty()) return
     val most = parts.first().value.coerceAtLeast(1)
     Section(t(R.string.where_it_goes))
-    Card(gap = 14.dp) {
+    Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
         parts.forEach { (kind, amount) ->
-            Column(Modifier.semantics(mergeDescendants = true) {}, verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                    Icon(costIcon(kind), null, Modifier.size(20.dp), tint = MaterialTheme.colorScheme.secondary)
-                    Text(t(costName(kind)), Modifier.weight(1f))
-                    Text(taka(amount), style = MaterialTheme.typography.titleSmall)
+            Row(Modifier.semantics(mergeDescendants = true) {}, Arrangement.spacedBy(14.dp), Alignment.CenterVertically) {
+                Box(Modifier.size(42.dp).background(MaterialTheme.colorScheme.secondaryContainer, MaterialTheme.shapes.small), Alignment.Center) { Icon(costIcon(kind), null, Modifier.size(22.dp), tint = MaterialTheme.colorScheme.onSecondaryContainer) }
+                Column(Modifier.weight(1f), Arrangement.spacedBy(6.dp)) {
+                    Row { Text(t(costName(kind)), Modifier.weight(1f)); Text(taka(amount), style = MaterialTheme.typography.titleSmall) }
+                    Meter(amount.toFloat() / most, height = 8.dp)
                 }
-                Meter(amount.toFloat() / most, height = 8.dp)
             }
         }
         if (visa > 0) Hint(t(R.string.visa_note))
@@ -102,18 +146,25 @@ import java.time.temporal.ChronoUnit
     val trip = view.trip
     Section(t(R.string.bills))
     if (trip.costs.isEmpty()) { Empty(Icons.AutoMirrored.Rounded.ReceiptLong, t(R.string.bills_empty), t(R.string.bills_empty_text)); return }
-    Card(padding = 4.dp, gap = 0.dp) {
-        trip.costs.withIndex().sortedWith(compareByDescending<IndexedValue<CostItem>> { it.value.date }.thenByDescending { it.index }).forEach { (_, bill) ->
-            val payer = trip.travellers.find { it.id == bill.payerId }
-            val people = bill.parts(trip.travellers).size
-            val detail = listOfNotNull(payer?.let { t(R.string.paid_by, it.name) }, if (payer != null && people < trip.travellers.size) many(R.plurals.for_people, people) else null, bill.date.ifBlank { null }?.let { shortDate(it) }).joinToString(" · ")
-            Line(bill.label, Modifier.padding(horizontal = 12.dp), detail.ifBlank { t(costName(bill.category)) }, costIcon(bill.category), end = {
-                Column(horizontalAlignment = Alignment.End) {
-                    Text(taka(bill.amountBdt), style = MaterialTheme.typography.titleSmall)
-                    if (bill.currency != "BDT") Hint(num(bill.original) + " " + bill.currency)
+    val byDay = trip.costs.withIndex().sortedWith(compareByDescending<IndexedValue<CostItem>> { it.value.date }.thenByDescending { it.index }).map { it.value }.groupBy { it.date }
+    Receipt {
+        byDay.entries.forEachIndexed { i, (date, bills) ->
+            Text(if (date.isBlank()) t(R.string.no_date) else longDate(date), Modifier.padding(top = if (i == 0) 0.dp else 14.dp, bottom = 2.dp), color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.labelMedium)
+            bills.forEach { bill ->
+                val payer = trip.travellers.find { it.id == bill.payerId }
+                val people = bill.parts(trip.travellers).size
+                val detail = listOfNotNull(payer?.let { t(R.string.paid_by, it.name) }, if (payer != null && people < trip.travellers.size) many(R.plurals.for_people, people) else null).joinToString(" · ").ifBlank { t(costName(bill.category)) }
+                Row(Modifier.fillMaxWidth().clip(MaterialTheme.shapes.extraSmall).clickable(role = Role.Button) { stage.nav.open(Page.OfBill(trip.id, bill.id)) }.heightIn(min = 48.dp).padding(vertical = 7.dp), Arrangement.spacedBy(12.dp), Alignment.CenterVertically) {
+                    Icon(costIcon(bill.category), null, Modifier.size(20.dp), tint = MaterialTheme.colorScheme.secondary)
+                    Column(Modifier.weight(1f)) {
+                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) { Leading(bill.label, Modifier.weight(1f).alignBy(LastBaseline)); Text(taka(bill.amountBdt), Modifier.alignBy(LastBaseline), style = MaterialTheme.typography.titleSmall) }
+                        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) { Hint(detail, Modifier.weight(1f)); if (bill.currency != "BDT") Hint(num(bill.original) + " " + bill.currency) }
+                    }
                 }
-            }) { stage.nav.open(Page.OfBill(trip.id, bill.id)) }
+            }
         }
+        HorizontalDivider(Modifier.padding(top = 12.dp, bottom = 10.dp), 2.dp, MaterialTheme.colorScheme.onSurface)
+        Row { Text(t(R.string.trip_total), Modifier.weight(1f), style = MaterialTheme.typography.titleMedium); Text(taka(trip.costs.sumOf { it.amountBdt }), style = MaterialTheme.typography.titleMedium) }
     }
 }
 
@@ -130,12 +181,15 @@ import java.time.temporal.ChronoUnit
     Section(title, action = if (transfers.isEmpty()) null else t(R.string.send_list)) { context.shareText((listOf(trip.name) + lines).joinToString("\n"), title) }
     if (transfers.isEmpty()) Banner(t(R.string.all_settled), tone = Tone.GOOD)
     transfers.forEach { transfer ->
-        Card(padding = 14.dp) {
-            Row(Modifier.semantics(mergeDescendants = true) {}, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Avatar(transfer.from.name, 38.dp)
-                Icon(Icons.AutoMirrored.Rounded.ArrowForward, null, Modifier.size(18.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
-                Avatar(transfer.to.name, 38.dp)
-                Column(Modifier.weight(1f).padding(start = 6.dp)) { Text(t(R.string.pays, transfer.from.name, transfer.to.name), style = MaterialTheme.typography.bodySmall); Strong(taka(transfer.amount)) }
+        Card(padding = 16.dp, gap = 12.dp) {
+            Row(Modifier.semantics(mergeDescendants = true) {}, Arrangement.spacedBy(10.dp), Alignment.CenterVertically) {
+                Avatar(transfer.from.name, 46.dp)
+                Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
+                    Text(taka(transfer.amount), color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.titleLarge.fitted(1.3f), maxLines = 1)
+                    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) { HorizontalDivider(Modifier.weight(1f), 2.dp, MaterialTheme.colorScheme.primary); Icon(Icons.AutoMirrored.Rounded.ArrowForward, null, Modifier.size(18.dp), tint = MaterialTheme.colorScheme.primary) }
+                    Text(t(R.string.pays, transfer.from.name, transfer.to.name), Modifier.padding(top = 3.dp), style = MaterialTheme.typography.labelLarge, textAlign = TextAlign.Center)
+                }
+                Avatar(transfer.to.name, 46.dp)
             }
             if (view.canEdit) SoftButton(t(R.string.mark_paid), Modifier.fillMaxWidth(), icon = Icons.Rounded.Check) {
                 view.edit(said) { it.copy(payments = it.payments + Payment(newId(), transfer.from.id, transfer.to.id, transfer.amount, today)) }
@@ -179,6 +233,8 @@ import java.time.temporal.ChronoUnit
     val trip = view.trip
     val opened = remember { trip }
     val old = opened.costs.find { it.id == id }
+    // What Astra read on a receipt fills the form of a new bill. Nothing is saved before the person says so.
+    val given = old ?: remember { if (id == null) stage.astra.takeBill(opened.id) else null }
     // Chosen when the form opens, so that saving twice or syncing twice can never make two bills.
     val billId = rememberSaveable { id ?: newId() }
     val everyone = trip.travellers.map { it.id }
@@ -187,12 +243,12 @@ import java.time.temporal.ChronoUnit
     val local = view.borders.firstNotNullOfOrNull { stage.atlas.country(it.id)?.facts?.code() } ?: stage.atlas.country(trip.mainCountry(stage.atlas))?.facts?.code()
     fun rateFor(code: String) = if (code == "BDT") "1" else trip.rates[code] ?: trip.costs.lastOrNull { it.currency == code && it.rate.isNotBlank() }?.rate.orEmpty()
 
-    var label by rememberSaveable { mutableStateOf(old?.label.orEmpty()) }
-    var amount by rememberSaveable { mutableStateOf(old?.let { it.original.ifBlank { it.amountBdt.toString() } }.orEmpty()) }
-    var currency by rememberSaveable { mutableStateOf(old?.currency ?: local?.takeIf { during } ?: "BDT") }
-    var rate by rememberSaveable { mutableStateOf(old?.rate?.ifBlank { null } ?: rateFor(currency)) }
-    var category by rememberSaveable { mutableStateOf(old?.category?.takeIf { it in costKinds } ?: if (during) "Food" else "Transport") }
-    var date by rememberSaveable { mutableStateOf(old?.date ?: if (during) Dates.format(view.today) else "") }
+    var label by rememberSaveable { mutableStateOf(given?.label.orEmpty()) }
+    var amount by rememberSaveable { mutableStateOf(given?.let { it.original.ifBlank { it.amountBdt.toString() } }.orEmpty()) }
+    var currency by rememberSaveable { mutableStateOf(given?.currency ?: local?.takeIf { during } ?: "BDT") }
+    var rate by rememberSaveable { mutableStateOf(given?.rate?.ifBlank { null } ?: rateFor(currency)) }
+    var category by rememberSaveable { mutableStateOf(given?.category?.takeIf { it in costKinds } ?: if (during) "Food" else "Transport") }
+    var date by rememberSaveable { mutableStateOf(given?.date?.takeIf { old != null || it.isNotBlank() } ?: if (during) Dates.format(view.today) else "") }
     var payer by rememberSaveable { mutableStateOf(if (old != null) old.payerId else me.takeIf { during }) }
     var people by rememberSaveable { mutableStateOf(ArrayList(old?.participants?.filter { it in everyone }?.ifEmpty { null } ?: everyone)) }
     var split by rememberSaveable { mutableStateOf(old?.split ?: "equal") }

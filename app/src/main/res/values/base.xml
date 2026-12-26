@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="base_home">Home</string>
+    <string name="base_discover">Discover</string>
+    <string name="base_astra" translatable="false">Astra</string>
+    <string name="base_book">Book</string>
+    <string name="base_community">Community</string>
+    <string name="base_black">True black</string>
+    <string name="base_black_text">For dark mode. Turns the background fully black, which saves battery on AMOLED screens.</string>
+</resources>

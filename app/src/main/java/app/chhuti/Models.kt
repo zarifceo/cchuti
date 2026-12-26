@@ -149,11 +149,17 @@ data class Stop(
     val reflection: String = "",
     val by: String = "",
     val votes: Map<String, Int> = emptyMap(),
+    /** Why Astra suggested it. Kept apart from [notes], which people write themselves. */
+    val why: String = "",
 ) : java.io.Serializable
 
 /** The private rating and words of a place that is no longer in the plan. */
 @Serializable
 data class KeptNote(val name: String, val stars: Int = 0, val reflection: String = "", val date: String = "")
+
+/** A picture on this phone, kept as [id].jpg in the account's own folder. */
+@Serializable
+data class DayPhoto(val id: String, val date: String = "", val at: Long = 0)
 
 @Serializable
 data class PackingItem(
@@ -256,6 +262,8 @@ data class Trip(
     val comments: List<Comment> = emptyList(),
     /** Stays on this phone: journal entries by stop id, for places somebody else took out of the plan. */
     val kept: Map<String, KeptNote> = emptyMap(),
+    /** Stays on this phone: pictures picked for a day. The files can't follow a shared trip or a backup, so neither do these. */
+    val photos: List<DayPhoto> = emptyList(),
 )
 
 @Serializable

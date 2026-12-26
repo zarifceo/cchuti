@@ -124,6 +124,7 @@ internal fun Trip.undo(before: Trip, after: Trip): Trip {
     val restored = withShared(result.doc)
     return restored.copy(
         checkedDocuments = if (before.checkedDocuments != after.checkedDocuments && checkedDocuments == after.checkedDocuments) before.checkedDocuments else checkedDocuments,
+        photos = if (before.photos != after.photos && photos == after.photos) before.photos else photos,
         stops = restored.stops.map { stop -> journal[stop.id]?.let { stop.copy(stars = it.stars, reflection = it.reflection) } ?: stop },
     )
 }

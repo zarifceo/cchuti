@@ -1,5 +1,16 @@
 package app.chhuti.ui
 
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.size
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.unit.min
+import java.io.File
+
 import android.content.Context
 import android.graphics.BitmapFactory
 import android.util.LruCache
@@ -44,14 +55,15 @@ private object Pictures {
         } catch (_: FileNotFoundException) { synchronized(missing) { missing += path }; null }
     }
 
-    suspend fun web(url: String): ImageBitmap? = held.get(url) ?: photoBytes(url).let { bytes ->
+    suspend fun web(context: Context, url: String): ImageBitmap? = held.get(url) ?: (cache ?: PictureCache(File(context.cacheDir, "pictures")).also { cache = it }).bytes(url, ::photoBytes).let { bytes ->
         withContext(Dispatchers.Default) { BitmapFactory.decodeByteArray(bytes, 0, bytes.size)?.asImageBitmap()?.also { held.put(url, it) } }
     }
+    private var cache: PictureCache? = null
 }
 
 /**
- * The picture for a guide or route [id]. Places without one get a drawn landscape that fits their [themes], so a trip to
- * any city in the world has a face, also offline.
+ * The picture for a guide or route [id]: the one that travels with the app, then the credited one from Wikimedia. Places
+ * without either get a drawn landscape that fits their [themes], so a trip to any city in the world has a face, also offline.
  */
 @Composable internal fun Cover(id: String?, seed: String, themes: List<String>, modifier: Modifier = Modifier) {
     val context = LocalContext.current
@@ -61,7 +73,44 @@ private object Pictures {
     LaunchedEffect(path) { if (picture == null && !missing) { picture = Pictures.cover(context, id!!); missing = picture == null } }
     Box(modifier.clipToBounds()) {
         picture?.let { Image(it, null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop) }
-            ?: if (missing) Scenery(seed, themes, Modifier.fillMaxSize()) else Box(Modifier.fillMaxSize().background(Color(0xFF9DB8B2)))
+            ?: if (missing) Photo(LocalStage.current.content.gallery.guide(id), null, Modifier.fillMaxSize()) { Scenery(seed, themes, Modifier.fillMaxSize()) }
+            else Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.surfaceContainerHigh))
+    }
+}
+
+/** A credited photo that fades in over [instead], which also stays when there is no photo or no connection. */
+@Composable internal fun Photo(shot: Shot?, label: String?, modifier: Modifier = Modifier, width: Int = 960, instead: @Composable () -> Unit) {
+    val url = shot?.url(width).orEmpty()
+    if (url.isEmpty()) Box(modifier) { instead() } else UrlPhoto(url, label, modifier, instead)
+}
+
+@Composable internal fun UrlPhoto(url: String, label: String?, modifier: Modifier = Modifier, instead: @Composable () -> Unit = {}) {
+    val context = LocalContext.current
+    val start = remember(url) { Pictures.held(url) }
+    val picture by produceState(start, url) { if (value == null) value = try { Pictures.web(context, url) } catch (_: java.io.IOException) { null } }
+    val shown by animateFloatAsState(if (picture != null) 1f else 0f, tween(if (start != null) 0 else 320), label = "photo")
+    Box(modifier.clipToBounds().background(MaterialTheme.colorScheme.surfaceContainerHigh)) {
+        if (shown < 1f) instead()
+        picture?.let { Image(it, label, Modifier.fillMaxSize().graphicsLayer { alpha = shown }, contentScale = ContentScale.Crop) }
+    }
+}
+
+/** The face of any place: its own photo, its city's cover, or a coloured tile with the sign for what it is. */
+@Composable internal fun PlacePhoto(place: Place, modifier: Modifier = Modifier, width: Int = 500) {
+    val atlas = LocalStage.current.atlas
+    val point = remember(place) { atlas.pointFor(place) }
+    val guide = remember(place) { if (point == null) atlas.guideFor(place)?.takeIf { it.id == place.guide || it.place.sameAs(place) } else null }
+    if (guide != null) { Cover(guide, modifier); return }
+    val id = remember(place) { place.guide?.takeIf { '/' in it } ?: point?.let { p -> atlas.guides.find { g -> g.places.any { it === p } }?.let { "${it.id}/${p.id}" } } }
+    Photo(LocalStage.current.content.gallery.place(id), null, modifier, width) { KindTile(point?.kind ?: "sight", place.name) }
+}
+
+private val tiles = listOf(Color(0xFF0B7A75) to Color(0xFF5CC8B8), Color(0xFFD8573A) to Color(0xFFFFB27A), Color(0xFF3E5C9A) to Color(0xFF8FB4E8), Color(0xFF9A5B13) to Color(0xFFF2C063), Color(0xFF6A3D7C) to Color(0xFFD295B9))
+
+@Composable internal fun KindTile(kind: String, seed: String, modifier: Modifier = Modifier.fillMaxSize()) {
+    val (deep, soft) = tiles[Math.floorMod(seed.hashCode(), tiles.size)]
+    BoxWithConstraints(modifier.background(Brush.linearGradient(listOf(soft, deep))), Alignment.Center) {
+        Icon(kindIcon(kind), null, Modifier.size(min(maxWidth, maxHeight) * 0.42f), tint = Color.White.copy(alpha = 0.92f))
     }
 }
 
@@ -75,10 +124,11 @@ private object Pictures {
 
 /** A photo from the web. [failed] is told once when it can't be shown. */
 @Composable internal fun WebPicture(url: String, label: String, modifier: Modifier = Modifier, failed: () -> Unit = {}) {
+    val context = LocalContext.current
     val picture by produceState(Pictures.held(url), url) {
-        if (value == null) value = try { Pictures.web(url).also { if (it == null) failed() } } catch (_: java.io.IOException) { failed(); null }
+        if (value == null) value = try { Pictures.web(context, url).also { if (it == null) failed() } } catch (_: java.io.IOException) { failed(); null }
     }
-    Box(modifier.background(androidx.compose.material3.MaterialTheme.colorScheme.surfaceContainerHigh)) {
+    Box(modifier.background(MaterialTheme.colorScheme.surfaceContainerHigh)) {
         picture?.let { Image(it, label, Modifier.fillMaxSize(), contentScale = ContentScale.Crop) }
     }
 }

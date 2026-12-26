@@ -67,5 +67,5 @@ internal fun Trip.restoredCopy(): Trip {
     require(name.isNotBlank() && Dates.parseOrNull(startDate) != null && Dates.parseOrNull(endDate) != null)
     require(costs.all { it.amountBdt in 1..MOST_TAKA })
     require(stops.all { it.place.lat in -90.0..90.0 && it.place.lon in -180.0..180.0 && (it.time.isBlank() || Dates.isTime(it.time)) })
-    return repaired().copy(id = UUID.randomUUID().toString(), name = "$name (restored)")
+    return repaired().copy(id = UUID.randomUUID().toString(), name = "$name (restored)", photos = emptyList())
 }

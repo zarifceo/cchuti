@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="art_globe">Globe</string>
+    <plurals name="art_countries"><item quantity="one">%s country visited</item><item quantity="other">%s countries visited</item></plurals>
+    <string name="art_places">Places: %s</string>
+    <plurals name="art_flights"><item quantity="one">%s flight</item><item quantity="other">%s flights</item></plurals>
+    <string name="art_open">Open %s</string>
+    <string name="art_east">Turn east</string>
+    <string name="art_west">Turn west</string>
+    <string name="art_closer">Closer</string>
+    <string name="art_further">Further away</string>
+    <string name="art_stamp">Stamp: %1$s, %2$s, %3$s</string>
+    <string name="art_sticker">Sticker: %s</string>
+    <string name="art_from">From</string>
+    <string name="art_to">To</string>
+    <string name="art_when">When</string>
+    <plurals name="art_days"><item quantity="one">Day</item><item quantity="other">Days</item></plurals>
+    <plurals name="art_travellers"><item quantity="one">Traveller</item><item quantity="other">Travellers</item></plurals>
+    <plurals name="art_stops"><item quantity="one">Place</item><item quantity="other">Places</item></plurals>
+    <plurals name="art_cities"><item quantity="one">City</item><item quantity="other">Cities</item></plurals>
+    <string name="art_distance">Distance</string>
+    <string name="art_km">%s km</string>
+    <string name="art_pass">TRIP PASS</string>
+    <string name="art_keepsake">A keepsake, not a ticket or a travel document</string>
+    <string name="art_greetings">Greetings from</string>
+    <string name="art_route">OUR ROUTE</string>
+    <string name="art_map_note">Straight lines between cities. Shapes: Natural Earth</string>
+    <string name="art_made">Planned with Chhuti</string>
+    <string name="art_share">Share picture</string>
+    <string name="art_failed">The picture could not be made. Free some space and try again.</string>
+    <string name="art_card">Picture to share: %1$s, %2$s</string>
+    <string name="art_more">+%s more</string>
+    <string name="art_style_pass">Trip pass</string>
+    <string name="art_style_postcard">Postcard</string>
+    <string name="art_style_route">Route map</string>
+</resources>

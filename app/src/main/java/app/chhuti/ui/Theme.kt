@@ -16,41 +16,48 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.chhuti.R
 
-// Red leads, river green supports, turmeric points out what still needs a decision.
+// Coral leads, river green supports, marigold points out what still needs a decision. The ground is morning mist by day and neutral grey at night.
 private val light = lightColorScheme(
-    primary = Color(0xFFB93320), onPrimary = Color.White,
-    primaryContainer = Color(0xFFFFE4DC), onPrimaryContainer = Color(0xFF5C1609),
-    secondary = Color(0xFF0A6259), onSecondary = Color.White,
-    secondaryContainer = Color(0xFFDCEFEA), onSecondaryContainer = Color(0xFF083E38),
-    tertiary = Color(0xFF7F5300), onTertiary = Color.White,
-    tertiaryContainer = Color(0xFFFFEBC8), onTertiaryContainer = Color(0xFF442B00),
-    background = Color(0xFFFAF8F4), onBackground = Color(0xFF152B2F),
-    surface = Color(0xFFFAF8F4), onSurface = Color(0xFF152B2F),
-    surfaceVariant = Color(0xFFEFEDE6), onSurfaceVariant = Color(0xFF526568),
-    surfaceTint = Color(0xFF0A6259),
-    surfaceContainerLowest = Color.White, surfaceContainerLow = Color(0xFFF6F3ED), surfaceContainer = Color(0xFFF2EFE8),
-    surfaceContainerHigh = Color(0xFFEDEAE2), surfaceContainerHighest = Color(0xFFE7E4DB),
-    outline = Color(0xFF7C8D8E), outlineVariant = Color(0xFFE1DED5),
-    inverseSurface = Color(0xFF1E3337), inverseOnSurface = Color(0xFFF1F4F2), inversePrimary = Color(0xFFFFB4A3),
+    primary = Color(0xFFC93A20), onPrimary = Color.White,
+    primaryContainer = Color(0xFFFFE3DA), onPrimaryContainer = Color(0xFF5E1607),
+    secondary = Color(0xFF07635D), onSecondary = Color.White,
+    secondaryContainer = Color(0xFFD5F0EA), onSecondaryContainer = Color(0xFF053E39),
+    tertiary = Color(0xFF805200), onTertiary = Color.White,
+    tertiaryContainer = Color(0xFFFFEBC4), onTertiaryContainer = Color(0xFF452C00),
+    background = Color(0xFFF4F7F8), onBackground = Color(0xFF0E222C),
+    surface = Color(0xFFF4F7F8), onSurface = Color(0xFF0E222C),
+    surfaceVariant = Color(0xFFE7EDEF), onSurfaceVariant = Color(0xFF4C616B),
+    surfaceTint = Color(0xFF07635D),
+    surfaceContainerLowest = Color.White, surfaceContainerLow = Color(0xFFF0F4F5), surfaceContainer = Color(0xFFEBF0F2),
+    surfaceContainerHigh = Color(0xFFE5EBEE), surfaceContainerHighest = Color(0xFFDDE5E8),
+    outline = Color(0xFF758993), outlineVariant = Color(0xFFDCE4E7),
+    inverseSurface = Color(0xFF0E222C), inverseOnSurface = Color(0xFFF1F5F6), inversePrimary = Color(0xFFFFB4A1),
     error = Color(0xFFB3261E), onError = Color.White, errorContainer = Color(0xFFFFDDD8), onErrorContainer = Color(0xFF5F120C),
 )
 
 private val dark = darkColorScheme(
-    primary = Color(0xFFFF9580), onPrimary = Color(0xFF4F1205),
-    primaryContainer = Color(0xFF6F2213), onPrimaryContainer = Color(0xFFFFDBD2),
-    secondary = Color(0xFF86D3C6), onSecondary = Color(0xFF00382F),
-    secondaryContainer = Color(0xFF16443D), onSecondaryContainer = Color(0xFFC4EDE4),
-    tertiary = Color(0xFFF0C272), onTertiary = Color(0xFF412B00),
-    tertiaryContainer = Color(0xFF50390F), onTertiaryContainer = Color(0xFFFFE3B1),
-    background = Color(0xFF0F1819), onBackground = Color(0xFFE6ECEA),
-    surface = Color(0xFF0F1819), onSurface = Color(0xFFE6ECEA),
-    surfaceVariant = Color(0xFF223133), onSurfaceVariant = Color(0xFFAEBDBB),
-    surfaceTint = Color(0xFF86D3C6),
-    surfaceContainerLowest = Color(0xFF182425), surfaceContainerLow = Color(0xFF152021), surfaceContainer = Color(0xFF1B2829),
-    surfaceContainerHigh = Color(0xFF223132), surfaceContainerHighest = Color(0xFF2A3A3B),
-    outline = Color(0xFF859694), outlineVariant = Color(0xFF2C3C3D),
-    inverseSurface = Color(0xFFE6ECEA), inverseOnSurface = Color(0xFF1B2829), inversePrimary = Color(0xFFB53320),
+    primary = Color(0xFFFF9478), onPrimary = Color(0xFF4F1205),
+    primaryContainer = Color(0xFF722412), onPrimaryContainer = Color(0xFFFFDBD2),
+    secondary = Color(0xFF7DD6CA), onSecondary = Color(0xFF00382F),
+    secondaryContainer = Color(0xFF0F453F), onSecondaryContainer = Color(0xFFC2F0E7),
+    tertiary = Color(0xFFF4C56F), onTertiary = Color(0xFF412B00),
+    tertiaryContainer = Color(0xFF503A0E), onTertiaryContainer = Color(0xFFFFE3B1),
+    background = Color(0xFF121314), onBackground = Color(0xFFECEDEE),
+    surface = Color(0xFF121314), onSurface = Color(0xFFECEDEE),
+    surfaceVariant = Color(0xFF2A2C2E), onSurfaceVariant = Color(0xFFB4B8BB),
+    surfaceTint = Color(0xFF7DD6CA),
+    surfaceContainerLowest = Color(0xFF1C1D1F), surfaceContainerLow = Color(0xFF191A1C), surfaceContainer = Color(0xFF212325),
+    surfaceContainerHigh = Color(0xFF2A2C2E), surfaceContainerHighest = Color(0xFF35383A),
+    outline = Color(0xFF8B9093), outlineVariant = Color(0xFF323537),
+    inverseSurface = Color(0xFFECEDEE), inverseOnSurface = Color(0xFF212325), inversePrimary = Color(0xFFC93A20),
     error = Color(0xFFFFB4AB), onError = Color(0xFF690005), errorContainer = Color(0xFF73221B), onErrorContainer = Color(0xFFFFDAD5),
+)
+
+/** For screens that switch black pixels off. Cards stay a step above the ground, so they can still be told apart. */
+private val black = dark.copy(
+    background = Color.Black, surface = Color.Black, surfaceVariant = Color(0xFF1F2022),
+    surfaceContainerLowest = Color(0xFF0E0F10), surfaceContainerLow = Color(0xFF0A0A0B), surfaceContainer = Color(0xFF141516),
+    surfaceContainerHigh = Color(0xFF1E1F21), surfaceContainerHighest = Color(0xFF2A2C2E), outlineVariant = Color(0xFF2A2C2E),
 )
 
 private val family = FontFamily(
@@ -72,18 +79,18 @@ private val type = Typography(
 )
 
 private val shapes = Shapes(
-    extraSmall = RoundedCornerShape(8.dp), small = RoundedCornerShape(12.dp), medium = RoundedCornerShape(18.dp),
-    large = RoundedCornerShape(24.dp), extraLarge = RoundedCornerShape(30.dp),
+    extraSmall = RoundedCornerShape(10.dp), small = RoundedCornerShape(14.dp), medium = RoundedCornerShape(22.dp),
+    large = RoundedCornerShape(28.dp), extraLarge = RoundedCornerShape(36.dp),
 )
 
 internal val LocalDark = staticCompositionLocalOf { false }
 
-/** [choice] is "light", "dark", or empty to follow the phone. */
+/** [choice] is "light", "dark", or empty to follow the phone. [pure] makes the dark look truly black. */
 @Composable
-fun ChhutiTheme(choice: String = "", content: @Composable () -> Unit) {
+fun ChhutiTheme(choice: String = "", pure: Boolean = false, content: @Composable () -> Unit) {
     val night = when (choice) { "light" -> false; "dark" -> true; else -> isSystemInDarkTheme() }
     CompositionLocalProvider(LocalDark provides night) {
-        MaterialTheme(if (night) dark else light, shapes, type) {
+        MaterialTheme(if (!night) light else if (pure) black else dark, shapes, type) {
             // Text outside a Material container would otherwise be black, also at night.
             CompositionLocalProvider(LocalContentColor provides MaterialTheme.colorScheme.onSurface, LocalTextStyle provides type.bodyMedium, content = content)
         }

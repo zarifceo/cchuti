@@ -114,10 +114,12 @@ internal fun Context.shareText(text: String, title: String) =
 
 @Composable internal fun Card(modifier: Modifier = Modifier, onClick: (() -> Unit)? = null, color: Color = MaterialTheme.colorScheme.surfaceContainerLowest,
                               padding: Dp = 16.dp, gap: Dp = 8.dp, body: @Composable ColumnScope.() -> Unit) {
-    val border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant).takeIf { color == MaterialTheme.colorScheme.surfaceContainerLowest }
+    val plain = color == MaterialTheme.colorScheme.surfaceContainerLowest
+    val shape = MaterialTheme.shapes.medium
+    val lifted = modifier.fillMaxWidth().then(if (plain) Modifier.lift(shape) else Modifier)
     val content = @Composable { Column(Modifier.padding(padding), verticalArrangement = Arrangement.spacedBy(gap), content = body) }
-    if (onClick == null) Surface(modifier.fillMaxWidth(), MaterialTheme.shapes.medium, color, contentColorFor(color), border = border, content = content)
-    else Surface(onClick, modifier.fillMaxWidth(), shape = MaterialTheme.shapes.medium, color = color, contentColor = contentColorFor(color), border = border, content = content)
+    if (onClick == null) Surface(lifted, shape, color, contentColorFor(color), content = content)
+    else Surface(onClick, lifted, shape = shape, color = color, contentColor = contentColorFor(color), content = content)
 }
 
 internal enum class Tone { INFO, WARN, ERROR, GOOD }

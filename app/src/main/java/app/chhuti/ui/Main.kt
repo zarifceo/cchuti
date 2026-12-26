@@ -58,8 +58,8 @@ import java.io.File
     }
 }
 
-/** What somebody tapped outside the app: an invitation link, or a reminder about a trip. */
-internal data class Opened(val invite: String? = null, val trip: String? = null)
+/** What somebody tapped outside the app: an invitation link, a reminder about a trip, or words and [files] another app shared. */
+internal data class Opened(val invite: String? = null, val trip: String? = null, val text: String? = null, val files: List<String> = emptyList())
 
 @Composable internal fun Planner(home: Home, desk: Desk, content: Content, opened: MutableState<Opened?> = remember { mutableStateOf(null) }, lock: (() -> Unit)? = null) {
     val shelf by desk.book.view.collectAsState()
@@ -80,9 +80,10 @@ internal data class Opened(val invite: String? = null, val trip: String? = null)
 
     LaunchedEffect(opened.value) {
         val request = opened.value ?: return@LaunchedEffect
-        nav.home(Tab.TRIPS)
+        nav.home(Tab.HOME)
         if (request.invite != null) nav.open(Page.Joining(request.invite))
         else if (request.trip != null && desk.book.trip(request.trip) != null) nav.open(Page.OfTrip(request.trip))
+        else if (request.text != null || request.files.isNotEmpty()) nav.open(Page.Import(text = request.text.orEmpty(), files = request.files))
         opened.value = null
     }
     KeepInStep(desk, (nav.top.page as? Page.InTrip)?.trip)
@@ -90,7 +91,7 @@ internal data class Opened(val invite: String? = null, val trip: String? = null)
 
     CompositionLocalProvider(LocalStage provides stage) {
         BackHandler(nav.deep) { nav.back() }
-        BackHandler(!nav.deep && nav.tab != Tab.EXPLORE) { nav.home(Tab.EXPLORE) }
+        BackHandler(!nav.deep && nav.tab != Tab.HOME) { nav.home(Tab.HOME) }
         Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
             AnimatedContent(nav.top, Modifier.fillMaxSize(), {
                 val forward = targetState.id > initialState.id
@@ -102,7 +103,7 @@ internal data class Opened(val invite: String? = null, val trip: String? = null)
                     if (entry.id != nav.top.id) Box(Modifier.matchParentSize().pointerInput(Unit) { awaitPointerEventScope { while (true) awaitPointerEvent(PointerEventPass.Initial).changes.forEach { it.consume() } } })
                 }
             }
-            Column(Modifier.align(Alignment.BottomCenter).navigationBarsPadding().imePadding().padding(bottom = if (nav.deep) 76.dp else 84.dp)) {
+            Column(Modifier.align(Alignment.BottomCenter).navigationBarsPadding().imePadding().padding(bottom = if (nav.deep) 76.dp else 100.dp)) {
                 if (shelf.unsaved) Banner(t(R.string.unsaved_text), Modifier.padding(horizontal = 14.dp), Tone.ERROR, t(R.string.unsaved_title), t(R.string.try_again), onAction = desk.book::retry)
                 SnackbarHost(bar)
             }
@@ -138,7 +139,21 @@ internal data class Opened(val invite: String? = null, val trip: String? = null)
 @Composable private fun Show(page: Page, lock: (() -> Unit)?) {
     val nav = stage().nav
     when (page) {
-        Page.Tabs -> Tabs(lock)
+        Page.Tabs -> Tabs()
+        Page.Where -> WherePage()
+        Page.Saved -> SavedPage()
+        Page.Profile -> ProfilePage(lock)
+        is Page.Dream -> DreamPage(page)
+        is Page.OfPlace -> PlacePage(page.place, page.trip)
+        is Page.Booking -> BookingPage(page)
+        is Page.Import -> ImportPage(page)
+        is Page.Reader -> ReaderPage(page.country)
+        is Page.Phrases -> PhrasesPage(page.country)
+        is Page.OfPost -> PostPage(page.id)
+        is Page.OfPerson -> PersonPage(page.id)
+        is Page.Compose -> ComposePage(page)
+        Page.EditPerson -> EditPersonPage()
+        Page.World -> WorldPage()
         is Page.OfGuide -> GuidePage(page.id)
         is Page.OfRoute -> RoutePage(page.id)
         is Page.OfCountry -> CountryPage(page.id, page.trip)
@@ -151,58 +166,52 @@ internal data class Opened(val invite: String? = null, val trip: String? = null)
             val view = tripView(page.trip)
             if (view == null) { LaunchedEffect(Unit) { nav.leave(page.trip) }; return }
             when (page) {
-                is Page.OfTrip -> TripPage(view)
+                is Page.OfTrip -> TripPage(view, page.part)
                 is Page.EditTrip -> TripForm(view.trip, Page.NewTrip())
                 is Page.OfStop -> StopPage(view, page.stop)
                 is Page.OfBill -> BillPage(view, page.bill)
                 is Page.Together -> TogetherPage(view)
                 is Page.History -> HistoryPage(view)
                 is Page.Compare -> ComparePage(view)
+                is Page.Guide -> AstraOnTrip(view, page.ask)
+                is Page.Chat -> ChatPage(view)
+                is Page.Recap -> RecapPage(view)
             }
         }
     }
 }
 
-@Composable private fun Tabs(lock: (() -> Unit)?) {
+@Composable private fun Tabs() {
     val nav = stage().nav
     val holder = rememberSaveableStateHolder()
-    Column(Modifier.fillMaxSize()) {
-        Box(Modifier.weight(1f)) {
-            AnimatedContent(nav.tab, transitionSpec = { fadeIn(tween(180)) togetherWith fadeOut(tween(90)) using null }, label = "tab") { tab ->
+    Box(Modifier.fillMaxSize()) {
+        val foot = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
+        CompositionLocalProvider(LocalRoom provides foot + 112.dp) {
+            AnimatedContent(nav.tab, transitionSpec = { fadeIn(tween(200)) togetherWith fadeOut(tween(90)) using null }, label = "tab") { tab ->
                 holder.SaveableStateProvider(tab) {
                     when (tab) {
-                        Tab.EXPLORE -> ExploreTab()
-                        Tab.TRIPS -> TripsTab()
-                        Tab.WHERE -> WhereTab()
-                        Tab.SAVED -> SavedTab()
-                        Tab.PROFILE -> ProfileTab(lock)
+                        Tab.HOME -> HomeTab()
+                        Tab.DISCOVER -> DiscoverTab()
+                        Tab.ASTRA -> AstraTab()
+                        Tab.BOOK -> BookTab()
+                        Tab.COMMUNITY -> CommunityTab()
                     }
                 }
             }
         }
-        NavigationBar(containerColor = MaterialTheme.colorScheme.surfaceContainerLowest, tonalElevation = 0.dp) {
-            // Five labels share one line, so they only grow as far as they fit.
-            val grow = (1.3f / LocalConfiguration.current.fontScale).coerceAtMost(1f)
-            for (tab in Tab.entries) {
-                val on = tab == nav.tab
-                NavigationBarItem(on, { nav.home(tab) }, { Icon(icon(tab, on), null) }, label = {
-                    Text(t(name(tab)), fontSize = 12.sp * grow, lineHeight = 14.sp * grow, maxLines = 2, overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Center)
-                }, colors = NavigationBarItemDefaults.colors(selectedIconColor = MaterialTheme.colorScheme.onPrimaryContainer, indicatorColor = MaterialTheme.colorScheme.primaryContainer,
-                    selectedTextColor = MaterialTheme.colorScheme.onSurface))
-            }
-        }
+        FloatingBar(Tab.entries.map { BarItem(icon(it, false), icon(it, true), t(name(it))) }, nav.tab.ordinal, Modifier.align(Alignment.BottomCenter)) { nav.home(Tab.entries[it]) }
     }
 }
 
 private fun name(tab: Tab) = when (tab) {
-    Tab.EXPLORE -> R.string.tab_explore; Tab.TRIPS -> R.string.tab_trips; Tab.WHERE -> R.string.tab_where; Tab.SAVED -> R.string.tab_saved; Tab.PROFILE -> R.string.tab_profile
+    Tab.HOME -> R.string.base_home; Tab.DISCOVER -> R.string.base_discover; Tab.ASTRA -> R.string.base_astra; Tab.BOOK -> R.string.base_book; Tab.COMMUNITY -> R.string.base_community
 }
 private fun icon(tab: Tab, on: Boolean) = when (tab) {
-    Tab.EXPLORE -> if (on) Icons.Rounded.Explore else Icons.Outlined.Explore
-    Tab.TRIPS -> if (on) Icons.Rounded.Luggage else Icons.Outlined.Luggage
-    Tab.WHERE -> if (on) Icons.Rounded.TravelExplore else Icons.Outlined.TravelExplore
-    Tab.SAVED -> if (on) Icons.Rounded.Bookmark else Icons.Outlined.BookmarkBorder
-    Tab.PROFILE -> if (on) Icons.Rounded.AccountCircle else Icons.Outlined.AccountCircle
+    Tab.HOME -> if (on) Icons.Rounded.Luggage else Icons.Outlined.Luggage
+    Tab.DISCOVER -> if (on) Icons.Rounded.Explore else Icons.Outlined.Explore
+    Tab.ASTRA -> Icons.Rounded.AutoAwesome
+    Tab.BOOK -> if (on) Icons.Rounded.ConfirmationNumber else Icons.Outlined.ConfirmationNumber
+    Tab.COMMUNITY -> if (on) Icons.Rounded.Groups else Icons.Outlined.Groups
 }
 
 /** Nothing on disk could be read. Nothing is deleted either: the person decides. */

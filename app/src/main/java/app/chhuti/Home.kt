@@ -20,6 +20,10 @@ internal class Settings(context: Context) {
     /** "light", "dark", or empty to follow the phone. */
     val theme: StateFlow<String> = themeChoice
     fun theme(value: String) { prefs.edit { putString("theme", value) }; themeChoice.value = value }
+    private val blackChoice = MutableStateFlow(prefs.getBoolean("black", false))
+    /** Whether the dark look uses true black instead of grey. */
+    val black: StateFlow<Boolean> = blackChoice
+    fun black(on: Boolean) { prefs.edit { putBoolean("black", on) }; blackChoice.value = on }
     var reminders: Boolean
         get() = prefs.getBoolean("reminders", false)
         set(value) = prefs.edit { putBoolean("reminders", value) }
@@ -31,6 +35,10 @@ internal class Settings(context: Context) {
     var wish: Wish?
         get() = prefs.getString("wish", null)?.let { runCatching { tripJson.decodeFromString<Wish>(it) }.getOrNull() }
         set(value) = prefs.edit { putString("wish", value?.let { tripJson.encodeToString(it) }) }
+    /** Whether this person has read what Astra is told, and wants that. */
+    var astraAgreed: Boolean
+        get() = prefs.getBoolean("astra", false)
+        set(value) = prefs.edit { putBoolean("astra", value) }
     /** What this person is called in shared trips. */
     var name: String
         get() = prefs.getString("name", "").orEmpty()
@@ -39,6 +47,8 @@ internal class Settings(context: Context) {
 
 internal class Backend(val project: Project, val api: Supabase, val keeper: SessionKeeper) {
     val cloud = Cloud(api, keeper)
+    val photos: PhotoStore = SupabasePhotos(project.url, project.key)
+    val community = Community(cloud, photos)
 }
 
 /** How the last attempt to bring a shared trip up to date went. */
@@ -52,7 +62,7 @@ internal sealed interface SyncState {
 }
 
 /** One person's open planner. [who] is null for the profile that only lives on this phone. */
-internal class Desk(val book: TripBook, val who: Identity? = null, val cloud: Cloud? = null) {
+internal class Desk(val book: TripBook, val who: Identity? = null, val cloud: Cloud? = null, val astra: Astra? = cloud?.let { Astra(it) }) {
     val sync = cloud?.let { TripSync(book, it) }
     private val progress = MutableStateFlow<Map<String, SyncState>>(emptyMap())
     val syncing: StateFlow<Map<String, SyncState>> = progress
@@ -127,6 +137,10 @@ internal class Home(private val app: Application, val fetch: Fetch = ::fetchData
 
     // The trips
 
+    /** The pictures of whoever uses [desk]. Every account has its own folder, so nobody else on this phone finds them. */
+    fun photos(desk: Desk) = OwnPhotos(photoFolder(desk.who?.user))
+    private fun photoFolder(user: String?) = File(app.noBackupFilesDir, "photos/" + (user ?: "device"))
+
     private var open: Pair<File, Desk>? = null
 
     private fun file(backend: Backend, user: String) = File(app.noBackupFilesDir, "trips-${backend.project.host}-$user.json")
@@ -148,6 +162,18 @@ internal class Home(private val app: Application, val fetch: Fetch = ::fetchData
     fun desk(backend: Backend, who: Identity): Desk = desk(file(backend, who.user)) { Desk(it, who, backend.cloud) }
     fun deviceDesk(): Desk = desk(deviceFile) { Desk(it) }
 
+    private var guide: Pair<Desk, AstraDesk>? = null
+
+    /** What Astra is doing for the person at [desk]. It goes on while they look at other screens. */
+    @Synchronized
+    fun astra(desk: Desk): AstraDesk = guide?.takeIf { it.first === desk }?.second
+        ?: AstraDesk(desk.astra, settings, File(app.noBackupFilesDir, "astra-${desk.who?.user ?: "device"}.json")).also { guide?.second?.close(); guide = desk to it }
+
+    private suspend fun forgetAstra() {
+        synchronized(this) { guide?.second.also { guide = null } }?.forget()
+        settings.astraAgreed = false
+    }
+
     /** The trips of whoever uses this phone now, for work without a screen. Null while signed out. */
     suspend fun currentDesk(): Desk? {
         val backend = backend.value ?: return deviceDesk()
@@ -163,6 +189,7 @@ internal class Home(private val app: Application, val fetch: Fetch = ::fetchData
         if (!saved && !evenUnsaved) return@async false
         val left = backend.keeper.clear()
         closeDesk()
+        forgetAstra()
         settings.name = ""
         settings.wish = null
         // The server is told when it can be reached. The phone has already forgotten the session either way.
@@ -177,16 +204,21 @@ internal class Home(private val app: Application, val fetch: Fetch = ::fetchData
 
     /** False when the account is gone but a file on this phone could not be removed. */
     suspend fun deleteAccount(backend: Backend, desk: Desk): Boolean = scope.async {
+        // Photos go first, because only their owner may remove them and afterwards there is no owner.
+        backend.community.removeMyFiles()
         backend.cloud.signed { deleteAccount(it) }
+        scope.launch { backend.photos.tidy() }
         val clean = desk.book.erase()
         synchronized(this@Home) { open = null }
         desk.book.close()
+        forgetAstra()
         backend.keeper.clear()
+        val photosGone = withContext(Dispatchers.IO) { desk.who?.let { photoFolder(it.user).deleteRecursively() } ?: true }
         settings.name = ""
         settings.wish = null
         settings.told = emptySet()
         router.forget()
-        clean && withContext(Dispatchers.IO) { File(app.cacheDir, "exports").deleteRecursively() }
+        clean && photosGone && withContext(Dispatchers.IO) { File(app.cacheDir, "exports").deleteRecursively() }
     }.await()
 
     // Trips from before accounts existed
@@ -208,6 +240,7 @@ internal class Home(private val app: Application, val fetch: Fetch = ::fetchData
                     saved = state.saved + old.saved.filter { place -> state.saved.none { it.sameAs(place) } }, deleted = state.deleted + old.deleted)
             }
             if (!desk.book.flush()) throw IOException("The trips could not be saved")
+            if (file == deviceFile) OwnPhotos(photoFolder(null)).moveTo(photoFolder(desk.who?.user))
             moved += old.trips.size
             TripStore(file).erase()
         }

@@ -52,16 +52,17 @@ data class Shot(val f: String, val a: String, val l: String, val w: Int? = null)
     }
 }
 
-/** A dish or drink worth trying. [halal] says what a Muslim traveller can expect: "usually", "ask" or "no". */
+/** A dish or drink worth trying. [local] is its name where it comes from, [halal] says what a Muslim traveller can expect: "usually", "ask" or "no". */
 @Serializable
 data class Dish(val id: String, val name: String, val nameBn: String, val local: String? = null, val text: String, val textBn: String, val halal: String, val photo: Shot? = null)
 
 /** Every picture we chose and looked at ourselves. A missing one stays missing: a wrong picture would be worse. */
-class Gallery(val photos: Map<String, Shot> = emptyMap(), val food: Map<String, List<Dish>> = emptyMap()) {
+class Gallery(val photos: Map<String, Shot> = emptyMap(), val dishes: Map<String, List<Dish>> = emptyMap()) {
     fun guide(id: String?): Shot? = photos[id]
-    fun place(guide: String?, place: String?): Shot? = if (guide == null || place == null) null else photos["$guide/$place"]
+    /** [id] is "guide/place". */
+    fun place(id: String?): Shot? = photos[id]
     fun country(id: String?): Shot? = photos["country:$id"]
-    fun dishes(country: String?): List<Dish> = food[country].orEmpty()
+    fun food(countryId: String?): List<Dish> = dishes[countryId].orEmpty()
 }
 
 internal fun parseGallery(photos: String?, food: String?) = Gallery(
