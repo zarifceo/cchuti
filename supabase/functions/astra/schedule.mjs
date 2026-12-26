@@ -6,6 +6,7 @@ export const minutesOf = time => {
 export const clock = minutes => String(Math.floor(minutes / 60)).padStart(2, "0") + ":" + String(minutes % 60).padStart(2, "0")
 export const bounded = (value, low, high, otherwise = low) => Number.isFinite(value) ? Math.min(high, Math.max(low, Math.round(value))) : otherwise
 const five = minutes => Math.ceil(minutes / 5) * 5
+const quarter = minutes => Math.ceil(minutes / 15) * 15
 
 export function km(a, b) {
   const rad = Math.PI / 180
@@ -60,7 +61,9 @@ export function layDay(stops, from = EARLIEST, until = LATEST) {
   let free = from
   let before = null
   for (const stop of untangled(timed.sort((a, b) => a.at - b.at))) {
-    const at = five(Math.max(stop.at, before ? free + between(before.place, stop.place) : free))
+    const earliest = before ? free + between(before.place, stop.place) : free
+    // An hour that had to give way becomes one people say aloud.
+    const at = stop.at >= earliest ? five(stop.at) : quarter(earliest)
     const minutes = Math.min(stop.minutes, until - at)
     // Half a visit is honest, a glimpse at closing time isn't.
     if (minutes < Math.min(30, stop.minutes) || minutes * 2 < stop.minutes) continue
@@ -78,10 +81,57 @@ function middle(places) {
   return known.map(place => [place, known.reduce((sum, other) => sum + km(place, other), 0)]).sort((a, b) => a[1] - b[1])[0][0]
 }
 
+const same = (a, b) => a && b && a.trim().toLowerCase() === b.trim().toLowerCase()
+
+/** The place in the middle of each day's city, or of the day's own stops. Null when nothing is known. */
+export const anchorsOf = (days, places) => days.map(day => middle(places.filter(place => same(place.city, day.city))) ?? middle((day.stops ?? []).map(stop => stop.place)))
+
+/** When a day that begins in another city can start: after a morning drive, or in the afternoon when people fly. Null on other days. */
+export function arrivals(anchors) {
+  return anchors.map((here, i) => {
+    const before = anchors[i - 1]
+    const far = before && here ? km(before, here) : 0
+    return far <= 60 ? null : Math.min(15 * 60, quarter(8 * 60 + far * 1.3 / 50 * 60 + 60))
+  })
+}
+
+/** The days of the trip that the calculated Islamic calendar sets apart. The moon may shift them by a day. */
+const islamic = (() => { try { return new Intl.DateTimeFormat("en-u-ca-islamic-umalqura", { month: "numeric", day: "numeric", timeZone: "UTC" }) } catch { return null } })()
+export function season(date) {
+  if (!islamic) return ""
+  const part = Object.fromEntries(islamic.formatToParts(new Date(date)).map(({ type, value }) => [type, +value]))
+  if (part.month === 9) return "Ramadan, expected"
+  if (part.month === 10 && part.day <= 3) return "Eid al-Fitr, expected"
+  if (part.month === 12 && part.day >= 8 && part.day <= 13) return "Hajj and Eid al-Adha, expected"
+  return ""
+}
+export const weekday = date => new Date(date).toLocaleDateString("en", { weekday: "long", timeZone: "UTC" })
+
+const AREA = 3
+/**
+ * Says in words where places lie, because a model compares words faster and better than coordinates: the same `area` for
+ * neighbours, and `where` from the middle of their city.
+ */
+export function laid(places) {
+  const areas = []
+  const middles = new Map()
+  const said = new Map()
+  for (const place of places) {
+    if (!located(place)) continue
+    const city = (place.city ?? "").trim().toLowerCase()
+    if (!middles.has(city)) middles.set(city, middle(places.filter(other => same(other.city, place.city) || other === place)))
+    let area = areas.find(area => area.every(other => km(other, place) <= AREA))
+    if (area) area.push(place); else areas.push(area = [place])
+    const centre = middles.get(city)
+    const far = km(centre, place)
+    const angle = Math.atan2((place.lon - centre.lon) * Math.cos(place.lat * Math.PI / 180), place.lat - centre.lat) * 180 / Math.PI
+    said.set(place, { area: "A" + (areas.indexOf(area) + 1), where: far < 1.5 ? "centre" : `${Math.round(far)} km ${["N", "NE", "E", "SE", "S", "SW", "W", "NW"][Math.round((angle + 360) / 45) % 8]}` })
+  }
+  return said
+}
+
 /** Moves places that lie far from the rest of their day to a day spent near them, or leaves them out. */
-export function gathered(days, places, most) {
-  const same = (a, b) => a && b && a.trim().toLowerCase() === b.trim().toLowerCase()
-  const anchors = days.map(day => middle(places.filter(place => same(place.city, day.city))) ?? middle(day.stops.map(stop => stop.place)))
+export function gathered(days, places, most, anchors = anchorsOf(days, places)) {
   const near = (i, place) => !anchors[i] || !located(place) || km(anchors[i], place) <= FAR
   const result = days.map((day, i) => ({ ...day, stops: day.stops.filter(stop => near(i, stop.place)) }))
   days.forEach((day, i) => {
