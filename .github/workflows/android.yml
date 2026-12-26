@@ -44,7 +44,9 @@ jobs:
       - uses: supabase/setup-cli@v1
         with:
           version: 3.8.0
-      - run: supabase start -x studio,storage-api,imgproxy,realtime,logflare,vector,supavisor,postgres-meta,edge-runtime
+      - run: supabase start -x studio,imgproxy,realtime,logflare,vector,supavisor,postgres-meta,edge-runtime
       - run: |
           export SUPABASE_PUBLISHABLE_KEY=$(supabase status -o json | jq -r .PUBLISHABLE_KEY)
+          export SUPABASE_SERVICE_KEY=$(supabase status -o json | jq -r .SERVICE_ROLE_KEY)
           node --test --test-reporter=spec supabase/tests/local-stack.test.mjs
+          node --test --test-reporter=spec supabase/tests/community.test.mjs

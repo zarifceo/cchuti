@@ -96,6 +96,8 @@
   "edge_runtime": { "enabled": true, "policy": "per_worker", "deno_version": 2 },
   "functions": {
     // The function checks the session with Auth itself, which also works with asymmetric signing keys.
-    "place-details": { "enabled": true, "verify_jwt": false, "entrypoint": "./functions/place-details/index.ts" }
+    "place-details": { "enabled": true, "verify_jwt": false, "entrypoint": "./functions/place-details/index.ts" },
+    // Takes no input and only removes leftover photos, so it answers without a session.
+    "tidy": { "enabled": true, "verify_jwt": false, "entrypoint": "./functions/tidy/index.ts" }
   }
 }
