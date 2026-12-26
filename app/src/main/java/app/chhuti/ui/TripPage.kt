@@ -67,13 +67,13 @@ private fun icon(part: Part) = when (part) {
 /** For a figure in a circle of a fixed size: it grows with the phone's text only as far as it fits. */
 @Composable internal fun TextStyle.fitted(most: Float = 1.15f): TextStyle = LocalConfiguration.current.fontScale.let { if (it <= most) this else copy(fontSize = fontSize * (most / it), lineHeight = lineHeight * (most / it)) }
 
-@Composable internal fun TripPage(view: TripView) {
+@Composable internal fun TripPage(view: TripView, start: String = "") {
     val stage = stage()
     val trip = view.trip
     val density = LocalDensity.current
     val scope = rememberCoroutineScope()
     val holder = rememberSaveableStateHolder()
-    var part by rememberSaveable { mutableStateOf(Part.OVERVIEW) }
+    var part by rememberSaveable { mutableStateOf(Part.entries.find { it.name.equals(start, ignoreCase = true) } ?: Part.OVERVIEW) }
     var day by rememberSaveable { mutableStateOf(trip.days.indexOfFirst { it.date == Dates.format(view.today) }.coerceAtLeast(0)) }
     val tight = tight()
     val top = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
