@@ -1,7 +1,6 @@
 package app.chhuti.ui
 
 import android.content.Context
-import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -176,7 +175,7 @@ private fun rows(state: ChatState, read: Long, zone: ZoneId): List<ChatRow> = bu
                 }
             }
             Box(Modifier.align(Alignment.BottomEnd).padding(14.dp)) {
-                AnimatedVisibility(remember { derivedStateOf { list.firstVisibleItemIndex > 6 } }.value) { RoundButton(Icons.Rounded.KeyboardArrowDown, t(R.string.people_chat_down), Modifier.lift(CircleShape, 8.dp)) { scope.launch { list.animateScrollToItem(0) } } }
+                androidx.compose.animation.AnimatedVisibility(remember { derivedStateOf { list.firstVisibleItemIndex > 6 } }.value) { RoundButton(Icons.Rounded.KeyboardArrowDown, t(R.string.people_chat_down), Modifier.lift(CircleShape, 8.dp)) { scope.launch { list.animateScrollToItem(0) } } }
             }
         }
         }

@@ -258,3 +258,11 @@ internal const val ALBUM_FOLDER = "album"
 @Composable internal fun Face(name: String, avatar: String?, size: Dp, modifier: Modifier = Modifier) = Box(modifier.size(size).clip(CircleShape)) {
     if (avatar == null) Avatar(name, size) else SentPhoto(avatar, null, Modifier.matchParentSize(), if (size > 60.dp) 500 else 200) { Avatar(name, size) }
 }
+
+/** For signing out and deleting the account: removes album photos and the reading marks of chats from this phone. */
+internal fun forgetPeople(context: Context) {
+    latest = null
+    Sent.held.evictAll()
+    File(context.cacheDir, ALBUM_FOLDER).deleteRecursively()
+    context.getSharedPreferences("chat", Context.MODE_PRIVATE).edit().clear().apply()
+}
