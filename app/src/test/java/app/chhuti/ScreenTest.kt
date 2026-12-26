@@ -1,0 +1,61 @@
+package app.chhuti
+
+import android.graphics.Bitmap
+import android.graphics.Canvas
+import androidx.compose.ui.platform.ViewRootForTest
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.test.*
+import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.test.core.app.ApplicationProvider
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import app.chhuti.ui.*
+import kotlinx.serialization.json.JsonObject
+import org.junit.Rule
+import org.junit.runner.RunWith
+import org.robolectric.annotation.GraphicsMode
+import java.io.File
+import java.io.IOException
+import java.util.UUID
+
+/** The real screens with real drawing. With CHHUTI_SCREENS=1 every [shot] is kept in build/screens for a look. */
+@RunWith(AndroidJUnit4::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+abstract class ScreenTest {
+    @get:Rule val ui = createComposeRule()
+    protected val app = ApplicationProvider.getApplicationContext<ChhutiApp>()
+    protected val file = File(app.cacheDir, "test-${UUID.randomUUID()}.json")
+    protected var answer: (String) -> JsonObject = { throw IOException("offline") }
+    internal val content by lazy { app.assets.content(app.resources.configuration.locales[0].language == "bn") }
+
+    internal fun open(desk: Desk) {
+        val home = Home(app) { url -> answer(url) }
+        ui.setContent { ChhutiTheme { Planner(home, desk, content) } }
+        await { ui.onAllNodesWithText(word(R.string.explore_title)).fetchSemanticsNodes().isNotEmpty() }
+    }
+    internal fun open(trips: List<Trip>) { TripStore(file).save(AppState(trips)); open(Desk(TripBook(TripStore(file), { it.upgraded() }))) }
+
+    protected fun word(id: Int, vararg values: Any) = app.getString(id, *values)
+    protected fun await(check: () -> Boolean) { ui.waitForIdle(); ui.waitUntil(20_000, check) }
+    protected fun shows(text: String, part: Boolean = false) = ui.onAllNodes(hasText(text, substring = part) or hasContentDescription(text, substring = part)).fetchSemanticsNodes().isNotEmpty()
+    protected fun sees(text: String, part: Boolean = false) = await { shows(text, part) }
+    protected fun press(text: String) {
+        ui.waitForIdle()
+        // Long lists only hold what is near the screen.
+        if (!shows(text)) runCatching { ui.onAllNodes(hasScrollToNodeAction()).onFirst().performScrollToNode(hasText(text)) }
+        sees(text)
+        ui.onAllNodes((hasText(text) or hasContentDescription(text)) and hasClickAction()).onLast().run { runCatching { performScrollTo() }; performSemanticsAction(SemanticsActions.OnClick) }
+        ui.waitForIdle()
+    }
+    protected fun press(id: Int, vararg values: Any) = press(word(id, *values))
+    protected fun enter(id: Int, text: String) = ui.onAllNodes(hasSetTextAction() and hasText(word(id))).onLast().run { runCatching { performScrollTo() }; performTextReplacement(text) }
+
+    protected fun shot(name: String) {
+        if (System.getenv("CHHUTI_SCREENS") != "1") return
+        ui.waitForIdle()
+        // A sheet or a dialog is a window of its own, on top of the page.
+        val views = ui.onAllNodes(isRoot()).fetchSemanticsNodes().map { (it.root as ViewRootForTest).view.rootView }
+        val image = Bitmap.createBitmap(views.first().width, views.first().height, Bitmap.Config.ARGB_8888)
+        ui.runOnIdle { views.forEach { it.draw(Canvas(image)) } }
+        File("build/screens").apply { mkdirs() }.resolve("$name.png").outputStream().use { image.compress(Bitmap.CompressFormat.PNG, 100, it) }
+    }
+}

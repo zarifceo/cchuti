@@ -115,13 +115,13 @@ internal const val UNPLANNED = -1
                     }
                     if (large) StopCard(view, item.stop, Modifier, i, route)
                     else Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                        Column(Modifier.width(66.dp).padding(top = 12.dp), horizontalAlignment = Alignment.End) {
+                        Column(Modifier.width(74.dp).padding(top = 12.dp), horizontalAlignment = Alignment.End) {
                             Text(clock(item.arrive), style = MaterialTheme.typography.titleSmall, fontWeight = if (item.fixed) FontWeight.Bold else FontWeight.Normal, color = if (item.fixed) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.End)
                             Hint(t(if (item.fixed) R.string.time_set else R.string.time_guess), align = TextAlign.End)
                         }
                         StopCard(view, item.stop, Modifier.weight(1f), i, route)
                     }
-                    if (item.late > 0) Banner(t(R.string.late_by, duration(item.late), item.stop.place.label()), Modifier.padding(start = if (large) 0.dp else 76.dp, top = 6.dp), Tone.WARN)
+                    if (item.late > 0) Banner(t(R.string.late_by, duration(item.late), item.stop.place.label()), Modifier.padding(start = if (large) 0.dp else 84.dp, top = 6.dp), Tone.WARN)
                 }
             }
             if (plan.isNotEmpty() && index != UNPLANNED) item {
@@ -175,7 +175,7 @@ internal const val UNPLANNED = -1
     val leg = item.leg ?: return
     val words = duration(leg.minutes) + " · " + distance(leg.km) + if (leg.routed) "" else " · " + t(R.string.estimate)
     val icon = when (leg.mode) { "walk" -> Icons.AutoMirrored.Rounded.DirectionsWalk; "flight" -> Icons.Rounded.Flight; else -> Icons.Rounded.DirectionsCar }
-    Row(Modifier.fillMaxWidth().padding(start = if (LocalConfiguration.current.fontScale > 1.3f) 0.dp else 64.dp).clip(MaterialTheme.shapes.small).then(if (change != null && leg.mode != "flight") Modifier.clickable(role = Role.Button, onClick = change) else Modifier).heightIn(min = 44.dp),
+    Row(Modifier.fillMaxWidth().padding(start = if (LocalConfiguration.current.fontScale > 1.3f) 0.dp else 72.dp).clip(MaterialTheme.shapes.small).then(if (change != null && leg.mode != "flight") Modifier.clickable(role = Role.Button, onClick = change) else Modifier).heightIn(min = 44.dp),
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(9.dp)) {
         Box(Modifier.padding(start = 20.dp).width(2.dp).height(38.dp).background(MaterialTheme.colorScheme.outlineVariant))
         Icon(icon, t(when (leg.mode) { "walk" -> R.string.by_walk; "flight" -> R.string.by_flight; else -> R.string.by_car }), Modifier.size(18.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)

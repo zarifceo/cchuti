@@ -74,7 +74,8 @@ internal fun suggest(wish: Wish, atlas: Atlas, rules: (String) -> CountryFile?, 
     val to = Dates.parse(wish.to)
     val group = List(wish.people) { Traveller("$it", "", if (it < wish.adults) "Adult" else "Child", if (it < wish.otherPassports) "" else "BD") }
     val start = homeAirports[wish.airport] ?: homeAirports.getValue("DAC")
-    fun Guide.possible() = state == null && shutDuring(wish.from, wish.to) == null
+    // Nobody asks where to go to hear the name of the town they are leaving from.
+    fun Guide.possible() = state == null && shutDuring(wish.from, wish.to) == null && place.distance(start) > 25
     return atlas.countries.filter { country -> country.guides.any { it.possible() } }.map { country ->
         val home = country.id == HOME_COUNTRY
         val visa = if (home) null else rules(country.id)?.let { VisaEngine.assess(it, from, to, group, wish.budget, today, rates = rates) }

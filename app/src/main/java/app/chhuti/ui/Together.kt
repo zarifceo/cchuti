@@ -261,8 +261,9 @@ private val TripView.unsent get() = link != null && (link.revision == 0 || link.
     if (owner) Inviting(view, cloud)
     errand.problem?.let { Banner(t(it), tone = Tone.ERROR) }
 
-    Section(t(R.string.members))
-    Card(padding = 4.dp, gap = 0.dp) {
+    // Who is in it is only known once the server has answered.
+    if (link.members.isNotEmpty()) Section(t(R.string.members))
+    if (link.members.isNotEmpty()) Card(padding = 4.dp, gap = 0.dp) {
         link.members.forEach { member ->
             val me = member.id == view.me
             val person = view.trip.travellers.find { it.member == member.id }
@@ -305,8 +306,8 @@ internal fun spelled(code: String) = if (code.length == 10) code.take(5) + "-" +
     if (made == null) {
         WrapChips(listOf("editor", "viewer"), listOf(role), single = true, label = { t(if (it == "editor") R.string.invite_editor else R.string.invite_viewer) }) { role = it }
         Hint(t(R.string.invite_days))
-        Hint(t(R.string.invite_history))
         WrapChips(listOf(1, 7, 30), listOf(days), single = true, label = { many(R.plurals.days, it) }) { days = it }
+        Hint(t(R.string.invite_history))
         BigButton(t(R.string.invite_make), busy = errand.busy, enabled = view.link?.revision != 0, icon = Icons.Rounded.PersonAdd) { errand.run { code = cloud.signed { createInvite(it, view.id, role, days) }; open = null } }
         if (view.link?.revision == 0) Hint(t(R.string.waiting_to_send))
     } else Card(color = MaterialTheme.colorScheme.secondaryContainer) {

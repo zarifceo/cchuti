@@ -129,4 +129,10 @@ class WhereToGoTest {
         assertEquals(2, mainMonth(LocalDate.parse("2027-01-30"), LocalDate.parse("2027-02-05")))
         assertEquals(1, mainMonth(LocalDate.parse("2027-01-30"), LocalDate.parse("2027-02-02")))
     }
+
+    @Test fun theTownYouLeaveFromIsNotASuggestion() {
+        fun home(airport: String) = ask(friends.copy(themes = emptyList(), airport = airport)).first { it.country.id == HOME_COUNTRY }.let { listOf(it.guide) + it.also }.map { it.id }
+        assertFalse("dhaka" in home("DAC"))
+        assertFalse("sylhet" in home("ZYL"))
+    }
 }
