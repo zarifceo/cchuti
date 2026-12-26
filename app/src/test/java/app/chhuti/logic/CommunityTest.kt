@@ -125,6 +125,84 @@ class CommunityTest {
         assertEquals(listOf("one" to "", waiting.id to "Gate 5?"), chat.state.value.messages.map { it.id to it.body })
     }
 
+    @Test fun aChangeToAnOldMessageLeavesNoGapWhenLoadingOlderOnes() = runBlocking<Unit> {
+        val all = (1L..100L).map { ChatMessage("m$it", it, "x", "Nila", "text $it") }.toMutableList()
+        var changed = emptyList<ChatMessage>()
+        val chat = TripChat(cloud { _, body ->
+            val before = body["before"]?.jsonPrimitive?.long
+            val list = if ("after" in body) changed else all.filter { before == null || it.seq < before }.takeLast(60)
+            buildJsonObject { put("last", 101); put("more", "after" !in body && list.first().seq > 1); put("messages", tripJson.encodeToJsonElement(list)) }
+        }, "trip")
+        chat.refresh()
+        all[4] = all[4].copy(body = "", deleted = true)
+        changed = listOf(all[4])
+        chat.refresh()
+        assertEquals((41L..100L).toList(), chat.state.value.messages.map { it.seq })
+        chat.loadOlder()
+        assertEquals((1L..100L).toList(), chat.state.value.messages.map { it.seq })
+        assertTrue(chat.state.value.messages[4].deleted && !chat.state.value.older)
+    }
+
+    @Test fun aMessageThatGotThroughWithoutAnAnswerIsNotShownTwice() = runBlocking<Unit> {
+        val server = mutableListOf<ChatMessage>()
+        val chat = TripChat(cloud { name, body ->
+            if (name == "send") { server += ChatMessage(body.text("id")!!, 1, "me", "Me", body.text("body")!!, mine = true); throw IOException("answer lost") }
+            buildJsonObject { put("last", 1); put("messages", tripJson.encodeToJsonElement(server.toList())) }
+        }, "trip")
+        chat.send("Hi")
+        assertEquals(1, chat.state.value.sending.size)
+        chat.refresh()
+        assertEquals(1 to 0, chat.state.value.messages.size to chat.state.value.sending.size)
+    }
+
+    @Test fun savingAProfilePictureAgainAfterALostAnswerWorks() = runBlocking<Unit> {
+        var avatar: String? = null
+        fun answer() = tripJson.encodeToJsonElement(Profile.serializer(), Profile("1", "nila", "Nila", avatar))
+        val photos = object : PhotoStore by Photos() {
+            override suspend fun put(token: String, bucket: String, path: String, jpeg: ByteArray) { if (path == avatar) throw ServiceError(403, "photo_refused") }
+            override suspend fun remove(token: String, bucket: String, paths: List<String>) { assertFalse("the picture in use was removed", avatar in paths) }
+        }
+        var lost = true
+        val community = Community(cloud { name, body ->
+            if (name == "save_profile") { avatar = body.text("avatar"); if (lost) throw IOException("answer lost") }
+            answer()
+        }, photos)
+        assertTrue(runCatching { community.saveProfile("nila", "Nila", avatar = shot) }.exceptionOrNull() is IOException)
+        lost = false
+        assertEquals(avatar, community.saveProfile("nila", "Nila", avatar = shot).avatar)
+        // Another reason for refusing the photo is still an error.
+        assertEquals("photo_refused", (runCatching { Community(cloud { _, _ -> answer() }, object : PhotoStore by Photos() {
+            override suspend fun put(token: String, bucket: String, path: String, jpeg: ByteArray) = throw ServiceError(403, "photo_refused")
+        }).saveProfile("nila", "Nila", avatar = Shot(byteArrayOf(1), 1, 1)) }.exceptionOrNull() as ServiceError).code)
+    }
+
+    @Test fun aPassingRefusalNeverRemovesAPhotoThatMayAlreadyBeListed() = runBlocking<Unit> {
+        for (error in listOf(ServiceError(429), ServiceError(401), ServiceError(408), ServiceError(503))) {
+            val photos = Photos()
+            val broken = cloud { _, _ -> throw error }
+            runCatching { TripAlbum(broken, photos, "trip").add(shot) }; runCatching { Community(broken, photos).publish(PostDraft("moment", shots = listOf(shot))) }
+            assertEquals("${error.status}", 2, photos.files.size)
+        }
+        val photos = Photos()
+        runCatching { TripAlbum(cloud { _, _ -> throw ServiceError(409, "album_full") }, photos, "trip").add(shot) }
+        assertTrue(photos.files.isEmpty())
+    }
+
+    @Test fun bookingCodesMadeOfLettersStayPrivateToo() {
+        val trip = full.copy(bookings = listOf(Booking("Flight", "Biman", "2027-02-08", "PNR QWERTY")), days = listOf(DayPlan("2027-02-08", "Fly QWERTY"), DayPlan("2027-02-09", "Beach day")))
+        assertEquals(listOf("Beach day"), trip.published().plan.map { it.title })
+    }
+
+    @Test fun oddAnswersCountAsNoConnection() = runBlocking<Unit> {
+        for (odd in listOf(JsonNull, JsonPrimitive("<html>"), JsonArray(listOf(JsonNull)), buildJsonObject { put("posts", 3) }, buildJsonObject { putJsonArray("posts") { add(JsonNull) } })) {
+            val community = Community(cloud { _, _ -> odd }, Photos())
+            for (ask in listOf<suspend () -> Any?>({ community.feed() }, { community.post("x") }, { community.like("x", true) }, { community.removeMyFiles() }, { TripChat(community.cloudForTest(odd), "t").refresh() }))
+                runCatching { ask() }.exceptionOrNull().let { assertTrue("$odd gave $it", it is IOException) }
+        }
+        assertTrue(runCatching { understood { storageAnswer("[".repeat(100_000)) } }.exceptionOrNull() is IOException)
+    }
+    private suspend fun Community.cloudForTest(answer: JsonElement) = cloud { _, _ -> answer }
+
     @Test fun albumAddressesAreRenewedBeforeTheyEnd() = runBlocking<Unit> {
         val photos = Photos()
         var now = 0L

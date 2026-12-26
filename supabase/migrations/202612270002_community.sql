@@ -18,6 +18,9 @@ create table chhuti_private.daily (
     primary key (user_id, kind)
 );
 
+-- Ids of deleted posts and comments, for a day. A review that is still running must not pass a new text under the same id.
+create table chhuti_private.used_ids (id uuid primary key, at timestamptz not null default now());
+
 create table public.chhuti_profiles (
     id uuid primary key references auth.users(id) on delete cascade,
     handle text not null unique check (handle ~ '^[a-z0-9_]{3,20}$'),
@@ -129,7 +132,7 @@ do $$
 declare t text;
 begin
     foreach t in array array['public.chhuti_profiles','public.chhuti_posts','public.chhuti_follows','public.chhuti_likes','public.chhuti_saves',
-        'public.chhuti_comments','public.chhuti_reports','public.chhuti_blocks','public.chhuti_travelling','chhuti_private.community_settings','chhuti_private.daily'] loop
+        'public.chhuti_comments','public.chhuti_reports','public.chhuti_blocks','public.chhuti_travelling','chhuti_private.community_settings','chhuti_private.daily','chhuti_private.used_ids'] loop
         execute format('alter table %s enable row level security', t);
         execute format('revoke all on %s from public, anon, authenticated', t);
     end loop;
@@ -157,29 +160,45 @@ begin
 end;
 $$;
 
--- One more of something today, or "daily_limit". Deleting what was made doesn't give the allowance back.
-create function chhuti_private.spend(what text, most integer) returns void
+-- One more of something today, or false. Deleting what was made doesn't give the allowance back.
+create function chhuti_private.count_today(who uuid, what text, most integer) returns boolean
 language plpgsql security definer set search_path = ''
 as $$
 declare today date := (now() at time zone 'UTC')::date;
 begin
-    insert into chhuti_private.daily as d (user_id, kind, used_on, used) values (chhuti_private.caller(), what, today, 1)
+    insert into chhuti_private.daily as d (user_id, kind, used_on, used) values (who, what, today, 1)
         on conflict (user_id, kind) do update set used_on = today, used = case when d.used_on = today then d.used + 1 else 1 end
         where d.used_on <> today or d.used < most;
-    if not found then raise exception using errcode = 'PT429', message = 'daily_limit', detail = what; end if;
+    return found;
 end;
 $$;
+
+create function chhuti_private.spend(what text, most integer) returns void
+language plpgsql security definer set search_path = ''
+as $$
+begin
+    if not chhuti_private.count_today(chhuti_private.caller(), what, most) then raise exception using errcode = 'PT429', message = 'daily_limit', detail = what; end if;
+end;
+$$;
+
+-- The phone chooses ids and may send the same thing twice at once. The second one waits here and then finds the first.
+create function chhuti_private.one_at_a_time(id uuid) returns void
+language sql volatile security definer set search_path = ''
+as $$ select pg_advisory_xact_lock(hashtextextended('chhuti_id:' || id::text, 0)) $$;
 
 create function chhuti_private.apart(a uuid, b uuid) returns boolean
 language sql stable security definer set search_path = ''
 as $$ select exists (select from public.chhuti_blocks where (blocker = a and blocked = b) or (blocker = b and blocked = a)) $$;
 
--- Text as people type it, without control and direction-changing characters. One line unless [lines].
+-- Text as people type it, without characters that change direction or can't be seen, because those hide words from readers
+-- that a review still reads. The two joiners stay, Bengali and emoji need them. One line unless [lines].
 create function chhuti_private.clean(value text, lines boolean default false) returns text
 language sql immutable set search_path = ''
 as $$
-    select btrim(case when lines then regexp_replace(regexp_replace(t, '[^\S\n]+', ' ', 'g'), '( ?\n ?){3,}', E'\n\n', 'g') else regexp_replace(t, '\s+', ' ', 'g') end, E' \n')
-    from (select regexp_replace(replace(coalesce(value, ''), E'\r', ''), U&'[\0001-\0008\000B\000C\000E-\001F\007F\202A-\202E\2066-\2069]', '', 'g')) as x(t)
+    select case when tidy ~ U&'^[\\s\00A0\1680\2000-\200D\202F\205F\2800\3000\FE00-\FE0F]*$' then '' else tidy end from (
+        select btrim(case when lines then regexp_replace(regexp_replace(t, '[^\S\n]+', ' ', 'g'), '( ?\n ?){3,}', E'\n\n', 'g') else regexp_replace(t, '\s+', ' ', 'g') end, E' \n')
+        from (select regexp_replace(replace(coalesce(value, ''), E'\r', ''),
+            U&'[\0001-\0008\000B\000C\000E-\001F\007F-\009F\00AD\061C\115F\1160\180E\200B\200E\200F\202A-\202E\2060-\206F\3164\FEFF\FFA0\FFF9-\FFFB\+0E0000-\+0E007F]', '', 'g')) as x(t)) as y(tidy)
 $$;
 
 -- Published trips
@@ -233,7 +252,7 @@ begin
             select nr, chhuti_private.whole(item -> 'day', 1, length) as n, chhuti_private.clean_headline(item -> 'title', 80) as title,
                 chhuti_private.clean_place(item -> 'city') as city,
                 case when item ->> 'transport' in ('Flight','Train','Bus','Car','Ferry','Walk') then item ->> 'transport' else '' end as transport
-            from jsonb_array_elements(coalesce(doc -> 'plan', '[]')) with ordinality as entry(item, nr)) as days
+            from jsonb_array_elements(coalesce(doc -> 'plan', '[]')) with ordinality as entry(item, nr) where nr <= 400) as days
         where n is not null order by n, nr) as cleaned;
     select coalesce(jsonb_agg(jsonb_build_object('place', place, 'day', day, 'time', at, 'minutes', minutes, 'by', how) order by nr), '[]') into stops from (
         select nr, chhuti_private.clean_place(item -> 'place') as place, coalesce(chhuti_private.whole(item -> 'day', 1, length), 0) as day,
@@ -254,17 +273,39 @@ insert into storage.buckets(id, name, public, file_size_limit, allowed_mime_type
     on conflict (id) do update set public = excluded.public, file_size_limit = excluded.file_size_limit, allowed_mime_types = excluded.allowed_mime_types;
 
 -- A name that was used in a post can't be filled again, or a reviewed photo could be swapped for another one.
-create function chhuti_private.may_add_photo(path text) returns boolean
+create function chhuti_private.photo_fits(path text, who uuid) returns boolean
 language sql stable security definer set search_path = ''
 as $$
-    select path ~ ('^' || (select auth.uid())::text || '/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\.jpg$')
-        and (select count(*) from storage.objects where bucket_id = 'community' and name like (select auth.uid())::text || '/%') < 1000
-        and (select count(*) from storage.objects where bucket_id = 'community' and name like (select auth.uid())::text || '/%' and created_at > now() - interval '1 day') < 100
+    select path ~ ('^' || who::text || '/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\.jpg$')
+        and exists (select from auth.users where id = who)
+        and (select count(*) from storage.objects where bucket_id = 'community' and name like who::text || '/%') < 1000
+        and not exists (select from chhuti_private.daily where user_id = who and kind = 'photo' and used_on = (now() at time zone 'UTC')::date and used >= 100)
         and not exists (select from public.chhuti_posts where photos @> array[path])
         and not exists (select from public.chhuti_profiles where avatar = path)
 $$;
+create function chhuti_private.may_add_photo(path text) returns boolean
+language sql stable security definer set search_path = ''
+as $$ select chhuti_private.photo_fits(path, (select auth.uid())) $$;
 create policy chhuti_community_add on storage.objects for insert to authenticated
     with check (bucket_id = 'community' and chhuti_private.may_add_photo(name));
+
+-- The policy is only asked when an upload starts. A slow upload, or one through an upload address made earlier, is written
+-- by Storage's own role when it ends. So the same rules hold once more for the row itself, one upload at a time per person.
+-- The wording makes Storage answer like for a policy.
+create function chhuti_private.guard_photo() returns trigger
+language plpgsql security definer set search_path = ''
+as $$
+declare folder text := split_part(new.name, '/', 1); who uuid;
+begin
+    if folder ~ '^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$' then who := folder::uuid; end if;
+    perform pg_advisory_xact_lock(hashtextextended('chhuti_photo:' || folder, 0));
+    if who is null or not chhuti_private.photo_fits(new.name, who) or not chhuti_private.count_today(who, 'photo', 100) then
+        raise exception using errcode = '42501', message = 'new row violates row-level security policy for table "objects"';
+    end if;
+    return new;
+end;
+$$;
+create trigger chhuti_guard_community before insert on storage.objects for each row when (new.bucket_id = 'community') execute function chhuti_private.guard_photo();
 -- Everyone sees a photo by its address. Listing and removing is for the person who added it.
 create policy chhuti_community_list on storage.objects for select to authenticated
     using (bucket_id = 'community' and split_part(name, '/', 1) = (select auth.uid())::text);
@@ -402,8 +443,9 @@ declare
 begin
     if called !~ '^[a-z0-9_]{3,20}$' then raise exception using errcode = 'PT422', message = 'handle_invalid'; end if;
     -- Nobody can pass for the app, its guide or its owner.
-    if called ~ '^_*(chhuti|astra|admin|official|support|moderator|system)' then raise exception using errcode = 'PT409', message = 'handle_taken'; end if;
+    if called ~ '^_*(astra|admin|official|support|moderator|system)' or replace(called, '_', '') ~ 'chhuti' then raise exception using errcode = 'PT409', message = 'handle_taken'; end if;
     if char_length(shown) not between 1 and 60 then raise exception using errcode = 'PT422', message = 'name_needed'; end if;
+    if lower(regexp_replace(shown, '[^A-Za-z]', '', 'g')) ~ 'chhuti' or shown ~ 'ছুটি' then raise exception using errcode = 'PT409', message = 'name_taken'; end if;
     if char_length(about) > 300 or char_length(lives) > 60 then raise exception using errcode = 'PT422', message = 'text_too_long'; end if;
     select coalesce(array_agg(distinct c order by c), '{}') into been from unnest(countries) as c where c ~ '^[a-z][a-z-]{1,39}$';
     if cardinality(been) > 200 then raise exception using errcode = 'PT422', message = 'profile_invalid'; end if;
@@ -440,7 +482,7 @@ declare
     c record; found_rows jsonb;
 begin
     if side not in ('followers','following') then raise exception using errcode = 'PT422', message = 'tab_invalid'; end if;
-    if chhuti_private.apart(who, me) then raise exception using errcode = 'PT404', message = 'profile_not_found'; end if;
+    if not exists (select from public.chhuti_profiles where id = who) or chhuti_private.apart(who, me) then raise exception using errcode = 'PT404', message = 'profile_not_found'; end if;
     select * into c from chhuti_private.read_cursor(cursor);
     select jsonb_agg(jsonb_build_object('person', chhuti_private.person(other, me), 'cursor', chhuti_private.cursor_of(0, created_at, other)) order by created_at desc, other desc) into found_rows from (
         select f.created_at, x.other from public.chhuti_follows f, lateral (select case when side = 'followers' then f.follower else f.followed end as other) x
@@ -473,7 +515,7 @@ as $$
     where blocker = (select auth.uid()) and exists (select from public.chhuti_profiles where id = blocked)
 $$;
 
--- Without a country it switches off. It also ends by itself, after 60 days at most.
+-- Without a country it switches off. It also ends by itself, after 60 days at most. In Dhaka the date can be one ahead of ours.
 create function public.chhuti_set_travelling(country text default null, until date default null) returns jsonb
 language plpgsql security definer set search_path = ''
 as $$
@@ -482,7 +524,7 @@ declare me uuid := chhuti_private.member();
 begin
     delete from public.chhuti_travelling t where t.user_id = me or t.until < current_date;
     if country is null then return null; end if;
-    if country !~ '^[a-z][a-z-]{1,39}$' or until is null or until not between current_date and current_date + 60 then
+    if country !~ '^[a-z][a-z-]{1,39}$' or until is null or until not between current_date and current_date + 61 then
         raise exception using errcode = 'PT422', message = 'travelling_invalid';
     end if;
     perform chhuti_private.spend('travelling', 20);
@@ -520,11 +562,13 @@ declare
     plan jsonb;
     p public.chhuti_posts;
 begin
+    perform chhuti_private.one_at_a_time(id);
     select * into p from public.chhuti_posts x where x.id = chhuti_publish.id;
     if found then
         if p.author <> me then raise exception using errcode = 'PT409', message = 'post_taken'; end if;
         return chhuti_private.card(p, me);
     end if;
+    if exists (select from chhuti_private.used_ids u where u.id = chhuti_publish.id) then raise exception using errcode = 'PT409', message = 'post_taken'; end if;
     if id is null or kind is null or kind not in ('trip','moment','tip') then raise exception using errcode = 'PT422', message = 'post_invalid'; end if;
     if char_length(head) > 120 or char_length(words) > 4000 then raise exception using errcode = 'PT422', message = 'text_too_long'; end if;
     if kind in ('trip','tip') and char_length(head) < 3 then raise exception using errcode = 'PT422', message = 'title_needed'; end if;
@@ -649,11 +693,13 @@ declare
     words text := chhuti_private.clean(body, true);
     c public.chhuti_comments;
 begin
+    perform chhuti_private.one_at_a_time(id);
     select * into c from public.chhuti_comments x where x.id = chhuti_comment.id;
     if found then
         if c.author <> me then raise exception using errcode = 'PT409', message = 'comment_taken'; end if;
         return chhuti_private.comment_card(c, me);
     end if;
+    if exists (select from chhuti_private.used_ids u where u.id = chhuti_comment.id) then raise exception using errcode = 'PT409', message = 'comment_taken'; end if;
     if id is null or words = '' then raise exception using errcode = 'PT422', message = 'text_needed'; end if;
     if char_length(words) > 1000 then raise exception using errcode = 'PT422', message = 'text_too_long'; end if;
     if p.status <> 'live' then raise exception using errcode = 'PT409', message = 'post_not_live'; end if;
@@ -755,6 +801,7 @@ language plpgsql security definer set search_path = ''
 as $$
 begin
     delete from public.chhuti_reports where target = old.id and kind = tg_argv[0];
+    if tg_argv[0] <> 'person' then insert into chhuti_private.used_ids(id) values (old.id) on conflict (id) do update set at = now(); end if;
     return null;
 end;
 $$;
@@ -768,7 +815,9 @@ create function public.chhuti_review_get(kind text, id uuid) returns jsonb
 language sql stable security definer set search_path = ''
 as $$
     select jsonb_build_object('kind', 'post', 'id', p.id, 'author', p.author, 'status', p.status, 'type', p.kind, 'title', p.title, 'body', p.body, 'photos', to_jsonb(p.photos),
-        'words', jsonb_path_query_array(p.doc, '$.plan[*].title') || jsonb_path_query_array(p.doc, '$.stops[*].place.name'),
+        -- Everything in the plan that readers see, each once.
+        'words', (select coalesce(jsonb_agg(distinct w), '[]') from (values ('$.plan[*].title'), ('$.plan[*].city.name'), ('$.plan[*].city.area'), ('$.stops[*].place.name'),
+            ('$.stops[*].place.area'), ('$.destination.name'), ('$.destination.area')) as at(path), jsonb_path_query(p.doc, at.path::jsonpath) as w where w <> '""'),
         'reports', (select coalesce(jsonb_agg(r.reason), '[]') from public.chhuti_reports r where r.kind = 'post' and r.target = p.id and not r.handled))
     from public.chhuti_posts p where chhuti_review_get.kind = 'post' and p.id = chhuti_review_get.id
     union all

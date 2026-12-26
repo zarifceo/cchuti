@@ -17,7 +17,7 @@ data class ChatMessage(val id: String, val seq: Long, val author: String, val na
 
 /** [last] is the number of the latest change, to ask after next time. */
 @Serializable
-internal data class ChatPage(val messages: List<ChatMessage> = emptyList(), val more: Boolean = false, val last: Long = 0)
+internal data class ChatPage(val messages: List<ChatMessage>, val more: Boolean = false, val last: Long)
 
 /** A message on its way. After [failed] it waits for [TripChat.retry]. */
 internal data class Outgoing(val id: String, val body: String, val replyTo: String? = null, val failed: Boolean = false)
@@ -46,7 +46,12 @@ internal class TripChat(private val cloud: Cloud, private val trip: String) {
             val after = last
             val page = page { if (after != null) put("after", after) }
             last = page.last
-            now.update { it.copy(messages = it.messages.with(page.messages), older = if (after == null) page.more else it.older, loaded = true, offline = false) }
+            now.update { state ->
+                // A change to a message that isn't loaded yet comes with loadOlder. Shown now, it would hide those in between.
+                val from = state.messages.firstOrNull()?.seq?.takeIf { after != null && state.older } ?: 0
+                state.copy(messages = state.messages.with(page.messages.filter { it.seq >= from }), sending = state.sending.filterNot { mine -> page.messages.any { it.id == mine.id } },
+                    older = if (after == null) page.more else state.older, loaded = true, offline = false)
+            }
         } while (after != null && page.more)
     }
 
@@ -127,7 +132,7 @@ internal class TripAlbum(private val cloud: Cloud, private val photos: PhotoStor
             cloud.signed { rpc("chhuti_album_add", it) { put("trip", trip); put("id", shot.id); put("caption", caption); put("day", day); put("width", shot.width); put("height", shot.height) } }
                 .let { understood { tripJson.decodeFromJsonElement(it) } }
         } catch (e: ServiceError) {
-            if (e.status in 400..499) removeFile(path)
+            if (e.final) removeFile(path)
             throw e
         }
     }

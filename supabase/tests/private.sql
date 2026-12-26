@@ -76,6 +76,10 @@ begin
         insert into storage.objects(bucket_id, name) values ('community', '22222222-2222-4222-8222-222222222222/33333333-3333-4333-8333-333333333333.jpg');
         assert false, 'a photo in somebody else''s folder';
     exception when insufficient_privilege then null; end;
+    begin
+        insert into storage.objects(bucket_id, name) values ('community', '11111111-1111-4111-8111-111111111111/33333333-3333-4333-8333-333333333333.jpg') on conflict (bucket_id, name) do update set created_at = now();
+        assert false, 'a photo of a post swapped';
+    exception when insufficient_privilege then null; end;
     perform public.chhuti_share_trip('55555555-5555-4555-8555-555555555555', '{"id":"1","name":"Week","travellers":[],"startDate":"2027-02-01","endDate":"2027-02-02"}', 'Rafi');
     assert (public.chhuti_send('55555555-5555-4555-8555-555555555555', gen_random_uuid(), 'hi') ->> 'seq')::integer = 1;
 end $$;
@@ -86,6 +90,15 @@ do $$ begin
     begin perform public.chhuti_messages_since('55555555-5555-4555-8555-555555555555'); assert false; exception when sqlstate 'PT404' then null; end;
 end $$;
 reset role;
+-- Storage itself writes the row when an upload ends, and no policy applies to it.
+do $$ begin
+    insert into storage.objects(bucket_id, name) values ('community', '11111111-1111-4111-8111-111111111111/33333333-3333-4333-8333-333333333333.jpg') on conflict (bucket_id, name) do update set created_at = now();
+    assert false, 'a photo of a post swapped by Storage';
+exception when insufficient_privilege then null; end $$;
+do $$ begin
+    insert into storage.objects(bucket_id, name, owner_id) values ('album', '55555555-5555-4555-8555-555555555555/33333333-3333-4333-8333-333333333333.jpg', '22222222-2222-4222-8222-222222222222');
+    assert false, 'a stranger in the album';
+exception when insufficient_privilege then null; end $$;
 set local role service_role;
 do $$ begin
     assert public.chhuti_review_set('post', '44444444-4444-4444-8444-444444444444', 'live');

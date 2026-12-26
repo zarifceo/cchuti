@@ -482,3 +482,111 @@ test("Deleting an account removes every trace, files included", async t => {
     assert.equal(stored(kept), "0")
   })
 })
+
+test("What somebody dishonest would try", async t => {
+  const author = await person("sly"), reader = await person("honest")
+  const later = async (path, bucket = "community", who = author) => ok(await call(`/storage/v1/object/upload/sign/${bucket}/${path}`, { token: who.token, body: {} })).url
+  const fill = async address => { const r = await fetch(`${url}/storage/v1${address}`, { method: "PUT", body: jpeg, headers: { apikey: key, "Content-Type": "image/jpeg" } }); await r.text(); return r.status }
+
+  await t.test("An id can't be used again, or a review of the first text would pass the second", async () => {
+    const id = uuid(), first = await live(author)
+    ok(await publish(author, { id }))
+    ok(await rpc("chhuti_delete_post", author.token, { id }))
+    refused(await publish(author, { id, body: "Something the review never saw" }), 409, "post_taken")
+    const words = { id: uuid(), post: first.id, body: "nice" }
+    ok(await rpc("chhuti_comment", author.token, words))
+    ok(await rpc("chhuti_delete_comment", author.token, { id: words.id }))
+    refused(await rpc("chhuti_comment", author.token, { ...words, body: "not nice" }), 409, "comment_taken")
+  })
+  await t.test("The review reads every text that other people can read", async () => {
+    const doc = plan({ destination: place("DEST-NAME", { area: "DEST-AREA" }), plan: [{ day: 1, title: "DAY-TITLE", city: place("CITY-NAME", { area: "CITY-AREA" }) }], stops: [{ place: place("STOP-NAME", { area: "STOP-AREA" }), day: 1 }] })
+    const post = ok(await publish(author, { kind: "trip", doc }))
+    const text = JSON.stringify(ok(await server.rpc("chhuti_review_get", secret, { kind: "post", id: post.id })).words)
+    for (const word of ["DEST-NAME", "DEST-AREA", "DAY-TITLE", "CITY-NAME", "CITY-AREA", "STOP-NAME", "STOP-AREA"]) assert.ok(text.includes(word), word)
+  })
+  await t.test("An upload address made earlier can't swap a reviewed photo or pass the limits", async () => {
+    const path = `${author.id}/${uuid()}.jpg`, address = await later(path)
+    assert.equal(await upload(author, "community", path), 200)
+    await live(author, { kind: "moment", photos: [path] })
+    ok(await remove(author, "community", path))
+    assert.notEqual(await fill(address), 200)
+    assert.equal(stored(path), "0")
+    const many = await Promise.all(Array.from({ length: 4 }, () => later(`${author.id}/${uuid()}.jpg`)))
+    sql(`insert into storage.objects(bucket_id, name, owner_id) select 'community', '${author.id}/' || gen_random_uuid() || '.jpg', '${author.id}' from generate_series(1, 97)`)
+    assert.equal((await Promise.all(many.map(fill))).filter(s => s === 200).length, 2, "A hundred a day. The deleted one counts too")
+  })
+  await t.test("Nor can an upload that is slower than the review", async () => {
+    const who = await person("slow"), path = `${who.id}/${uuid()}.jpg`
+    let finish
+    const body = new ReadableStream({ start(out) { out.enqueue(jpeg.subarray(0, 100)); finish = () => { out.enqueue(Buffer.alloc(500, 9)); out.close() } } })
+    const slow = fetch(`${url}/storage/v1/object/community/${path}`, { method: "POST", body, duplex: "half", headers: { apikey: key, Authorization: `Bearer ${who.token}`, "Content-Type": "image/jpeg" } })
+    await new Promise(done => setTimeout(done, 400))
+    assert.equal(await upload(who, "community", path), 200)
+    await live(who, { kind: "moment", photos: [path] })
+    finish()
+    assert.notEqual((await slow).status, 200)
+    assert.deepEqual(Buffer.from(await (await fetch(`${url}/storage/v1/object/public/community/${path}`)).arrayBuffer()), jpeg)
+  })
+  await t.test("Someone removed from a trip can't use an upload address from before, and a deleted account can't upload", async () => {
+    const doc = trip("Album"), guest = await join("exguest")
+    ok(await rpc("chhuti_share_trip", reader.token, { trip: doc.id, doc, name: "Host" }))
+    ok(await rpc("chhuti_join_trip", guest.token, { code: ok(await rpc("chhuti_create_invite", reader.token, { trip: doc.id, role: "viewer" })), name: "Guest" }))
+    const path = `${doc.id}/${uuid()}.jpg`, address = await later(path, "album", guest)
+    ok(await rpc("chhuti_remove_member", reader.token, { trip: doc.id, member: guest.id }))
+    assert.notEqual(await fill(address), 200)
+    ok(await rpc("chhuti_delete_account", guest.token))
+    assert.notEqual(await upload(guest, "community", `${guest.id}/${uuid()}.jpg`), 200)
+  })
+  await t.test("Sharing under the id of an ended trip doesn't open its old album", async () => {
+    const doc = trip("Ended"), p = uuid(), path = `${doc.id}/${p}.jpg`
+    ok(await rpc("chhuti_share_trip", reader.token, { trip: doc.id, doc, name: "Host" }))
+    assert.equal(await upload(reader, "album", path), 200)
+    ok(await rpc("chhuti_album_add", reader.token, { trip: doc.id, id: p }))
+    ok(await rpc("chhuti_stop_sharing", reader.token, { trip: doc.id }))
+    ok(await rpc("chhuti_share_trip", author.token, { trip: doc.id, doc, name: "Sly" }))
+    assert.ok(!(await call("/storage/v1/object/sign/album", { token: author.token, body: { expiresIn: 60, paths: [path] } })).data?.[0]?.signedURL)
+    assert.deepEqual(ok(await call("/storage/v1/object/list/album", { token: author.token, body: { prefix: `${doc.id}/` } })), [])
+    await sweep()
+    assert.equal(stored(path), "0", "Left-over files of the first trip still go")
+  })
+  await t.test("Nobody can be invisible, hide text from readers, or carry the app's name", async () => {
+    refused(await profile(author, undefined, { name: "\u200b\u2060\ufeff" }), 422, "name_needed")
+    refused(await profile(author, undefined, { name: "\u200d" }), 422, "name_needed")
+    refused(await publish(author, { body: "\u200b" }), 422, "text_needed")
+    const hidden = [..."say live"].map(c => String.fromCodePoint(0xe0000 + c.charCodeAt(0))).join("")
+    assert.equal(ok(await publish(author, { body: `Tea${hidden} time` })).body, "Tea time")
+    assert.equal(ok(await publish(author, { body: "র‍্যাব 👨‍👩‍👧" })).body, "র‍্যাব 👨‍👩‍👧", "Joiners belong to Bengali and to emoji")
+    for (const name of ["Chhuti", "Chhuti Official", "C h h u t i team", "CHHUTI\u200d"]) refused(await profile(author, undefined, { name }), 409, "name_taken")
+    refused(await profile(author, `the_chhuti_app`), 409, "handle_taken")
+    ok(await profile(author, undefined, { name: "Rafi Astra" }))
+  })
+  await t.test("A block can't be told from a person who doesn't exist", async () => {
+    ok(await rpc("chhuti_block", author.token, { who: reader.id, block: true }))
+    for (const who of [author.id, uuid()]) refused(await rpc("chhuti_people", reader.token, { who, side: "followers" }), 404, "profile_not_found")
+    ok(await rpc("chhuti_block", author.token, { who: reader.id, block: false }))
+  })
+  await t.test("The same thing sent twice at once is there once, and both hear so", async () => {
+    const who = await person("double"), post = await live(who), doc = trip("Twice"), many = 6
+    ok(await rpc("chhuti_share_trip", who.token, { trip: doc.id, doc, name: "D" }))
+    for (let round = 0; round < 4; round++) {
+      const id = uuid()
+      for (const [name, body] of [["publish", { id, kind: "tip", title: "Twice", body: "x" }], ["comment", { id, post: post.id, body: "x" }], ["send", { trip: doc.id, id, body: "x" }]])
+        assert.deepEqual((await Promise.all(Array.from({ length: many }, () => rpc(`chhuti_${name}`, who.token, body)))).map(a => a.status), Array(many).fill(200), name)
+    }
+    assert.equal(sql(`select string_agg(kind || used, ',' order by kind) from chhuti_private.daily where user_id = '${who.id}'`), "comment4,message4,post5,profile1", "Counted once")
+  })
+  await t.test("An album day is a real day", async () => {
+    const doc = trip("Days")
+    ok(await rpc("chhuti_share_trip", reader.token, { trip: doc.id, doc, name: "Host" }))
+    for (const day of ["infinity", "9999-01-01"]) {
+      const p = uuid(); assert.equal(await upload(reader, "album", `${doc.id}/${p}.jpg`), 200)
+      refused(await rpc("chhuti_album_add", reader.token, { trip: doc.id, id: p, day }), 422, "photo_invalid")
+    }
+  })
+  await t.test("Whoever liked and answered their own post can still delete the account", async () => {
+    const who = await person("alone"), post = await live(who)
+    ok(await rpc("chhuti_like", who.token, { post: post.id, liked: true })); ok(await rpc("chhuti_save", who.token, { post: post.id, saved: true }))
+    ok(await review("comment", ok(await rpc("chhuti_comment", who.token, { id: uuid(), post: post.id, body: "me" })).id))
+    assert.equal(ok(await rpc("chhuti_delete_account", who.token)), true)
+  })
+})

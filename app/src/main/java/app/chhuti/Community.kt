@@ -38,7 +38,7 @@ private val wordEdges = Regex("[^\\p{L}\\p{M}\\p{N}]+")
 /** Words that point to the people on this trip or to their bookings. */
 private fun Trip.privateWords(): Set<String> =
     (travellers.filterNot { it.name.matches(Regex("(Traveller|ভ্রমণকারী) *[0-9০-৯]*")) }.flatMap { it.name.split(wordEdges) }.filter { it.length >= 3 } +
-        bookings.flatMap { "${it.name} ${it.details}".split(wordEdges) }.filter { it.length >= 5 && it.any(Char::isDigit) }).map { it.lowercase() }.toSet()
+        bookings.flatMap { "${it.name} ${it.details}".split(wordEdges) }.filter { it.length >= 5 && (it.any(Char::isDigit) || it.length <= 8 && it.all { c -> c in 'A'..'Z' }) }).map { it.lowercase() }.toSet()
 
 private fun String.names(words: Set<String>) = split(wordEdges).any { part ->
     part.lowercase().let { it in words || words.any { word -> word.any { c -> c in '\u0980'..'\u09ff' } && it.startsWith(word) } } }
@@ -181,12 +181,20 @@ internal class SupabasePhotos(private val url: String, private val key: String) 
             val status = conn.responseCode
             if (status !in 200..299) throw storageError(status, conn.errorStream?.bufferedReader()?.use { it.readText() }.orEmpty())
             val value = conn.inputStream.bufferedReader().use { it.readText() }
-            if (value.isBlank()) JsonNull else understood { Json.parseToJsonElement(value) }
+            if (value.isBlank()) JsonNull else understood { storageAnswer(value) }
         } finally { conn.disconnect() }
     }
 
     private companion object { val NAME = Regex("[0-9a-f-]{36}/[0-9a-f-]{36}[.]jpg") }
 }
+
+internal fun storageAnswer(value: String): JsonElement { require(!value.nestedDeeper(DEEPEST)) { "Nested too deeply" }; return Json.parseToJsonElement(value) }
+
+/**
+ * The database itself said no, so nothing was stored and the files that were sent for it can go. Any other error may follow
+ * an earlier try that did get through, and then the photo already belongs to something.
+ */
+internal val ServiceError.final get() = status in setOf(403, 404, 409, 422) || code == "daily_limit"
 
 /** Storage answers 400 and puts the real status into the body. An ended session looks like a refusal, except for its message. */
 internal fun storageError(status: Int, body: String): ServiceError {
@@ -218,7 +226,12 @@ internal class Community(private val cloud: Cloud, private val photos: PhotoStor
     /** Makes or changes this person's profile. [avatar] replaces the picture, otherwise [keepAvatar] decides. */
     suspend fun saveProfile(handle: String, name: String, bio: String = "", home: String = "", countries: List<String> = emptyList(), avatar: Shot? = null, keepAvatar: String? = null): Profile {
         val before = if (avatar != null || keepAvatar == null) myProfile()?.avatar else null
-        val path = avatar?.let { upload(it) } ?: keepAvatar
+        val path = avatar?.let {
+            try { upload(it) } catch (e: ServiceError) {
+                // The picture in use can't be sent again. Then the last try got through, and only its answer was lost.
+                "$me/${it.id}.jpg".takeIf { path -> e.code == "photo_refused" && path == before } ?: throw e
+            }
+        } ?: keepAvatar
         val saved: Profile = get("save_profile") {
             put("handle", handle); put("name", name); put("bio", bio); put("home", home); putJsonArray("countries") { countries.forEach { add(it) } }; put("avatar", path)
         }
@@ -257,8 +270,8 @@ internal class Community(private val cloud: Cloud, private val photos: PhotoStor
                 put("doc", draft.trip?.let { tripJson.encodeToJsonElement(PublishedTrip.serializer(), it) } ?: JsonNull); putJsonArray("photos") { paths.forEach { add(it) } }
             }
         } catch (e: ServiceError) {
-            // Refused for good. After a broken connection the photos stay for the next try instead.
-            if (e.status in 400..499) forget(paths)
+            // After a broken connection the photos stay for the next try instead.
+            if (e.final) forget(paths)
             throw e
         }
     }
@@ -312,7 +325,7 @@ internal class Community(private val cloud: Cloud, private val photos: PhotoStor
         var before = emptySet<Pair<String, String>>()
         while (true) {
             val left = try { ask("my_files") { put("trip", trip) } } catch (e: ServiceError) { if (e.code == "PGRST202") return else throw e }
-            val files = understood { left.jsonArray.objects().map { it.getValue("bucket").jsonPrimitive.content to it.getValue("path").jsonPrimitive.content } }.toSet()
+            val files = understood { left.jsonArray.map { it.jsonObject.run { getValue("bucket").jsonPrimitive.content to getValue("path").jsonPrimitive.content } } }.toSet()
             if (files.isEmpty()) return
             if (files == before) throw ServiceError(500, "files_left")
             for ((bucket, list) in files.groupBy({ it.first }, { it.second })) cloud.signed { photos.remove(it, bucket, list) }

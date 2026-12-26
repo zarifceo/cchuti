@@ -80,6 +80,7 @@ declare
     number bigint;
     m public.chhuti_messages;
 begin
+    perform chhuti_private.one_at_a_time(id);
     select * into m from public.chhuti_messages x where x.id = chhuti_send.id;
     if found then
         if m.author <> me or m.trip_id <> trip then raise exception using errcode = 'PT409', message = 'message_taken'; end if;
@@ -148,27 +149,54 @@ insert into storage.buckets(id, name, public, file_size_limit, allowed_mime_type
     values ('album', 'album', false, 512000, array['image/jpeg'])
     on conflict (id) do update set public = excluded.public, file_size_limit = excluded.file_size_limit, allowed_mime_types = excluded.allowed_mime_types;
 
-create function chhuti_private.may_add_to_album(path text) returns boolean
+create function chhuti_private.album_fits(path text, who uuid) returns boolean
 language sql stable security definer set search_path = ''
 as $$
     select path ~ '^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}/[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}\.jpg$'
-        and split_part(path, '/', 1) in (select t::text from chhuti_private.my_trips() t)
+        and exists (select from public.chhuti_members where user_id = who and trip_id::text = split_part(path, '/', 1))
         and (select count(*) from storage.objects where bucket_id = 'album' and name like split_part(path, '/', 1) || '/%') < 120
+        and not exists (select from chhuti_private.daily where user_id = who and kind = 'album' and used_on = (now() at time zone 'UTC')::date and used >= 200)
 $$;
+create function chhuti_private.may_add_to_album(path text) returns boolean
+language sql stable security definer set search_path = ''
+as $$ select chhuti_private.album_fits(path, (select auth.uid())) $$;
 create function chhuti_private.my_trip_names() returns setof text
 language sql stable security definer set search_path = ''
 as $$ select t::text from chhuti_private.my_trips() t $$;
 create function chhuti_private.owned_trip_names() returns setof text
 language sql stable security definer set search_path = ''
 as $$ select t::text from chhuti_private.owned_trips() t $$;
+-- When the trip of this name was shared. Anybody may share a trip under the id of one that has ended, and files the first
+-- one left behind must stay closed to them.
+create function chhuti_private.shared_since(trip text) returns timestamptz
+language sql stable security definer set search_path = ''
+as $$ select created_at from public.chhuti_trips where id = trip::uuid $$;
 
 create policy chhuti_album_add on storage.objects for insert to authenticated
     with check (bucket_id = 'album' and chhuti_private.may_add_to_album(name));
 -- People who left a trip still reach what they added themselves, because their account has to be able to remove it.
 create policy chhuti_album_see on storage.objects for select to authenticated
-    using (bucket_id = 'album' and (split_part(name, '/', 1) in (select chhuti_private.my_trip_names()) or owner_id = (select auth.uid())::text));
+    using (bucket_id = 'album' and (owner_id = (select auth.uid())::text or case when split_part(name, '/', 1) in (select chhuti_private.my_trip_names())
+        then created_at >= chhuti_private.shared_since(split_part(name, '/', 1)) else false end));
 create policy chhuti_album_remove on storage.objects for delete to authenticated
-    using (bucket_id = 'album' and (split_part(name, '/', 1) in (select chhuti_private.owned_trip_names()) or owner_id = (select auth.uid())::text));
+    using (bucket_id = 'album' and (owner_id = (select auth.uid())::text or case when split_part(name, '/', 1) in (select chhuti_private.owned_trip_names())
+        then created_at >= chhuti_private.shared_since(split_part(name, '/', 1)) else false end));
+
+-- As for community photos: the rules hold again when the file has arrived.
+create function chhuti_private.guard_album() returns trigger
+language plpgsql security definer set search_path = ''
+as $$
+declare who uuid;
+begin
+    if new.owner_id ~ '^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$' then who := new.owner_id::uuid; end if;
+    perform pg_advisory_xact_lock(hashtextextended('chhuti_photo:' || split_part(new.name, '/', 1), 0));
+    if who is null or not chhuti_private.album_fits(new.name, who) or not chhuti_private.count_today(who, 'album', 200) then
+        raise exception using errcode = '42501', message = 'new row violates row-level security policy for table "objects"';
+    end if;
+    return new;
+end;
+$$;
+create trigger chhuti_guard_album before insert on storage.objects for each row when (new.bucket_id = 'album') execute function chhuti_private.guard_album();
 
 create function chhuti_private.photo_card(p public.chhuti_album, me uuid) returns jsonb
 language sql stable security definer set search_path = ''
@@ -187,6 +215,8 @@ declare
     p public.chhuti_album;
 begin
     if char_length(words) > 200 then raise exception using errcode = 'PT422', message = 'text_too_long'; end if;
+    -- Also keeps "infinity" out, which no phone could read.
+    if day not between '2000-01-01' and '2100-12-31' then raise exception using errcode = 'PT422', message = 'photo_invalid'; end if;
     -- One at a time per trip, so that two phones can't both take the hundredth place.
     perform pg_advisory_xact_lock(hashtextextended('chhuti_album:' || trip::text, 0));
     select * into p from public.chhuti_album x where x.id = chhuti_album_add.id;
@@ -249,7 +279,7 @@ begin
     return query select o.bucket_id, o.name from storage.objects o where
         (trip is null and o.bucket_id = 'community' and o.name like me::text || '/%')
         or (trip is null and o.bucket_id = 'album' and o.owner_id = me::text)
-        or (o.bucket_id = 'album' and split_part(o.name, '/', 1) in (select t::text from chhuti_private.owned_trips() t) and (trip is null or split_part(o.name, '/', 1) = trip::text))
+        or (o.bucket_id = 'album' and split_part(o.name, '/', 1) in (select t.id::text from public.chhuti_trips t where t.id in (select chhuti_private.owned_trips()) and t.created_at <= o.created_at) and (trip is null or split_part(o.name, '/', 1) = trip::text))
         order by o.bucket_id, o.name limit 1000;
 end;
 $$;
@@ -270,6 +300,7 @@ begin
     update chhuti_private.tidied t set at = clock_timestamp() where t.at <= clock_timestamp() - make_interval(secs => pause);
     if not found then return; end if;
     delete from public.chhuti_travelling t where t.until < current_date;
+    delete from chhuti_private.used_ids u where u.at < now() - interval '1 day';
     return query select o.bucket_id, o.name from storage.objects o where
         (o.bucket_id = 'community'
             and not exists (select from public.chhuti_posts p where p.photos @> array[o.name])
@@ -277,14 +308,14 @@ begin
             and (o.created_at < now() - interval '1 day' or not exists (select from auth.users u where u.id::text = split_part(o.name, '/', 1))))
         or (o.bucket_id = 'album'
             and not exists (select from public.chhuti_album a where a.trip_id || '/' || a.id || '.jpg' = o.name)
-            and (o.created_at < now() - interval '1 day' or not exists (select from public.chhuti_trips t where t.id::text = split_part(o.name, '/', 1))
+            and (o.created_at < now() - interval '1 day' or not exists (select from public.chhuti_trips t where t.id::text = split_part(o.name, '/', 1) and t.created_at <= o.created_at)
                 or not exists (select from auth.users u where u.id::text = o.owner_id)))
         order by o.created_at limit least(greatest(most, 1), 1000);
 end;
 $$;
 
 revoke all on all functions in schema chhuti_private from public;
-grant execute on function chhuti_private.may_add_to_album(text), chhuti_private.my_trip_names(), chhuti_private.owned_trip_names() to authenticated;
+grant execute on function chhuti_private.may_add_to_album(text), chhuti_private.my_trip_names(), chhuti_private.owned_trip_names(), chhuti_private.shared_since(text) to authenticated;
 do $$
 declare f regprocedure;
 begin

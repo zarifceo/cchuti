@@ -227,7 +227,7 @@ internal class SupabaseHttp(private val url: String, private val key: String) : 
 internal fun String.urlEncoded(): String = URLEncoder.encode(this, "UTF-8")
 
 /** Far more than anything this app writes. Reading JSON calls itself for every level, so a hostile answer could end the app. */
-private const val DEEPEST = 64
+internal const val DEEPEST = 64
 
 internal fun String.nestedDeeper(limit: Int): Boolean {
     var depth = 0
