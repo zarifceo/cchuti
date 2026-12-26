@@ -184,7 +184,7 @@ private class Doing(val icon: ImageVector, val tone: Tone, val title: String, va
 @Composable private fun NextThing(view: TripView) {
     val stage = stage()
     val trip = view.trip
-    val next = remember(view) { trip.next(stage.atlas, stage.content::country, view.today, view.rates) }
+    val next = remember(view) { trip.next(stage.atlas, stage.content::country, view.today, view.rates, stage.home.airport) }
     fun go(part: String): () -> Unit = { stage.nav.open(Page.OfTrip(trip.id, part)) }
     fun book(need: String): () -> Unit = { stage.nav.open(Page.Booking(need, trip.id)) }
     val now = Dates.format(view.today)

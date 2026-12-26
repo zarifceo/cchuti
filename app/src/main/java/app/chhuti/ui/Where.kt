@@ -131,7 +131,9 @@ private enum class Asked(@StringRes val title: Int) { WHEN(R.string.disc_step_wh
     val stage = stage()
     val faces = remember(stage.content) { moodFaces(stage.content, Dates.parse(start.from).monthValue) }
     val across = if (columns() == 1) 1 else 3
-    fun finish() = done(start.copy(from = from, to = to, adults = adults, children = children, otherPassports = others, budget = budget.toLongOrNull() ?: 0, themes = wanted, airport = airport))
+    fun finish() = done(start.copy(from = from, to = to, adults = adults, children = children, otherPassports = others, budget = budget.toLongOrNull() ?: 0, themes = wanted, airport = airport,
+        // A fare was seen for other days or from another airport, so it says nothing about these.
+        fares = if (from == start.from && to == start.to && airport == start.airport) start.fares else emptyMap()))
     fun retreat() { if (known || step == Asked.WHEN) back() else step = Asked.entries[step.ordinal - 1] }
     BackHandler { retreat() }
     val last = step == Asked.entries.last()
@@ -238,7 +240,7 @@ private fun airportName(code: String) = when (code) { "CGP" -> R.string.city_cha
     val visa = item.visa ?: return (if (item.answer == Answer.YES) t(R.string.home_country) else t(R.string.no_rules_yet)) to (if (item.answer == Answer.YES) Tone.GOOD else Tone.WARN)
     val by = visa.applyBy?.let { " " + applyText(visa, it) }.orEmpty()
     val tone = when { visa.fit == Fit.TIGHT || visa.fit == Fit.LIMITED || visa.country.visa.kind !in setOf("visa_free", "on_arrival", "eta", "evisa") -> Tone.WARN; visa.fit == Fit.CAN_GO || visa.fit == Fit.NEEDS_RATE -> Tone.GOOD; visa.fit == Fit.NOT_CHECKED -> Tone.WARN; else -> Tone.ERROR }
-    return t(visaName(visa.country.visa.kind)) + "." + by to tone
+    return t(visaName(visa.country.visa.kind)) + "." + (if (visa.fit == Fit.LIMITED) " " + t(R.string.fit_limited) + "." else "") + by to tone
 }
 
 @Composable private fun seasonLine(item: Suggestion, wish: Wish): Pair<String, Tone> {

@@ -119,7 +119,7 @@ internal fun monthRuns(months: List<Int>): List<Pair<Int, Int>> {
             { Fact(Icons.Rounded.Schedule, t(R.string.disc_fact_days), many(R.plurals.days, guide.days), it) },
             { Fact(Icons.Rounded.EventAvailable, t(R.string.disc_fact_best), bestTime(guide.bestMonths), it) },
             { m -> if (guide.country == HOME_COUNTRY) Fact(Icons.Rounded.Home, t(R.string.disc_fact_visa), t(R.string.home_country), m)
-                else Fact(Icons.Rounded.Badge, t(R.string.disc_fact_visa), if (rules == null) t(R.string.disc_not_checked) else t(visaName(rules.visa.kind)), m) { stage.nav.open(Page.OfCountry(guide.country)) } },
+                else Fact(Icons.Rounded.Badge, t(R.string.disc_fact_visa), if (rules == null) t(R.string.disc_not_checked) else t(visaName(rules.visa.kind)) + if (rules.visa.status == "open") "" else " · " + t(R.string.disc_visa_limited), m) { stage.nav.open(Page.OfCountry(guide.country)) } },
             { m -> if (now != null) Fact(skyIcon(now.code), t(R.string.disc_fact_today), num(now.high) + "° · " + t(skyName(now.code)), m)
                 else if (usual != null) Fact(Icons.Rounded.WbSunny, t(R.string.disc_fact_usual, monthName(today.monthValue)), num(usual.high[today.monthValue - 1]) + "° · " + many(R.plurals.rainy_days, usual.rain[today.monthValue - 1]), m) },
         )
@@ -395,7 +395,8 @@ internal fun stateName(state: String) = if (state == "closed") R.string.closed_n
     val country = stage.atlas.country(id)
     val rules = stage.content.country(id)
     val view = tripId?.let { tripView(it) }
-    val name = country?.label() ?: rules?.label() ?: return
+    val name = country?.label() ?: rules?.label()
+    if (name == null) { LaunchedEffect(Unit) { stage.nav.back() }; return }
     val dishes = stage.content.gallery.food(id)
     val words = t(R.string.disc_trip_to, name)
     val columns = columns()

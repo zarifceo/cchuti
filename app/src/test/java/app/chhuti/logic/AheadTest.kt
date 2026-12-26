@@ -60,6 +60,13 @@ class AheadTest {
         assertFalse(applied.next(start.minusDays(2)) is Next.Blocked)
     }
 
+    @Test fun nobodyNeedsAHotelAtHome() {
+        val start = LocalDate.of(2027, 2, 20)
+        val trip = trip("sylhet", start).let { it.copy(days = it.days.mapIndexed { i, day -> if (i == 0) day.copy(city = content.atlas.guide("dhaka")!!.place) else day }) }
+        assertEquals("sylhet", (trip.next() as Next.Night).city.guide)
+        assertEquals("dhaka", (trip.next(content.atlas, content::country, today, home = "ZYL") as Next.Night).city.guide)
+    }
+
     @Test fun rulesForOtherPassportsStaySilent() {
         assertEquals(Next.Flight, trip("krabi", LocalDate.of(2027, 2, 20), passport = "GB").next())
         assertTrue(trip("sylhet", LocalDate.of(2027, 2, 20)).next() is Next.Night)

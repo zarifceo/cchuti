@@ -271,6 +271,59 @@ class BookingTest {
         assertNull(done.movedTo("2027-05-10", "2027-05-14").all().first().booked)
     }
 
+    @Test fun townsBetweenGuidesFlyFromTheNearestAirport() {
+        fun near(name: String, lat: Double, lon: Double) = atlas.spot(Place(name, "$name, Bangladesh", lat, lon, "bangladesh")).airport
+        assertEquals(listOf("DAC", "DAC", "BZL"), listOf(near("Cumilla", 23.4607, 91.1809), near("Mymensingh", 24.7471, 90.4203), near("Patuakhali", 22.3596, 90.3299)))
+    }
+
+    @Test fun everyHomeAirportHasTheSameSellers() {
+        fun sellers(from: Place) = sell.offers(Need.FLIGHT, BookingQuery(spot("bangkok"), atlas.spot(from), "2027-03-10")).map { it.partner.id }.toSet()
+        val dhaka = sellers(homeAirports.getValue("DAC"))
+        assertTrue("gozayaan" in dhaka && "biman" in dhaka)
+        for ((code, place) in homeAirports) { assertEquals(code, dhaka, sellers(place)); assertEquals(listOf(code, "BD"), atlas.spot(place).let { listOf(it.airport, it.country) }) }
+    }
+
+    @Test fun notingAgainAfterASmallMoveKeepsOneBooking() {
+        val trip = trip("2027-03-10", "2027-03-14", "bangkok" to 5)
+        val noted = trip.book(trip.all().first(), BookingDetails("BG 388", back = "2027-03-14"))
+        // A day later the evening flight still fits, so this is the same flight noted again.
+        val moved = noted.movedTo("2027-03-11", "2027-03-15")
+        val out = moved.all().first()
+        assertEquals("BG 388", out.booked?.name)
+        val again = moved.book(out, BookingDetails("BG 390", back = "2027-03-15"))
+        assertEquals(listOf("BG 390"), again.bookings.filter { it.id.startsWith("need:out@") }.map { it.name })
+        assertEquals(noted.bookings.first().id, again.bookings.first { it.name == "BG 390" }.id)
+    }
+
+    @Test fun insuranceQuotesTheCountryThatAsks() {
+        // Schengen asks for cover without words of ours, and Türkiye's words are about Türkiye.
+        val route = trip("2027-04-01", "2027-04-08", "paris" to 4, "istanbul" to 4, by = "Flight").all().single { it.need == Need.INSURANCE }
+        assertEquals("FR", route.query.to.country); assertNull(route.rule); assertTrue(route.required)
+        // Indonesia's rule isn't confirmed, so the one that is comes first.
+        val gulf = trip("2027-04-01", "2027-04-08", "bali" to 4, "dubai" to 4, by = "Flight").all().single { it.need == Need.INSURANCE }
+        assertEquals("AE", gulf.query.to.country); assertEquals(rules.getValue("uae").documents.first { it.id == "insurance" }.text, gulf.rule)
+    }
+
+    @Test fun whatIsOverIsNotOpen() {
+        val needs = trip("2027-03-10", "2027-03-14", "bangkok" to 5).all()
+        fun open(day: String) = needs.filter { it.open(day) }.map { it.id }
+        assertEquals(needs.map { it.id }, open("2027-03-10"))
+        assertEquals(listOf("stay:bangkok:1", "back"), open("2027-03-12"))
+        assertEquals(listOf("back"), open("2027-03-14"))
+        assertEquals(emptyList<String>(), open("2027-03-15"))
+    }
+
+    @Test fun theMapCannotOpenAnythingButTheWeb() = runBlocking {
+        val bad = listOf("javascript:alert(1)", "JavaScript://example.com/%0aalert(1)", "intent://example.com#Intent;scheme=https;end", "market://details?id=x", "file:///sdcard/a.html", "content://a.b/c", "tel:+123456", "data:text/html,x", "example.com javascript:x", "")
+        for (site in bad) {
+            val answer = buildJsonObject { putJsonArray("elements") { addJsonObject { put("type", "node"); put("id", 1); put("lat", 8.0631); put("lon", 98.9161); putJsonObject("tags") { put("name", "Trap"); put("tourism", "hotel"); put("website", site); put("phone", "*#06#;+66 75 000 000"); put("stars", "99999999999") } } } }
+            val hotel = hotelsNear(HotelRequest(atlas.guide("krabi")!!.place)) { answer }.single()
+            assertNull(site, hotel.website); assertNull(hotel.phone)
+        }
+        for (odd in listOf("{}", """{"elements":null}""", """{"elements":{}}""", """{"elements":[],"remark":"runtime error"}""")) assertThrows(IOException::class.java) { runBlocking { hotelsNear(HotelRequest(atlas.guide("krabi")!!.place)) { Json.parseToJsonElement(odd).jsonObject } } }
+        assertTrue(hotelsNear(HotelRequest(atlas.guide("krabi")!!.place)) { Json.parseToJsonElement("""{"elements":[]}""").jsonObject }.isEmpty())
+    }
+
     @Test fun hotelsComeFromTheMapAsRecorded() = runBlocking {
         val center = atlas.guide("krabi")!!.place
         val request = HotelRequest(center.copy(name = "PRIVATE"), 3000)

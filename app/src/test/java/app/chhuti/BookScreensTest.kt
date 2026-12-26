@@ -11,6 +11,8 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.*
+import androidx.compose.ui.test.junit4.StateRestorationTester
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleOwner
@@ -42,6 +44,8 @@ abstract class BookScreens : ScreenTest() {
     inner class Phone : LifecycleOwner {
         override val lifecycle = LifecycleRegistry(this)
         init { ui.runOnUiThread { lifecycle.currentState = Lifecycle.State.RESUMED } }
+        fun pause() { ui.runOnUiThread { lifecycle.handleLifecycleEvent(Lifecycle.Event.ON_PAUSE) }; ui.waitForIdle() }
+        fun resume() { ui.runOnUiThread { lifecycle.handleLifecycleEvent(Lifecycle.Event.ON_RESUME) }; ui.waitForIdle() }
         fun away() { ui.runOnUiThread { lifecycle.handleLifecycleEvent(Lifecycle.Event.ON_PAUSE); lifecycle.handleLifecycleEvent(Lifecycle.Event.ON_RESUME) }; ui.waitForIdle() }
     }
 
@@ -97,6 +101,107 @@ class BookScreensTest : BookScreens() {
         val bill = trip().costs.single()
         assertEquals(listOf(96_000L, "p1", "Transport", costId(out.id)), listOf(bill.amountBdt, bill.payerId, bill.category, bill.id))
         top(); sees(word(R.string.shop_already_booked))
+    }
+
+    @Test fun theQuestionSurvivesTheEndOfTheApp() {
+        TripStore(file).save(AppState(listOf(krabi())))
+        val desk = Desk(TripBook(TripStore(file), { it.upgraded() }))
+        await { desk.book.view.value is Shelf.Open }
+        val phone = Phone()
+        val home = Home(app) { url -> answer(url) }
+        val again = StateRestorationTester(ui)
+        again.setContent {
+            val nav = rememberNav(); val scope = rememberCoroutineScope()
+            val at = remember { Stage(home, desk, content, nav, SnackbarHostState(), scope, "Undo") }
+            stage = at
+            ChhutiTheme { CompositionLocalProvider(LocalStage provides at, LocalLifecycleOwner provides phone) { BookingPage(Page.Booking("FLIGHT", "krabi", "out")) } }
+        }
+        reach("KAYAK"); press("KAYAK"); phone.pause()
+        again.emulateSavedInstanceStateRestore()
+        phone.resume()
+        sees(word(R.string.shop_did_you)); sees("KAYAK", part = true)
+        press(R.string.shop_yes); press(R.string.save_booking)
+        await { trip().bookings.size == 2 }
+    }
+
+    @Test fun theQuestionComesOnceAndNeverOverTheForm() {
+        val phone = Phone()
+        page(Page.Booking("FLIGHT", "krabi", "out"), listOf(krabi()), phone)
+        reach("KAYAK"); press("KAYAK"); phone.away(); press(R.string.shop_yes)
+        // Looking up the number in the mail app.
+        enter(R.string.shop_code, "AB12CD"); phone.away()
+        assertFalse(shows(word(R.string.shop_did_you)))
+        press(R.string.save_booking)
+        await { trip().bookings.size == 2 }
+        phone.away()
+        assertFalse("It is answered", shows(word(R.string.shop_did_you)))
+    }
+
+    @Test fun theQuestionIsAskedOnTheHotelMapToo() {
+        answer = ::mapAnswers
+        val phone = Phone()
+        page(Page.Booking("STAY", "krabi"), listOf(krabi()), phone)
+        reach(word(R.string.shop_map)); press(R.string.shop_map); press("Ao Nang Bay Hotel"); press("Ao Nang Bay Hotel")
+        press(R.string.shop_rooms); phone.away()
+        sees(word(R.string.shop_did_you)); press(R.string.shop_yes); press(R.string.save_booking)
+        await { trip().bookings.singleOrNull()?.name == "Ao Nang Bay Hotel" }
+    }
+
+    @Test fun aSingleTicketLeavesTheWayHomeOpen() {
+        page(Page.Booking("FLIGHT", "krabi", "out"), listOf(krabi()))
+        press(R.string.shop_one_way)
+        reach(word(R.string.shop_note_it)); press(R.string.shop_note_it); press(R.string.save_booking)
+        await { trip().bookings.isNotEmpty() }
+        assertEquals(listOf(day(0)), trip().bookings.map { it.date })
+        assertNull(trip().needs(content.atlas, rules = content::country).first { it.id == "back" }.booked)
+    }
+
+    @Test fun aNewTicketAfterTheTripMovedHasItsOwnBill() {
+        val old = krabi().let { it.copy(bookings = listOf(Booking("Flight", "Old flight", day(-30), "", "need:out@${day(-30)}")), costs = listOf(CostItem(costId("need:out@${day(-30)}"), "Old flight", 50_000, "Transport"))) }
+        part(old)
+        fun note() { ui.onAllNodes(hasText(word(R.string.shop_have_short)) and hasClickAction()).onFirst().run { performScrollTo(); performSemanticsAction(SemanticsActions.OnClick) }; ui.waitForIdle() }
+        note(); enter(R.string.shop_price, "৬০০০০"); press(R.string.save_booking)
+        await { trip().costs.size == 2 }
+        assertEquals(mapOf(costId("need:out@${day(-30)}") to 50_000L, costId("need:out@${day(0)}") to 60_000L), trip().costs.associate { it.id to it.amountBdt })
+    }
+
+    @Test fun aSecondNoteShowsTheBillInsteadOfAskingForAPriceItWouldLose() {
+        val id = "need:out@${day(0)}"
+        page(Page.Booking("FLIGHT", "krabi", "out"), listOf(krabi().copy(bookings = listOf(Booking("Flight", "BG 388", day(0), "", id)), costs = listOf(CostItem(costId(id), "BG 388", 50_000, "Transport")))))
+        reach(word(R.string.shop_note_it)); press(R.string.shop_note_it)
+        sees(word(R.string.shop_in_money)); assertFalse(shows(word(R.string.shop_price)))
+        press(R.string.save_booking)
+        await { trip().bookings.first { it.id == id }.name != "BG 388" }
+        assertEquals(50_000L, trip().costs.single().amountBdt)
+    }
+
+    @Test fun lookingForAnotherCityDoesNotSettleThisOne() {
+        val krabi = krabi()
+        page(Page.Booking("STAY", "krabi"), listOf(krabi))
+        press("Krabi"); enter(R.string.search_label, "Phuket")
+        ui.onAllNodes(hasText("Phuket") and hasClickAction() and !hasSetTextAction()).onFirst().performSemanticsAction(SemanticsActions.OnClick)
+        reach(word(R.string.shop_note_it)); press(R.string.shop_note_it)
+        press(R.string.save_booking)
+        await { trip().bookings.isNotEmpty() }
+        assertTrue(trip().bookings.single().name, "Phuket" in trip().bookings.single().name)
+        assertFalse(trip().bookings.single().id.startsWith("need:"))
+    }
+
+    @Test fun nothingIsSearchedForDaysThatAreOver() {
+        val today = LocalDate.now()
+        fun on(n: Long) = Dates.format(today.plusDays(n))
+        val under = Trip("krabi", "Under way", on(-2), on(3), 0, people()).repaired().withGuide(content.atlas.guide("krabi")!!)
+        page(Page.Booking("STAY", "krabi"), listOf(under))
+        reach("Booking.com"); press("Booking.com")
+        opened().let { assertTrue(it, "checkin=${on(0)}&checkout=${on(3)}" in it) }
+    }
+
+    @Test fun theLastDayDoesNotClaimThatAllIsBooked() {
+        val today = LocalDate.now()
+        val over = Trip("krabi", "Last day", Dates.format(today.minusDays(3)), Dates.format(today), 0, people()).repaired().withGuide(content.atlas.guide("sylhet")!!).copy(days = List(4) { DayPlan(Dates.format(today.minusDays(3L - it)), city = content.atlas.guide(if (it == 3) "dhaka" else "sylhet")!!.place, transport = if (it == 3) "Walk" else "") })
+        show(listOf(over)) { stage = it; BookTab() }
+        reach(word(R.string.shop_open_trip, "Last day"))
+        assertFalse(shows(word(R.string.shop_all_for, "Last day")))
     }
 
     @Test fun notYetIsRespected() {
@@ -199,6 +304,13 @@ class BookScreensTest : BookScreens() {
         page(Page.Booking("INSURANCE", null, Wanted(content.atlas.guide("paris")!!.place, null, day(0), day(5)).item()), emptyList())
         sees(word(R.string.book_required_schengen))
         reach("Bimafy")
+    }
+
+    @Test fun aRuleNobodyConfirmedSaysSo() {
+        page(Page.Booking("INSURANCE", null, Wanted(content.atlas.guide("bali")!!.place, null, day(0), day(5)).item()), emptyList())
+        val paper = content.country("indonesia")!!.documents.first { it.id == "insurance" }
+        assertFalse(paper.confirmed)
+        sees(paper.text + "\n" + word(R.string.not_confirmed))
     }
 
     @Test fun theTripKnowsWhatIsOpen() {

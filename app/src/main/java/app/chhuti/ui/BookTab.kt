@@ -37,7 +37,8 @@ private val side = Modifier.padding(horizontal = 20.dp).widthIn(max = 640.dp)
     val list = rememberLazyListState()
     val scope = rememberCoroutineScope()
     var need by rememberSaveable { mutableStateOf(Need.FLIGHT) }
-    var wanted by rememberSaveable(stateSaver = Saver({ it.item() }, { Wanted.of(it) })) { mutableStateOf(Wanted.blank(stage.home.airport, today)) }
+    var search by rememberSaveable(stateSaver = Saver({ it.item() }, { Wanted.of(it) })) { mutableStateOf(Wanted.blank(stage.home.airport, today)) }
+    val wanted = search.since(today)
     val ahead = remember(state.trips, now) { state.trips.filter { it.endDate >= now }.sortedWith(compareBy({ it.startDate }, { it.name })) }
     var focus by rememberSaveable { mutableStateOf<String?>(null) }
     val trip = ahead.find { it.id == focus } ?: ahead.firstOrNull()
@@ -54,7 +55,7 @@ private val side = Modifier.padding(horizontal = 20.dp).widthIn(max = 640.dp)
                 Column(Modifier.statusBarsPadding().padding(top = 18.dp, bottom = 10.dp)) {
                     Title(t(R.string.shop_where_to), side, t(R.string.shop_line))
                     Kinds(need, Modifier.padding(top = 14.dp, bottom = 12.dp)) { need = it }
-                    BoardingPass(need, wanted, side, { wanted = it }) { ask ->
+                    BoardingPass(need, wanted, side, { search = it }) { ask ->
                         BigButton(t(find(need)), Modifier.padding(start = 8.dp, end = 8.dp, top = 6.dp), icon = Icons.Rounded.Search) { if (wanted.to == null) ask() else stage.nav.open(Page.Booking(need.name, null, wanted.item())) }
                     }
                 }
@@ -70,7 +71,7 @@ private val side = Modifier.padding(horizontal = 20.dp).widthIn(max = 640.dp)
         if (coming.size > 4 && !all) item("all") { SoftButton(t(R.string.shop_show_all, num(coming.size)), side.padding(top = 10.dp).fillMaxWidth(), icon = Icons.Rounded.ExpandMore) { all = true } }
         if (gone.isNotEmpty()) item("older") { TextButton({ older = !older }, side.padding(top = 6.dp)) { Text(t(R.string.shop_older, num(gone.size))); Icon(if (older) Icons.Rounded.ExpandLess else Icons.Rounded.ExpandMore, null) } }
         if (older) items(gone.asReversed(), key = { "${it.first.id}/${it.second.id}" }) { (of, booking) -> StubTicket(booking, of, side.padding(top = 10.dp), whose = true, past = true) { opened = listOf(of.id, booking.id) } }
-        item("ideas") { SeasonIdeas(wanted.start, wanted.end ?: wanted.start, Modifier.padding(top = 22.dp)) { wanted = wanted.copy(to = it.place); scope.launch { list.animateScrollToItem(0) } } }
+        item("ideas") { SeasonIdeas(wanted.start, wanted.end ?: wanted.start, Modifier.padding(top = 22.dp)) { search = wanted.copy(to = it.place); scope.launch { list.animateScrollToItem(0) } } }
         item("honest") { Row(side.padding(top = 20.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) { Icon(Icons.Rounded.Info, null, Modifier.size(19.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant); Hint(t(R.string.shop_honest)) } }
     }
     opened?.let { (of, id) ->
@@ -107,12 +108,12 @@ private fun find(need: Need) = when (need) {
     val stage = stage()
     val needs = rememberNeeds(trip)
     val now = Dates.format(today)
-    val open = remember(needs, now) { needs.filter { it.booked == null && (it.until ?: it.date) >= now }.sortedBy { it.bookBy } }
+    val open = remember(needs, now) { needs.filter { it.open(now) }.sortedBy { it.bookBy } }
     val done = needs.count { it.booked != null }
     fun whole() = stage.nav.open(Page.OfTrip(trip.id, "book"))
-    PhotoCard(if (open.isEmpty()) t(if (needs.isEmpty()) R.string.shop_open_trip else R.string.shop_all_for, trip.name) else t(R.string.shop_still, trip.name), side.fillMaxWidth().heightIn(min = 196.dp * LocalConfiguration.current.fontScale.coerceIn(1f, 1.7f)),
+    PhotoCard(if (open.isEmpty()) t(if (done == 0) R.string.shop_open_trip else R.string.shop_all_for, trip.name) else t(R.string.shop_still, trip.name), side.fillMaxWidth().heightIn(min = 196.dp * LocalConfiguration.current.fontScale.coerceIn(1f, 1.7f)),
         listOf(countdown(trip, today), dates(trip.startDate, trip.endDate)).joinToString(" · "), MaterialTheme.shapes.large, true, { Cover(trip, stage.atlas, it) }, {
-            if (needs.isNotEmpty()) Tag(t(R.string.shop_progress, num(done), num(done + open.size)), Modifier.padding(14.dp), Icons.Rounded.ConfirmationNumber, MaterialTheme.colorScheme.surfaceContainerLowest)
+            if (done + open.size > 0) Tag(t(R.string.shop_progress, num(done), num(done + open.size)), Modifier.padding(14.dp), Icons.Rounded.ConfirmationNumber, MaterialTheme.colorScheme.surfaceContainerLowest)
         }) { whole() }
     if (open.isNotEmpty()) LazyRow(Modifier.padding(top = 6.dp), contentPadding = PaddingValues(horizontal = 20.dp, vertical = 8.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
         items(open, key = { it.id }) { item ->
