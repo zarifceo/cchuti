@@ -152,6 +152,21 @@ internal class Account(app: Application) : AndroidViewModel(app) {
         }
     }
 
+    fun deleteAccount() = run {
+        val session = requireNotNull(user)
+        val local = File(getApplication<Application>().noBackupFilesDir,
+            "trips-${project.url.substringAfter("https://")}-${session.user}.json")
+        api.deleteAccount(session.access)
+        user = null
+        mode = "Sign in"
+        backups = emptyList()
+        val cleared = withContext(Dispatchers.IO) {
+            val removed = !local.exists() || local.delete()
+            vault.edit().remove(sessionKey).commit() && removed
+        }
+        message = if (cleared) "Account deleted." else "Account deleted. Clear local app data to finish cleanup."
+    }
+
     fun signOut() {
         val access = user?.access ?: return
         run {
@@ -186,7 +201,7 @@ internal class Account(app: Application) : AndroidViewModel(app) {
 internal fun AuthGate(account: Account, app: ChhutiApp) {
     val session = account.user
     if (session == null) {
-        Login(account)
+        if (account.project.valid) Login(account) else DeviceGate(account,app)
         return
     }
     LaunchedEffect(session, account.busy) {
@@ -199,6 +214,46 @@ internal fun AuthGate(account: Account, app: ChhutiApp) {
     key(owner) {
         val store = remember { TripStore(File(app.noBackupFilesDir, "trips-$owner.json")) }
         ChhutiRoot(store,app.catalog,account)
+    }
+}
+
+@Suppress("DEPRECATION")
+@Composable
+private fun DeviceGate(account: Account, app: ChhutiApp) {
+    var unlocked by remember { mutableStateOf(false) }
+    var connect by rememberSaveable { mutableStateOf(false) }
+    var message by remember { mutableStateOf("") }
+    val lock = app.getSystemService(KeyguardManager::class.java)
+    val confirm = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) {
+        unlocked = it.resultCode == Activity.RESULT_OK && lock.isDeviceSecure
+    }
+    when {
+        unlocked -> {
+            val local = remember { TripStore(File(app.noBackupFilesDir, "device.json")) }
+            ChhutiRoot(local,app.catalog,onLock = { unlocked = false })
+        }
+        connect -> {
+            BackHandler { connect = false }
+            Login(account)
+        }
+        else -> Column(Modifier.fillMaxSize().systemBarsPadding().verticalScroll(rememberScrollState()).padding(22.dp),
+            verticalArrangement = Arrangement.spacedBy(15.dp)) {
+            Box(Modifier.fillMaxWidth().height(270.dp).clip(rounded)) {
+                Poster(0,Modifier.matchParentSize())
+                Text("Chhuti",Modifier.padding(16.dp).background(Color.White,CircleShape).padding(16.dp,6.dp),
+                    fontWeight = FontWeight.ExtraBold, fontSize = 22.sp, color = pine)
+            }
+            Heading("Plan your next escape")
+            Caption("Unlock a private planner with your phone’s screen lock. Trips stay on this device, separate from cloud accounts.")
+            PrimaryButton("Unlock with screen lock") {
+                val intent = lock.createConfirmDeviceCredentialIntent("Unlock Chhuti","Device trips")
+                if (lock.isDeviceSecure && intent != null) confirm.launch(intent)
+                else message = "Set a PIN, password or pattern in Android settings first."
+            }
+            if (message.isNotEmpty()) Caption(message,ChhutiRedDark)
+            OutlinedButton({ connect = true },Modifier.fillMaxWidth()) { Text("Connect cloud account") }
+            Caption("This test build needs project settings for email sign-in. Lock the device planner from Account before switching.")
+        }
     }
 }
 
@@ -262,6 +317,7 @@ private fun Login(account: Account) {
 @Composable
 internal fun AccountSheet(account: Account, trips: List<Trip>, add: (Trip) -> Unit,
                           importLegacy: (List<Trip>) -> Boolean, close: () -> Unit) {
+    var deleting by remember { mutableStateOf(false) }
     var removing by remember { mutableStateOf<Snapshot?>(null) }
     Sheet("Your account",close) {
         Text(account.user?.email.orEmpty(),fontWeight = FontWeight.Bold)
@@ -269,6 +325,7 @@ internal fun AccountSheet(account: Account, trips: List<Trip>, add: (Trip) -> Un
         if (account.busy) LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
         if (account.message.isNotBlank()) Caption(account.message,pine)
         LegacyImport(account,importLegacy)
+        LegacyImport(account,importLegacy, device = true)
         Heading("Private backups")
         Caption("Upload a copy including names, notes, bookings and costs to your account. Local edits stay on this device until you back up again.")
         trips.forEach { trip ->
@@ -285,6 +342,19 @@ internal fun AccountSheet(account: Account, trips: List<Trip>, add: (Trip) -> Un
                 }
             }
         }
+        TextButton({ deleting = true }, enabled = !account.busy) { Text("Delete account",color = ChhutiRedDark) }
+    }
+    if (deleting) {
+        var typed by remember { mutableStateOf("") }
+        AlertDialog(onDismissRequest = { deleting = false },title = { Text("Permanently delete account?") },
+            text = {
+                Column {
+                    Text("This removes your account, all its cloud backups and this account’s trips on this phone. Copies on other devices and shared exports remain.")
+                    Field("Type DELETE to confirm",typed) { typed = it }
+                }
+            },
+            confirmButton = { TextButton({ deleting = false; account.deleteAccount() }, enabled = typed == "DELETE" && !account.busy) { Text("Delete forever") } },
+            dismissButton = { TextButton({ deleting = false }) { Text("Cancel") } })
     }
     removing?.let { row ->
         AlertDialog(onDismissRequest = { removing = null },title = { Text("Delete this backup?") },
@@ -296,9 +366,9 @@ internal fun AccountSheet(account: Account, trips: List<Trip>, add: (Trip) -> Un
 
 @Suppress("DEPRECATION")
 @Composable
-private fun LegacyImport(account: Account, merge: (List<Trip>) -> Boolean) {
+private fun LegacyImport(account: Account, merge: (List<Trip>) -> Boolean, device: Boolean = false) {
     val context = LocalContext.current
-    val old = File(context.filesDir,"chhuti-state.json")
+    val old = if (device) File(context.noBackupFilesDir,"device.json") else File(context.filesDir,"chhuti-state.json")
     var pending by remember { mutableStateOf(old.exists()) }
     if (!pending) return
     val owner = account.user?.user ?: return
@@ -316,13 +386,13 @@ private fun LegacyImport(account: Account, merge: (List<Trip>) -> Boolean) {
         }
     }
     Panel {
-        Text("Trips from the previous version", fontWeight = FontWeight.Bold)
+        Text(if (device) "Trips from your device profile" else "Trips from the previous version", fontWeight = FontWeight.Bold)
         Caption("Unlock this phone to move these local trips to your signed-in profile. This won’t upload them.")
         Button({
             val lock = context.getSystemService(KeyguardManager::class.java)
             val intent = lock.createConfirmDeviceCredentialIntent("Import trips",account.user?.email)
             if (intent == null) account.message = "Set a device screen lock before importing."
             else confirm.launch(intent)
-        },enabled = !account.busy) { Text("Import local trips") }
+        },enabled = !account.busy) { Text(if (device) "Move device trips" else "Import local trips") }
     }
 }

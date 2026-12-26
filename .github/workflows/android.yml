@@ -34,4 +34,5 @@ jobs:
           psql -h 127.0.0.1 -U postgres -v ON_ERROR_STOP=1 \
             -f supabase/tests/bootstrap.sql \
             -f supabase/migrations/202612250001_private_trips.sql \
+            -f supabase/migrations/202612250002_delete_account.sql \
             -f supabase/tests/private.sql

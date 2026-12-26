@@ -42,7 +42,7 @@ fun Budget(trip: Trip, country: CountryFile?, costs: () -> Unit) {
             trackColor = Color.White.copy(alpha = 0.2f))
         Caption(if (left >= 0) "${VisaEngine.money(left)} left of ${VisaEngine.money(trip.budgetBdt)}"
             else "${VisaEngine.money(-left)} over budget", Color.White)
-        Caption("About ${VisaEngine.money(total/trip.travellers.size)} per traveller",pale)
+        Caption("About ${VisaEngine.money(total/trip.travellers.size)} per traveller · ${VisaEngine.money(total/trip.days.size.coerceAtLeast(1))} per day",pale)
     }
     PrimaryButton("Manage expenses") { costs() }
     Heading("Breakdown")
@@ -58,7 +58,7 @@ fun Budget(trip: Trip, country: CountryFile?, costs: () -> Unit) {
             modifier = Modifier.fillMaxWidth(), color = pine,trackColor = pale)
     }
     Heading("Settle up")
-    Caption("Expenses with a payer are split equally among all ${trip.travellers.size} travellers. Visa estimates and unassigned costs are excluded.")
+    Caption("Expenses with a payer are split equally among the people selected for each bill. Visa estimates and unassigned costs are excluded.")
     val transfers = trip.settlements()
     if (transfers.isEmpty()) Caption("No transfers due.",pine)
     transfers.forEach { transfer ->

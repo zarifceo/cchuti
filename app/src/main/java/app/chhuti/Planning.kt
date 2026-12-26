@@ -77,14 +77,19 @@ fun Trip.onDates(start: String, end: String): Trip {
 
 data class Transfer(val from: Traveller, val to: Traveller, val amount: Long)
 
-// Only expenses with a named payer participate. Assign remaining whole taka in party order.
+// Allocate whole taka per bill in party order. Keep unassigned expenses out of transfers.
 fun Trip.settlements(): List<Transfer> {
-    if (travellers.isEmpty()) return emptyList()
-    val paid = travellers.map { p -> costs.filter { it.payerId == p.id }.sumOf { it.amountBdt } }
-    val total = paid.sum()
-    val balance = paid.mapIndexed { i, value ->
-        value - total / paid.size - if (i < total % paid.size) 1L else 0L
-    }.toMutableList()
+    val balance = MutableList(travellers.size) { 0L }
+    for (cost in costs) {
+        val payer = travellers.indexOfFirst { it.id == cost.payerId }
+        if (payer < 0) continue
+        val group = travellers.indices.filter { cost.participants.isEmpty() || travellers[it].id in cost.participants }
+        if (group.isEmpty()) continue
+        balance[payer] += cost.amountBdt
+        group.forEachIndexed { i, member ->
+            balance[member] -= cost.amountBdt / group.size + if (i < cost.amountBdt % group.size) 1L else 0L
+        }
+    }
     return buildList {
         for (i in balance.indices) for (j in balance.indices) {
             val amount = min(-balance[i], balance[j])
@@ -111,4 +116,31 @@ fun List<Stop>.directions(): String {
     val via = drop(1).dropLast(1).joinToString("%7C") { it.coordinates() }
     return "https://www.google.com/maps/dir/?api=1&origin=${first().coordinates()}&destination=${last().coordinates()}" +
         if (via.isEmpty()) "" else "&waypoints=$via"
+}
+
+fun Trip.assignCity(first: Int, last: Int, place: Place, mode: String): Trip {
+    require(first in days.indices && last in first..days.lastIndex)
+    return copy(days = days.mapIndexed { i, d ->
+        if (i in first..last) d.copy(city = place, transport = if (i == first) mode else "") else d
+    })
+}
+
+fun Trip.japanRoute(): Trip {
+    require(days.size >= 6)
+    var next = copy(destination = guides[4].city, countryId = null, checkedDocuments = emptyList())
+    listOf(4,8,9).forEachIndexed { i, index ->
+        val guide = guides[index]
+        next = next.assignCity(i*2, if (i == 2) days.lastIndex else i*2+1, guide.city, if (i==0) "" else "Train")
+        next = next.copy(stops = next.stops + guide.highlights.mapIndexed { j, place ->
+            Stop(place,days[i*2+j/2].date, if (j%2==0) "09:00" else "15:00", 120)
+        })
+    }
+    return next
+}
+
+fun convertTaka(amount: String, rate: String): Long? {
+    val decimal = Regex("[0-9]{1,12}([.][0-9]{1,8})?")
+    if (!decimal.matches(amount) || !decimal.matches(rate)) return null
+    val taka = amount.toBigDecimal().multiply(rate.toBigDecimal()).setScale(0, java.math.RoundingMode.HALF_UP)
+    return if (taka.signum() > 0 && taka.precision() <= 12) taka.longValueExact() else null
 }

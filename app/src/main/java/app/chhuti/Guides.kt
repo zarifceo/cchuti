@@ -38,11 +38,17 @@ val guides = listOf(
     guide("Singapore","Singapore",1.3521,103.8198,"singapore","Waterfront gardens & hawkers",
         Triple("Gardens by the Bay",1.2816,103.8636), Triple("Marina Bay Sands",1.2834,103.8607),
         Triple("Merlion Park",1.2868,103.8545), Triple("Maxwell Food Centre",1.2804,103.8445)),
+    guide("Kyoto","Japan",35.0116,135.7681,null,"Temple paths & tea houses",
+        Triple("Fushimi Inari",34.9671,135.7727), Triple("Kiyomizu-dera",34.9949,135.7850),
+        Triple("Arashiyama Bamboo Grove",35.0170,135.6713), Triple("Kinkaku-ji",35.0394,135.7292)),
+    guide("Osaka","Japan",34.6937,135.5023,null,"Markets & canals after dark",
+        Triple("Osaka Castle",34.6873,135.5262), Triple("Dotonbori",34.6687,135.5013),
+        Triple("Kuromon Market",34.6653,135.5065), Triple("Shinsekai",34.6525,135.5063)),
 )
 
 fun Trip.basePlace() = destination ?: guides.firstOrNull { countryId != null && it.city.country == countryId }?.city
 fun Place.guideIndex() = guides.indexOfFirst { it.city == this }
-fun Trip.coverIndex() = basePlace()?.guideIndex()?.takeIf { it >= 0 } ?: 0
+fun Trip.coverIndex() = basePlace()?.guideIndex() ?: -1
 
 private val countries = mapOf("TH" to "thailand","NP" to "nepal","MY" to "malaysia","MV" to "maldives","SG" to "singapore")
 
@@ -73,3 +79,16 @@ suspend fun findPlaces(text: String, near: Place?): List<Place> = withContext(Di
         connection.disconnect()
     }
 }
+
+val guideTips = mapOf(
+    "Krabi" to ("November to March for drier beach days" to "southern crab curry and roti in Ao Nang."),
+    "Kathmandu" to ("October to November for clearer skies" to "steamed momos and a Newari lunch."),
+    "Kuala Lumpur" to ("June to August, with morning walks" to "nasi lemak and a glass of teh tarik."),
+    "Malé" to ("January to March for lagoon trips" to "mas huni with fresh roshi for breakfast."),
+    "Tokyo" to ("March to April for spring walks" to "monjayaki on Tsukishima or a bowl of soba."),
+    "Paris" to ("May or September for riverside walks" to "a warm galette in Montparnasse."),
+    "Istanbul" to ("April to May for days by the water" to "simit on the ferry and grilled fish in Karaköy."),
+    "Singapore" to ("February to March for less rain" to "kaya toast and chicken rice at a hawker centre."),
+    "Kyoto" to ("November for autumn foliage" to "yudofu near Nanzen-ji and matcha sweets."),
+    "Osaka" to ("October to November for cool evenings" to "takoyaki along the Dotonbori canal.")
+)

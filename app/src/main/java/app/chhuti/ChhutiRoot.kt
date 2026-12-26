@@ -1,5 +1,7 @@
 package app.chhuti
 
+import androidx.compose.material.icons.outlined.Edit
+
 import android.content.Intent
 import androidx.core.net.toUri
 import androidx.compose.foundation.background
@@ -84,7 +86,7 @@ private sealed class Screen : java.io.Serializable {
 }
 
 @Composable
-internal fun ChhutiRoot(store: TripStore, catalog: CountryCatalog, account: Account? = null) {
+internal fun ChhutiRoot(store: TripStore, catalog: CountryCatalog, account: Account? = null, onLock: () -> Unit = {}) {
     var profile by rememberSaveable { mutableStateOf(false) }
     val loaded = remember { runCatching { store.load() } }
     if (loaded.isFailure) {
@@ -138,6 +140,10 @@ internal fun ChhutiRoot(store: TripStore, catalog: CountryCatalog, account: Acco
     BackHandler(enabled = stack.size > 1) { back() }
 
     val screens = androidx.compose.runtime.saveable.rememberSaveableStateHolder()
+    if (profile && account == null) Sheet("Device profile", { profile = false }) {
+        Caption("Anyone who can unlock this phone can open this profile. Trips are stored only here. Export before uninstalling or switching to a cloud build.")
+        PrimaryButton("Lock planner") { profile = false; onLock() }
+    }
     if (profile && account != null) {
         AccountSheet(account, state.trips, { upsert(it) }, { previous ->
             val merged = AppState((state.trips + previous).distinctBy { it.id })
@@ -274,7 +280,8 @@ private fun syncDays(trip: Trip): List<DayPlan> {
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun TripFormScreen(existing: Trip?, initial: Place?, onBack: () -> Unit, onSave: (Trip) -> Unit) {
-    var name by rememberSaveable { mutableStateOf(existing?.name ?: initial?.let { "Trip to ${it.name}" } ?: "Family trip") }
+    var rail by rememberSaveable { mutableStateOf(initial?.guideIndex() == 4) }
+    var name by rememberSaveable { mutableStateOf(existing?.name ?: if (rail) "Japan by rail" else initial?.let { "Trip to ${it.name}" } ?: "Family trip") }
     var city by rememberSaveable { mutableStateOf(existing?.basePlace() ?: initial) }
     var search by rememberSaveable { mutableStateOf(false) }
     var starter by rememberSaveable { mutableStateOf(initial?.guideIndex()?.let { it >= 0 } == true) }
@@ -285,10 +292,11 @@ private fun TripFormScreen(existing: Trip?, initial: Place?, onBack: () -> Unit,
         search = false
     }
     var start by rememberSaveable { mutableStateOf(existing?.startDate ?: Dates.format(LocalDate.now().plusDays(45))) }
-    val guideDays = guides.getOrNull(initial?.guideIndex() ?: -1)?.let { (it.highlights.size + 1) / 2 } ?: 7
+    val guideDays = if (rail) 6 else guides.getOrNull(initial?.guideIndex() ?: -1)?.let { (it.highlights.size + 1) / 2 } ?: 7
     var end by rememberSaveable {
         mutableStateOf(existing?.endDate ?: Dates.format(Dates.parse(start).plusDays(guideDays - 1L)))
     }
+    val japan = existing == null && starter && rail && city?.guideIndex() == 4
     var budget by rememberSaveable { mutableStateOf(existing?.budgetBdt?.toString() ?: "250000") }
     var travellers by rememberSaveable {
         mutableStateOf(
@@ -329,6 +337,7 @@ private fun TripFormScreen(existing: Trip?, initial: Place?, onBack: () -> Unit,
                     name.isBlank() -> "Give the trip a name."
                     startDate == null || endDate == null -> "Choose both dates."
                     endDate.isBefore(startDate) -> "The return date is before the leaving date."
+                    japan && Dates.tripDays(start, end) < 6 -> "Allow six days or choose Tokyo only."
                     Dates.tripDays(start, end) > 366 -> "Choose a trip of up to one year."
                     travellers.any { it.name.isBlank() } -> "Every traveller needs a name."
                     money == null || money <= 0L -> "Enter a budget in taka."
@@ -355,10 +364,10 @@ private fun TripFormScreen(existing: Trip?, initial: Place?, onBack: () -> Unit,
                         checkedDocuments = if (city?.country == base.countryId) base.checkedDocuments else emptyList(),
                     ).let { updated ->
                         val guide = city?.let { guides.getOrNull(it.guideIndex()) }
-                        if (existing == null && starter && guide != null) updated.withGuide(guide) else updated
+                        if (japan) updated.japanRoute() else if (existing == null && starter && guide != null) updated.withGuide(guide) else updated
                     }
                     val removesPlans = base.days.any { day ->
-                        day.date !in start..end && (day.title.isNotBlank() || day.notes.isNotBlank())
+                        day.date !in start..end && (day.title.isNotBlank() || day.notes.isNotBlank() || day.city != null)
                     }
                     if (removesPlans || base.stops.any { it.date.isNotEmpty() && it.date !in start..end }) pending = next else onSave(next)
                 }
@@ -370,6 +379,12 @@ private fun TripFormScreen(existing: Trip?, initial: Place?, onBack: () -> Unit,
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text("Start with a suggested itinerary", modifier = Modifier.weight(1f))
                 androidx.compose.material3.Switch(checked = starter, onCheckedChange = { starter = it })
+            }
+        }
+        if (starter && city?.guideIndex() == 4) {
+            ChoiceIndex(listOf("Tokyo only", "3 cities · 6+ days"), if (rail) 1 else 0) {
+                rail = it == 1
+                if (name in listOf("Trip to Tokyo", "Japan by rail")) name = if (rail) "Japan by rail" else "Trip to Tokyo"
             }
         }
         Spacer(Modifier.height(16.dp))
@@ -418,7 +433,7 @@ private fun TripFormScreen(existing: Trip?, initial: Place?, onBack: () -> Unit,
             }) { Text("Add person") }
             Spacer(Modifier.width(8.dp))
             if (travellers.size > 1) {
-                TextButton(onClick = { if (existing?.costs?.any { it.payerId == travellers.last().id } == true) {
+                TextButton(onClick = { if (existing?.costs?.any { it.payerId == travellers.last().id || travellers.last().id in it.participants } == true) {
                     error = "This person has payments. Remove those costs first."
                 } else travellers = travellers.dropLast(1) }) { Text("Remove last", color = ChhutiMuted) }
             }
@@ -708,37 +723,59 @@ private fun CostsScreen(trip: Trip, country: CountryFile?, onBack: () -> Unit, o
     var label by rememberSaveable { mutableStateOf("") }
     var payer by rememberSaveable { mutableStateOf<String?>(null) }
     var category by rememberSaveable { mutableStateOf("Transport") }
+    var currency by rememberSaveable { mutableStateOf("BDT") }
+    var rate by rememberSaveable { mutableStateOf("1") }
+    var included by rememberSaveable { mutableStateOf(trip.travellers.map { it.id }) }
     var amount by rememberSaveable { mutableStateOf("") }
     var error by rememberSaveable { mutableStateOf<String?>(null) }
     val keyboard = LocalSoftwareKeyboardController.current
     val visa = country?.let { VisaEngine.visaCostBdt(it, trip.travellers.size, trip.nepalFirstVisitThisYear, trip.sgdToBdt) }
+    var editingId by rememberSaveable { mutableStateOf<String?>(null) }
+    var removing by remember { mutableStateOf<CostItem?>(null) }
+    val editing = trip.costs.find { it.id == editingId }
+    removing?.let { item ->
+        AlertDialog(onDismissRequest = { removing = null },
+            title = { Text("Remove ${item.label}?") },
+            text = { Text("This changes the group total and any balances for this bill.") },
+            confirmButton = { TextButton({
+                onChange(trip.copy(costs = trip.costs.filterNot { it.id == item.id }))
+                removing = null
+            }) { Text("Remove") } },
+            dismissButton = { TextButton({ removing = null }) { Text("Cancel") } })
+    }
     val entered = trip.costs.sumOf { it.amountBdt }
     val total = entered + (visa ?: 0L)
     ScreenScaffold(
-        title = "Costs",
+        title = if (editing == null) "Costs" else "Edit cost",
         onBack = onBack,
         footer = {
             if (error != null) {
                 Text(error!!, color = ChhutiRed, modifier = Modifier.padding(bottom = 8.dp))
             }
-            PrimaryButton("Add cost") {
-                val value = amount.toLongOrNull()
+            PrimaryButton(if (editing == null) "Add cost" else "Save cost") {
+                val value = convertTaka(amount,rate)
                 error = when {
                     label.isBlank() -> "Give this cost a name."
-                    value == null || value <= 0L -> "Enter the amount in taka."
-                    value > 999_999_999_999L - entered -> "Combined costs must be below one trillion taka."
+                    included.isEmpty() -> "Select at least one traveller."
+                    value == null -> "Check amount and rate. Enter at least one taka after rounding."
+                    value > 999_999_999_999L - entered + (editing?.amountBdt ?: 0L) -> "Combined costs must be below one trillion taka."
                     else -> null
                 }
                 if (error == null && value != null) {
                     keyboard?.hide()
-                    onChange(trip.copy(costs = trip.costs + CostItem(UUID.randomUUID().toString(), label.trim(), value, category, payer)))
+                    val bill = CostItem(editing?.id ?: UUID.randomUUID().toString(), label.trim(), value,
+                        category, payer, currency,amount,rate,included)
+                    onChange(trip.copy(costs = if (editing == null) trip.costs + bill else
+                        trip.costs.map { if (it.id == bill.id) bill else it }))
+                    editingId = null
                     label = ""
                     amount = ""
+                    included = trip.travellers.map { it.id }
                 }
             }
         },
     ) {
-        Text("Every figure here is for the whole party, in taka.", color = ChhutiMuted)
+        Text("Totals in BDT. Use the exchange rate on your receipt.", color = ChhutiMuted)
         Spacer(Modifier.height(12.dp))
         TotalRow("Budget", trip.budgetBdt)
         if (country != null) {
@@ -749,14 +786,27 @@ private fun CostsScreen(trip: Trip, country: CountryFile?, onBack: () -> Unit, o
                 TotalRow("Visa fees", visa)
             }
         }
-        trip.costs.forEach { item ->
+        if (editing == null) trip.costs.forEach { item ->
             Row(Modifier.fillMaxWidth().padding(vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
                     Text(item.label, style = MaterialTheme.typography.titleMedium)
+                    if (item.currency != "BDT") Caption("${item.original} ${item.currency} × ${item.rate}", pine)
+                    if (item.participants.isNotEmpty()) Caption("For " + trip.travellers.filter { it.id in item.participants }.joinToString { it.name })
                     Text(listOfNotNull(item.category, trip.travellers.find { it.id == item.payerId }?.name).joinToString(" · "), color = ChhutiMuted, fontSize = 12.sp)
                 }
                 Text(VisaEngine.money(item.amountBdt), fontWeight = FontWeight.SemiBold)
-                IconButton(onClick = { onChange(trip.copy(costs = trip.costs.filterNot { it.id == item.id })) }) {
+                IconButton(onClick = {
+                    editingId = item.id
+                    label = item.label
+                    amount = item.original.ifBlank { item.amountBdt.toString() }
+                    currency = item.currency
+                    rate = item.rate.ifBlank { "1" }
+                    included = item.participants.ifEmpty { trip.travellers.map { it.id } }
+                    category = item.category
+                    payer = item.payerId
+                    error = null
+                }) { Icon(androidx.compose.material.icons.Icons.Outlined.Edit, "Edit ${item.label}", tint = pine) }
+                IconButton(onClick = { removing = item }) {
                     Icon(Icons.Outlined.Delete, contentDescription = "Remove cost", tint = ChhutiMuted)
                 }
             }
@@ -776,14 +826,23 @@ private fun CostsScreen(trip: Trip, country: CountryFile?, onBack: () -> Unit, o
         ChoiceIndex(payers, trip.travellers.indexOfFirst { it.id == payer } + 1) { payer = trip.travellers.getOrNull(it-1)?.id }
         OutlinedTextField(label, { label = it }, label = { Text("Cost name, for example flights") }, modifier = Modifier.fillMaxWidth(), singleLine = true)
         Spacer(Modifier.height(8.dp))
-        OutlinedTextField(
-            amount,
-            { amount = it.filter { ch -> ch.isDigit() } },
-            label = { Text("Amount for everyone, taka") },
-            modifier = Modifier.fillMaxWidth(),
-            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-            singleLine = true,
-        )
+        ChoiceRow(listOf("BDT","JPY","USD","THB","MYR","NPR","SGD","EUR","GBP","TRY","MVR","INR","AED"),currency) { code ->
+            currency = code
+            rate = if (code == "BDT") "1" else trip.costs.lastOrNull { it.currency == code }?.rate.orEmpty()
+        }
+        OutlinedTextField(amount, { amount = it }, label = { Text(if (currency == "BDT") "Amount for everyone, taka" else "Amount in $currency") },
+            modifier = Modifier.fillMaxWidth(), keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal), singleLine = true)
+        if (currency != "BDT") {
+            OutlinedTextField(rate, { rate = it }, label = { Text("BDT per $currency") }, modifier = Modifier.fillMaxWidth(),
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal), singleLine = true)
+            convertTaka(amount,rate)?.let { Caption("Converted total · ${VisaEngine.money(it)}", pine) }
+        }
+        Text("Split between", modifier = Modifier.padding(top = 12.dp))
+        trip.travellers.forEach { person ->
+            androidx.compose.material3.FilterChip(selected = person.id in included, onClick = {
+                included = if (person.id in included) included - person.id else included + person.id
+            }, label = { Text(person.name) })
+        }
     }
 }
 

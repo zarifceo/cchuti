@@ -17,6 +17,7 @@ class AccountGateTest {
         val account = Account(app)
         ui.setContent { ChhutiTheme { AuthGate(account,app) } }
         if (!account.project.valid) {
+            ui.onNodeWithText("Connect cloud account").performScrollTo().performClick()
             ui.onNodeWithText("Continue").performScrollTo().performClick()
             ui.onNodeWithText("Use the project URL and sb_publishable_ client key.").assertExists()
         } else {

@@ -7,6 +7,16 @@ import org.junit.Test
 import java.util.UUID
 
 class SupabaseTest {
+    @Test fun accountDeletionUsesOnlyTheAuthenticatedSession() = runBlocking {
+        val api = Supabase { path,method,auth,body ->
+            assertEquals("/rest/v1/rpc/chhuti_delete_account",path)
+            assertEquals("POST",method)
+            assertEquals("session",auth)
+            assertTrue(body!!.isEmpty())
+            JsonPrimitive(true)
+        }
+        api.deleteAccount("session")
+    }
     @Test fun signupRequiresConfirmationAndSessionRefreshUsesTheRefreshGrant() = runBlocking {
         val id = UUID.randomUUID().toString()
         val access = UUID.randomUUID().toString()

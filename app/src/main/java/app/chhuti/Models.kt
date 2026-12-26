@@ -81,6 +81,8 @@ data class DayPlan(
     val date: String,
     val title: String = "",
     val notes: String = "",
+    val city: Place? = null,
+    val transport: String = "",
 )
 
 @Serializable
@@ -90,6 +92,10 @@ data class CostItem(
     val amountBdt: Long,
     val category: String,
     val payerId: String? = null,
+    val currency: String = "BDT",
+    val original: String = "",
+    val rate: String = "",
+    val participants: List<String> = emptyList(),
 )
 
 @Serializable
@@ -111,6 +117,8 @@ data class Trip(
     val stops: List<Stop> = emptyList(),
     val checklist: List<PackingItem> = emptyList(),
     val bookings: List<Booking> = emptyList(),
+    val memo: String = "",
+    val ideas: List<String> = emptyList(),
 )
 
 @Serializable

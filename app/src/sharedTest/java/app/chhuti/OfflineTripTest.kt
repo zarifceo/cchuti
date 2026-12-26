@@ -11,6 +11,7 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import java.io.File
+import androidx.compose.ui.graphics.asAndroidBitmap
 
 @RunWith(AndroidJUnit4::class)
 class OfflineTripTest {
@@ -29,6 +30,49 @@ class OfflineTripTest {
     private fun back() = ui.onNodeWithContentDescription("Back").performClick()
     private fun enter(field: String, text: String) =
         ui.onNode(hasSetTextAction() and hasText(field)).performScrollTo().performTextReplacement(text)
+
+    private fun capture(name: String) {
+        if (androidx.test.platform.app.InstrumentationRegistry.getArguments().getString("screenshots") != "yes") return
+        ui.waitForIdle()
+        val image = ui.onRoot().captureToImage().asAndroidBitmap()
+        File(app.cacheDir,"v3$name.png").outputStream().use {
+            image.compress(android.graphics.Bitmap.CompressFormat.PNG,100,it)
+        }
+    }
+
+    @Test fun japanJourney() {
+        tap("Explore")
+        capture("1")
+        ui.onNodeWithText("Japan by rail").performScrollTo().performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.OnClick)
+        scroll("Plan Japan by rail")
+        tap("Create trip")
+        capture("2")
+        tap("Itinerary")
+        capture("3")
+        tap("Overview")
+        tap("Notes")
+        enter("Meeting points, tips and reminders","Meet at Tokyo Station")
+        scroll("Save notes")
+        tap("Budget")
+        scroll("Manage expenses")
+        ui.onNodeWithText("JPY").performScrollTo().performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.OnClick)
+        enter("Cost name, for example flights","Train")
+        enter("Amount in JPY","15000")
+        enter("BDT per JPY","0.82")
+        tap("Add cost")
+        ui.onNodeWithContentDescription("Edit Train").performScrollTo().performClick()
+        enter("Cost name, for example flights","Rail tickets")
+        tap("Save cost")
+        back()
+        capture("4")
+        ui.waitForIdle()
+        val trip = store.load().trips.single()
+        assertEquals("Rail tickets",trip.costs.single().label)
+        assertEquals(12300L,trip.costs.single().amountBdt)
+        assertEquals("Meet at Tokyo Station",trip.memo)
+        assertEquals("Osaka",trip.days.last().city?.name)
+        assertEquals(12,trip.stops.size)
+    }
 
     @Test fun planAndShare() {
         tap("Explore")
@@ -87,6 +131,7 @@ class OfflineTripTest {
         tap("Krabi, Thailand")
         scroll("Plan Krabi")
         tap("Create trip")
+        tap("Itinerary")
         scroll("Ao Nang Beach")
         enter("Notes, tickets or reminders","Meet by the pier")
         scroll("Save stop")

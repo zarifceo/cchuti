@@ -43,8 +43,9 @@ fun Panel(content: @Composable ColumnScope.() -> Unit) {
 fun TripHomeScreen(trip: Trip, country: CountryFile?, onBack: () -> Unit, onEdit: () -> Unit,
                    onDestinations: () -> Unit, onDay: (String) -> Unit, onCosts: () -> Unit, onChange: (Trip) -> Unit) {
     val context = LocalContext.current
-    var tab by rememberSaveable { mutableIntStateOf(0) }
+    var tab by rememberSaveable { mutableIntStateOf(4) }
     var day by rememberSaveable { mutableIntStateOf(0) }
+    var all by rememberSaveable { mutableStateOf(false) }
     val saved = day < 0
     val current = if (saved) null else trip.days.getOrNull(day) ?: trip.days.firstOrNull()
     val date = current?.date.orEmpty()
@@ -52,16 +53,16 @@ fun TripHomeScreen(trip: Trip, country: CountryFile?, onBack: () -> Unit, onEdit
     var editing by rememberSaveable { mutableStateOf<Stop?>(null) }
     var search by rememberSaveable { mutableStateOf(false) }
     var optimize by remember { mutableStateOf<List<Stop>?>(null) }
-    val base = trip.basePlace()
+    val base = current?.city ?: trip.basePlace()
     val select: (Place) -> Unit = { place ->
         search = false
-        editing = Stop(place, date)
+        editing = Stop(place, if (tab == 1 && all) "" else date)
     }
-    BackHandler(tab != 0) { tab = 0 }
+    BackHandler(tab != 4) { tab = 4 }
     Scaffold(bottomBar = {
-        Nav(listOf("Itinerary", "Map", "Budget", "Details"),
-            listOf(Icons.Outlined.Route, Icons.Outlined.Map, Icons.Outlined.AccountBalanceWallet, Icons.Outlined.Inventory2),
-            tab) { tab = it }
+        Nav(listOf("Overview", "Itinerary", "Map", "Budget", "Details"),
+            listOf(Icons.Outlined.Dashboard, Icons.Outlined.Route, Icons.Outlined.Map, Icons.Outlined.AccountBalanceWallet, Icons.Outlined.Inventory2),
+            (tab+1)%5) { tab = (it+4)%5 }
     }) { inset ->
         Column(Modifier.padding(inset).fillMaxSize()) {
             Row(Modifier.fillMaxWidth().padding(5.dp),verticalAlignment = Alignment.CenterVertically) {
@@ -76,10 +77,11 @@ fun TripHomeScreen(trip: Trip, country: CountryFile?, onBack: () -> Unit, onEdit
             if (tab <= 1) {
                 Row(Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 6.dp),
                     horizontalArrangement = Arrangement.spacedBy(7.dp)) {
+                    if (tab == 1) FilterChip(selected = all, onClick = { all = !all }, label = { Text("All days") })
                     (listOf("Saved") + trip.days.mapIndexed { i, _ -> "Day ${i+1}" }).forEachIndexed { i, title ->
-                        val active = if (saved) i == 0 else i == trip.days.indexOf(current)+1
+                        val active = if (tab == 1 && all) false else if (saved) i == 0 else i == trip.days.indexOf(current)+1
                         Column(Modifier.clip(RoundedCornerShape(14.dp)).background(if (active) pine else ChhutiWash)
-                            .clickable { day = i-1 }.padding(13.dp,9.dp)) {
+                            .clickable { all = false; day = i-1 }.padding(13.dp,9.dp)) {
                             Text(title, color = if (active) Color.White else ChhutiInk, fontSize = 14.sp, fontWeight = FontWeight.Bold)
                             Caption(if (i==0) "${routeCount(trip)} places" else trip.days[i-1].date.shortDate(),
                                 if (active) pale else ChhutiMuted)
@@ -88,15 +90,20 @@ fun TripHomeScreen(trip: Trip, country: CountryFile?, onBack: () -> Unit, onEdit
                 }
             }
             if (tab == 1) {
-                RouteMap(route, base, { editing = it }, select, { search = true })
+                val pins = if (all) trip.stops.filter { it.date.isNotEmpty() }.sortedBy { it.date } else route
+                RouteMap(pins, base, { editing = it }, select, { search = true })
             } else key(tab, date) {
                 Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(18.dp),
                     verticalArrangement = Arrangement.spacedBy(14.dp)) {
                     when (tab) {
+                        4 -> Overview(trip, country, { day = it; tab = 0 }, onChange)
                         0 -> {
+                            trip.bookings.filter { it.date == date }.forEach {
+                                Panel { Caption(it.kind, pine); Text(it.name); Caption(it.details) }
+                            }
                             if (current != null) {
                                 Box(Modifier.fillMaxWidth().height(126.dp).clip(rounded).clickable { onDay(date) }) {
-                                    Poster(trip.coverIndex(), Modifier.matchParentSize())
+                                    Poster(base?.guideIndex() ?: -1, Modifier.matchParentSize())
                                     Box(Modifier.matchParentSize().background(Brush.horizontalGradient(listOf(Color(0xDA052525),Color.Transparent))))
                                     Column(Modifier.align(Alignment.CenterStart).padding(16.dp)) {
                                         Text(current.date.shortDate().uppercase(), color = Color.White, fontWeight = FontWeight.Bold,

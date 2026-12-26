@@ -31,10 +31,16 @@ val pine = Color(0xFF075D57)
 val pale = Color(0xFFE1F3ED)
 val rounded = RoundedCornerShape(20.dp)
 val artwork = listOf(R.drawable.guide_0, R.drawable.guide_1, R.drawable.guide_2, R.drawable.guide_3,
-    R.drawable.guide_4, R.drawable.guide_5, R.drawable.guide_6, R.drawable.guide_7)
+    R.drawable.japan_0, R.drawable.guide_5, R.drawable.guide_6, R.drawable.guide_7, R.drawable.japan_1, R.drawable.japan_2, R.drawable.japan_3)
 
 @Composable
 fun Poster(index: Int, modifier: Modifier) {
+    if (index !in artwork.indices) {
+        Box(modifier.background(Brush.linearGradient(listOf(pine, Color(0xff55a99d)))), contentAlignment = Alignment.CenterEnd) {
+            Icon(Icons.Outlined.TravelExplore, null, Modifier.fillMaxHeight().aspectRatio(1f), tint = Color.White.copy(alpha = .28f))
+        }
+        return
+    }
     Image(painterResource(artwork[index]), null, modifier, contentScale = ContentScale.Crop)
 }
 
@@ -247,12 +253,12 @@ internal fun HomeScreen(trips: List<Trip>, catalog: CountryCatalog, onOpen: (Str
                 Heading("Ready-made trips", margin)
                 Row(Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 20.dp),
                     horizontalArrangement = Arrangement.spacedBy(13.dp)) {
-                    for (i in listOf(1,2,4,3,5,6,7)) {
+                    for (i in listOf(4,1,2,8,9,3,5,6,7)) {
                         val g = guides[i]
                         Column(Modifier.width(158.dp).clickable { guide = i }) {
                             Poster(i, Modifier.fillMaxWidth().height(126.dp).clip(rounded))
-                            Text(g.city.name, Modifier.padding(top = 8.dp), fontWeight = FontWeight.Bold)
-                            Caption("${g.city.area}  ·  ${g.highlights.size} stops")
+                            Text(if (i == 4) "Japan by rail" else g.city.name, Modifier.padding(top = 8.dp), fontWeight = FontWeight.Bold)
+                            Caption(if (i == 4) "3 cities  ·  6 days" else "${g.city.area}  ·  ${g.highlights.size} stops")
                         }
                     }
                 }
@@ -287,8 +293,23 @@ internal fun HomeScreen(trips: List<Trip>, catalog: CountryCatalog, onOpen: (Str
             Poster(guide,Modifier.fillMaxWidth().height(174.dp).clip(rounded))
             Heading(g.tagline)
             Caption("${g.city.area}  ·  Suggested places, fully editable")
-            PrimaryButton("Plan ${g.city.name}") { guide = -1; onNew(g.city) }
-            g.highlights.forEachIndexed { i,p -> Text("${i+1}.  ${p.name}", fontWeight = FontWeight.Medium) }
+            val japan = guide == 4
+            if (japan) Text("Tokyo → Kyoto → Osaka   ·   6 days", fontWeight = FontWeight.Bold)
+            PrimaryButton(if (japan) "Plan Japan by rail" else "Plan ${g.city.name}") { guide = -1; onNew(g.city) }
+            (if (japan) listOf(4,8,9) else listOf(guide)).forEach { index ->
+                val city = guides[index]
+                if (guide != index) Poster(index, Modifier.fillMaxWidth().height(130.dp).clip(rounded))
+                Heading(city.city.name + " highlights")
+                val tip = guideTips.getValue(city.city.name)
+                Caption("When to go  ·  ${tip.first}", pine)
+                Text("Try ${tip.second}")
+                city.highlights.chunked(2).forEachIndexed { i, pair ->
+                    Panel {
+                        Caption("DAY ${i+1 + if (japan) listOf(4,8,9).indexOf(index)*2 else 0}", pine)
+                        Text(pair.joinToString("  →  ") { it.name }, fontWeight = FontWeight.SemiBold)
+                    }
+                }
+            }
         }
     }
     deleting?.let { trip ->

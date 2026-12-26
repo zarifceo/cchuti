@@ -62,6 +62,10 @@ internal class Supabase(private val transport: Transport) {
     suspend fun renew(refresh: String) = sessionFrom(call("/auth/v1/token?grant_type=refresh_token",
         body = buildJsonObject { put("refresh_token",refresh) }).jsonObject)
 
+    suspend fun deleteAccount(access: String) {
+        check(call("/rest/v1/rpc/chhuti_delete_account", token = access, body = buildJsonObject {}).jsonPrimitive.boolean)
+    }
+
     suspend fun logout(access: String) { call("/auth/v1/logout?scope=local", token = access) }
 
     suspend fun recover(email: String) {

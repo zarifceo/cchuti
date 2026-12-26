@@ -77,4 +77,25 @@ class PlanningTest {
         assertEquals("KL",trip.days.single().title)
         assertTrue(trip.stops.isEmpty() && trip.checklist.isEmpty() && trip.bookings.isEmpty())
     }
+
+    @Test fun regionChangesPreserveStopsAndExportTheNewRoute() {
+        val trip = base.onDates(base.startDate,"2027-04-06").japanRoute()
+        assertEquals(listOf("Tokyo","Tokyo","Kyoto","Kyoto","Osaka","Osaka"),trip.days.map { it.city?.name })
+        assertTrue(trip.days.all { day -> trip.stops.count { it.date == day.date } == 2 })
+        val moved = trip.assignCity(1,2,guides[9].city,"Flight").copy(memo="Meet here",ideas=listOf("Museum"))
+        assertEquals(trip.stops,moved.stops)
+        val text = ExportTrip.render(moved,null)
+        assertTrue("Flight · Osaka" in text && "Meet here" in text && "Museum" in text)
+        assertEquals(moved,Json.decodeFromString(Trip.serializer(),Json.encodeToString(Trip.serializer(),moved)))
+        assertEquals(-1,base.copy(destination=Place("Home","",0.0,0.0)).coverIndex())
+    }
+
+    @Test fun decimalRatesRoundPerBillAndOnlySelectedPeopleOwe() {
+        assertEquals(101L,convertTaka("125","0.804"))
+        listOf("0","-2","0.00001","2e9","","NaN","999999999999").forEach { assertNull(convertTaka(it,"2")) }
+        val item = CostItem("x","Lunch",101,"Food","2","JPY","125","0.804",listOf("0","1"))
+        val trip = base.copy(costs = listOf(item))
+        assertEquals(listOf(Transfer(party[0],party[2],51),Transfer(party[1],party[2],50)),trip.settlements())
+        assertTrue("125 JPY" in ExportTrip.render(trip,null))
+    }
 }
