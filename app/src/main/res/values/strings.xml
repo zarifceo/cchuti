@@ -905,7 +905,7 @@
     <string name="invite_make">Make an invitation</string>
     <string name="invite_code">Invitation code</string>
     <string name="invite_once">Shown only once. Up to 20 people can use it.</string>
-    <string name="invite_message">Join our trip “%1$s” in Chhuti. Open the app, tap Join under My trips and enter %2$s, or open %3$s on your phone.</string>
+    <string name="invite_message">Join our trip “%1$s” in Chhuti. Open the app, tap “Join with a code” on Home and enter %2$s, or open %3$s on your phone.</string>
     <string name="open_invites">Open invitations</string>
     <string name="no_invites">No open invitations.</string>
     <string name="invite_until">Until %1$s · %2$d uses left</string>

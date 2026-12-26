@@ -2,7 +2,7 @@
 <resources>
     <string name="base_home">Home</string>
     <string name="base_discover">Discover</string>
-    <string name="base_astra" translatable="false">Astra</string>
+    <string name="base_astra">Astra</string>
     <string name="base_book">Book</string>
     <string name="base_community">Community</string>
     <string name="base_black">True black</string>

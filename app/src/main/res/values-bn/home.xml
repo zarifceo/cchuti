@@ -16,11 +16,11 @@
     <string name="home_ask_no_visa">%1$s দিন, আগে ভিসা লাগবে না</string>
     <string name="home_ask_parents">বাবা-মাকে নিয়ে আরামের ট্রিপ</string>
     <string name="home_ask_mountains">পাহাড় আর ঠান্ডা হাওয়া</string>
-    <string name="home_ask_lighter">দিন %1$s একটু হালকা করুন</string>
-    <string name="home_ask_fill">দিন %1$s সাজিয়ে দিন</string>
+    <string name="home_ask_lighter">%1$s নম্বর দিনটা একটু হালকা করো</string>
+    <string name="home_ask_fill">%1$s নম্বর দিনটা সাজিয়ে দাও</string>
     <string name="home_ask_pack">%1$s যেতে কী কী নেব?</string>
     <string name="home_ask_halal">%1$s গিয়ে হালাল খাবার কোথায় পাব?</string>
-    <string name="home_ask_tired">আমরা ক্লান্ত, আজকের দিনটা হালকা করুন</string>
+    <string name="home_ask_tired">আমরা ক্লান্ত, আজকের দিনটা হালকা করো</string>
     <string name="home_ask_dinner">আজ রাতে ভালো কোথায় খাব?</string>
     <string name="home_ask_rain">বৃষ্টি হচ্ছে, এখন কী করব?</string>
     <string name="home_hint_before">%1$s নিয়ে যা খুশি জিজ্ঞেস করুন</string>
@@ -56,8 +56,8 @@
     <string name="home_back_text">ছবি আর হিসাবে আপনার ট্রিপের গল্প তৈরি।</string>
     <string name="home_join">কোড দিয়ে যোগ দিন</string>
     <string name="home_first_title">একটা প্রশ্ন দিয়েই শুরু হোক প্রথম ট্রিপ</string>
-    <string name="home_first_text">কারা যাচ্ছেন আর কী ভালো লাগে, Astra-কে বলুন। আপনার পাসপোর্ট আর বাজেটে কোথায় কোথায় যাওয়া যায়, দেখে নিন।</string>
-    <string name="home_first_go">Astra-র সঙ্গে প্ল্যান করুন</string>
+    <string name="home_first_text">কারা যাচ্ছেন আর কী ভালো লাগে, অ্যাস্ট্রাকে বলুন। আপনার পাসপোর্ট আর বাজেটে কোথায় কোথায় যাওয়া যায়, দেখে নিন।</string>
+    <string name="home_first_go">অ্যাস্ট্রার সঙ্গে প্ল্যান করুন</string>
     <string name="home_first_self">নিজেই করব</string>
     <string name="home_how">যেভাবে হবে</string>
     <string name="home_how_1">কী চান বলুন</string>
@@ -72,7 +72,7 @@
     <string name="home_no_passport">পাসপোর্ট লাগবে না</string>
     <string name="home_apply_by">ভিসার আবেদন %1$s পর্যন্ত</string>
     <string name="home_far">ঢাকা থেকে সোজা পথে %1$s</string>
-    <string name="home_plan_these">Astra-র সঙ্গে এই দিনগুলো সাজান</string>
+    <string name="home_plan_these">অ্যাস্ট্রার সঙ্গে এই দিনগুলো সাজান</string>
     <string name="home_see_guide">গাইড দেখুন</string>
     <string name="home_day_language">একুশে ফেব্রুয়ারি</string>
     <string name="home_day_independence">স্বাধীনতা দিবস</string>

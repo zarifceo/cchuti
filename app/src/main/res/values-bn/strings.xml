@@ -792,7 +792,7 @@
 
     <!-- 14-prepare -->
     <string name="compare_entry">প্রবেশের নিয়ম মিলিয়ে দেখুন</string>
-    <string name="compare_text">%1$s, %2$s-এর জন্য। সবচেয়ে মানানসই আগে।</string>
+    <string name="compare_text">%1$s, %2$s। সবচেয়ে মানানসই দেশগুলো আগে।</string>
     <string name="emergency_in">জরুরি নম্বর: %1$s</string>
     <string name="entry">প্রবেশ</string>
     <string name="entry_needs_place">গন্তব্য বেছে নিলে সেখানে ঢুকতে কী লাগে দেখা যাবে।</string>
@@ -904,7 +904,7 @@
     <string name="invite_make">আমন্ত্রণ তৈরি করুন</string>
     <string name="invite_code">আমন্ত্রণ কোড</string>
     <string name="invite_once">একবারই দেখানো হয়। ২০ জন পর্যন্ত ব্যবহার করতে পারবেন।</string>
-    <string name="invite_message">ছুটি অ্যাপে আমাদের “%1$s” ট্রিপে যোগ দিন। অ্যাপ খুলে “আমার ট্রিপ”-এ যোগ দিন চেপে %2$s লিখুন, অথবা ফোনে %3$s খুলুন।</string>
+    <string name="invite_message">ছুটি অ্যাপে আমাদের “%1$s” ট্রিপে যোগ দিন। অ্যাপ খুলে “হোম” পাতায় “কোড দিয়ে যোগ দিন” চেপে %2$s লিখুন, অথবা ফোনে %3$s খুলুন।</string>
     <string name="open_invites">চালু আমন্ত্রণ</string>
     <string name="no_invites">কোনো আমন্ত্রণ চালু নেই।</string>
     <string name="invite_until">%1$s পর্যন্ত · আর %2$d বার</string>

@@ -28,7 +28,7 @@
     <string name="disc_halal_ask">হালাল কি না জেনে নিন</string>
     <string name="disc_halal_no">হালাল নয়</string>
     <string name="disc_halal_note">সব রান্নাঘর এক নয়। অর্ডারের আগে মাংস, ঝোল আর অ্যালকোহলের কথা জেনে নিন।</string>
-    <string name="disc_credits">ছবির কৃতিত্ব</string>
+    <string name="disc_credits">ছবি যাঁদের তোলা</string>
     <string name="disc_credits_text">যাঁরা নিজেদের ছবি সবার জন্য খুলে দিয়েছেন, তাঁদের ধন্যবাদ। জায়গামতো বসাতে ছবি কাটছাঁট করা হয়েছে।</string>
     <string name="disc_credits_none">এখানকার ছবিগুলো ছুটির জন্য আঁকা।</string>
     <string name="disc_photo_of">%2$dটির মধ্যে %1$d নম্বর ছবি: %3$s</string>
@@ -84,7 +84,7 @@
     <string name="disc_more_about">আরও</string>
     <string name="disc_kind_beach">সৈকত</string>
     <string name="disc_kind_island">দ্বীপ</string>
-    <string name="disc_kind_viewpoint">দেখার জায়গা</string>
+    <string name="disc_kind_viewpoint">ভিউপয়েন্ট</string>
     <string name="disc_kind_park">পার্ক</string>
     <string name="disc_kind_nature">প্রকৃতি</string>
     <string name="disc_kind_mosque">মসজিদ</string>
