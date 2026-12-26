@@ -279,7 +279,7 @@ private val TripView.unsent get() = link != null && (link.revision == 0 || link.
     managing?.let { id -> link.members.find { it.id == id }?.let { MemberSheet(view, it, cloud) { managing = null } } }
     if (stopping) Ask(t(R.string.stop_sharing), t(R.string.stop_sharing_ask), t(R.string.stop_sharing), danger = true, dismiss = { stopping = false }) {
         stopping = false
-        errand.run { cloud.signed { stopSharing(it, view.id) }; stage.book.link(view.id) { null } }
+        errand.run { stage.home.backend.value?.community?.stopSharing(view.id) ?: cloud.signed { stopSharing(it, view.id) }; stage.book.link(view.id) { null } }
     }
     if (leaving) {
         var keep by rememberSaveable { mutableStateOf(true) }

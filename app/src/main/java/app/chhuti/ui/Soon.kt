@@ -6,17 +6,10 @@ import androidx.compose.runtime.Composable
 // Each of these moves to its own file as the screen is built. Nothing may be left here in a release.
 @Composable internal fun AstraTab() = Text("Astra")
 @Composable internal fun BookTab() = Text("Book")
-@Composable internal fun CommunityTab() = Text("Community")
 @Composable internal fun DreamPage(start: Page.Dream) = Text("Dream")
 @Composable internal fun BookingPage(page: Page.Booking) = Text(page.need)
 @Composable internal fun ImportPage(page: Page.Import) = Text("Import")
 @Composable internal fun ReaderPage(country: String?) = Text("Reader")
 @Composable internal fun PhrasesPage(country: String) = Text(country)
-@Composable internal fun PostPage(id: String) = Text(id)
-@Composable internal fun PersonPage(id: String) = Text(id)
-@Composable internal fun ComposePage(page: Page.Compose) = Text(page.kind)
-@Composable internal fun EditPersonPage() = Text("Edit")
 @Composable internal fun AstraOnTrip(view: TripView, ask: String) = Text(ask)
-@Composable internal fun ChatPage(view: TripView) = Text("Chat")
 /** Astra's written story of a finished trip. It stands in the recap, between the numbers and the best places. */
-@Composable internal fun RecapStory(view: TripView) {}

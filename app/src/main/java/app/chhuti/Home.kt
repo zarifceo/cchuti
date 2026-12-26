@@ -43,6 +43,8 @@ internal class Settings(context: Context) {
 
 internal class Backend(val project: Project, val api: Supabase, val keeper: SessionKeeper) {
     val cloud = Cloud(api, keeper)
+    val photos: PhotoStore = SupabasePhotos(project.url, project.key)
+    val community = Community(cloud, photos)
 }
 
 /** How the last attempt to bring a shared trip up to date went. */
@@ -185,7 +187,10 @@ internal class Home(private val app: Application, val fetch: Fetch = ::fetchData
 
     /** False when the account is gone but a file on this phone could not be removed. */
     suspend fun deleteAccount(backend: Backend, desk: Desk): Boolean = scope.async {
+        // Photos go first, because only their owner may remove them and afterwards there is no owner.
+        backend.community.removeMyFiles()
         backend.cloud.signed { deleteAccount(it) }
+        scope.launch { backend.photos.tidy() }
         val clean = desk.book.erase()
         synchronized(this@Home) { open = null }
         desk.book.close()
