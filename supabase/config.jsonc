@@ -1,0 +1,101 @@
+{
+  "$schema": "https://supabase.com/schemas/config/v1.json",
+  // Auth, API and function settings for Chhuti. `supabase start` uses this file for the local stack.
+  // `supabase config push` applies the same settings to the linked hosted project (see docs/supabase.md).
+  "project_id": "chhuti",
+
+  "api": {
+    "enabled": true,
+    "port": 54321,
+    "schemas": ["public"],
+    "extra_search_path": ["public", "extensions"],
+    "max_rows": 1000
+  },
+
+  "db": {
+    "port": 54322,
+    "shadow_port": 54320,
+    "health_timeout": "2m",
+    "major_version": 17,
+    "migrations": { "enabled": true, "schema_paths": [] },
+    "seed": { "enabled": false }
+  },
+
+  // The app polls for changes. Nothing uses these services yet.
+  "realtime": { "enabled": false },
+  "storage": { "enabled": false },
+  "studio": { "enabled": false },
+  "analytics": { "enabled": false },
+
+  // Catches every message from the local stack. Nothing is delivered. Inbox: http://127.0.0.1:54324
+  "local_smtp": { "enabled": true, "port": 54324 },
+
+  "auth": {
+    "enabled": true,
+    // The templates carry a one-time code, so no message links here. Point it at a public page before launch.
+    "site_url": "https://github.com/zarifceo/cchuti",
+    "additional_redirect_urls": [],
+    "jwt_expiry": 3600,
+    "enable_refresh_token_rotation": true,
+    // Lets a phone that lost the reply to a refresh try again without being signed out.
+    "refresh_token_reuse_interval": 10,
+    "enable_signup": true,
+    "enable_anonymous_sign_ins": false,
+    "enable_manual_linking": false,
+    "minimum_password_length": 8,
+    "password_requirements": "",
+
+    "rate_limit": {
+      // Applies once custom SMTP is configured. The built-in sender only reaches project members.
+      "email_sent": 30,
+      "sms_sent": 30,
+      "anonymous_users": 30,
+      "token_refresh": 150,
+      "sign_in_sign_ups": 30,
+      "token_verifications": 30,
+      "web3": 30
+    },
+
+    "email": {
+      "enabled": true,
+      "double_confirm_changes": true,
+      "enable_confirmations": true,
+      "secure_password_change": false,
+      "max_frequency": "60s",
+      "otp_length": 6,
+      "otp_expiry": 3600,
+
+      // Uncomment with your provider's details before inviting real users. The password stays in your shell.
+      // "smtp": {
+      //   "enabled": true,
+      //   "host": "smtp.example.com",
+      //   "port": 587,
+      //   "user": "resend",
+      //   "pass": "env(CHHUTI_SMTP_PASSWORD)",
+      //   "admin_email": "hello@example.com",
+      //   "sender_name": "Chhuti"
+      // },
+
+      "template": {
+        "confirmation": {
+          "subject": "{{ .Token }} is your Chhuti code",
+          "content_path": "./supabase/templates/confirmation.html"
+        },
+        "recovery": {
+          "subject": "Reset your Chhuti password",
+          "content_path": "./supabase/templates/recovery.html"
+        }
+      }
+    },
+
+    // Phone sign-in is off, but the CLI's default here would make sign-up reveal which emails already have an account.
+    "sms": { "enabled": false, "enable_confirmations": true },
+    "mfa": { "max_enrolled_factors": 10, "totp": { "enroll_enabled": false, "verify_enabled": false } }
+  },
+
+  "edge_runtime": { "enabled": true, "policy": "per_worker", "deno_version": 2 },
+  "functions": {
+    // The function checks the session with Auth itself, which also works with asymmetric signing keys.
+    "place-details": { "enabled": true, "verify_jwt": false, "entrypoint": "./functions/place-details/index.ts" }
+  }
+}
