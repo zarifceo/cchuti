@@ -7,12 +7,19 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.StringRes
 import androidx.compose.animation.Crossfade
+import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.Lock
 import androidx.compose.material.icons.rounded.MarkEmailUnread
 import androidx.compose.material3.*
@@ -20,10 +27,12 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.semantics.heading
-import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.*
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
@@ -166,15 +175,57 @@ internal class SignInModel(private val backend: Backend, private val kept: Saved
     }
 }
 
-/** Changing covers behind the first screens. */
-@Composable internal fun Slides(modifier: Modifier = Modifier, words: @Composable BoxScope.() -> Unit = {}) {
-    val ids = listOf("krabi", "kathmandu", "istanbul", "male", "kyoto")
+/** The photos behind the first screens, each with one thing the app does. Only covers that travel with the app and are real photos. */
+private val slides = listOf("pokhara" to R.string.home_promise_passport, "kyoto" to R.string.home_promise_plan, "kuala-lumpur" to R.string.home_promise_together, "siem-reap" to R.string.home_promise_halal, "nepal-valley-and-lakes" to R.string.home_promise_money)
+
+/** The first thing anybody sees: photos that fill the screen, one short promise at a time, and what to do below. */
+@Composable private fun Front(home: Home, actions: @Composable ColumnScope.() -> Unit) {
+    val context = LocalContext.current
+    val still = remember { android.provider.Settings.Global.getFloat(context.contentResolver, android.provider.Settings.Global.ANIMATOR_DURATION_SCALE, 1f) == 0f }
     var at by rememberSaveable { mutableIntStateOf(0) }
-    LaunchedEffect(Unit) { while (true) { delay(6000); at = (at + 1) % ids.size } }
-    Box(modifier) {
-        Crossfade(ids[at], animationSpec = tween(1400), label = "cover") { Cover(it, it, emptyList(), Modifier.fillMaxSize()) }
-        Box(Modifier.matchParentSize().background(shade))
-        words()
+    LaunchedEffect(still, at) { if (!still) { delay(6000); at = (at + 1) % slides.size } }
+    Box(Modifier.fillMaxSize().background(Color(0xFF0B1A20))) {
+        Crossfade(at, animationSpec = tween(1400), label = "photo") { Cover(slides[it].first, slides[it].first, emptyList(), Modifier.fillMaxSize()) }
+        Box(Modifier.matchParentSize().background(Brush.verticalGradient(0f to Color.Black.copy(alpha = 0.45f), 0.22f to Color.Transparent)))
+        BoxWithConstraints(Modifier.fillMaxSize()) {
+            val tall = maxHeight
+            Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).heightIn(min = tall), Arrangement.SpaceBetween) {
+                Row(Modifier.fillMaxWidth().statusBarsPadding().padding(start = 24.dp, end = 16.dp, top = 14.dp), Arrangement.SpaceBetween, Alignment.CenterVertically) {
+                    Text("ছুটি", color = Color.White, style = MaterialTheme.typography.displayMedium)
+                    LanguageButton(home)
+                }
+                Column(Modifier.caption(96.dp).navigationBarsPadding().padding(start = 24.dp, end = 24.dp, bottom = 16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    // Every promise takes the room of the longest one, so the buttons never move.
+                    Box(Modifier.semantics(mergeDescendants = true) { heading() }, Alignment.BottomStart) {
+                        slides.forEachIndexed { i, (_, words) ->
+                            val shown by animateFloatAsState(if (i == at) 1f else 0f, tween(700), label = "words")
+                            Text(t(words), Modifier.graphicsLayer { alpha = shown }.then(if (i == at) Modifier else Modifier.clearAndSetSemantics { }), color = Color.White, style = MaterialTheme.typography.displaySmall)
+                        }
+                    }
+                    val next = t(R.string.home_next_photo)
+                    Row(Modifier.clip(CircleShape).clickable(onClickLabel = next, role = Role.Button) { at = (at + 1) % slides.size }.semantics { contentDescription = next }.heightIn(min = 44.dp), Arrangement.spacedBy(6.dp), Alignment.CenterVertically) {
+                        slides.indices.forEach { i -> val wide by animateDpAsState(if (i == at) 26.dp else 8.dp, label = "dot"); Box(Modifier.size(wide, 8.dp).background(Color.White.copy(alpha = if (i == at) 1f else 0.5f), CircleShape)) }
+                    }
+                    actions()
+                }
+            }
+        }
+    }
+}
+
+@Composable private fun ClearButton(text: String, onClick: () -> Unit) =
+    OutlinedButton(onClick, Modifier.fillMaxWidth().heightIn(min = 54.dp), shape = MaterialTheme.shapes.medium, border = BorderStroke(1.5.dp, Color.White.copy(alpha = 0.8f)), colors = ButtonDefaults.outlinedButtonColors(contentColor = Color.White)) { Text(text, style = MaterialTheme.typography.titleSmall) }
+
+/** A form under a strip of photo. Everything scrolls together, so the keyboard never hides what is being typed. */
+@Composable private fun Entry(title: String, photo: String, back: () -> Unit, body: @Composable ColumnScope.() -> Unit) {
+    Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).imePadding().verticalScroll(rememberScrollState())) {
+        Box(Modifier.fillMaxWidth().heightIn(min = 236.dp)) {
+            Cover(photo, photo, emptyList(), Modifier.matchParentSize())
+            Box(Modifier.matchParentSize().background(shade))
+            RoundButton(Icons.AutoMirrored.Rounded.ArrowBack, t(R.string.back), Modifier.statusBarsPadding().padding(16.dp), onClick = back)
+            Text(title, Modifier.align(Alignment.BottomStart).caption(96.dp).padding(start = 24.dp, end = 24.dp, bottom = 44.dp).semantics { heading() }, color = Color.White, style = MaterialTheme.typography.displaySmall)
+        }
+        Column(Modifier.offset(y = (-26).dp).fillMaxWidth().background(MaterialTheme.colorScheme.background, RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp)).navigationBarsPadding().padding(start = 24.dp, end = 24.dp, top = 26.dp).widthIn(max = 560.dp), verticalArrangement = Arrangement.spacedBy(12.dp), content = body)
     }
 }
 
@@ -183,13 +234,13 @@ internal class SignInModel(private val backend: Backend, private val kept: Saved
     if (reading) { BackHandler { reading = false }; PrivacyPage { reading = false }; return }
     if (model.step == Step.WELCOME) { Welcome(home, model) { reading = true }; return }
     BackHandler { model.go(if (model.step == Step.RESET) Step.FORGOT else if (model.step == Step.FORGOT) Step.SIGN_IN else Step.WELCOME) }
-    Page(when (model.step) {
+    Entry(when (model.step) {
         Step.CREATE -> t(R.string.create_account)
         Step.CONFIRM -> t(R.string.confirm_email)
         Step.FORGOT -> t(R.string.forgot_title)
         Step.RESET -> t(R.string.reset_title)
         else -> t(R.string.sign_in)
-    }, { model.go(if (model.step == Step.RESET) Step.FORGOT else if (model.step == Step.FORGOT) Step.SIGN_IN else Step.WELCOME) }) {
+    }, when (model.step) { Step.CREATE -> "kyoto"; Step.CONFIRM -> "siem-reap"; Step.FORGOT, Step.RESET -> "kuala-lumpur"; else -> "pokhara" }, { model.go(if (model.step == Step.RESET) Step.FORGOT else if (model.step == Step.FORGOT) Step.SIGN_IN else Step.WELCOME) }) {
         val step = model.step
         if (step == Step.CONFIRM || step == Step.RESET) Banner(t(if (step == Step.CONFIRM) R.string.confirm_sent else R.string.reset_sent, model.email), title = t(R.string.check_email))
         else Hint(t(when (step) { Step.CREATE -> R.string.create_intro; Step.FORGOT -> R.string.forgot_intro; else -> R.string.sign_in_intro }))
@@ -225,24 +276,12 @@ internal class SignInModel(private val backend: Backend, private val kept: Saved
     }
 }
 
-@Composable private fun Welcome(home: Home, model: SignInModel, privacy: () -> Unit) {
-    Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
-        Slides(Modifier.fillMaxWidth().weight(1f)) {
-            LanguageButton(home, Modifier.align(Alignment.TopEnd).statusBarsPadding().padding(12.dp))
-            Column(Modifier.align(Alignment.BottomStart).caption(72.dp).padding(start = 24.dp, end = 24.dp, bottom = 24.dp)) {
-                Text("ছুটি", color = Color.White, style = MaterialTheme.typography.displayLarge)
-                Text(t(R.string.tagline), Modifier.semantics { heading() }, color = Color.White, style = MaterialTheme.typography.headlineMedium)
-            }
-        }
-        Column(Modifier.navigationBarsPadding().padding(20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            Hint(t(R.string.welcome_text))
-            BigButton(t(R.string.create_account)) { model.go(Step.CREATE) }
-            SoftButton(t(R.string.sign_in), Modifier.fillMaxWidth()) { model.go(Step.SIGN_IN) }
-            Row(Modifier.fillMaxWidth(), Arrangement.Center) {
-                TextButton(privacy) { Text(t(R.string.privacy)) }
-                if (home.canConfigure) TextButton(home::forgetProject) { Text(t(R.string.change_project)) }
-            }
-        }
+@Composable private fun Welcome(home: Home, model: SignInModel, privacy: () -> Unit) = Front(home) {
+    BigButton(t(R.string.create_account)) { model.go(Step.CREATE) }
+    ClearButton(t(R.string.sign_in)) { model.go(Step.SIGN_IN) }
+    FlowRow(Modifier.fillMaxWidth(), Arrangement.Center) {
+        TextButton(privacy, colors = ButtonDefaults.textButtonColors(contentColor = Color.White)) { Text(t(R.string.privacy)) }
+        if (home.canConfigure) TextButton(home::forgetProject, colors = ButtonDefaults.textButtonColors(contentColor = Color.White)) { Text(t(R.string.change_project)) }
     }
 }
 
@@ -275,20 +314,11 @@ internal class SignInModel(private val backend: Backend, private val kept: Saved
     var message by remember { mutableStateOf<Int?>(null) }
     if (connecting) { ProjectSetup(home) { connecting = false }; return }
     val unlock = rememberScreenLock(t(R.string.unlock_title), t(R.string.unlock_text)) { right -> if (right == true) unlocked() else message = if (right == null) R.string.no_screen_lock else null }
-    Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
-        Slides(Modifier.fillMaxWidth().weight(1f)) {
-            LanguageButton(home, Modifier.align(Alignment.TopEnd).statusBarsPadding().padding(12.dp))
-            Column(Modifier.align(Alignment.BottomStart).caption(72.dp).padding(start = 24.dp, end = 24.dp, bottom = 24.dp)) {
-                Text("ছুটি", color = Color.White, style = MaterialTheme.typography.displayLarge)
-                Text(t(R.string.tagline), color = Color.White, style = MaterialTheme.typography.headlineMedium)
-            }
-        }
-        Column(Modifier.navigationBarsPadding().verticalScroll(rememberScrollState()).padding(20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            Hint(t(R.string.device_intro))
-            message?.let { Banner(t(it), tone = Tone.WARN) }
-            BigButton(t(R.string.unlock), icon = Icons.Rounded.Lock, onClick = unlock)
-            SoftButton(t(R.string.connect_project), Modifier.fillMaxWidth()) { connecting = true }
-        }
+    Front(home) {
+        Text(t(R.string.device_intro), color = Color.White, style = MaterialTheme.typography.bodySmall)
+        message?.let { Banner(t(it), tone = Tone.WARN) }
+        BigButton(t(R.string.unlock), icon = Icons.Rounded.Lock, onClick = unlock)
+        ClearButton(t(R.string.connect_project)) { connecting = true }
     }
 }
 
