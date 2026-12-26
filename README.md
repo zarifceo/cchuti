@@ -2,6 +2,8 @@
 
 Chhuti is an Android travel planner for groups travelling from Bangladesh. It supports worldwide place search, ten city guides, multi-city routes, day-by-day scheduling, a map, reservations, checklists, private backups and group costs in taka.
 
+See the [engineering handoff](HANDOFF.md) for current coverage, launch checks and the proposed roadmap.
+
 ## Plan a trip
 
 1. Sign in or create an account. In Explore, open a guide, search for a city worldwide, or tap Plan a trip to compare visa requirements.
