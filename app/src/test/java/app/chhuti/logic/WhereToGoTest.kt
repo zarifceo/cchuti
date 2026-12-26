@@ -9,7 +9,7 @@ import java.time.LocalDate
 
 /** The planner with the guides, rules, prices and warnings that ship with the app. */
 class WhereToGoTest {
-    private fun files(folder: String) = File("../$folder").listFiles { f -> f.name.endsWith(".json") && f.name != "credits.json" }!!.sorted().map { it.readText() }
+    private fun files(folder: String) = File("../$folder").listFiles { f -> f.name.endsWith(".json") && f.name !in besideGuides }!!.sorted().map { it.readText() }
     private val atlas = Atlas(files("destinations").map(::parseDestination))
     private val rules = CountryCatalog(files("countries").map(::parseCountry))
     private val prices = contentJson.decodeFromString(PricesFile.serializer(), File("../data/prices.json").readText())

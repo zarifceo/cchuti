@@ -214,7 +214,7 @@ class AstraTest {
     }
 
     @Test fun aMatchCarriesTheReviewedRuleAndTheResultsOnly() {
-        fun files(folder: String) = File("../$folder").listFiles { f -> f.name.endsWith(".json") && f.name != "credits.json" }!!.map { it.readText() }
+        fun files(folder: String) = File("../$folder").listFiles { f -> f.name.endsWith(".json") && f.name !in besideGuides }!!.map { it.readText() }
         val world = Atlas(files("destinations").map(::parseDestination))
         val rules = CountryCatalog(files("countries").map(::parseCountry))
         val wish = Wish("2027-02-09", "2027-02-14", adults = 4, budget = 250_000, themes = listOf("beach"))

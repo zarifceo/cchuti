@@ -20,7 +20,7 @@ const pause = ms => new Promise(done => setTimeout(done, ms))
 
 function destinations() {
   const folder = process.env.DESTINATIONS ?? path.join(root, "destinations")
-  return readdirSync(folder).filter(name => name.endsWith(".json") && name !== "credits.json").map(name => JSON.parse(readFileSync(path.join(folder, name), "utf8")))
+  return readdirSync(folder).filter(name => name.endsWith(".json") && !["credits.json", "photos.json", "food.json"].includes(name)).map(name => JSON.parse(readFileSync(path.join(folder, name), "utf8")))
 }
 
 function save(name, data) {

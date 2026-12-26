@@ -73,7 +73,7 @@ class TripStatsTest {
     }
 
     @Test fun everyGuideLiesInItsOwnCountry() {
-        val files = File("../destinations").listFiles()!!.filter { it.name.endsWith(".json") && it.name != "credits.json" }.map { parseDestination(it.readText()) }
+        val files = File("../destinations").listFiles()!!.filter { it.name.endsWith(".json") && it.name !in besideGuides }.map { parseDestination(it.readText()) }
         val region = World(File("../data/region.bin").readBytes()); val globe = World(File("../data/world.bin").readBytes())
         // St. Martin's Island isn't on the map, and the coast nearest to it is Myanmar's. The atlas knows it by itself.
         val wrong = files.flatMap { file -> file.guides.filter { it.id != "saint-martin" && region.countryAt(it.lat, it.lon, 0.4f) != file.iso }.map { "${it.id}: ${region.countryAt(it.lat, it.lon, 0.4f)}" } }

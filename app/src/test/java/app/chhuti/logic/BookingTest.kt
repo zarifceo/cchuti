@@ -12,7 +12,7 @@ import java.net.URLDecoder
 
 /** Links to sellers, what a trip still has to book, and hotels from the map. */
 class BookingTest {
-    private val atlas = Atlas(File("../destinations").listFiles()!!.filter { it.extension == "json" && it.name != "credits.json" }
+    private val atlas = Atlas(File("../destinations").listFiles()!!.filter { it.extension == "json" && it.name !in besideGuides }
         .map { Json { ignoreUnknownKeys = true }.decodeFromString(DestinationFile.serializer(), it.readText()) })
     private val rules = File("../countries").listFiles()!!.filter { it.extension == "json" }.map { parseCountry(it.readText()) }.associateBy { it.id }
     private val sell = Bookings()
