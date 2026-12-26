@@ -125,7 +125,7 @@ class TripPartsTest : TripTest() {
         part(R.string.part_money)
         press(R.string.trip_scan); assertEquals(Page.Import("t"), page()); ui.runOnIdle { here().nav.back() }
         press("Ryokan dinner"); assertEquals(Page.OfBill("t", "b"), page()); ui.runOnIdle { here().nav.back() }
-        part(R.string.part_prepare); sees("Sakura Hotel Jimbocho")
+        part(R.string.part_prepare)
         press("Prayer mat"); await { now().checklist.first { it.id == "c3" }.done }
         part(R.string.trip_part_memories); sees(word(R.string.trip_memories_wait))
     }
@@ -149,10 +149,9 @@ class TripPartsTest : TripTest() {
         openTrip(trip(LocalDate.now().plusDays(60)).copy(memo = "", costs = emptyList(), bookings = emptyList()))
         press(R.string.write); enter(R.string.notes, "Meet at Tokyo Station"); press(R.string.save_changes)
         await { now().memo == "Meet at Tokyo Station" }
-        part(R.string.part_prepare)
+        part(R.string.trip_part_book)
         press(R.string.add); enter(R.string.booking_label, "Beach hotel"); press(R.string.save_booking)
         await { now().bookings.singleOrNull()?.name == "Beach hotel" }
-        part(R.string.trip_part_book); sees("Beach hotel")
         press("Beach hotel"); press(R.string.remove_booking)
         await { now().bookings.isEmpty() }
     }

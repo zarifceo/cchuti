@@ -156,7 +156,7 @@ open class PlannerTest {
         press(content.atlas.pointFor(stop.place)!!.let { name(it.name, it.nameBn) })
         enter(R.string.notes_short, "Meet by the pier")
         press(R.string.back)
-        press(R.string.part_prepare)
+        press(R.string.trip_part_book)
         press(R.string.add)
         enter(R.string.booking_label, "Beach hotel")
         press(R.string.save_booking)
