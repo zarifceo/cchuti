@@ -23,6 +23,10 @@ internal class Settings(context: Context) {
     var reminders: Boolean
         get() = prefs.getBoolean("reminders", false)
         set(value) = prefs.edit { putBoolean("reminders", value) }
+    /** The last question asked in "Where can our group go?". */
+    var wish: Wish?
+        get() = prefs.getString("wish", null)?.let { runCatching { tripJson.decodeFromString<Wish>(it) }.getOrNull() }
+        set(value) = prefs.edit { putString("wish", value?.let { tripJson.encodeToString(it) }) }
     /** What this person is called in shared trips. */
     var name: String
         get() = prefs.getString("name", "").orEmpty()
@@ -76,10 +80,11 @@ internal class Desk(val book: TripBook, val who: Identity? = null, val cloud: Cl
 }
 
 /** Everything that lives as long as the app does, whichever screen or background job asks for it. */
-internal class Home(private val app: Application) {
+internal class Home(private val app: Application, val fetch: Fetch = ::fetchData) {
     val settings = Settings(app)
-    val rates = RateTable(File(app.cacheDir, "rates.json"))
-    val router = Router(File(app.cacheDir, "routes.json"))
+    val rates = RateTable(File(app.cacheDir, "rates.json"), fetch)
+    val router = Router(File(app.cacheDir, "routes.json"), fetch = fetch)
+    val weather = Weather(fetch)
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
 
     private val contents = HashMap<Boolean, Deferred<Content>>()

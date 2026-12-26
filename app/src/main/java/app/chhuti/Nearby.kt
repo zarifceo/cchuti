@@ -35,8 +35,7 @@ internal data class NearbyRequest(val center: Place, val category: Category, val
         append(");out center 100;")
     }
 
-    fun parse(json: String): List<NearbySpot> {
-        val data = Json.parseToJsonElement(json).jsonObject
+    fun parse(data: JsonObject): List<NearbySpot> {
         if ("remark" in data) throw IOException("Incomplete place results")
         val elements = data["elements"] as? JsonArray ?: throw IOException("Missing places")
         return elements.mapNotNull { item ->
@@ -72,6 +71,6 @@ internal data class NearbyRequest(val center: Place, val category: Category, val
     companion object { val RADII = listOf(500, 1500, 3000) }
 }
 
-internal suspend fun nearbyPlaces(request: NearbyRequest): List<NearbySpot> =
-    try { request.parse(fetchBytes("https://overpass-api.de/api/interpreter?data=${request.query().webQuery()}", 18_000).decodeToString()) }
+internal suspend fun nearbyPlaces(request: NearbyRequest, fetch: Fetch): List<NearbySpot> =
+    try { request.parse(fetch("https://overpass-api.de/api/interpreter?data=${request.query().webQuery()}")) }
     catch (e: IllegalArgumentException) { throw IOException("Unexpected answer", e) }

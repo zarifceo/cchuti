@@ -80,6 +80,7 @@ internal data class Opened(val invite: String? = null, val trip: String? = null)
         opened.value = null
     }
     KeepInStep(desk, (nav.top.page as? Page.InTrip)?.trip)
+    LaunchedEffect(home) { try { home.rates.refresh() } catch (_: java.io.IOException) { } }
 
     CompositionLocalProvider(LocalStage provides stage) {
         BackHandler(nav.deep) { nav.back() }

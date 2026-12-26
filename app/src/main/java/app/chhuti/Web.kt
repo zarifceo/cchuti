@@ -12,17 +12,20 @@ import java.util.Locale
 /** Public map and weather services ask apps to say who they are. No request says anything about the traveller. */
 internal const val USER_AGENT = BuildConfig.USER_AGENT
 
-internal suspend fun fetchBytes(url: String, readMillis: Int = 10_000, accept: (type: String, host: String) -> Boolean = { _, _ -> true }): ByteArray =
+internal suspend fun fetchBytes(url: String, accept: (type: String, host: String) -> Boolean = { _, _ -> true }): ByteArray =
     withContext(Dispatchers.IO) {
         val conn = URL(url).openConnection() as HttpURLConnection
         try {
             conn.connectTimeout = 7000
-            conn.readTimeout = readMillis
+            conn.readTimeout = 15_000
             conn.setRequestProperty("User-Agent", USER_AGENT)
             if (conn.responseCode != 200 || !accept(conn.contentType.orEmpty(), conn.url.host)) throw IOException("HTTP ${conn.responseCode}")
             conn.inputStream.use { it.readBytes() }
         } finally { conn.disconnect() }
     }
+
+/** How the app asks public services for data. Tests answer in their place. */
+internal typealias Fetch = suspend (url: String) -> JsonObject
 
 internal suspend fun fetchData(url: String): JsonObject =
     try { Json.parseToJsonElement(fetchBytes(url).decodeToString()).jsonObject }

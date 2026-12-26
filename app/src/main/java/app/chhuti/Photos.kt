@@ -29,7 +29,7 @@ internal fun commonsPhotos(result: JsonObject): List<AreaPhoto> {
 }
 
 /** Photos taken within 300 m. They show the area and not always the place itself. */
-internal suspend fun areaPhotos(place: Place): List<AreaPhoto> = commonsPhotos(fetchData(
+internal suspend fun areaPhotos(place: Place, fetch: Fetch): List<AreaPhoto> = commonsPhotos(fetch(
     "https://commons.wikimedia.org/w/api.php?action=query&generator=geosearch&ggsnamespace=6" +
         "&ggscoord=%.5f%%7C%.5f&ggsradius=300&ggslimit=14&prop=imageinfo&iiprop=url%%7Cextmetadata%%7Cmime".format(Locale.ROOT, place.lat, place.lon) +
         "&iiextmetadatafilter=Artist%7CLicenseShortName%7CLicenseUrl%7CAttribution&iiurlwidth=640&format=json&formatversion=2"))

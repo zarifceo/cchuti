@@ -131,7 +131,6 @@ import java.time.LocalDate
 }
 
 @Composable internal fun FactList(country: DestinationFile) {
-    val context = LocalContext.current
     val facts = country.facts
     Rows(Modifier,
         { Line(t(R.string.fact_money), detail = facts.currency, icon = Icons.Rounded.Payments) },
@@ -139,25 +138,8 @@ import java.time.LocalDate
         { Line(t(R.string.fact_calling), detail = num(facts.callingCode), icon = Icons.Rounded.Call) },
         { Line(t(R.string.fact_driving), detail = t(if (facts.drivesOn == "left") R.string.fact_left else R.string.fact_right), icon = Icons.Rounded.DirectionsCar) },
     )
-    if (facts.emergency.isNotEmpty()) {
-        Section(t(R.string.emergency))
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            facts.emergency.forEach { line ->
-                SoftButton((if (bengali()) line.labelBn ?: line.label else line.label) + " · " + num(line.number), icon = Icons.Rounded.Call) {
-                    context.start(android.content.Intent(android.content.Intent.ACTION_DIAL, android.net.Uri.parse("tel:" + line.number.filter { it.isDigit() || it == '+' })))
-                }
-            }
-        }
-    }
-    facts.mission?.let { mission ->
-        Card {
-            Hint(t(R.string.mission))
-            Strong(mission.name)
-            Text(mission.address, style = MaterialTheme.typography.bodySmall)
-            mission.phone?.let { phone -> Line(num(phone), icon = Icons.Rounded.Call) { context.start(android.content.Intent(android.content.Intent.ACTION_DIAL, android.net.Uri.parse("tel:" + phone.filter { it.isDigit() || it == '+' }))) } }
-            WebLink(t(R.string.mission_site), mission.url)
-        }
-    }
+    Section(t(R.string.emergency))
+    Emergency(facts)
 }
 
 /**
@@ -362,10 +344,9 @@ internal fun plainAmount(amount: Double): String = amount.toBigDecimal().stripTr
 /** The rate this trip counts a currency at. */
 @Composable internal fun RateField(view: TripView, code: String) {
     var text by rememberSaveable(code) { mutableStateOf(view.trip.rates[code].orEmpty()) }
-    val reference = view.rates[code]
     fun set(value: String) { text = value; if (value.isBlank() || Money.parse(value)?.signum() == 1) view.edit { trip -> trip.copy(rates = if (value.isBlank()) trip.rates - code else trip.rates + (code to value.asciiDigits().trim())) } }
     Input(t(R.string.rate_of, code), text, typing = Typing.NUMBER, limit = 14, error = if (text.isNotBlank() && Money.parse(text)?.signum() != 1) t(R.string.rate_wrong) else null) { set(it) }
-    RateSource(code, reference?.toPlainString()) { set(it) }
+    RateSource(code) { set(it) }
 }
 
 /** How this country's rules meet the trip's dates and money. */

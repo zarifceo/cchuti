@@ -27,7 +27,7 @@ internal fun photonResults(data: JsonObject, countryFor: (String?) -> String? = 
     }.distinctBy { listOf(it.name, it.area) }
 
 /** Worldwide place search over OpenStreetMap data. */
-internal suspend fun findPlaces(text: String, near: Place?, atlas: Atlas): List<Place> {
+internal suspend fun findPlaces(text: String, near: Place?, atlas: Atlas, fetch: Fetch): List<Place> {
     val bias = near?.let { "&lat=%.3f&lon=%.3f".format(java.util.Locale.ROOT, it.lat, it.lon) }.orEmpty()
-    return photonResults(fetchData("https://photon.komoot.io/api/?q=${text.trim().webQuery()}&lang=en&limit=12$bias"), atlas::countryForIso)
+    return photonResults(fetch("https://photon.komoot.io/api/?q=${text.trim().webQuery()}&lang=en&limit=12$bias"), atlas::countryForIso)
 }

@@ -28,14 +28,14 @@ internal fun parseForecast(data: JsonObject): Forecast {
 }
 
 /** Forecasts stay in memory for an hour, so moving between screens doesn't ask again. */
-internal object Weather {
+internal class Weather(private val fetch: Fetch) {
     private val recent = LinkedHashMap<String, Pair<Instant, Forecast>>()
 
     suspend fun forecast(place: Place): Forecast {
         val key = "%.2f,%.2f".format(Locale.ROOT, place.lat, place.lon)
         synchronized(recent) { recent[key] }?.takeIf { it.first.plusSeconds(3600) > Instant.now() }?.let { return it.second }
         val (lat, lon) = key.split(',')
-        val report = parseForecast(fetchData("https://api.open-meteo.com/v1/forecast?latitude=$lat&longitude=$lon&timezone=auto&forecast_days=16" +
+        val report = parseForecast(fetch("https://api.open-meteo.com/v1/forecast?latitude=$lat&longitude=$lon&timezone=auto&forecast_days=16" +
             "&daily=temperature_2m_min,temperature_2m_max,precipitation_probability_max,weather_code,sunrise,sunset"))
         synchronized(recent) { recent[key] = Instant.now() to report; if (recent.size > 20) recent.remove(recent.keys.first()) }
         return report

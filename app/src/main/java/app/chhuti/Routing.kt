@@ -28,6 +28,8 @@ private const val WALK_KM = 1.6
 internal const val GAP_METERS = 350.0
 
 fun guess(mode: String, from: Place, to: Place): Leg {
+    // Nobody drives this far between two stops of one day. Three hours cover the airports at both ends.
+    if (from.distance(to) > Router.MAX_KM) return Leg("flight", (from.distance(to) / 750 * 60 + 180).roundToInt(), from.distance(to), routed = false)
     val km = from.distance(to) * 1.35
     val minutes = if (mode == "walk") km / 4.5 * 60 else km / (if (km < 12) 22 else 48) * 60 + 4
     return Leg(mode, minutes.roundToInt().coerceAtLeast(1), km, routed = false)
@@ -68,7 +70,7 @@ internal fun decodeShape(text: String): List<Pair<Double, Double>> = buildList {
  * The default server is run by FOSSGIS for the OpenStreetMap community. Its policy allows light use only, so requests
  * are made one at a time, once per pair of places, and only for a day somebody opened.
  */
-internal class Router(private val cache: File, private val server: String = BuildConfig.ROUTING_URL, private val fetch: suspend (String) -> JsonObject = ::fetchData) {
+internal class Router(private val cache: File, private val server: String = BuildConfig.ROUTING_URL, private val fetch: Fetch = ::fetchData) {
     private val turn = Mutex()
     private var known: MutableMap<String, SavedLeg>? = null
     private var lastRequest = 0L

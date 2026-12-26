@@ -115,5 +115,6 @@ internal enum class Phase { BEFORE, DURING, AFTER }
     val state = (shelf as? Shelf.Open)?.state ?: return null
     val trip = state.trips.find { it.id == id }
     val link = state.links[id]
-    return remember(trip, link) { trip?.let { TripView(stage, it, link, stage.home.rates.known()?.taka.orEmpty()) } }
+    val rates by stage.home.rates.table.collectAsState()
+    return remember(stage, trip, link, rates) { trip?.let { TripView(stage, it, link, rates?.taka.orEmpty()) } }
 }

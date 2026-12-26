@@ -186,8 +186,10 @@ private fun androidx.compose.foundation.lazy.LazyListScope.guides(list: List<Gui
 
 // Search
 
-@Composable internal fun PlaceSearch(title: String, near: Place?, close: () -> Unit, pick: (Place) -> Unit) = Sheet(title, close) {
-    val atlas = stage().atlas
+/** [ideas] are shown before anything is typed. */
+@Composable internal fun PlaceSearch(title: String, near: Place?, close: () -> Unit, ideas: List<Place> = emptyList(), pick: (Place) -> Unit) = Sheet(title, close) {
+    val stage = stage()
+    val atlas = stage.atlas
     var text by rememberSaveable { mutableStateOf("") }
     var world by remember { mutableStateOf<List<Place>?>(null) }
     var failed by remember { mutableStateOf(false) }
@@ -201,10 +203,11 @@ private fun androidx.compose.foundation.lazy.LazyListScope.guides(list: List<Gui
         busy = text.trim().length >= 3 && pin == null
         if (!busy) return@LaunchedEffect
         delay(500)
-        try { world = findPlaces(text, near, atlas).filterNot { found -> known.any { it.sameAs(found) } } } catch (_: IOException) { failed = true } finally { busy = false }
+        try { world = findPlaces(text, near, atlas, stage.home.fetch).filterNot { found -> known.any { it.sameAs(found) } } } catch (_: IOException) { failed = true } finally { busy = false }
     }
     Input(t(R.string.search_label), text, limit = 120, icon = Icons.Rounded.Search, help = t(R.string.search_help)) { text = it }
     if (pin != null) Line(t(R.string.use_coordinates), detail = pin.name, icon = Icons.Rounded.PinDrop) { pick(pin) }
+    if (text.isBlank()) ideas.forEach { place -> PlaceLine(place) { pick(place) } }
     known.forEach { place -> PlaceLine(place) { pick(place) } }
     if (busy) LinearProgressIndicator(Modifier.fillMaxWidth())
     if (failed) Banner(t(R.string.search_failed), tone = Tone.WARN, action = t(R.string.try_again)) { again++ }

@@ -166,6 +166,10 @@ fun Trip.cityOn(date: String): Place? = days.find { it.date == date }?.city ?: b
 /** Consecutive days in the same city, in order. */
 data class Stay(val city: Place?, val first: Int, val last: Int, val arriveBy: String)
 
+/** The night after the last day somewhere is spent in the next city, except at the end of the trip. Null when no night is spent there. */
+fun Trip.nights(stay: Stay): Pair<String, String>? =
+    (days[stay.first].date to days[minOf(stay.last + 1, days.lastIndex)].date).takeIf { it.first < it.second }
+
 fun Trip.stays(): List<Stay> = buildList {
     days.forEachIndexed { i, day ->
         val city = day.city ?: basePlace()
@@ -184,8 +188,11 @@ private fun Guide.plan(dates: List<String>): List<Stop> {
     return chosen.mapIndexed { i, point -> Stop(stop(point), dates[minOf(i / perDay, dates.lastIndex)], slots[i % perDay], point.minutes) }
 }
 
-fun Trip.withGuide(guide: Guide): Trip =
-    copy(destination = guide.place, countryId = guide.country, stops = (stops + guide.plan(days.map { it.date })).ordered())
+fun Trip.withGuide(guide: Guide): Trip = copy(destination = guide.place, countryId = guide.country).withPlacesFrom(guide, days.map { it.date })
+
+/** Adds a guide's places to some days, leaving out those the trip already has. */
+fun Trip.withPlacesFrom(guide: Guide, dates: List<String>): Trip =
+    copy(stops = (stops + guide.plan(dates).filter { new -> stops.none { it.place.sameAs(new.place) } }).ordered())
 
 /** Shares the days between the cities. Earlier cities get the extra ones. */
 fun Trip.withRoute(route: GuideRoute, atlas: Atlas): Trip {
@@ -196,7 +203,7 @@ fun Trip.withRoute(route: GuideRoute, atlas: Atlas): Trip {
     cities.forEachIndexed { i, guide ->
         val length = days.size / cities.size + if (i < days.size % cities.size) 1 else 0
         next = next.assignCity(from, from + length - 1, guide.place, if (i == 0) "" else route.mode)
-        next = next.copy(stops = (next.stops + guide.plan(days.subList(from, from + length).map { it.date })).ordered())
+        next = next.withPlacesFrom(guide, days.subList(from, from + length).map { it.date })
         from += length
     }
     return next
