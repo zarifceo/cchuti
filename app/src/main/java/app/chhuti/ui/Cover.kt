@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.BiasAlignment
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.unit.min
 import java.io.File
@@ -109,8 +110,9 @@ private val tiles = listOf(Color(0xFF0B7A75) to Color(0xFF5CC8B8), Color(0xFFD85
 
 @Composable internal fun KindTile(kind: String, seed: String, modifier: Modifier = Modifier.fillMaxSize()) {
     val (deep, soft) = tiles[Math.floorMod(seed.hashCode(), tiles.size)]
-    BoxWithConstraints(modifier.background(Brush.linearGradient(listOf(soft, deep))), Alignment.Center) {
-        Icon(kindIcon(kind), null, Modifier.size(min(maxWidth, maxHeight) * 0.42f), tint = Color.White.copy(alpha = 0.92f))
+    BoxWithConstraints(modifier.background(Brush.linearGradient(listOf(soft, deep)))) {
+        // On a large tile words often stand below, so the sign moves up.
+        Icon(kindIcon(kind), null, Modifier.align(if (maxHeight > 130.dp) BiasAlignment(0f, -0.4f) else Alignment.Center).size(min(maxWidth, maxHeight) * 0.42f), tint = Color.White.copy(alpha = 0.92f))
     }
 }
 
@@ -137,13 +139,16 @@ private val tiles = listOf(Color(0xFF0B7A75) to Color(0xFF5CC8B8), Color(0xFFD85
 internal val shade = Brush.verticalGradient(0f to Color.Black.copy(alpha = 0.16f), 0.4f to Color.Black.copy(alpha = 0.04f), 1f to Color.Black.copy(alpha = 0.24f))
 
 /**
- * For the white words at the foot of a cover. The ground darkens before the first line, however tall the words get, so
- * they stay readable on any picture. [clear] keeps them away from what sits at the top of the cover.
+ * For the white words at the foot of a cover. The ground is dark enough before the first line, however tall the words get,
+ * so they stay readable on any picture. The fade begins well above the words and gathers slowly, so no edge can be seen.
+ * [clear] keeps the words away from what sits at the top of the cover.
  */
 internal fun Modifier.caption(clear: Dp = 32.dp): Modifier = fillMaxWidth().drawBehind {
-    val from = (clear - 32.dp).toPx()
-    val solid = ((clear - 4.dp).toPx() - from) / (size.height - from).coerceAtLeast(1f)
-    drawRect(Brush.verticalGradient(0f to Color.Transparent, solid.coerceIn(0.01f, 0.9f) to Color.Black.copy(alpha = 0.56f), 1f to Color.Black.copy(alpha = 0.74f), startY = from, endY = size.height), Offset(0f, from), Size(size.width, size.height - from))
+    val from = (clear - 120.dp).toPx()
+    val tall = (size.height - from).coerceAtLeast(1f)
+    val solid = (((clear - 4.dp).toPx() - from) / tall).coerceIn(0.01f, 0.9f)
+    fun dark(alpha: Float) = Color.Black.copy(alpha = alpha)
+    drawRect(Brush.verticalGradient(0f to Color.Transparent, solid * 0.25f to dark(0.05f), solid * 0.5f to dark(0.18f), solid * 0.75f to dark(0.37f), solid to dark(0.53f), 1f to dark(0.72f), startY = from, endY = size.height), Offset(0f, from), Size(size.width, tall))
 }.padding(top = clear)
 
 // The drawn landscapes. Everything comes from the place's name, so it always looks the same.
