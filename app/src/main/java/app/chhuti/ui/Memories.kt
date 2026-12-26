@@ -166,7 +166,7 @@ import java.io.IOException
 
 @Composable private fun TripStamp(country: String, date: String) {
     val ink = MaterialTheme.colorScheme.primary
-    Column(Modifier.graphicsLayer { rotationZ = -7f }.border(2.dp, ink, MaterialTheme.shapes.small).padding(3.dp).border(1.dp, ink, MaterialTheme.shapes.extraSmall).padding(horizontal = 12.dp, vertical = 7.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+    Column(Modifier.padding(start = 6.dp, top = 6.dp, bottom = 6.dp).graphicsLayer { rotationZ = -7f }.border(2.dp, ink, MaterialTheme.shapes.small).padding(3.dp).border(1.dp, ink, MaterialTheme.shapes.extraSmall).padding(horizontal = 12.dp, vertical = 7.dp), horizontalAlignment = Alignment.CenterHorizontally) {
         Text(country, color = ink, style = MaterialTheme.typography.titleSmall)
         Text(date, color = ink, style = MaterialTheme.typography.labelSmall)
     }
