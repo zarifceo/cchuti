@@ -11,6 +11,9 @@ const BODY = 6_200_000
 const FILE_TOKENS = 60_000
 /** Above 100,000 tokens everything costs five times as much. */
 const LONG_TOKENS = 95_000
+/** A post of thirty busy days needs about half of this. More waits for a person, so that nobody's post eats up the day's budget. */
+const REVIEW_TOKENS = 30_000
+const REVIEW_PHOTOS = 8
 const KEY_MINUTES = 5
 
 const status = {
@@ -99,14 +102,23 @@ export async function handle(req, env, { send = fetch, model, now = Date.now } =
     return Array.isArray(found) ? found[0] : found
   }
 
-  /** What a review is about, and whether this person may ask for it. */
+  /** New posts wait for anybody's review. What reports have hidden is only looked at again by the scheduled one, not whenever its author asks. */
+  const waits = (item, person) => item?.status === "review" || person === null && item?.status === "hidden"
+
+  /** What a review is about, and whether this person may ask for it. Answers with the state when there is nothing to decide here. */
   async function reviewed(ctx, person) {
     const item = await reviewItem(ctx)
     if (!item || person && item.author !== person) throw new Stop("bad_request")
-    if (item.status !== "review") return item.status
+    if (!waits(item, person)) return item.status
     const { author: _author, status: _status, id: _id, photos, ...content } = item
+    const pictures = Array.isArray(photos) ? photos : []
+    // Never decided by its first half. It stays as it is until a person has read it, and costs nothing.
+    if (tokensOf(JSON.stringify(content)) > REVIEW_TOKENS || pictures.length > REVIEW_PHOTOS) {
+      console.warn("astra review", ctx.kind, ctx.id, "is too long and waits for a person")
+      return item.status
+    }
     ctx.item = content
-    ctx.files = await Promise.all((Array.isArray(photos) ? photos : []).slice(0, 8).map(async path => {
+    ctx.files = await Promise.all(pictures.map(async path => {
       if (typeof path !== "string" || !/^[\w/-]+\.(jpe?g|png|webp)$/i.test(path)) throw new Stop("bad_request")
       const photo = await send(`${env.project}/storage/v1/object/public/community/${path}`, { signal: AbortSignal.timeout(10_000) })
       if (!photo.ok) throw new Stop("ai_unavailable")
@@ -187,7 +199,11 @@ export async function handle(req, env, { send = fetch, model, now = Date.now } =
           add(used, answer.usage)
           spent += cost(answer.usage)
           console.log("astra", name, part === action ? "" : "words", ((now() - asking) / 1000).toFixed(1) + " s", answer.usage?.output_tokens, "tokens")
-          if (answer.stop_reason === "refusal") throw new Stop("refused")
+          if (answer.stop_reason === "refusal") {
+            // Only the kind. A kind that keeps coming back on ordinary trips is a mistake in our own question.
+            console.error("astra", name, "refused", answer.stop_details?.category ?? "no category")
+            throw new Stop("refused")
+          }
           try {
             // "max_tokens" and "schema_enforcement_failed" both leave half an answer that must not be read.
             if (answer.stop_reason !== "end_turn") throw new Unusable(answer.stop_reason)
@@ -211,8 +227,8 @@ export async function handle(req, env, { send = fetch, model, now = Date.now } =
       }
       // Two reviews of one post may run at once. The first to finish decides.
       if (name === "review") {
-        const status = (await reviewItem(ctx))?.status
-        if (status !== "review") result = { status: status ?? result.status, reason: "" }
+        const item = await reviewItem(ctx)
+        if (!waits(item, person)) result = { status: item?.status ?? result.status, reason: "" }
         else await server("chhuti_review_set", { kind: ctx.kind, id: ctx.id, status: result.status, reason: result.reason })
       }
       return reply({ result, left: await settle(false) })

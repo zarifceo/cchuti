@@ -264,7 +264,7 @@ test("A free day gets something from a full one, and phrases are in the language
 })
 
 test("Places the model set aside stay out, and prices that don't match their column are dropped", async () => {
-  const layout = { wish: "", skip: ["p2"], days: [{ date: days[0].date, idea: "", stops: [{ id: "p1", time: "09:00", minutes: 60 }, { id: "p2", time: "11:00", minutes: 60 }] }], unmet: "" }
+  const layout = { wish: [], skip: ["p2"], days: [{ date: days[0].date, idea: "", stops: [{ id: "p1", time: "09:00", minutes: 60 }, { id: "p2", time: "11:00", minutes: 60 }] }], unmet: "" }
   const w = world()
   const usual = w.model
   w.model = () => { const client = usual(); let first = true; return { messages: { ...client.messages, create: async (...all) => {
@@ -464,6 +464,50 @@ test("The scheduled job may bring its key the way new keys travel, and two revie
   w.send = (url, options) => url.endsWith("chhuti_review_get") && reads++ ? Response.json({ ...post, status: "blocked" }) : send(url, options)
   assert.equal((await ask({ action: "review", ...inputs.review }, w)).result.status, "blocked")
   assert.ok(!w.seen.rpc.some(([name]) => name === "chhuti_review_set"))
+})
+
+test("What reports have hidden is reviewed again by the scheduled job only", async () => {
+  const post = { id: POST, author: ME, status: "hidden", title: "Tips", body: "Nice", photos: [], reports: ["spam", "rude", "spam"] }
+  const review = { action: "review", ...inputs.review }
+  const job = world({ post })
+  assert.equal((await ask(review, job, { token: "server" })).result.status, "live")
+  assert.deepEqual(frames(job.seen.asked[0]).post.reports, post.reports)
+  assert.equal(job.seen.rpc.find(([name]) => name === "chhuti_review_set")[1].status, "live")
+  // Its author can't ask until it comes out right.
+  const author = world({ post })
+  assert.deepEqual(await ask(review, author), { status: 200, result: { status: "hidden", reason: "" }, left: null })
+  assert.equal(author.seen.asked.length, 0)
+  // Three reports arrive while the author's own review is still thinking.
+  let reads = 0
+  const w = world({ post: { ...post, status: "review" } })
+  const send = w.send
+  w.send = (url, options) => url.endsWith("chhuti_review_get") && reads++ ? Response.json(post) : send(url, options)
+  assert.equal((await ask(review, w)).result.status, "hidden")
+  assert.ok(!w.seen.rpc.some(([name]) => name === "chhuti_review_set"))
+})
+
+test("A post too long for one review waits for a person, whole and without a bill", async t => {
+  const warn = console.warn
+  console.warn = () => {}
+  t.after(() => { console.warn = warn })
+  const review = { action: "review", ...inputs.review }
+  const post = { id: POST, author: ME, status: "review", title: "Around the world", body: "Nice", photos: [] }
+  const trip = (count, word) => Array.from({ length: count }, (_, i) => `${word} ${i}`)
+  for (const long of [{ words: trip(4000, "Somewhere quiet") }, { words: trip(2000, "নিরিবিলি একটা জায়গা") }, { photos: Array(9).fill(`${ME}/a.jpg`) }]) for (const status of ["review", "hidden"]) {
+    const w = world({ post: { ...post, ...long, status } })
+    assert.deepEqual(await ask(review, w, { token: "server" }), { status: 200, result: { status, reason: "" }, left: null })
+    assert.deepEqual([w.seen.asked.length, w.seen.photos, w.seen.rpc.map(([name]) => name)], [0, 0, ["chhuti_review_get"]])
+  }
+  // Thirty full days in Bengali with the longest story still go through, down to the last word.
+  const words = [...trip(180, "নিরিবিলি একটা জায়গা, কক্সবাজার"), "শেষ কথা"]
+  const w = world({ post: { ...post, body: "ক".repeat(4000), words } })
+  assert.equal((await ask(review, w)).result.status, "live")
+  assert.deepEqual(frames(w.seen.asked[0]).post.words, words)
+})
+
+test("No question asks for the model's reasoning in the answer, which it declines", () => {
+  for (const [name, action] of Object.entries(actions)) for (const part of [action, ...(action.parts ? action.parts.split({ days: [{}] }, { days: [{}] }) : [])])
+    assert.doesNotMatch(part.rules, /for yourself|think (aloud|step)|your (reasoning|thoughts|thinking)|scratch/i, name)
 })
 
 test("Half a character can't break the request", () => {
