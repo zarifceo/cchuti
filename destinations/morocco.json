@@ -1,0 +1,191 @@
+{
+  "id": "morocco",
+  "iso": "MA",
+  "name": "Morocco",
+  "nameBn": "মরক্কো",
+  "facts": {
+    "currency": "MAD",
+    "callingCode": "+212",
+    "plugs": "C, E",
+    "volts": "220 V",
+    "drivesOn": "right",
+    "emergency": [
+      {
+        "label": "Police",
+        "number": "190",
+        "labelBn": "পুলিশ"
+      },
+      {
+        "label": "Ambulance and fire",
+        "number": "150",
+        "labelBn": "অ্যাম্বুলেন্স ও ফায়ার সার্ভিস"
+      },
+      {
+        "label": "Gendarmerie, outside cities",
+        "number": "177",
+        "labelBn": "জঁদারমেরি (শহরের বাইরে)"
+      }
+    ],
+    "mission": {
+      "name": "Embassy of Bangladesh, Rabat",
+      "address": "19 Rue Bani Bouayach, Souissi, 10100 Rabat",
+      "phone": "+212 5 37 76 67 31",
+      "url": "https://rabat.mofa.gov.bd/pages/static-pages/contact-us-e07xav-6ae1b7925f8380a72a5ccd1d"
+    },
+    "sources": [
+      {
+        "title": "GOV.UK travel advice: Morocco, getting help",
+        "url": "https://www.gov.uk/foreign-travel-advice/morocco/getting-help",
+        "checkedOn": "2026-12-26"
+      },
+      {
+        "title": "GOV.UK travel advice: Morocco, safety and security (photography and drone rules)",
+        "url": "https://www.gov.uk/foreign-travel-advice/morocco/safety-and-security",
+        "checkedOn": "2026-12-26"
+      },
+      {
+        "title": "Jardin Majorelle: official site, tickets online only",
+        "url": "https://www.jardinmajorelle.com/en/",
+        "checkedOn": "2026-12-26"
+      },
+      {
+        "title": "Embassy of Bangladesh, Rabat: address and phone",
+        "url": "https://rabat.mofa.gov.bd/pages/static-pages/contact-us-e07xav-6ae1b7925f8380a72a5ccd1d",
+        "checkedOn": "2026-12-26"
+      }
+    ]
+  },
+  "guides": [
+    {
+      "id": "marrakesh",
+      "name": "Marrakesh",
+      "nameBn": "মারাকেশ",
+      "lat": 31.6295,
+      "lon": -7.9811,
+      "zone": "Africa/Casablanca",
+      "airport": "RAK",
+      "themes": [
+        "culture",
+        "shopping",
+        "food",
+        "city"
+      ],
+      "days": 3,
+      "tagline": "Red walls & a storytellers' square",
+      "taglineBn": "লাল দেয়াল আর গল্পকথকদের চত্বর",
+      "season": "March to May, or October to November, for warm days and cool nights",
+      "seasonBn": "মার্চ থেকে মে কিংবা অক্টোবর-নভেম্বর; দিনে হালকা গরম, রাতে ঠান্ডা",
+      "bestMonths": [
+        3,
+        4,
+        5,
+        10,
+        11
+      ],
+      "food": "tanjia, lamb slow-cooked in hammam embers, with mint tea.",
+      "foodBn": "হাম্মামের আঁচে ধীরে রান্না হওয়া ভেড়ার মাংস তানজিয়া, সঙ্গে পুদিনার চা।",
+      "halal": "Meat sold in Marrakesh is halal as a rule; some hotels and restaurants serve alcohol, so choose a café without it if you prefer.",
+      "halalBn": "মারাকেশে মাংস সাধারণত হালাল; কিছু হোটেল-রেস্তোরাঁয় অ্যালকোহল থাকে, এড়াতে চাইলে অ্যালকোহল ছাড়া ক্যাফে বেছে নিন।",
+      "note": "Photographing military or political sites is illegal, and flying a drone needs permission first. Ask before taking anyone's picture, especially a child's.",
+      "noteBn": "সামরিক বা রাজনৈতিক স্থাপনার ছবি তোলা বেআইনি, ড্রোন ওড়াতেও আগে অনুমতি লাগে। কারও ছবি তোলার আগে জিজ্ঞেস করুন, বিশেষ করে শিশুদের।",
+      "places": [
+        {
+          "id": "koutoubia-mosque",
+          "name": "Koutoubia Mosque",
+          "nameBn": "কুতুবিয়া মসজিদ",
+          "lat": 31.62375,
+          "lon": -7.99336,
+          "kind": "mosque",
+          "minutes": 45,
+          "tip": "Its minaret is a handy compass anywhere in the old city; go in to pray, or sit in the rose gardens behind.",
+          "tipBn": "পুরোনো শহরের যেখানেই থাকুন, এর মিনার দেখে দিক চেনা যায়; নামাজ পড়তে ভেতরে যান, কিংবা পেছনের গোলাপবাগানে বসুন।",
+          "osm": "relation/12255861"
+        },
+        {
+          "id": "saadian-tombs",
+          "name": "Saadian Tombs",
+          "nameBn": "সাদিয়ান সমাধি",
+          "lat": 31.61726,
+          "lon": -7.98855,
+          "kind": "landmark",
+          "minutes": 60,
+          "tip": "Most of the queue is for the Hall of Twelve Columns, so see the quieter second chamber and the tiled garden graves first.",
+          "tipBn": "লাইনের বেশির ভাগটাই বারো স্তম্ভের হলের জন্য, তাই আগে নিরিবিলি দ্বিতীয় কক্ষ আর বাগানের টালি বসানো কবরগুলো দেখে নিন।",
+          "osm": "relation/15662474"
+        },
+        {
+          "id": "jemaa-el-fnaa",
+          "name": "Jemaa el-Fnaa",
+          "nameBn": "জামা আল-ফনা চত্বর",
+          "lat": 31.62579,
+          "lon": -7.98886,
+          "kind": "square",
+          "minutes": 150,
+          "tip": "Arrive at dusk, when the food stalls light up, and agree a price before any photo, henna or tune, even a friendly offer.",
+          "tipBn": "সন্ধ্যা নামার মুখে যান, তখন খাবারের দোকানে আলো জ্বলে; ছবি, মেহেদি বা গান, যত আন্তরিকভাবেই ডাকুক, আগে দাম ঠিক করে নিন।",
+          "osm": "way/1205420793"
+        },
+        {
+          "id": "ben-youssef-madrasa",
+          "name": "Ben Youssef Madrasa",
+          "nameBn": "বেন ইউসুফ মাদরাসা",
+          "lat": 31.63199,
+          "lon": -7.98604,
+          "kind": "landmark",
+          "minutes": 75,
+          "tip": "Up in the students' tiny cells, small windows frame the carved courtyard without the crowd below.",
+          "tipBn": "ওপরতলায় ছাত্রদের ছোট ছোট কুঠুরি; সেখানকার জানালা দিয়ে নিচের ভিড় এড়িয়ে কারুকাজ করা উঠানটা দেখা যায়।",
+          "osm": "relation/1770461"
+        },
+        {
+          "id": "souk-semmarine",
+          "name": "Souk Semmarine",
+          "nameBn": "সুক সেমারিন",
+          "lat": 31.62792,
+          "lon": -7.98809,
+          "kind": "market",
+          "minutes": 120,
+          "tip": "Use this covered lane as your spine, then try one side alley at a time for leather, lamps, slippers and dyed wool.",
+          "tipBn": "ছাদঢাকা এই গলিটাকে মূল পথ ধরুন, তারপর একেকবার একেকটা পাশগলিতে ঢুকুন; মিলবে চামড়া, লন্ঠন, চটি আর রঙিন উল।",
+          "osm": "way/47205589"
+        },
+        {
+          "id": "bahia-palace",
+          "name": "Bahia Palace",
+          "nameBn": "বাহিয়া প্রাসাদ",
+          "lat": 31.62163,
+          "lon": -7.98194,
+          "kind": "palace",
+          "minutes": 90,
+          "tip": "Look up, because the painted cedar ceilings are the real treasure; the planted courtyard is a good place to rest.",
+          "tipBn": "ওপরে তাকান, রং করা সিডার কাঠের ছাদগুলোই আসল সম্পদ; জিরিয়ে নিতে পারেন গাছপালায় ভরা উঠানে।",
+          "osm": "relation/7117612"
+        },
+        {
+          "id": "jardin-majorelle",
+          "name": "Jardin Majorelle",
+          "nameBn": "মাজোরেল উদ্যান",
+          "lat": 31.64147,
+          "lon": -8.00291,
+          "kind": "park",
+          "minutes": 90,
+          "tip": "Tickets are sold only online, so book on the garden's own site before you come, and pick an early slot for quieter paths.",
+          "tipBn": "টিকিট শুধু অনলাইনেই মেলে, তাই আসার আগে উদ্যানের নিজস্ব সাইট থেকে কেটে নিন; সকালের স্লট নিলে পথগুলো ফাঁকা পাবেন।",
+          "osm": "way/41922120"
+        },
+        {
+          "id": "menara-gardens",
+          "name": "Menara Gardens",
+          "nameBn": "মেনারা উদ্যান",
+          "lat": 31.61411,
+          "lon": -8.01917,
+          "kind": "park",
+          "minutes": 75,
+          "tip": "Bring bread and fruit for a picnic under the olive trees; on clear winter days the Atlas snow shows behind the pool.",
+          "tipBn": "জলপাইগাছের নিচে পিকনিকের জন্য রুটি আর ফল নিয়ে যান; শীতের পরিষ্কার দিনে জলাধারের পেছনে অ্যাটলাস পর্বতের বরফ দেখা যায়।",
+          "osm": "way/26724062"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,273 @@
+{
+  "id": "cambodia",
+  "iso": "KH",
+  "name": "Cambodia",
+  "nameBn": "কম্বোডিয়া",
+  "facts": {
+    "currency": "KHR",
+    "callingCode": "+855",
+    "plugs": "A, C, G",
+    "volts": "230 V",
+    "drivesOn": "right",
+    "emergency": [
+      { "label": "Police", "labelBn": "পুলিশ", "number": "117" },
+      { "label": "Fire", "labelBn": "ফায়ার সার্ভিস", "number": "118" },
+      { "label": "Ambulance", "labelBn": "অ্যাম্বুলেন্স", "number": "119" },
+      { "label": "Tourist police, Phnom Penh", "labelBn": "ট্যুরিস্ট পুলিশ, নমপেন", "number": "+855 12 942 484" }
+    ],
+    "mission": {
+      "name": "Embassy of Bangladesh, Bangkok (covers Cambodia)",
+      "address": "47/8 Ekamai Soi 30, Sukhumvit 63, Bangkok 10110, Thailand",
+      "phone": "+66 2 390 5107",
+      "url": "https://bangkok.mofa.gov.bd/pages/static-pages/695266af35ce18e1c05aac7c"
+    },
+    "sources": [
+      { "title": "GOV.UK travel advice: getting help in Cambodia", "url": "https://www.gov.uk/foreign-travel-advice/cambodia/getting-help", "checkedOn": "2026-12-26" },
+      { "title": "Embassy of Bangladesh, Bangkok: contact", "url": "https://bangkok.mofa.gov.bd/pages/static-pages/695266af35ce18e1c05aac7c", "checkedOn": "2026-12-26" },
+      { "title": "Embassy of Bangladesh, Bangkok: responsible for Thailand and Cambodia", "url": "https://bangkok.mofa.gov.bd/pages/static-pages/695266b535ce18e1c05aae3b", "checkedOn": "2026-12-26" },
+      { "title": "Angkor Enterprise: visitor code of conduct", "url": "https://www.angkorenterprise.gov.kh/en/visitor-code-of-conduct", "checkedOn": "2026-12-26" },
+      { "title": "Angkor Enterprise: official Angkor pass", "url": "https://www.angkorenterprise.gov.kh/en", "checkedOn": "2026-12-26" },
+      { "title": "GOV.UK travel advice: warnings for Cambodia", "url": "https://www.gov.uk/foreign-travel-advice/cambodia", "checkedOn": "2026-12-26" }
+    ]
+  },
+  "guides": [
+    {
+      "id": "siem-reap",
+      "name": "Siem Reap",
+      "nameBn": "সিয়েম রিপ",
+      "lat": 13.3633,
+      "lon": 103.8564,
+      "zone": "Asia/Phnom_Penh",
+      "airport": "SAI",
+      "themes": ["culture", "nature", "family"],
+      "days": 3,
+      "tagline": "Angkor sunrises & stilt villages",
+      "taglineBn": "আংকরের সূর্যোদয় আর খুঁটির ওপরের গ্রাম",
+      "season": "November to February for cooler temple mornings",
+      "seasonBn": "নভেম্বর থেকে ফেব্রুয়ারি, সকালে মন্দির ঘুরতে তখন গরম কম লাগে",
+      "bestMonths": [11, 12, 1, 2],
+      "food": "fish amok, a mild coconut curry, around the Old Market.",
+      "foodBn": "ওল্ড মার্কেটের আশপাশে ফিশ আমক, নারকেলের দুধে রান্না করা হালকা মসলার মাছের তরকারি।",
+      "halal": "Cham Muslim families run halal kitchens around Neakmah Mosque, close to the Old Market.",
+      "halalBn": "ওল্ড মার্কেটের কাছে নেয়ামাহ মসজিদের আশপাশে চাম মুসলিম পরিবারগুলোর হালাল খাবারের দোকান আছে।",
+      "note": "Land crossings with Thailand were suspended in December 2026, so check before planning that route. At Angkor, cover shoulders and knees, and buy the pass from Angkor Enterprise.",
+      "noteBn": "২০২৬ সালের ডিসেম্বরে থাইল্যান্ড-কম্বোডিয়া স্থলসীমান্তে পারাপার স্থগিত ছিল, তাই ওই পথে যাওয়ার আগে খোঁজ নিন। আংকরে কাঁধ ও হাঁটু ঢাকা পোশাক পরুন, আর পাস কিনুন আংকর এন্টারপ্রাইজ থেকে।",
+      "places": [
+        {
+          "id": "angkor-wat",
+          "name": "Angkor Wat",
+          "nameBn": "আংকর ওয়াট",
+          "lat": 13.41252,
+          "lon": 103.86659,
+          "kind": "temple",
+          "minutes": 180,
+          "tip": "For sunrise, stand by the left-hand pond, then go inside before the crowd does.",
+          "tipBn": "সূর্যোদয় দেখতে বাঁ দিকের পুকুরপাড়ে দাঁড়ান, তারপর ভিড় ঢোকার আগেই ভেতরে চলে যান।",
+          "osm": "way/1113380295"
+        },
+        {
+          "id": "bayon-temple",
+          "name": "Bayon Temple",
+          "nameBn": "বায়ন মন্দির",
+          "lat": 13.4412,
+          "lon": 103.85936,
+          "kind": "temple",
+          "minutes": 75,
+          "tip": "Walk around the outer gallery first; its carvings show markets, kitchens and boats.",
+          "tipBn": "আগে বাইরের বারান্দা ঘুরে দেখুন; দেয়ালের খোদাইয়ে হাটবাজার, রান্নাঘর আর নৌকার দৃশ্য আছে।",
+          "osm": "relation/6990223"
+        },
+        {
+          "id": "ta-prohm",
+          "name": "Ta Prohm",
+          "nameBn": "তা প্রোহম মন্দির",
+          "lat": 13.43495,
+          "lon": 103.88956,
+          "kind": "temple",
+          "minutes": 75,
+          "tip": "Keep to the wooden walkways; tree roots have loosened many of the stones around you.",
+          "tipBn": "কাঠের পথ ধরেই হাঁটুন; গাছের শিকড়ে চারপাশের অনেক পাথর আলগা হয়ে আছে।",
+          "osm": "relation/6987298"
+        },
+        {
+          "id": "banteay-srei",
+          "name": "Banteay Srei",
+          "nameBn": "বান্তেই স্রেই মন্দির",
+          "lat": 13.59916,
+          "lon": 103.96305,
+          "kind": "temple",
+          "minutes": 90,
+          "tip": "Morning light warms the pink sandstone and picks out its very fine carvings, so come early.",
+          "tipBn": "সকালের আলোয় আসুন; গোলাপি বেলেপাথর তখন ঝলমল করে, সূক্ষ্ম খোদাইও স্পষ্ট দেখা যায়।",
+          "osm": "way/227968458"
+        },
+        {
+          "id": "angkor-national-museum",
+          "name": "Angkor National Museum",
+          "nameBn": "আংকর জাতীয় জাদুঘর",
+          "lat": 13.36643,
+          "lon": 103.85953,
+          "kind": "museum",
+          "minutes": 105,
+          "tip": "Keep it for the hot midday hours; the galleries explain the temples you have seen.",
+          "tipBn": "দুপুরের গরমের সময়টা এখানে কাটান; যেসব মন্দির দেখে এলেন, গ্যালারিতে সেগুলোর ব্যাখ্যা পাবেন।",
+          "osm": "way/322700733"
+        },
+        {
+          "id": "old-market",
+          "name": "Old Market",
+          "nameBn": "ওল্ড মার্কেট",
+          "lat": 13.35384,
+          "lon": 103.8552,
+          "kind": "market",
+          "minutes": 75,
+          "tip": "Kampot pepper, palm sugar and krama, the checked cotton scarf, are easy gifts to carry home.",
+          "tipBn": "কাম্পটের গোলমরিচ, তালের গুড় আর গামছার মতো চেক কাপড় ক্রামা; বাড়ির জন্য সহজে নেওয়ার মতো উপহার।",
+          "osm": "way/42672882"
+        },
+        {
+          "id": "kampong-phluk",
+          "name": "Kampong Phluk",
+          "nameBn": "কম্পং ফ্লুক",
+          "lat": 13.21124,
+          "lon": 103.97387,
+          "kind": "landmark",
+          "minutes": 180,
+          "tip": "Go when the lake is high, roughly August to January, so boats reach the flooded forest.",
+          "tipBn": "মোটামুটি আগস্ট থেকে জানুয়ারির মধ্যে যান; লেকে তখন পানি বেশি, তাই নৌকায় পানিতে ডোবা বন পর্যন্ত যাওয়া যায়।",
+          "osm": "node/3976685715"
+        },
+        {
+          "id": "phare-circus",
+          "name": "Phare, The Cambodian Circus",
+          "nameBn": "ফার, দ্য কম্বোডিয়ান সার্কাস",
+          "lat": 13.35388,
+          "lon": 103.83895,
+          "kind": "activity",
+          "minutes": 75,
+          "tip": "Book ahead and sit near the centre; the story is told mostly through acrobatics.",
+          "tipBn": "আগেই টিকিট নিয়ে মাঝামাঝি আসনে বসুন; গল্পটা বলা হয় মূলত শারীরিক কসরতের মধ্য দিয়ে।",
+          "osm": "node/11209642783"
+        }
+      ]
+    },
+    {
+      "id": "phnom-penh",
+      "name": "Phnom Penh",
+      "nameBn": "নমপেন",
+      "lat": 11.5564,
+      "lon": 104.9282,
+      "zone": "Asia/Phnom_Penh",
+      "airport": "KTI",
+      "themes": ["culture", "city", "food"],
+      "days": 3,
+      "tagline": "Riverside palace & art deco market",
+      "taglineBn": "নদীর ধারের রাজপ্রাসাদ আর আর্ট ডেকো বাজার",
+      "season": "November to February for drier, cooler days",
+      "seasonBn": "নভেম্বর থেকে ফেব্রুয়ারি, তখন বৃষ্টি আর গরম দুটোই কম",
+      "bestMonths": [11, 12, 1, 2],
+      "food": "beef lok lak with pepper and lime, and fresh sugarcane juice by the river.",
+      "foodBn": "গোলমরিচ আর লেবু দিয়ে গরুর মাংসের লক লাক, আর নদীর ধারে টাটকা আখের রস।",
+      "halal": "Cham-run halal restaurants are easiest to find near Al-Serkal Mosque and in Chroy Changvar.",
+      "halalBn": "আল-সেরকাল মসজিদের কাছে আর ক্রয় চাংভার এলাকায় চাম মুসলিমদের হালাল রেস্তোরাঁ সহজে মেলে।",
+      "places": [
+        {
+          "id": "royal-palace",
+          "name": "Royal Palace",
+          "nameBn": "নমপেন রাজপ্রাসাদ",
+          "lat": 11.56377,
+          "lon": 104.93015,
+          "kind": "palace",
+          "minutes": 90,
+          "tip": "Wear sleeves and long trousers or a skirt; a scarf over bare shoulders may be refused.",
+          "tipBn": "হাতাওয়ালা জামা আর লম্বা প্যান্ট বা স্কার্ট পরুন; খোলা কাঁধে শুধু ওড়না জড়ালে ঢুকতে না-ও দিতে পারে।",
+          "osm": "way/1315431760"
+        },
+        {
+          "id": "national-museum-of-cambodia",
+          "name": "National Museum of Cambodia",
+          "nameBn": "কম্বোডিয়া জাতীয় জাদুঘর",
+          "lat": 11.56546,
+          "lon": 104.92929,
+          "kind": "museum",
+          "minutes": 75,
+          "tip": "Pause in the shaded courtyard garden between the rooms of Angkor-era statues.",
+          "tipBn": "আংকর আমলের মূর্তির ঘরগুলো দেখার ফাঁকে মাঝখানের ছায়াঘেরা বাগানে একটু জিরিয়ে নিন।",
+          "osm": "way/446075047"
+        },
+        {
+          "id": "sisowath-quay",
+          "name": "Sisowath Quay",
+          "nameBn": "সিসোওয়াথ নদীতীর",
+          "lat": 11.5655,
+          "lon": 104.93257,
+          "kind": "street",
+          "minutes": 60,
+          "tip": "Walk the riverfront before sunset, when the heat eases and local families come out.",
+          "tipBn": "সূর্যাস্তের আগে নদীর পাড়ে হাঁটুন; গরম তখন কমে, স্থানীয় পরিবারগুলোও বেড়াতে আসে।",
+          "osm": "way/1116295282"
+        },
+        {
+          "id": "tuol-sleng-genocide-museum",
+          "name": "Tuol Sleng Genocide Museum",
+          "nameBn": "তুওল স্লেং গণহত্যা জাদুঘর",
+          "lat": 11.54945,
+          "lon": 104.9176,
+          "kind": "museum",
+          "minutes": 120,
+          "tip": "Take the audio guide and go quietly; the exhibits are too upsetting for small children.",
+          "tipBn": "অডিও গাইড নিয়ে নীরবে ঘুরুন; এখানকার প্রদর্শনী ছোট শিশুদের জন্য খুবই কষ্টদায়ক।",
+          "osm": "way/173272044"
+        },
+        {
+          "id": "choeung-ek-genocidal-centre",
+          "name": "Choeung Ek Genocidal Centre",
+          "nameBn": "চোয়েং এক গণহত্যা স্মৃতিকেন্দ্র",
+          "lat": 11.48398,
+          "lon": 104.90231,
+          "kind": "landmark",
+          "minutes": 105,
+          "tip": "Stay on the marked paths and use the audio guide, which includes survivors' accounts.",
+          "tipBn": "চিহ্নিত পথ ধরে চলুন আর অডিও গাইড নিন; প্রাণে বেঁচে যাওয়া মানুষের কথা সেখানে শোনা যায়।",
+          "osm": "way/182972997"
+        },
+        {
+          "id": "russian-market",
+          "name": "Russian Market",
+          "nameBn": "রাশিয়ান মার্কেট",
+          "lat": 11.54052,
+          "lon": 104.9147,
+          "kind": "market",
+          "minutes": 75,
+          "tip": "It is hot under the low roof, so carry water; silk scarves and wood carvings are worth a look.",
+          "tipBn": "নিচু ছাদের নিচে বেশ গরম, তাই সঙ্গে পানি রাখুন; রেশমের স্কার্ফ আর কাঠের খোদাই করা জিনিস দেখার মতো।",
+          "osm": "way/377360535"
+        },
+        {
+          "id": "wat-phnom",
+          "name": "Wat Phnom",
+          "nameBn": "ওয়াট নম",
+          "lat": 11.5761,
+          "lon": 104.92321,
+          "kind": "temple",
+          "minutes": 60,
+          "tip": "Stone nagas guard the stairs up to the temple; the lawns around the hill are good for a rest.",
+          "tipBn": "পাথরের নাগমূর্তি বসানো সিঁড়ি বেয়ে মন্দিরে উঠুন; নেমে এসে টিলার চারপাশের ঘাসের মাঠে জিরিয়ে নেওয়া যায়।",
+          "osm": "way/175005909"
+        },
+        {
+          "id": "central-market",
+          "name": "Central Market",
+          "nameBn": "সেন্ট্রাল মার্কেট",
+          "lat": 11.56958,
+          "lon": 104.92108,
+          "kind": "market",
+          "minutes": 75,
+          "tip": "Pick the yellow dome as your meeting point; all four wings of the market lead back to it.",
+          "tipBn": "কেউ আলাদা হয়ে গেলে হলুদ গম্বুজের নিচে দেখা করবেন, আগেই ঠিক করে নিন; বাজারের চারটি অংশই সেখানে এসে মেশে।",
+          "osm": "way/377373297"
+        }
+      ]
+    }
+  ]
+}

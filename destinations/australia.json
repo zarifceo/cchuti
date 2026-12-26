@@ -1,0 +1,136 @@
+{
+  "id": "australia",
+  "iso": "AU",
+  "name": "Australia",
+  "nameBn": "অস্ট্রেলিয়া",
+  "facts": {
+    "currency": "AUD",
+    "callingCode": "+61",
+    "plugs": "I",
+    "volts": "230 V",
+    "drivesOn": "left",
+    "emergency": [
+      { "label": "Police, fire and ambulance", "labelBn": "পুলিশ, ফায়ার সার্ভিস ও অ্যাম্বুলেন্স", "number": "000" },
+      { "label": "Flood and storm help, New South Wales", "labelBn": "বন্যা ও ঝড়ে সহায়তা, নিউ সাউথ ওয়েলস", "number": "132 500" }
+    ],
+    "mission": {
+      "name": "Consulate General of Bangladesh, Sydney (number is for WhatsApp)",
+      "address": "Level 11, Suite 4, 99 York Street, Sydney NSW 2000, Australia",
+      "phone": "+61 480 255 628",
+      "url": "https://sydney.mofa.gov.bd/pages/static-pages/contact-the-consulate-0ebvcp-69e1885491a6f56f1fa9850c"
+    },
+    "sources": [
+      { "title": "GOV.UK travel advice: getting help in Australia", "url": "https://www.gov.uk/foreign-travel-advice/australia/getting-help", "checkedOn": "2026-12-26" },
+      { "title": "NSW Government: emergency contacts", "url": "https://www.nsw.gov.au/emergency", "checkedOn": "2026-12-26" },
+      { "title": "Consulate General of Bangladesh, Sydney: contact", "url": "https://sydney.mofa.gov.bd/pages/static-pages/contact-the-consulate-0ebvcp-69e1885491a6f56f1fa9850c", "checkedOn": "2026-12-26" }
+    ]
+  },
+  "guides": [
+    {
+      "id": "sydney",
+      "name": "Sydney",
+      "nameBn": "সিডনি",
+      "lat": -33.8688,
+      "lon": 151.2093,
+      "zone": "Australia/Sydney",
+      "airport": "SYD",
+      "themes": ["beach", "city", "nature", "family"],
+      "days": 4,
+      "tagline": "Harbour ferries & golden beaches",
+      "taglineBn": "হারবারের ফেরি আর সোনালি সৈকত",
+      "season": "September to November, or March to May, for mild sunny days",
+      "seasonBn": "সেপ্টেম্বর থেকে নভেম্বর কিংবা মার্চ থেকে মে, দিন তখন রোদেলা আর আরামদায়ক",
+      "bestMonths": [3, 4, 5, 9, 10, 11],
+      "food": "fish and chips by the harbour, or a Bangladeshi dinner in Lakemba.",
+      "foodBn": "হারবারের ধারে ফিশ অ্যান্ড চিপস, কিংবা লাকেম্বায় বাংলাদেশি রাতের খাবার।",
+      "halal": "Lakemba, around Haldon Street, is a dependable area for halal food, including Bangladeshi kitchens.",
+      "halalBn": "হালাল খাবারের জন্য হ্যালডন স্ট্রিট ঘিরে লাকেম্বা এলাকা নির্ভরযোগ্য; বাংলাদেশি রেস্তোরাঁও আছে।",
+      "places": [
+        {
+          "id": "sydney-opera-house",
+          "name": "Sydney Opera House",
+          "nameBn": "সিডনি অপেরা হাউস",
+          "lat": -33.8572,
+          "lon": 151.21512,
+          "kind": "landmark",
+          "minutes": 90,
+          "tip": "Walk all the way around it first, then join a tour or a show to see the halls inside.",
+          "tipBn": "আগে চারপাশ ঘুরে দেখুন, তারপর ভেতরের হলগুলো দেখতে কোনো ট্যুর বা শোতে যোগ দিন।",
+          "osm": "relation/9596872"
+        },
+        {
+          "id": "royal-botanic-garden",
+          "name": "Royal Botanic Garden",
+          "nameBn": "রয়্যাল বোটানিক গার্ডেন",
+          "lat": -33.86277,
+          "lon": 151.21571,
+          "kind": "park",
+          "minutes": 90,
+          "tip": "Follow the harbour path to Mrs Macquarie's Chair for the bridge and opera house together.",
+          "tipBn": "হারবারের ধারের পথ ধরে মিসেস ম্যাককোয়ারিস চেয়ার পর্যন্ত যান; সেতু আর অপেরা হাউস একসঙ্গে দেখা যায়।",
+          "osm": "relation/3744999"
+        },
+        {
+          "id": "taronga-zoo",
+          "name": "Taronga Zoo",
+          "nameBn": "টারোঙ্গা চিড়িয়াখানা",
+          "lat": -33.84383,
+          "lon": 151.24137,
+          "kind": "zoo",
+          "minutes": 240,
+          "tip": "Go by ferry from Circular Quay; the ride itself gives a wide view of the harbour.",
+          "tipBn": "সার্কুলার কি (Circular Quay) ঘাট থেকে ফেরিতে যান; যাত্রাপথেই পুরো হারবারের দৃশ্য দেখা হয়ে যায়।",
+          "osm": "way/4354532"
+        },
+        {
+          "id": "the-rocks",
+          "name": "The Rocks",
+          "nameBn": "দ্য রকস",
+          "lat": -33.85999,
+          "lon": 151.20832,
+          "kind": "street",
+          "minutes": 75,
+          "tip": "Explore the side lanes behind George Street, where market stalls set up at weekends.",
+          "tipBn": "জর্জ স্ট্রিটের পেছনের গলিগুলো ঘুরে দেখুন; সপ্তাহান্তে সেখানে বাজারের দোকান বসে।",
+          "osm": "relation/5729505"
+        },
+        {
+          "id": "bondi-beach",
+          "name": "Bondi Beach",
+          "nameBn": "বন্ডাই সৈকত",
+          "lat": -33.89231,
+          "lon": 151.27531,
+          "kind": "beach",
+          "minutes": 150,
+          "tip": "Swim only between the red and yellow flags, where lifeguards watch the water.",
+          "tipBn": "শুধু লাল-হলুদ পতাকার মাঝখানে সাঁতার কাটুন; লাইফগার্ডরা ওই অংশেই নজর রাখেন।",
+          "osm": "way/173244595"
+        },
+        {
+          "id": "haldon-street-lakemba",
+          "name": "Haldon Street, Lakemba",
+          "nameBn": "হ্যালডন স্ট্রিট, লাকেম্বা",
+          "lat": -33.91839,
+          "lon": 151.07618,
+          "kind": "street",
+          "minutes": 90,
+          "tip": "Come hungry in the evening; on set nights in Ramadan a food market takes over the street.",
+          "tipBn": "সন্ধ্যায় খালি পেটে আসুন; রমজানে নির্দিষ্ট কিছু রাতে পুরো রাস্তাজুড়ে খাবারের বাজার বসে।",
+          "osm": "way/879452515"
+        },
+        {
+          "id": "echo-point-lookout",
+          "name": "Echo Point Lookout, Blue Mountains",
+          "nameBn": "ইকো পয়েন্ট, ব্লু মাউন্টেনস",
+          "lat": -33.73272,
+          "lon": 150.31202,
+          "kind": "viewpoint",
+          "minutes": 150,
+          "tip": "Choose a clear morning and bring a jacket, as mist can hide the Three Sisters.",
+          "tipBn": "পরিষ্কার সকাল দেখে যান আর জ্যাকেট রাখুন; কুয়াশায় থ্রি সিস্টার্সের চূড়াগুলো ঢাকা পড়তে পারে।",
+          "osm": "node/20973765"
+        }
+      ]
+    }
+  ]
+}

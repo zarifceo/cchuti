@@ -1,0 +1,141 @@
+{
+  "id": "canada",
+  "iso": "CA",
+  "name": "Canada",
+  "nameBn": "কানাডা",
+  "facts": {
+    "currency": "CAD",
+    "callingCode": "+1",
+    "plugs": "A, B",
+    "volts": "120 V",
+    "drivesOn": "right",
+    "emergency": [
+      { "label": "Police, fire and ambulance", "labelBn": "পুলিশ, ফায়ার সার্ভিস ও অ্যাম্বুলেন্স", "number": "911" },
+      { "label": "City of Toronto services, not for emergencies", "labelBn": "টরন্টো সিটির সেবা, জরুরি প্রয়োজনে নয়", "number": "311" }
+    ],
+    "mission": {
+      "name": "Consulate General of Bangladesh, Toronto (number is for WhatsApp)",
+      "address": "1505-2235 Sheppard Avenue East, Atria II, Toronto, ON M2J 5B5, Canada",
+      "phone": "+1 437 873 5019",
+      "url": "https://toronto.mofa.gov.bd/pages/static-pages/695266a835ce18e1c05aa9cf"
+    },
+    "sources": [
+      { "title": "GOV.UK travel advice: getting help in Canada", "url": "https://www.gov.uk/foreign-travel-advice/canada/getting-help", "checkedOn": "2026-12-26" },
+      { "title": "City of Toronto: who to call in an emergency", "url": "https://www.toronto.ca/community-people/public-safety-alerts/who-to-call-in-an-emergency/", "checkedOn": "2026-12-26" },
+      { "title": "Consulate General of Bangladesh, Toronto: contact", "url": "https://toronto.mofa.gov.bd/pages/static-pages/695266a835ce18e1c05aa9cf", "checkedOn": "2026-12-26" },
+      { "title": "City of Toronto: Toronto Island ferry routes and schedules", "url": "https://www.toronto.ca/explore-enjoy/toronto-island-ferries/ferry-routes-schedules/", "checkedOn": "2026-12-26" },
+      { "title": "City of Toronto: Toronto Island ferry passenger information", "url": "https://www.toronto.ca/explore-enjoy/toronto-island-ferries/ferry-ticket-passenger-information/", "checkedOn": "2026-12-26" },
+      { "title": "St. Lawrence Market: opening days", "url": "https://www.stlawrencemarket.com/", "checkedOn": "2026-12-26" }
+    ]
+  },
+  "guides": [
+    {
+      "id": "toronto",
+      "name": "Toronto",
+      "nameBn": "টরন্টো",
+      "lat": 43.6532,
+      "lon": -79.3832,
+      "zone": "America/Toronto",
+      "airport": "YYZ",
+      "themes": ["city", "family", "nature", "food"],
+      "days": 4,
+      "tagline": "Lakeside skyline & Niagara day trips",
+      "taglineBn": "লেকপাড়ের শহর আর এক দিনের নায়াগ্রা ভ্রমণ",
+      "season": "June to September for warm days and island ferries",
+      "seasonBn": "জুন থেকে সেপ্টেম্বর, উষ্ণ দিন আর দ্বীপে ফেরিভ্রমণের সময়",
+      "bestMonths": [6, 7, 8, 9],
+      "food": "kacchi biryani on Danforth Avenue and maple treats at St. Lawrence Market.",
+      "foodBn": "ড্যানফোর্থ অ্যাভিনিউতে কাচ্চি বিরিয়ানি আর সেন্ট লরেন্স মার্কেটে ম্যাপলের মিষ্টি।",
+      "halal": "Halal food is easy to find, and the Bangla Town stretch of Danforth Avenue has many Bangladeshi kitchens.",
+      "halalBn": "হালাল খাবার সহজেই মেলে; ড্যানফোর্থ অ্যাভিনিউর বাংলা টাউন অংশে অনেক বাংলাদেশি রেস্তোরাঁ আছে।",
+      "note": "Centre Island ferries run only from mid-April to mid-October; in winter the boat goes to Ward's Island, about a 35-minute walk away. St. Lawrence Market is closed on Mondays.",
+      "noteBn": "সেন্টার আইল্যান্ডের ফেরি চলে শুধু এপ্রিলের মাঝামাঝি থেকে অক্টোবরের মাঝামাঝি; শীতে ফেরি যায় ওয়ার্ডস আইল্যান্ডে, সেখান থেকে হেঁটে প্রায় ৩৫ মিনিট। সেন্ট লরেন্স মার্কেট সোমবার বন্ধ থাকে।",
+      "places": [
+        {
+          "id": "centre-island",
+          "name": "Centre Island",
+          "nameBn": "সেন্টার আইল্যান্ড",
+          "lat": 43.62234,
+          "lon": -79.37832,
+          "kind": "island",
+          "minutes": 180,
+          "tip": "Take the Centre Island ferry for gardens and picnic lawns, and look back at the skyline.",
+          "tipBn": "বাগান আর পিকনিকের মাঠের জন্য সেন্টার আইল্যান্ডের ফেরিতে উঠুন, আর পেছনে ফিরে শহরের উঁচু দালানের সারি দেখুন।",
+          "osm": "way/1175136270"
+        },
+        {
+          "id": "cn-tower",
+          "name": "CN Tower",
+          "nameBn": "সিএন টাওয়ার",
+          "lat": 43.64256,
+          "lon": -79.38709,
+          "kind": "tower",
+          "minutes": 90,
+          "tip": "Choose a clear day and a slot before sunset, as low cloud can hide the whole view.",
+          "tipBn": "পরিষ্কার দিন দেখে সূর্যাস্তের আগের সময়ের টিকিট নিন; মেঘ নিচে নামলে পুরো দৃশ্যই ঢাকা পড়তে পারে।",
+          "osm": "way/32742038"
+        },
+        {
+          "id": "st-lawrence-market",
+          "name": "St. Lawrence Market",
+          "nameBn": "সেন্ট লরেন্স মার্কেট",
+          "lat": 43.64874,
+          "lon": -79.37157,
+          "kind": "market",
+          "minutes": 75,
+          "tip": "The famous sandwich here is pork; look instead for the fish, bread and fruit stalls.",
+          "tipBn": "এখানকার বিখ্যাত স্যান্ডউইচটা শূকরের মাংসের; তার বদলে মাছ, রুটি আর ফলের দোকানগুলো দেখুন।",
+          "osm": "way/24626769"
+        },
+        {
+          "id": "distillery-district",
+          "name": "Distillery District",
+          "nameBn": "ডিস্টিলারি ডিস্ট্রিক্ট",
+          "lat": 43.65033,
+          "lon": -79.3592,
+          "kind": "street",
+          "minutes": 75,
+          "tip": "The brick lanes are closed to cars, which makes this an easy wander with small children.",
+          "tipBn": "ইট বিছানো গলিতে গাড়ি চলে না, তাই ছোট শিশু নিয়েও নিশ্চিন্তে ঘোরা যায়।",
+          "osm": "way/379296804"
+        },
+        {
+          "id": "royal-ontario-museum",
+          "name": "Royal Ontario Museum",
+          "nameBn": "রয়্যাল অন্টারিও মিউজিয়াম",
+          "lat": 43.66766,
+          "lon": -79.3947,
+          "kind": "museum",
+          "minutes": 150,
+          "tip": "With children, start with the dinosaurs, then choose one gallery of world cultures.",
+          "tipBn": "সঙ্গে শিশু থাকলে ডাইনোসর দিয়ে শুরু করুন, তারপর বিশ্ব সংস্কৃতির যেকোনো একটা গ্যালারি বেছে নিন।",
+          "osm": "way/4942687"
+        },
+        {
+          "id": "dentonia-park",
+          "name": "Dentonia Park",
+          "nameBn": "ডেনটোনিয়া পার্ক",
+          "lat": 43.69363,
+          "lon": -79.29331,
+          "kind": "park",
+          "minutes": 90,
+          "tip": "The International Mother Language Day monument stands here; eat afterwards on Danforth Avenue.",
+          "tipBn": "আন্তর্জাতিক মাতৃভাষা দিবসের স্মৃতিস্তম্ভ এই পার্কেই; দেখা শেষে কাছের ড্যানফোর্থ অ্যাভিনিউতে খেয়ে নিন।",
+          "osm": "way/24787909"
+        },
+        {
+          "id": "niagara-falls",
+          "name": "Niagara Falls",
+          "nameBn": "নায়াগ্রা জলপ্রপাত",
+          "lat": 43.07841,
+          "lon": -79.07433,
+          "kind": "waterfall",
+          "minutes": 300,
+          "tip": "Follow the railing to Table Rock to stand beside the brink, and carry a rain jacket.",
+          "tipBn": "রেলিং ধরে টেবিল রক পর্যন্ত যান, সেখানে জলপ্রপাতের কিনারার পাশেই দাঁড়ানো যায়; সঙ্গে রেইনকোট রাখুন।",
+          "osm": "way/56539663"
+        }
+      ]
+    }
+  ]
+}

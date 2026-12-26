@@ -1,0 +1,314 @@
+{
+  "id": "greece",
+  "iso": "GR",
+  "name": "Greece",
+  "nameBn": "গ্রিস",
+  "facts": {
+    "currency": "EUR",
+    "callingCode": "+30",
+    "plugs": "C, F",
+    "volts": "230 V",
+    "drivesOn": "right",
+    "emergency": [
+      {
+        "label": "Any emergency",
+        "number": "112",
+        "labelBn": "যেকোনো জরুরি সেবা"
+      },
+      {
+        "label": "Police",
+        "number": "100",
+        "labelBn": "পুলিশ"
+      },
+      {
+        "label": "Ambulance",
+        "number": "166",
+        "labelBn": "অ্যাম্বুলেন্স"
+      },
+      {
+        "label": "Tourist police",
+        "number": "1571",
+        "labelBn": "ট্যুরিস্ট পুলিশ"
+      }
+    ],
+    "mission": {
+      "name": "Embassy of Bangladesh, Athens",
+      "address": "119 Marathonodromon Street, 15452 Psychiko, Athens",
+      "phone": "+30 210 672 0250",
+      "url": "https://athens.mofa.gov.bd/pages/static-pages/6952669035ce18e1c05aa148"
+    },
+    "sources": [
+      {
+        "title": "GOV.UK travel advice: Greece, getting help",
+        "url": "https://www.gov.uk/foreign-travel-advice/greece/getting-help",
+        "checkedOn": "2026-12-26"
+      },
+      {
+        "title": "Visit Greece, national tourism organisation: health and safety numbers",
+        "url": "https://www.visitgreece.gr/en/before-you-travel/health-safety",
+        "checkedOn": "2026-12-26"
+      },
+      {
+        "title": "GOV.UK travel advice: Greece, safety and security (carrying your passport)",
+        "url": "https://www.gov.uk/foreign-travel-advice/greece/safety-and-security",
+        "checkedOn": "2026-12-26"
+      },
+      {
+        "title": "Embassy of Bangladesh, Athens: address and phone",
+        "url": "https://athens.mofa.gov.bd/pages/static-pages/6952669035ce18e1c05aa148",
+        "checkedOn": "2026-12-26"
+      }
+    ]
+  },
+  "guides": [
+    {
+      "id": "athens",
+      "name": "Athens",
+      "nameBn": "এথেন্স",
+      "lat": 37.9838,
+      "lon": 23.7275,
+      "zone": "Europe/Athens",
+      "airport": "ATH",
+      "themes": [
+        "culture",
+        "city",
+        "food",
+        "family"
+      ],
+      "days": 3,
+      "tagline": "Marble ruins & rooftop evenings",
+      "taglineBn": "মার্বেলের ধ্বংসাবশেষ আর ছাদের সন্ধ্যা",
+      "season": "April to May, or late September to October, for gentler sun",
+      "seasonBn": "এপ্রিল-মে কিংবা সেপ্টেম্বরের শেষ থেকে অক্টোবর, রোদের তেজ যখন কম",
+      "bestMonths": [
+        4,
+        5,
+        9,
+        10
+      ],
+      "food": "chicken souvlaki in Monastiraki, then hot loukoumades with honey.",
+      "foodBn": "মোনাস্তিরাকিতে মুরগির সুভলাকি, তারপর মধু দেওয়া গরম লুকুমাদেস।",
+      "halal": "Pork is common on Athens grills; look for halal signs around Omonia and Psyrri, where there are Bangladeshi and Pakistani shops and kitchens.",
+      "halalBn": "এথেন্সের গ্রিলে শূকরের মাংস খুব প্রচলিত; ওমোনিয়া আর পসিরি এলাকায় হালাল লেখা দেখে বসুন, সেখানে বাংলাদেশি ও পাকিস্তানি দোকান আর হোটেল আছে।",
+      "note": "Police in Greece may ask for identification and may not accept a copy, so carry the passport itself.",
+      "noteBn": "গ্রিসে পুলিশ পরিচয়পত্র দেখতে চাইতে পারে, ফটোকপি না-ও মানতে পারে; তাই মূল পাসপোর্টই সঙ্গে রাখুন।",
+      "places": [
+        {
+          "id": "acropolis",
+          "name": "Acropolis",
+          "nameBn": "অ্যাক্রোপলিস",
+          "lat": 37.97169,
+          "lon": 23.72632,
+          "kind": "ruins",
+          "minutes": 150,
+          "tip": "Book the first or last entry slot, because the marble has no shade and gets slippery; it can shut in extreme heat.",
+          "tipBn": "প্রথম বা শেষ স্লটের টিকিট কাটুন; মার্বেলের এই চত্বরে ছায়া নেই, পা-ও পিছলে যায়, আর তীব্র গরমে বন্ধ রাখা হতে পারে।",
+          "osm": "relation/4423249"
+        },
+        {
+          "id": "acropolis-museum",
+          "name": "Acropolis Museum",
+          "nameBn": "অ্যাক্রোপলিস জাদুঘর",
+          "lat": 37.96853,
+          "lon": 23.72847,
+          "kind": "museum",
+          "minutes": 120,
+          "tip": "Look through the glass floor at the excavated streets, then go to the top gallery, turned to line up with the Parthenon.",
+          "tipBn": "কাচের মেঝের নিচে মাটি খুঁড়ে পাওয়া রাস্তাঘাট দেখুন, তারপর যান একেবারে ওপরের গ্যালারিতে, সেটি পার্থেননের সঙ্গে সমান্তরাল করে গড়া।",
+          "osm": "way/983921252"
+        },
+        {
+          "id": "monastiraki-square",
+          "name": "Monastiraki Square",
+          "nameBn": "মোনাস্তিরাকি চত্বর",
+          "lat": 37.97636,
+          "lon": 23.72595,
+          "kind": "square",
+          "minutes": 90,
+          "tip": "Browse the flea market lanes, then find a rooftop facing the lit Acropolis; many grills serve pork, so ask for chicken or lamb.",
+          "tipBn": "পুরোনো জিনিসের বাজারের গলিগুলো ঘুরে এমন কোনো ছাদে বসুন, যেখান থেকে আলোয় সাজা অ্যাক্রোপলিস দেখা যায়; অনেক গ্রিলে শূকরের মাংস থাকে, তাই মুরগি বা ভেড়ার মাংস চেয়ে নিন।",
+          "osm": "relation/6354054"
+        },
+        {
+          "id": "ancient-agora",
+          "name": "Ancient Agora",
+          "nameBn": "প্রাচীন আগোরা",
+          "lat": 37.97471,
+          "lon": 23.72249,
+          "kind": "ruins",
+          "minutes": 90,
+          "tip": "Go in for the Temple of Hephaestus, whose columns still stand on every side, then rest in the shade of the rebuilt Stoa of Attalos.",
+          "tipBn": "হেফেস্টাসের মন্দির দেখতে ঢুকুন, এর চারপাশের স্তম্ভ এখনো দাঁড়িয়ে; তারপর নতুন করে গড়া আত্তালোসের স্তোয়ার ছায়ায় জিরিয়ে নিন।",
+          "osm": "relation/13139942"
+        },
+        {
+          "id": "varvakios-market",
+          "name": "Varvakios Market",
+          "nameBn": "ভারভাকিওস বাজার",
+          "lat": 37.98037,
+          "lon": 23.72762,
+          "kind": "market",
+          "minutes": 45,
+          "tip": "See the fish hall in the morning; if raw meat puts children off, the spice and nut shops of Evripidou Street are close by.",
+          "tipBn": "সকালে মাছের হলটা দেখুন; কাঁচা মাংস দেখে বাচ্চাদের অস্বস্তি হলে কাছেই এভরিপিদু স্ট্রিটে মসলা আর বাদামের দোকান আছে।",
+          "osm": "way/152257802"
+        },
+        {
+          "id": "national-garden",
+          "name": "National Garden",
+          "nameBn": "জাতীয় উদ্যান",
+          "lat": 37.97358,
+          "lon": 23.73779,
+          "kind": "park",
+          "minutes": 60,
+          "tip": "Watch the changing of the guard on Syntagma Square, then slip in here for deep shade, a duck pond and a small playground.",
+          "tipBn": "সিনতাগমা চত্বরে প্রহরী বদল দেখে এখানে ঢুকে পড়ুন; ভেতরে ঘন ছায়া, হাঁসের পুকুর আর ছোট একটা খেলার জায়গা।",
+          "osm": "relation/11505137"
+        },
+        {
+          "id": "mount-lycabettus",
+          "name": "Mount Lycabettus",
+          "nameBn": "লিকাবেট্টাস পাহাড়",
+          "lat": 37.9819,
+          "lon": 23.74318,
+          "kind": "viewpoint",
+          "minutes": 75,
+          "tip": "By funicular or the pine path, morning is the time to go up, when the sea often shows beyond the Acropolis.",
+          "tipBn": "ফানিকুলারে কিংবা পাইনঘেরা পথ ধরে সকালেই উঠুন; তখন অ্যাক্রোপলিসের ওপারে প্রায়ই সাগর দেখা যায়।",
+          "osm": "node/3830993874"
+        },
+        {
+          "id": "temple-of-poseidon-sounion",
+          "name": "Temple of Poseidon, Sounion",
+          "nameBn": "পোসাইডনের মন্দির, সুনিও",
+          "lat": 37.65021,
+          "lon": 24.02459,
+          "kind": "ruins",
+          "minutes": 240,
+          "tip": "Take the coast road in the afternoon and stay for sunset; the cape is windy, so bring an extra layer even in summer.",
+          "tipBn": "বিকেলে সাগরপাড়ের রাস্তা ধরে যান, সূর্যাস্ত দেখে ফিরুন; অন্তরীপে জোর বাতাস, তাই গরমকালেও গায়ে দেওয়ার কিছু সঙ্গে নিন।",
+          "osm": "way/32390705"
+        }
+      ]
+    },
+    {
+      "id": "santorini",
+      "name": "Santorini",
+      "nameBn": "সান্তোরিনি",
+      "lat": 36.3932,
+      "lon": 25.4615,
+      "zone": "Europe/Athens",
+      "airport": "JTR",
+      "themes": [
+        "beach",
+        "romance",
+        "nature",
+        "culture"
+      ],
+      "days": 3,
+      "tagline": "Caldera cliffs & black-sand beaches",
+      "taglineBn": "আগ্নেয়গিরির খাড়া পাড় আর কালো বালুর সৈকত",
+      "season": "May to June, or September to October, for warm days and thinner crowds",
+      "seasonBn": "মে-জুন কিংবা সেপ্টেম্বর-অক্টোবর; রোদ ঝলমলে, ভিড়ও তুলনামূলক কম",
+      "bestMonths": [
+        5,
+        6,
+        9,
+        10
+      ],
+      "food": "tomato fritters and fava, a creamy dip of island split peas.",
+      "foodBn": "টমেটোর বড়া আর দ্বীপের হলুদ ডাল দিয়ে বানানো ঘন ফাভা।",
+      "halal": "Halal meat is hard to find on Santorini, so plan around fish, fava, salads and tomato fritters.",
+      "halalBn": "সান্তোরিনিতে হালাল মাংস পাওয়া কঠিন, তাই মাছ, ফাভা, সালাদ আর টমেটোর বড়ার ওপরই ভরসা রাখুন।",
+      "places": [
+        {
+          "id": "fira",
+          "name": "Fira",
+          "nameBn": "ফিরা",
+          "lat": 36.41492,
+          "lon": 25.43245,
+          "kind": "street",
+          "minutes": 120,
+          "tip": "The cliff path north to Firostefani has the same view with fewer people; avoid midday, when cruise groups arrive.",
+          "tipBn": "খাড়া পাড়ের পথ ধরে উত্তরে ফিরোস্তেফানির দিকে গেলে একই দৃশ্য, অথচ ভিড় কম; দুপুরে ক্রুজের দল আসে, সময়টা এড়িয়ে চলুন।",
+          "osm": "node/1842740533"
+        },
+        {
+          "id": "skaros-rock",
+          "name": "Skaros Rock",
+          "nameBn": "স্কারোস রক",
+          "lat": 36.43244,
+          "lon": 25.41822,
+          "kind": "viewpoint",
+          "minutes": 120,
+          "tip": "The path from Imerovigli is steep, loose in places and without shade; wear proper shoes, not sandals, and carry water.",
+          "tipBn": "ইমেরোভিলি থেকে নামা পথটা খাড়া, কোথাও কোথাও পাথর আলগা, ছায়াও নেই; স্যান্ডেল নয়, ভালো জুতা পরুন আর পানি সঙ্গে রাখুন।",
+          "osm": "node/295902831"
+        },
+        {
+          "id": "akrotiri-archaeological-site",
+          "name": "Akrotiri Archaeological Site",
+          "nameBn": "আক্রোতিরি প্রত্নস্থল",
+          "lat": 36.35179,
+          "lon": 25.40349,
+          "kind": "ruins",
+          "minutes": 90,
+          "tip": "A roof covers this Bronze Age town, so keep it for the hottest hours; its wall paintings hang in museums in Fira and Athens.",
+          "tipBn": "ব্রোঞ্জযুগের এই শহর এখন ছাদে ঢাকা, তাই সবচেয়ে গরম সময়টার জন্য রাখুন; এর দেয়ালচিত্রগুলো আছে ফিরা আর এথেন্সের জাদুঘরে।",
+          "osm": "way/299988161"
+        },
+        {
+          "id": "perissa-beach",
+          "name": "Perissa Beach",
+          "nameBn": "পেরিসা সৈকত",
+          "lat": 36.35233,
+          "lon": 25.47235,
+          "kind": "beach",
+          "minutes": 180,
+          "tip": "The black sand burns bare feet by noon, so bring sandals and a mat; tavernas just behind the beach serve fish and fava.",
+          "tipBn": "দুপুরে কালো বালুতে খালি পা রাখা যায় না, তাই স্যান্ডেল আর মাদুর নিন; সৈকতের ঠিক পেছনেই তাভের্নায় মাছ আর ফাভা মেলে।",
+          "osm": "relation/18717233"
+        },
+        {
+          "id": "pyrgos",
+          "name": "Pyrgos",
+          "nameBn": "পিরগোস",
+          "lat": 36.3826,
+          "lon": 25.45015,
+          "kind": "street",
+          "minutes": 75,
+          "tip": "Lanes circle up to a ruined castle with a view over the whole island, and it stays quieter than the cliff villages.",
+          "tipBn": "ঘুরে ঘুরে ওঠা গলির শেষে ভাঙা দুর্গ, সেখান থেকে পুরো দ্বীপ দেখা যায়; খাড়া পাড়ের গ্রামগুলোর চেয়ে ভিড়ও কম।",
+          "osm": "node/273819018"
+        },
+        {
+          "id": "oia-castle",
+          "name": "Oia Castle",
+          "nameBn": "ওইয়া দুর্গ",
+          "lat": 36.46019,
+          "lon": 25.37324,
+          "kind": "viewpoint",
+          "minutes": 120,
+          "tip": "Arrive two hours early for sunset space on the ruins, or watch from the quieter lanes towards the windmills.",
+          "tipBn": "সূর্যাস্তে ভাঙা দুর্গের ওপর জায়গা পেতে দুই ঘণ্টা আগে যান, নয়তো উইন্ডমিলের দিকের নিরিবিলি গলি থেকে দেখুন।",
+          "osm": "node/9979217870"
+        }
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "id": "athens-and-santorini",
+      "name": "Athens and Santorini",
+      "nameBn": "এথেন্স ও সান্তোরিনি",
+      "tagline": "Marble hills, then a volcano's rim",
+      "taglineBn": "মার্বেলের পাহাড়, তারপর আগ্নেয়গিরির কিনারা",
+      "days": 6,
+      "mode": "Ferry",
+      "guides": [
+        "athens",
+        "santorini"
+      ]
+    }
+  ]
+}

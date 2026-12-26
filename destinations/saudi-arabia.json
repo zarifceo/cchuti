@@ -1,0 +1,499 @@
+{
+  "id": "saudi-arabia",
+  "iso": "SA",
+  "name": "Saudi Arabia",
+  "nameBn": "সৌদি আরব",
+  "facts": {
+    "currency": "SAR",
+    "callingCode": "+966",
+    "plugs": "A, B, G",
+    "volts": "230 V",
+    "drivesOn": "right",
+    "emergency": [
+      {
+        "label": "Police, ambulance and fire",
+        "number": "911",
+        "labelBn": "পুলিশ, অ্যাম্বুলেন্স ও ফায়ার সার্ভিস"
+      },
+      {
+        "label": "Emergency, without a Saudi SIM",
+        "number": "112",
+        "labelBn": "জরুরি সেবা, সৌদি সিম না থাকলে"
+      },
+      {
+        "label": "Hajj and Umrah Ministry helpline",
+        "number": "1966",
+        "labelBn": "হজ ও ওমরাহ মন্ত্রণালয়ের হেল্পলাইন"
+      }
+    ],
+    "mission": {
+      "name": "Consulate General of Bangladesh, Jeddah",
+      "address": "Kilo 3, Makkah Road (behind the Mitsubishi car office), Al Nazlah District, Jeddah",
+      "phone": "+966 12 688 1740",
+      "url": "https://jeddah.mofa.gov.bd/pages/officers-profile"
+    },
+    "sources": [
+      {
+        "title": "GOV.UK travel advice: Saudi Arabia, getting help (911 and 112)",
+        "url": "https://www.gov.uk/foreign-travel-advice/saudi-arabia/getting-help",
+        "checkedOn": "2026-12-26"
+      },
+      {
+        "title": "GOV.UK travel advice: Saudi Arabia, current warnings",
+        "url": "https://www.gov.uk/foreign-travel-advice/saudi-arabia",
+        "checkedOn": "2026-12-26"
+      },
+      {
+        "title": "GOV.UK travel advice: Saudi Arabia, safety and security (dress and photography rules)",
+        "url": "https://www.gov.uk/foreign-travel-advice/saudi-arabia/safety-and-security",
+        "checkedOn": "2026-12-26"
+      },
+      {
+        "title": "Nusuk: etiquette in the Two Holy Mosques (1966 helpline)",
+        "url": "https://www.nusuk.sa/en/coming-for-umrah/haram-etiquette/",
+        "checkedOn": "2026-12-26"
+      },
+      {
+        "title": "Visit Saudi: Makkah, questions and answers (access for Muslims only, permits)",
+        "url": "https://www.visitsaudi.com/en/makkah",
+        "checkedOn": "2026-12-26"
+      },
+      {
+        "title": "Visit Saudi: Madinah, questions and answers (restricted sacred areas, Rawdah permit)",
+        "url": "https://www.visitsaudi.com/en/madinah",
+        "checkedOn": "2026-12-26"
+      },
+      {
+        "title": "Saudi eVisa terms and conditions (Makkah, Madinah and the Hajj season)",
+        "url": "https://visa.visitsaudi.com/Home/TermsConditions",
+        "checkedOn": "2026-12-26"
+      },
+      {
+        "title": "Nusuk: Umrah journey and permit",
+        "url": "https://www.nusuk.sa/en/umrah/",
+        "checkedOn": "2026-12-26"
+      },
+      {
+        "title": "Nusuk: praying in the Rawdah",
+        "url": "https://www.nusuk.sa/en/rawdah/",
+        "checkedOn": "2026-12-26"
+      },
+      {
+        "title": "Consulate General of Bangladesh, Jeddah: officers and phone numbers",
+        "url": "https://jeddah.mofa.gov.bd/pages/officers-profile",
+        "checkedOn": "2026-12-26"
+      },
+      {
+        "title": "Bangladesh Public Procurement Authority: notice giving the Jeddah consulate's address",
+        "url": "https://bangla.bppa.gov.bd/advertisement-services/details-7513.html",
+        "checkedOn": "2026-12-26"
+      }
+    ]
+  },
+  "guides": [
+    {
+      "id": "makkah",
+      "name": "Makkah",
+      "nameBn": "মক্কা",
+      "lat": 21.4225,
+      "lon": 39.8262,
+      "zone": "Asia/Riyadh",
+      "airport": "JED",
+      "themes": [
+        "faith",
+        "culture",
+        "family"
+      ],
+      "days": 4,
+      "tagline": "The Kaaba, Hira & the plain of Arafat",
+      "taglineBn": "কাবা শরিফ, হেরা গুহা আর আরাফাতের ময়দান",
+      "season": "November to February for cooler days of tawaf and walking",
+      "seasonBn": "নভেম্বর থেকে ফেব্রুয়ারি, গরম কম বলে তাওয়াফ আর হাঁটাহাঁটিতে কষ্টও কম",
+      "bestMonths": [
+        11,
+        12,
+        1,
+        2
+      ],
+      "food": "saleeg, the creamy rice of the Hejaz, or a Bengali fish curry in Misfalah.",
+      "foodBn": "হেজাজের দুধে রাঁধা নরম ভাত সালিগ, কিংবা মিসফালাহর বাঙালি হোটেলে মাছের ঝোল।",
+      "halal": "Food sold in Makkah is halal, and Bangladeshi kitchens are easy to find in Misfalah, just south of the Haram.",
+      "halalBn": "মক্কায় বিক্রি হওয়া খাবার হালাল; হারামের দক্ষিণ পাশের মিসফালাহ এলাকায় বাংলাদেশি হোটেলও সহজেই পাওয়া যায়।",
+      "note": "Only Muslims may enter Makkah. Umrah needs a permit booked through Nusuk, and visit-visa holders may not enter or stay in the city around the Hajj season. Check current official travel advice and your flight's status before you book.",
+      "noteBn": "মক্কায় শুধু মুসলিমরাই ঢুকতে পারেন। ওমরাহর জন্য নুসুক থেকে অনুমতি নিতে হয়, আর হজ মৌসুমে ভিজিট ভিসায় মক্কায় ঢোকা বা থাকা যায় না। বুকিংয়ের আগে সর্বশেষ সরকারি ভ্রমণ সতর্কতা আর ফ্লাইটের অবস্থা দেখে নিন।",
+      "places": [
+        {
+          "id": "masjid-al-haram",
+          "name": "Masjid al-Haram",
+          "nameBn": "মসজিদুল হারাম",
+          "lat": 21.42456,
+          "lon": 39.82487,
+          "kind": "mosque",
+          "minutes": 240,
+          "tip": "Before you go in, agree a meeting point outside by gate number, because it is easy to lose one another in the crowd.",
+          "tipBn": "ভেতরে ঢোকার আগেই গেট নম্বর ধরে বাইরে মিলিত হওয়ার একটা জায়গা ঠিক করে নিন; ভিড়ে একে অন্যকে হারিয়ে ফেলা খুব সহজ।",
+          "osm": "relation/1472531"
+        },
+        {
+          "id": "ibrahim-al-khalil-road",
+          "name": "Ibrahim Al Khalil Road",
+          "nameBn": "ইব্রাহিম খলিল রোড",
+          "lat": 21.41365,
+          "lon": 39.82213,
+          "kind": "street",
+          "minutes": 60,
+          "tip": "Bangladeshi kitchens around Misfalah serve rice, bhorta and fish curry; go a little after prayer time, once the rush has passed.",
+          "tipBn": "মিসফালাহর বাংলাদেশি হোটেলগুলোতে ভাত, ভর্তা আর মাছের ঝোল মেলে; নামাজের একটু পরে যান, ততক্ষণে ভিড় কমে আসে।",
+          "osm": "way/1375572932"
+        },
+        {
+          "id": "jabal-al-nour",
+          "name": "Jabal al-Nour (Cave of Hira)",
+          "nameBn": "জাবালে নুর (হেরা গুহা)",
+          "lat": 21.45778,
+          "lon": 39.85973,
+          "kind": "landmark",
+          "minutes": 180,
+          "tip": "The climb to the Cave of Hira is steep and unshaded; start just after Fajr, with water and good shoes, and take it slowly.",
+          "tipBn": "হেরা গুহায় ওঠার পথ খাড়া, ছায়াও নেই; ফজরের পরপরই রওনা দিন, সঙ্গে রাখুন পানি আর ভালো জুতা, উঠুন ধীরে ধীরে।",
+          "osm": "node/1236462393"
+        },
+        {
+          "id": "hira-cultural-district",
+          "name": "Hira Cultural District",
+          "nameBn": "হেরা কালচারাল ডিস্ট্রিক্ট",
+          "lat": 21.45685,
+          "lon": 39.86845,
+          "kind": "museum",
+          "minutes": 120,
+          "tip": "At the foot of Jabal al-Nour; its exhibition on revelation suits children and elders who cannot manage the climb.",
+          "tipBn": "জাবালে নুরের পাদদেশেই; যে শিশু বা প্রবীণেরা পাহাড়ে উঠতে পারবেন না, তাঁরা এখানে ওহি নাজিলের প্রদর্শনী ঘুরে দেখতে পারেন।",
+          "osm": "way/1431652560"
+        },
+        {
+          "id": "jabal-al-rahmah",
+          "name": "Jabal al-Rahmah, Arafat",
+          "nameBn": "জাবালে রহমত, আরাফাত",
+          "lat": 21.3548,
+          "lon": 39.9841,
+          "kind": "landmark",
+          "minutes": 75,
+          "tip": "Ask your ziyarat driver to include Masjid Namirah, Muzdalifah and Mina, which lie on the way back to the city.",
+          "tipBn": "জিয়ারতের গাড়িচালককে মসজিদে নামিরা, মুজদালিফা আর মিনাও ঘুরিয়ে আনতে বলুন; শহরে ফেরার পথেই এগুলো পড়ে।",
+          "osm": "node/1236463804"
+        },
+        {
+          "id": "jabal-thawr",
+          "name": "Jabal Thawr",
+          "nameBn": "জাবালে সওর",
+          "lat": 21.377,
+          "lon": 39.84987,
+          "kind": "landmark",
+          "minutes": 60,
+          "tip": "The Prophet (peace be upon him) sheltered in the cave on top during the Hijrah; if the climb is too much, see the exhibition at the foot.",
+          "tipBn": "হিজরতের সময় চূড়ার গুহাটিতে আশ্রয় নিয়েছিলেন মহানবী (সা.); পাহাড়ে ওঠা কষ্টকর মনে হলে পাদদেশে হিজরতের প্রদর্শনীটি দেখুন।",
+          "osm": "node/1236462352"
+        },
+        {
+          "id": "jannat-al-mualla",
+          "name": "Jannat al-Mu'alla",
+          "nameBn": "জান্নাতুল মুয়াল্লা",
+          "lat": 21.43689,
+          "lon": 39.82898,
+          "kind": "landmark",
+          "minutes": 60,
+          "tip": "Khadijah (RA) is buried here; the gates are often shut, so give salam from outside the wall and walk on to nearby Masjid al-Jinn.",
+          "tipBn": "এখানে শায়িত আছেন হজরত খাদিজা (রা.); ফটক প্রায়ই বন্ধ থাকে, তাই দেয়ালের বাইরে থেকে সালাম দিয়ে হেঁটে কাছের মসজিদে জিনে যান।",
+          "osm": "relation/6046910"
+        },
+        {
+          "id": "masjid-aisha",
+          "name": "Masjid Aisha, Al-Taneem",
+          "nameBn": "মসজিদে আয়েশা, তানঈম",
+          "lat": 21.46771,
+          "lon": 39.80137,
+          "kind": "mosque",
+          "minutes": 60,
+          "tip": "Many pilgrims staying in the city enter ihram here; travel light, as the washrooms and changing areas can be crowded.",
+          "tipBn": "মক্কায় অবস্থানরত অনেকেই এখান থেকে ইহরাম বাঁধেন; অজুখানা আর কাপড় বদলানোর জায়গায় ভিড় হতে পারে, তাই হালকা ব্যাগ নিয়ে যান।",
+          "osm": "way/431611519"
+        }
+      ]
+    },
+    {
+      "id": "madinah",
+      "name": "Madinah",
+      "nameBn": "মদিনা",
+      "lat": 24.4672,
+      "lon": 39.6111,
+      "zone": "Asia/Riyadh",
+      "airport": "MED",
+      "themes": [
+        "faith",
+        "culture",
+        "family"
+      ],
+      "days": 3,
+      "tagline": "The Prophet's city & early mosques",
+      "taglineBn": "নবীজির শহর আর ইসলামের প্রথম দিকের মসজিদ",
+      "season": "November to February for gentle walking weather",
+      "seasonBn": "নভেম্বর থেকে ফেব্রুয়ারি, হেঁটে জিয়ারতের মতো আরামের আবহাওয়া",
+      "bestMonths": [
+        11,
+        12,
+        1,
+        2
+      ],
+      "food": "ajwa dates, and fresh mint tea along Quba Avenue.",
+      "foodBn": "আজওয়া খেজুর আর কুবা অ্যাভিনিউয়ে বসে তাজা পুদিনার চা।",
+      "halal": "Food sold in Madinah is halal, and Bangladeshi and Pakistani kitchens are within walking distance of the Prophet's Mosque.",
+      "halalBn": "মদিনায় বিক্রি হওয়া খাবার হালাল; মসজিদে নববি থেকে হাঁটাপথেই বাংলাদেশি আর পাকিস্তানি হোটেল আছে।",
+      "note": "Al-Masjid an-Nabawi and certain other sacred areas in the centre are for Muslims only. Praying in the Rawdah needs a slot booked in advance through Nusuk. Check current official travel advice and your flight's status before you book.",
+      "noteBn": "মসজিদে নববিসহ মদিনার কেন্দ্রের কিছু পবিত্র এলাকায় শুধু মুসলিমরাই ঢুকতে পারেন। রিয়াজুল জান্নাহয় নামাজ পড়তে হলে নুসুক থেকে আগেই সময় বুক করতে হয়। বুকিংয়ের আগে সর্বশেষ সরকারি ভ্রমণ সতর্কতা আর ফ্লাইটের অবস্থা দেখে নিন।",
+      "places": [
+        {
+          "id": "al-masjid-an-nabawi",
+          "name": "Al-Masjid an-Nabawi",
+          "nameBn": "মসজিদে নববি",
+          "lat": 24.46868,
+          "lon": 39.61116,
+          "kind": "mosque",
+          "minutes": 240,
+          "tip": "Book your Rawdah slot on Nusuk early, confirm it in the app during the two days before, and arrive half an hour ahead.",
+          "tipBn": "রিয়াজুল জান্নাহর স্লট নুসুকে আগেভাগে বুক করুন, আগের দুই দিনের মধ্যে অ্যাপে নিশ্চিত করুন, আর সময়ের আধা ঘণ্টা আগে পৌঁছান।",
+          "osm": "way/461699097"
+        },
+        {
+          "id": "jannat-al-baqi",
+          "name": "Jannat al-Baqi",
+          "nameBn": "জান্নাতুল বাকি",
+          "lat": 24.46675,
+          "lon": 39.61617,
+          "kind": "landmark",
+          "minutes": 45,
+          "tip": "Many of the Prophet's family and companions rest here; gates open only after certain prayers, and women usually give salam from outside.",
+          "tipBn": "মহানবী (সা.)-এর পরিবারের অনেকে আর বহু সাহাবি এখানে শায়িত; নির্দিষ্ট কিছু নামাজের পরই ফটক খোলে, নারীরা সাধারণত বাইরে থেকেই সালাম দেন।",
+          "osm": "way/65541621"
+        },
+        {
+          "id": "as-safiyyah-museum-and-park",
+          "name": "As-Safiyyah Museum and Park",
+          "nameBn": "আস-সাফিয়্যাহ জাদুঘর ও পার্ক",
+          "lat": 24.46376,
+          "lon": 39.61099,
+          "kind": "museum",
+          "minutes": 90,
+          "tip": "Rest in the garden, then go below it to the museum on creation and the prophets, a short walk south of the Prophet's Mosque.",
+          "tipBn": "বাগানে একটু জিরিয়ে তার নিচের জাদুঘরে নামুন, সেখানে সৃষ্টির শুরু আর নবীদের কাহিনি; মসজিদে নববি থেকে দক্ষিণে অল্প হাঁটাপথ।",
+          "osm": "way/1357107466"
+        },
+        {
+          "id": "quba-mosque",
+          "name": "Quba Mosque",
+          "nameBn": "মসজিদে কুবা",
+          "lat": 24.43942,
+          "lon": 39.61746,
+          "kind": "mosque",
+          "minutes": 75,
+          "tip": "Make wudu at your hotel before you leave, as the hadith about Quba describes; soon after sunrise the courtyards are calm.",
+          "tipBn": "কুবায় নামাজের হাদিসে যেমন আছে, হোটেল থেকেই অজু করে বের হন; সূর্য ওঠার কিছু পরে গেলে চত্বর শান্ত পাবেন।",
+          "osm": "relation/18051738"
+        },
+        {
+          "id": "quba-avenue",
+          "name": "Quba Avenue",
+          "nameBn": "কুবা অ্যাভিনিউ",
+          "lat": 24.45263,
+          "lon": 39.61057,
+          "kind": "street",
+          "minutes": 75,
+          "tip": "Walk this pedestrian street back towards the Prophet's Mosque; cafés and stalls line it, and carts carry anyone who is tired.",
+          "tipBn": "হাঁটার এই পথ ধরে মসজিদে নববির দিকে ফিরুন; দুই পাশে ক্যাফে আর দোকান, কেউ ক্লান্ত হলে গলফ কার্টও আছে।",
+          "osm": "way/1458227268"
+        },
+        {
+          "id": "masjid-al-qiblatayn",
+          "name": "Masjid al-Qiblatayn",
+          "nameBn": "মসজিদে কিবলাতাইন",
+          "lat": 24.48416,
+          "lon": 39.57886,
+          "kind": "mosque",
+          "minutes": 45,
+          "tip": "The qibla changed from Jerusalem to Makkah during a prayer here; come between congregations, when there is room to look around.",
+          "tipBn": "এখানে নামাজের মধ্যেই কিবলা বায়তুল মুকাদ্দাস থেকে কাবার দিকে বদলে যায়; দুই জামাতের মাঝের সময়ে যান, তখন ঘুরে দেখার জায়গা থাকে।",
+          "osm": "way/66510098"
+        },
+        {
+          "id": "the-seven-mosques",
+          "name": "The Seven Mosques",
+          "nameBn": "সাত মসজিদ (খন্দক)",
+          "lat": 24.47721,
+          "lon": 39.59497,
+          "kind": "mosque",
+          "minutes": 60,
+          "tip": "The Battle of the Trench was fought here, though the ditch is long gone; ask your driver which mosques are open, and expect steps.",
+          "tipBn": "খন্দকের যুদ্ধ হয়েছিল এই এলাকাতেই, তবে পরিখাটি আর নেই; কোন কোন মসজিদ খোলা আছে, চালকের কাছে জেনে নিন, কিছু সিঁড়িও ভাঙতে হবে।",
+          "osm": "way/1544963301"
+        },
+        {
+          "id": "martyrs-of-uhud",
+          "name": "Martyrs of Uhud",
+          "nameBn": "ওহুদের শহীদদের কবরস্থান",
+          "lat": 24.50374,
+          "lon": 39.61175,
+          "kind": "landmark",
+          "minutes": 75,
+          "tip": "Hamzah (RA) and other martyrs of Uhud are buried here; the low Archers' Hill beside it helps children picture the battle.",
+          "tipBn": "হজরত হামজা (রা.)-সহ ওহুদের শহীদেরা এখানে শায়িত; পাশের নিচু তীরন্দাজ টিলা দেখিয়ে বাচ্চাদের যুদ্ধের কথা বোঝানো সহজ।",
+          "osm": "way/444240032"
+        }
+      ]
+    },
+    {
+      "id": "jeddah",
+      "name": "Jeddah",
+      "nameBn": "জেদ্দা",
+      "lat": 21.4858,
+      "lon": 39.1925,
+      "zone": "Asia/Riyadh",
+      "airport": "JED",
+      "themes": [
+        "culture",
+        "city",
+        "food",
+        "family"
+      ],
+      "days": 3,
+      "tagline": "Coral-stone lanes & Red Sea sunsets",
+      "taglineBn": "প্রবাল-পাথরের বাড়ির গলি আর লোহিত সাগরের সূর্যাস্ত",
+      "season": "November to March for evenings by the sea",
+      "seasonBn": "নভেম্বর থেকে মার্চ, সন্ধ্যাগুলো সাগরপাড়ে কাটানোর জন্য",
+      "bestMonths": [
+        11,
+        12,
+        1,
+        2,
+        3
+      ],
+      "food": "fried Red Sea fish with sayadieh, rice browned with onions.",
+      "foodBn": "লোহিত সাগরের ভাজা মাছ আর পেঁয়াজে রাঁধা বাদামি ভাত সায়াদিয়া।",
+      "halal": "Food sold in Jeddah is halal, from the fish market kitchens to the mall food courts.",
+      "halalBn": "জেদ্দায় বিক্রি হওয়া খাবার হালাল, মাছবাজারের রান্নাঘর থেকে শপিং মলের ফুড কোর্ট পর্যন্ত।",
+      "note": "Clothing must be loose and cover the elbows and below the knees. Do not photograph government buildings or palaces, or people without their consent. Check current official travel advice and your flight's status before you book.",
+      "noteBn": "পোশাক ঢিলেঢালা হতে হবে, কনুই আর হাঁটুর নিচ পর্যন্ত ঢাকা থাকতে হবে। সরকারি ভবন ও প্রাসাদের ছবি তুলবেন না, আর মানুষের ছবি তুলতে অনুমতি নিন। বুকিংয়ের আগে সর্বশেষ সরকারি ভ্রমণ সতর্কতা আর ফ্লাইটের অবস্থা দেখে নিন।",
+      "places": [
+        {
+          "id": "nassif-house",
+          "name": "Nassif House",
+          "nameBn": "নাসিফ হাউস",
+          "lat": 21.48396,
+          "lon": 39.18767,
+          "kind": "landmark",
+          "minutes": 60,
+          "tip": "Locals once called it the house with the tree; find the old neem outside, then look up at the carved wooden rawashin windows.",
+          "tipBn": "একসময় লোকে একে বলত গাছওয়ালা বাড়ি; বাইরের পুরোনো নিমগাছটা খুঁজে নিন, তারপর ওপরে তাকিয়ে দেখুন কাঠের কারুকাজ করা রওয়াশিন জানালা।",
+          "osm": "node/2520141053"
+        },
+        {
+          "id": "souq-al-alawi",
+          "name": "Souq Al Alawi",
+          "nameBn": "সুক আল আলাউই",
+          "lat": 21.48462,
+          "lon": 39.18826,
+          "kind": "market",
+          "minutes": 90,
+          "tip": "Follow this old pilgrim lane through Al-Balad towards Bab Makkah, stopping for coffee and oud; it is liveliest in the evening.",
+          "tipBn": "আল-বালাদের ভেতর দিয়ে হাজিদের এই পুরোনো পথ ধরে বাব মক্কার দিকে হাঁটুন, পথে কফি আর উদের দোকান; সন্ধ্যায় সবচেয়ে জমজমাট।",
+          "osm": "way/45204112"
+        },
+        {
+          "id": "bab-makkah",
+          "name": "Bab Makkah",
+          "nameBn": "বাব মক্কা",
+          "lat": 21.48526,
+          "lon": 39.1927,
+          "kind": "landmark",
+          "minutes": 45,
+          "tip": "Pilgrims once left the walled town for Makkah through this gate; the market lanes just inside sell spices, nuts and dates.",
+          "tipBn": "একসময় এই ফটক দিয়েই প্রাচীরঘেরা শহর ছেড়ে হাজিরা মক্কার পথে রওনা হতেন; ভেতরের বাজারের গলিতে মসলা, বাদাম আর খেজুর মেলে।",
+          "osm": "way/1159257405"
+        },
+        {
+          "id": "central-fish-market",
+          "name": "Central Fish Market",
+          "nameBn": "কেন্দ্রীয় মাছবাজার",
+          "lat": 21.48896,
+          "lon": 39.17284,
+          "kind": "market",
+          "minutes": 75,
+          "tip": "Watch the noisy fish auction, then pick one by eye at the stalls and have a kitchen close by fry it and serve it with rice.",
+          "tipBn": "মাছের নিলামের হাঁকডাক দেখুন, তারপর দোকান ঘুরে নিজে মাছ বেছে নিন; কাছের রান্নাঘরে ভেজে ভাতের সঙ্গে দেবে।",
+          "osm": "node/3633214635"
+        },
+        {
+          "id": "fakieh-aquarium",
+          "name": "Fakieh Aquarium",
+          "nameBn": "ফকিহ অ্যাকুয়ারিয়াম",
+          "lat": 21.57229,
+          "lon": 39.10937,
+          "kind": "zoo",
+          "minutes": 120,
+          "tip": "A cool break from the midday heat; show children the Red Sea tanks first, so they know which fish live just off the shore.",
+          "tipBn": "দুপুরের গরমে ঠান্ডা একটা আশ্রয়; বাচ্চাদের আগে লোহিত সাগরের ট্যাংকগুলো দেখান, তাহলে কাছের সাগরে কোন মাছ থাকে তা চিনবে।",
+          "osm": "node/2891554426"
+        },
+        {
+          "id": "king-fahds-fountain",
+          "name": "King Fahd's Fountain",
+          "nameBn": "কিং ফাহাদ ফোয়ারা",
+          "lat": 21.51566,
+          "lon": 39.14505,
+          "kind": "landmark",
+          "minutes": 45,
+          "tip": "Go after dark, when the jet is lit, and keep upwind, because the spray can drift a long way across the corniche.",
+          "tipBn": "অন্ধকার নামলে যান, তখন ফোয়ারায় আলো জ্বলে; বাতাস যেদিক থেকে আসে সেদিকে দাঁড়ান, কারণ পানির ছাঁট অনেক দূর উড়ে যায়।",
+          "osm": "node/3098654094"
+        },
+        {
+          "id": "jeddah-waterfront",
+          "name": "Jeddah Waterfront",
+          "nameBn": "জেদ্দা ওয়াটারফ্রন্ট",
+          "lat": 21.59892,
+          "lon": 39.10638,
+          "kind": "park",
+          "minutes": 120,
+          "tip": "Bring a mat in the late afternoon; the promenade has lawns, play areas and toilets, and families stay well into the night.",
+          "tipBn": "শেষ বিকেলে মাদুর নিয়ে যান; সাগরপাড়ের পথের ধারে ঘাসের চত্বর, খেলার জায়গা আর টয়লেট আছে, পরিবারগুলো অনেক রাত পর্যন্ত থাকে।",
+          "osm": "way/627246744"
+        },
+        {
+          "id": "al-rahmah-mosque",
+          "name": "Al Rahmah Mosque",
+          "nameBn": "আর-রহমাহ মসজিদ",
+          "lat": 21.64871,
+          "lon": 39.10083,
+          "kind": "mosque",
+          "minutes": 45,
+          "tip": "Often called the Floating Mosque, it stands on pillars over the sea; many families come here to pray Maghrib at sunset.",
+          "tipBn": "ভাসমান মসজিদ নামেই বেশি পরিচিত, দাঁড়িয়ে আছে সাগরে পোঁতা খুঁটির ওপর; সূর্যাস্তে অনেকে পরিবার নিয়ে মাগরিব পড়তে আসেন।",
+          "osm": "node/539501874"
+        }
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "id": "makkah-and-madinah",
+      "name": "Makkah and Madinah",
+      "nameBn": "মক্কা ও মদিনা",
+      "tagline": "Umrah in Makkah, then ziyarat in Madinah",
+      "taglineBn": "মক্কায় ওমরাহ, তারপর মদিনায় জিয়ারত",
+      "days": 8,
+      "mode": "Train",
+      "guides": [
+        "makkah",
+        "madinah"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,151 @@
+{
+  "id": "usa",
+  "iso": "US",
+  "name": "United States",
+  "nameBn": "যুক্তরাষ্ট্র",
+  "facts": {
+    "currency": "USD",
+    "callingCode": "+1",
+    "plugs": "A, B",
+    "volts": "120 V",
+    "drivesOn": "right",
+    "emergency": [
+      { "label": "Police, fire and ambulance", "labelBn": "পুলিশ, ফায়ার সার্ভিস ও অ্যাম্বুলেন্স", "number": "911" },
+      { "label": "New York City services, not for emergencies", "labelBn": "নিউইয়র্ক সিটির সেবা, জরুরি প্রয়োজনে নয়", "number": "311" }
+    ],
+    "mission": {
+      "name": "Consulate General of Bangladesh, New York",
+      "address": "31-10 37th Avenue, Suite 201, Long Island City, NY 11101, USA",
+      "phone": "+1 212 599 6767",
+      "url": "https://nycg.mofa.gov.bd/"
+    },
+    "sources": [
+      { "title": "GOV.UK travel advice: getting help in the USA", "url": "https://www.gov.uk/foreign-travel-advice/usa/getting-help", "checkedOn": "2026-12-26" },
+      { "title": "City of New York: about NYC311", "url": "https://portal.311.nyc.gov/about-nyc-311/", "checkedOn": "2026-12-26" },
+      { "title": "Consulate General of Bangladesh, New York", "url": "https://nycg.mofa.gov.bd/", "checkedOn": "2026-12-26" },
+      { "title": "National Park Service: ferries to the Statue of Liberty", "url": "https://www.nps.gov/stli/planyourvisit/directions.htm", "checkedOn": "2026-12-26" }
+    ]
+  },
+  "guides": [
+    {
+      "id": "new-york",
+      "name": "New York",
+      "nameBn": "নিউইয়র্ক",
+      "lat": 40.7128,
+      "lon": -74.006,
+      "zone": "America/New_York",
+      "airport": "JFK",
+      "themes": ["city", "culture", "shopping", "family"],
+      "days": 4,
+      "tagline": "Skyscrapers, museums & street food",
+      "taglineBn": "আকাশচুম্বী ভবন, জাদুঘর আর রাস্তার খাবার",
+      "season": "April to June, or September to October, without snow or fierce summer heat",
+      "seasonBn": "এপ্রিল থেকে জুন কিংবা সেপ্টেম্বর-অক্টোবর; তখন না বরফ, না তীব্র গরম",
+      "bestMonths": [4, 5, 6, 9, 10],
+      "food": "a halal cart platter in Midtown and fuchka in Jackson Heights.",
+      "foodBn": "মিডটাউনে হালাল কার্টের প্ল্যাটার আর জ্যাকসন হাইটসে ফুচকা।",
+      "halal": "Bangladeshi halal restaurants are easy to find in Jackson Heights, Jamaica and Kensington.",
+      "halalBn": "জ্যাকসন হাইটস, জ্যামাইকা আর কেনসিংটনে বাংলাদেশি হালাল রেস্তোরাঁ সহজেই পাবেন।",
+      "note": "Only Statue City Cruises ferries may land at Liberty and Ellis Islands, so ignore other ticket sellers at the harbour.",
+      "noteBn": "লিবার্টি ও এলিস আইল্যান্ডে ভেড়ার অনুমতি আছে শুধু স্ট্যাচু সিটি ক্রুজেসের ফেরির; ঘাটে অন্য বিক্রেতাদের এড়িয়ে চলুন।",
+      "places": [
+        {
+          "id": "statue-of-liberty",
+          "name": "Statue of Liberty",
+          "nameBn": "স্ট্যাচু অব লিবার্টি",
+          "lat": 40.68925,
+          "lon": -74.04455,
+          "kind": "landmark",
+          "minutes": 210,
+          "tip": "Take an early ferry and leave time for Ellis Island, where the same service also stops.",
+          "tipBn": "সকালের ফেরিতে উঠুন আর এলিস আইল্যান্ডের জন্য সময় রাখুন; একই ফেরি সেখানেও থামে।",
+          "osm": "way/32965412"
+        },
+        {
+          "id": "september-11-memorial",
+          "name": "9/11 Memorial",
+          "nameBn": "৯/১১ মেমোরিয়াল",
+          "lat": 40.71137,
+          "lon": -74.01327,
+          "kind": "landmark",
+          "minutes": 75,
+          "tip": "A white rose in a carved name marks that person's birthday; speak softly by the pools.",
+          "tipBn": "খোদাই করা নামে সাদা গোলাপ মানে সেদিন ওই মানুষটির জন্মদিন; জলাধারের পাশে আস্তে কথা বলুন।",
+          "osm": "way/129835611"
+        },
+        {
+          "id": "metropolitan-museum-of-art",
+          "name": "Metropolitan Museum of Art",
+          "nameBn": "মেট্রোপলিটন মিউজিয়াম অব আর্ট",
+          "lat": 40.77944,
+          "lon": -73.96338,
+          "kind": "museum",
+          "minutes": 180,
+          "tip": "Choose two or three wings, such as Egypt and Islamic art, instead of trying to see all.",
+          "tipBn": "সব দেখার চেষ্টা না করে মিসর আর ইসলামি শিল্পকলার মতো দু-তিনটি অংশ বেছে নিন।",
+          "osm": "relation/3698894"
+        },
+        {
+          "id": "central-park",
+          "name": "Central Park",
+          "nameBn": "সেন্ট্রাল পার্ক",
+          "lat": 40.78277,
+          "lon": -73.96536,
+          "kind": "park",
+          "minutes": 120,
+          "tip": "Enter at 72nd Street for Bethesda Terrace and Bow Bridge, which are a short walk apart.",
+          "tipBn": "বেথেসডা টেরেস আর বো ব্রিজ দেখতে ৭২ নম্বর স্ট্রিট দিয়ে ঢুকুন; দুটোর মাঝে অল্প একটু হাঁটাপথ।",
+          "osm": "way/427818536"
+        },
+        {
+          "id": "brooklyn-bridge",
+          "name": "Brooklyn Bridge",
+          "nameBn": "ব্রুকলিন ব্রিজ",
+          "lat": 40.70565,
+          "lon": -73.99642,
+          "kind": "bridge",
+          "minutes": 75,
+          "tip": "Start from the Brooklyn side so the Manhattan skyline stays in front of you.",
+          "tipBn": "ব্রুকলিনের দিক থেকে হাঁটা শুরু করুন, তাহলে ম্যানহাটনের উঁচু ভবনগুলো চোখের সামনেই থাকবে।",
+          "osm": "way/46177152"
+        },
+        {
+          "id": "empire-state-building",
+          "name": "Empire State Building",
+          "nameBn": "এম্পায়ার স্টেট বিল্ডিং",
+          "lat": 40.74844,
+          "lon": -73.98566,
+          "kind": "tower",
+          "minutes": 90,
+          "tip": "Book a slot before sunset to see the city by daylight and then lit up.",
+          "tipBn": "সূর্যাস্তের আগের সময়ের টিকিট নিন; শহরটা আগে দিনের আলোয়, তারপর রাতের আলোয় দেখতে পাবেন।",
+          "osm": "way/34633854"
+        },
+        {
+          "id": "diversity-plaza",
+          "name": "Diversity Plaza, Jackson Heights",
+          "nameBn": "ডাইভারসিটি প্লাজা, জ্যাকসন হাইটস",
+          "lat": 40.74722,
+          "lon": -73.89189,
+          "kind": "square",
+          "minutes": 90,
+          "tip": "Walk along 73rd Street, co-named Bangladesh Street, for fuchka, kebabs and groceries.",
+          "tipBn": "৭৩ নম্বর স্ট্রিট ধরে হাঁটুন, এর আরেক নাম ‘বাংলাদেশ স্ট্রিট’; ফুচকা, কাবাব আর দেশি সদাই মিলবে।",
+          "osm": "relation/21237406"
+        },
+        {
+          "id": "times-square",
+          "name": "Times Square",
+          "nameBn": "টাইমস স্কয়ার",
+          "lat": 40.75701,
+          "lon": -73.98597,
+          "kind": "square",
+          "minutes": 60,
+          "tip": "See it after dark from the red steps, and avoid costumed characters who expect tips.",
+          "tipBn": "সন্ধ্যার পর লাল সিঁড়িতে বসে দেখুন; ছবি তুলে বকশিশ চাওয়া সাজপোশাকের চরিত্রদের এড়িয়ে চলুন।",
+          "osm": "relation/14942838"
+        }
+      ]
+    }
+  ]
+}

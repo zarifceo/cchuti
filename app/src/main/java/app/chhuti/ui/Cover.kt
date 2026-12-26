@@ -53,14 +53,12 @@ private object Pictures {
 @Composable internal fun Cover(id: String?, seed: String, themes: List<String>, modifier: Modifier = Modifier) {
     val context = LocalContext.current
     val path = "destinations/covers/$id.webp"
-    val picture by produceState(if (id == null) null else Pictures.held(path), id) {
-        value = if (id == null) null else Pictures.held(path) ?: Pictures.cover(context, id)
-    }
+    var picture by remember(path) { mutableStateOf(Pictures.held(path)) }
+    var missing by remember(path) { mutableStateOf(id == null || Pictures.isMissing(path)) }
+    LaunchedEffect(path) { if (picture == null && !missing) { picture = Pictures.cover(context, id!!); missing = picture == null } }
     Box(modifier.clipToBounds()) {
-        val image = picture
-        if (image != null) Image(image, null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
-        else if (id == null || Pictures.isMissing(path)) Scenery(seed, themes, Modifier.fillMaxSize())
-        else Box(Modifier.fillMaxSize().background(Color(0xFF9DB8B2)))
+        picture?.let { Image(it, null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop) }
+            ?: if (missing) Scenery(seed, themes, Modifier.fillMaxSize()) else Box(Modifier.fillMaxSize().background(Color(0xFF9DB8B2)))
     }
 }
 

@@ -49,6 +49,8 @@ internal class Suggestion(
     val worth: Long?,
     val prices: Double?,
     val km: Double,
+    /** Set when a government advises against travelling to the country as a whole. */
+    val advice: TravelAdvice?,
     /** Getting there and back would take a large part of the trip. */
     val far: Boolean,
     val score: Double,
@@ -64,14 +66,15 @@ internal fun Guide.season(from: LocalDate, to: LocalDate): Season {
 
 /**
  * Puts every country in order for this group. The entry rules decide what is possible at all. Among those, an easier
- * visa, good weather, matching interests and more money left per day move a place up, and distance moves it down.
+ * visa, good weather, matching interests and more money left per day move a place up. Distance and an official warning
+ * about the whole country move it down. Places that are closed or officially advised against are never suggested.
  */
-internal fun suggest(wish: Wish, atlas: Atlas, rules: (String) -> CountryFile?, prices: Map<String, PriceLevel>, today: LocalDate, rates: Map<String, BigDecimal> = emptyMap()): List<Suggestion> {
+internal fun suggest(wish: Wish, atlas: Atlas, rules: (String) -> CountryFile?, prices: Map<String, PriceLevel>, today: LocalDate, rates: Map<String, BigDecimal> = emptyMap(), advice: Map<String, TravelAdvice> = emptyMap()): List<Suggestion> {
     val from = Dates.parse(wish.from)
     val to = Dates.parse(wish.to)
     val group = List(wish.people) { Traveller("$it", "", "Adult", if (it < wish.otherPassports) "" else "BD") }
     val start = homeAirports[wish.airport] ?: homeAirports.getValue("DAC")
-    return atlas.countries.filter { it.guides.isNotEmpty() }.map { country ->
+    return atlas.countries.filter { country -> country.guides.any { it.state == null } }.map { country ->
         val home = country.id == HOME_COUNTRY
         val visa = if (home) null else rules(country.id)?.let { VisaEngine.assess(it, from, to, group, wish.budget, today, rates = rates) }
         fun suits(guide: Guide): Double {
@@ -79,7 +82,7 @@ internal fun suggest(wish: Wish, atlas: Atlas, rules: (String) -> CountryFile?, 
             val season = when (guide.season(from, to)) { Season.GOOD -> 3.0; Season.MIXED -> 1.5; Season.POOR -> 0.0 }
             return wished + season - if (wish.days < guide.days - 1) 0.5 else 0.0
         }
-        val ranked = country.guides.sortedByDescending(::suits)
+        val ranked = country.guides.filter { it.state == null }.sortedByDescending(::suits)
         val best = ranked.first()
         val also = ranked.drop(1).filter { other -> wish.themes.isEmpty() && other.season(from, to) != Season.POOR || other.themes.any { it in wish.themes } }.take(2)
         val km = start.distance(best.place)
@@ -89,6 +92,7 @@ internal fun suggest(wish: Wish, atlas: Atlas, rules: (String) -> CountryFile?, 
         val daily = if (wish.budget <= 0 || fees == null || wish.people == 0) null else (wish.budget - fees - (fare ?: 0) * wish.people) / wish.people / wish.days
         val level = if (home) 1.0 else prices[country.iso]?.level
         val worth = if (daily != null && level != null && level > 0) (daily / level).roundToLong() else null
+        val warning = advice[country.id]?.takeIf { it.wholeCountry }
         val answer = when (visa?.fit) {
             null -> if (home) Answer.YES else Answer.UNKNOWN
             Fit.CAN_GO, Fit.TIGHT, Fit.NEEDS_RATE -> if (daily != null && daily <= 0) Answer.NO else Answer.YES
@@ -97,7 +101,7 @@ internal fun suggest(wish: Wish, atlas: Atlas, rules: (String) -> CountryFile?, 
         }
         val ease = when (visa?.country?.visa?.kind) { null -> if (home) 3.0 else 0.0; "visa_free", "on_arrival" -> 3.0; "eta" -> 2.4; "evisa" -> 2.0; else -> 1.0 }
         val money = when { worth == null -> 0.0; worth >= 5000 -> 2.0; worth >= 3000 -> 1.2; worth >= 1800 -> 0.3; worth >= 1000 -> -1.0; else -> -3.0 }
-        Suggestion(country, best, also, answer, visa, best.season(from, to), wish.themes.filter { theme -> (listOf(best) + also).any { theme in it.themes } }, daily, fare, worth, level, km, far,
-            score = suits(best) + ease + money - (if (visa?.fit == Fit.TIGHT) 1.5 else 0.0) - (if (far) 2.0 else 0.0) - km / 4000)
+        Suggestion(country, best, also, answer, visa, best.season(from, to), wish.themes.filter { theme -> (listOf(best) + also).any { theme in it.themes } }, daily, fare, worth, level, km, warning, far,
+            score = suits(best) + ease + money - (if (visa?.fit == Fit.TIGHT) 1.5 else 0.0) - (if (far) 2.0 else 0.0) - (if (warning != null) 4.0 else 0.0) - km / 4000)
     }.sortedWith(compareBy<Suggestion> { it.answer.ordinal }.thenByDescending { it.score }.thenBy { it.country.name })
 }

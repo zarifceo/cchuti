@@ -1,0 +1,186 @@
+{
+  "id": "qatar",
+  "iso": "QA",
+  "name": "Qatar",
+  "nameBn": "কাতার",
+  "facts": {
+    "currency": "QAR",
+    "callingCode": "+974",
+    "plugs": "D, G",
+    "volts": "240 V",
+    "drivesOn": "right",
+    "emergency": [
+      {
+        "label": "Police, ambulance and fire",
+        "number": "999",
+        "labelBn": "পুলিশ, অ্যাম্বুলেন্স ও ফায়ার সার্ভিস"
+      },
+      {
+        "label": "Qatar Tourism helpline",
+        "number": "106",
+        "labelBn": "কাতার ট্যুরিজমের হেল্পলাইন"
+      }
+    ],
+    "mission": {
+      "name": "Embassy of Bangladesh, Doha",
+      "address": "Building 153, Street 820, Zone 43, New Al Hilal, P.O. Box 2080, Doha",
+      "phone": "+974 4467 1927",
+      "url": "https://doha.mofa.gov.bd/pages/static-pages/6952667335ce18e1c05a9345"
+    },
+    "sources": [
+      {
+        "title": "GOV.UK travel advice: Qatar, getting help",
+        "url": "https://www.gov.uk/foreign-travel-advice/qatar/getting-help",
+        "checkedOn": "2026-12-26"
+      },
+      {
+        "title": "Visit Qatar: safety and helpline numbers",
+        "url": "https://visitqatar.com/intl-en/plan-your-trip/safety",
+        "checkedOn": "2026-12-26"
+      },
+      {
+        "title": "GOV.UK travel advice: Qatar, safety and security (dress and photography rules)",
+        "url": "https://www.gov.uk/foreign-travel-advice/qatar/safety-and-security",
+        "checkedOn": "2026-12-26"
+      },
+      {
+        "title": "Embassy of Bangladesh, Doha: address and phone",
+        "url": "https://doha.mofa.gov.bd/pages/static-pages/6952667335ce18e1c05a9345",
+        "checkedOn": "2026-12-26"
+      }
+    ]
+  },
+  "guides": [
+    {
+      "id": "doha",
+      "name": "Doha",
+      "nameBn": "দোহা",
+      "lat": 25.2854,
+      "lon": 51.531,
+      "zone": "Asia/Qatar",
+      "airport": "DOH",
+      "themes": [
+        "culture",
+        "city",
+        "family",
+        "food"
+      ],
+      "days": 3,
+      "tagline": "Souq lanes & a dhow-lined bay",
+      "taglineBn": "সুকের গলি আর ধাও নৌকার উপসাগর",
+      "season": "November to March for cool evenings outside",
+      "seasonBn": "নভেম্বর থেকে মার্চ, সন্ধ্যার ঠান্ডা হাওয়ায় বাইরে ঘোরার জন্য",
+      "bestMonths": [
+        11,
+        12,
+        1,
+        2,
+        3
+      ],
+      "food": "machboos rice and karak chai around Souq Waqif.",
+      "foodBn": "সুক ওয়াকিফের আশপাশে মসলাদার মাচবুস ভাত আর কড়ক চা।",
+      "halal": "Nearly all meat in Doha is halal, though licensed hotel restaurants may cook with alcohol, so ask there.",
+      "halalBn": "দোহায় প্রায় সব মাংসই হালাল; তবে লাইসেন্সধারী হোটেল-রেস্তোরাঁয় রান্নায় অ্যালকোহল থাকতে পারে, তাই সেখানে জিজ্ঞেস করে নিন।",
+      "note": "Cover shoulders and knees in public; government buildings, clinics and banks may turn you away otherwise. Do not photograph or film people without consent.",
+      "noteBn": "জনসমাগমের জায়গায় কাঁধ ও হাঁটু ঢেকে রাখুন; নইলে সরকারি ভবন, হাসপাতাল-ক্লিনিক বা ব্যাংকে ঢুকতে না-ও দিতে পারে। অনুমতি ছাড়া কারও ছবি বা ভিডিও তুলবেন না।",
+      "places": [
+        {
+          "id": "museum-of-islamic-art",
+          "name": "Museum of Islamic Art",
+          "nameBn": "ইসলামি শিল্পকলা জাদুঘর",
+          "lat": 25.29554,
+          "lon": 51.53942,
+          "kind": "museum",
+          "minutes": 150,
+          "tip": "Begin upstairs with the manuscripts and ceramics, then sit by the tall window that looks across the bay to West Bay's towers.",
+          "tipBn": "ওপরের তলার পাণ্ডুলিপি আর সিরামিক দিয়ে শুরু করুন; পরে লম্বা জানালার পাশে বসে দেখুন উপসাগরের ওপারে ওয়েস্ট বে এলাকার উঁচু ভবনগুলো।",
+          "osm": "relation/10671567"
+        },
+        {
+          "id": "mia-park",
+          "name": "MIA Park",
+          "nameBn": "এমআইএ পার্ক",
+          "lat": 25.29578,
+          "lon": 51.5442,
+          "kind": "park",
+          "minutes": 75,
+          "tip": "Follow the curved shore path to its far end, where the museum and the skyline fit into one photograph.",
+          "tipBn": "পানির ধার ঘেঁষা বাঁকানো পথটা ধরে শেষ মাথায় যান; সেখান থেকে জাদুঘর আর শহরের আকাশরেখা এক ছবিতেই ধরা যায়।",
+          "osm": "way/149997793"
+        },
+        {
+          "id": "souq-waqif",
+          "name": "Souq Waqif",
+          "nameBn": "সুক ওয়াকিফ",
+          "lat": 25.28823,
+          "lon": 51.53322,
+          "kind": "market",
+          "minutes": 150,
+          "tip": "The grills get busy after sunset; a side lane leads to the falcon souq, where children can see the birds up close.",
+          "tipBn": "সূর্যাস্তের পর কাবাবের চুলাগুলো জমে ওঠে; পাশের গলিতেই বাজপাখির বাজার, বাচ্চারা কাছ থেকে পাখি দেখতে পারে।",
+          "osm": "way/43688092"
+        },
+        {
+          "id": "national-museum-of-qatar",
+          "name": "National Museum of Qatar",
+          "nameBn": "কাতার জাতীয় জাদুঘর",
+          "lat": 25.28789,
+          "lon": 51.54951,
+          "kind": "museum",
+          "minutes": 150,
+          "tip": "Allow two unhurried hours; the wall-sized films are the heart of the visit, and the old palace waits at the end.",
+          "tipBn": "ধীরেসুস্থে দেখতে দুই ঘণ্টা রাখুন; দেয়ালজোড়া চলচ্চিত্রগুলোই এখানকার প্রাণ, আর একেবারে শেষে আছে পুরোনো প্রাসাদ।",
+          "osm": "way/680315530"
+        },
+        {
+          "id": "doha-corniche",
+          "name": "Doha Corniche",
+          "nameBn": "দোহা কর্নিশ",
+          "lat": 25.29146,
+          "lon": 51.53368,
+          "kind": "street",
+          "minutes": 75,
+          "tip": "Start from the Pearl Monument by the old dhow harbour as the light fades; wooden boats there take groups for short bay rides.",
+          "tipBn": "আলো কমে এলে পুরোনো ধাও ঘাটের পাশের মুক্তা-ভাস্কর্য থেকে হাঁটা শুরু করুন; সেখানকার কাঠের নৌকাগুলো দল নিয়ে উপসাগরে একটু ঘুরিয়ে আনে।",
+          "osm": "node/1666462503"
+        },
+        {
+          "id": "education-city-mosque",
+          "name": "Education City Mosque",
+          "nameBn": "এডুকেশন সিটি মসজিদ",
+          "lat": 25.31741,
+          "lon": 51.4469,
+          "kind": "mosque",
+          "minutes": 60,
+          "tip": "Five great pillars, for the five pillars of Islam, hold it up; walk around outside and read the verse carved on each.",
+          "tipBn": "ইসলামের পাঁচ স্তম্ভের প্রতীক হয়ে পাঁচটি বিশাল খুঁটি মসজিদটি ধরে রেখেছে; বাইরে ঘুরে ঘুরে প্রতিটির গায়ে খোদাই করা আয়াত পড়ুন।",
+          "osm": "relation/10740451"
+        },
+        {
+          "id": "katara-cultural-village",
+          "name": "Katara Cultural Village",
+          "nameBn": "কাতারা কালচারাল ভিলেজ",
+          "lat": 25.36091,
+          "lon": 51.52474,
+          "kind": "landmark",
+          "minutes": 120,
+          "tip": "See the blue-tiled mosque and the tall pigeon towers first, then climb the amphitheatre steps for a view of the sea.",
+          "tipBn": "আগে নীল টালির মসজিদ আর উঁচু কবুতরের মিনারগুলো দেখুন, তারপর অ্যাম্ফিথিয়েটারের সিঁড়ি বেয়ে উঠে সাগর দেখুন।",
+          "osm": "node/4773763526"
+        },
+        {
+          "id": "the-pearl-qanat-quartier",
+          "name": "Qanat Quartier, The Pearl",
+          "nameBn": "কানাত কোয়ার্টিয়ার, দ্য পার্ল",
+          "lat": 25.37768,
+          "lon": 51.54487,
+          "kind": "landmark",
+          "minutes": 90,
+          "tip": "Pastel houses and small bridges line quiet canals here, and the level paths are easy with a pushchair or tired grandparents.",
+          "tipBn": "শান্ত খালের দুই ধারে হালকা রঙের বাড়ি আর ছোট ছোট সেতু; পথ সমান, তাই স্ট্রলার বা ক্লান্ত দাদা-দাদিকে নিয়েও সহজে হাঁটা যায়।",
+          "osm": "node/9412926292"
+        }
+      ]
+    }
+  ]
+}

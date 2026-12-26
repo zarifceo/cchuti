@@ -51,6 +51,8 @@ data class Guide(
     val halalBn: String? = null,
     val note: String? = null,
     val noteBn: String? = null,
+    /** "closed" while officials keep visitors out, "advised_against" when a government advises against all travel there. The note says more. */
+    val state: String? = null,
     val places: List<GuidePlace>,
     /** Filled in by [Atlas] from the file the guide is in. */
     val country: String = "",
@@ -95,9 +97,12 @@ class Atlas(files: List<DestinationFile>) {
     val guides: List<Guide> = countries.flatMap { it.guides }
     private val byId = guides.associateBy { it.id }
     private val byIso = countries.associate { it.iso to it.id }
+    /** Ready-made journeys that can be made now. One through a closed place comes back when the place does. */
+    val routes: List<GuideRoute> = countries.flatMap { it.routes }.filter { route -> route.guides.all { byId[it]?.state == null } }
 
     fun country(id: String?): DestinationFile? = countries.find { it.id == id }
     fun countryForIso(iso: String?): String? = byIso[iso?.uppercase()]
+    fun route(id: String?): GuideRoute? = countries.firstNotNullOfOrNull { country -> country.routes.find { it.id == id } }
     fun guide(id: String?): Guide? = byId[id?.substringBefore('/')]
     fun point(place: Place): GuidePlace? = guide(place.guide)?.places?.find { it.id == place.guide?.substringAfter('/', "") }
 

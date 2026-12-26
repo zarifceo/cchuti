@@ -1,0 +1,171 @@
+{
+  "id": "singapore",
+  "iso": "SG",
+  "name": "Singapore",
+  "nameBn": "সিঙ্গাপুর",
+  "facts": {
+    "currency": "SGD",
+    "callingCode": "+65",
+    "plugs": "G",
+    "volts": "230 V",
+    "drivesOn": "left",
+    "emergency": [
+      {
+        "label": "Police",
+        "number": "999",
+        "labelBn": "পুলিশ"
+      },
+      {
+        "label": "Ambulance and fire",
+        "number": "995",
+        "labelBn": "অ্যাম্বুলেন্স ও ফায়ার সার্ভিস"
+      }
+    ],
+    "mission": {
+      "name": "Bangladesh High Commission, Singapore",
+      "address": "Jit Poh Building #04-00 & #10-00, 19 Keppel Road, Singapore 089058",
+      "phone": "+65 6255 0075",
+      "url": "https://singapore.mofa.gov.bd/pages/static-pages/6952669735ce18e1c05aa370"
+    },
+    "sources": [
+      {
+        "title": "GOV.UK travel advice: Singapore, getting help",
+        "url": "https://www.gov.uk/foreign-travel-advice/singapore/getting-help",
+        "checkedOn": "2026-12-26"
+      },
+      {
+        "title": "Bangladesh High Commission, Singapore: address and phone",
+        "url": "https://singapore.mofa.gov.bd/pages/static-pages/6952669735ce18e1c05aa370",
+        "checkedOn": "2026-12-26"
+      },
+      {
+        "title": "Health Sciences Authority, Singapore: tobacco and vaporiser rules",
+        "url": "https://www.hsa.gov.sg/tobacco-regulation/overview/",
+        "checkedOn": "2026-12-26"
+      },
+      {
+        "title": "Health Sciences Authority, Singapore: vaping enforcement",
+        "url": "https://www.hsa.gov.sg/tobacco-regulation/vaping-enforcement/",
+        "checkedOn": "2026-12-26"
+      }
+    ]
+  },
+  "guides": [
+    {
+      "id": "singapore",
+      "name": "Singapore",
+      "nameBn": "সিঙ্গাপুর",
+      "lat": 1.3521,
+      "lon": 103.8198,
+      "zone": "Asia/Singapore",
+      "airport": "SIN",
+      "themes": [
+        "city",
+        "family",
+        "food",
+        "shopping"
+      ],
+      "days": 3,
+      "tagline": "Waterfront gardens & hawkers",
+      "taglineBn": "পানির ধারের বাগান আর হকার সেন্টারের খাবার",
+      "season": "February to March for less rain",
+      "seasonBn": "ফেব্রুয়ারি থেকে মার্চ, তখন বৃষ্টি কম",
+      "bestMonths": [
+        2,
+        3
+      ],
+      "food": "kaya toast and chicken rice at a hawker centre.",
+      "foodBn": "হকার সেন্টারে কায়া টোস্ট আর চিকেন রাইস।",
+      "halal": "Look for the MUIS halal certificate at hawker stalls; Kampong Glam and Little India have many Muslim-run restaurants.",
+      "halalBn": "হকার সেন্টারে মুইসের (MUIS) হালাল সনদ দেখে দোকান বাছুন; কাম্পং গ্লাম আর লিটল ইন্ডিয়ায় মুসলিমদের রেস্তোরাঁ অনেক।",
+      "note": "Vapes are banned in Singapore: do not bring one in, even for your own use.",
+      "noteBn": "সিঙ্গাপুরে ভেপ পুরোপুরি নিষিদ্ধ; নিজের ব্যবহারের জন্যও সঙ্গে আনবেন না।",
+      "places": [
+        {
+          "id": "gardens-by-the-bay",
+          "name": "Gardens by the Bay",
+          "nameBn": "গার্ডেনস বাই দ্য বে",
+          "lat": 1.28115,
+          "lon": 103.86496,
+          "kind": "park",
+          "minutes": 180,
+          "tip": "See the two cooled domes in the midday heat, then lie on the grass under the Supertrees for the evening light show.",
+          "tipBn": "দুপুরের গরমে ঠান্ডা কাচের গম্বুজ দুটি ঘুরুন, তারপর সন্ধ্যায় সুপারট্রির নিচে ঘাসে শুয়ে আলোর শো দেখুন।",
+          "osm": "relation/10231144"
+        },
+        {
+          "id": "marina-bay-sands",
+          "name": "Marina Bay Sands",
+          "nameBn": "মেরিনা বে স্যান্ডস",
+          "lat": 1.2837,
+          "lon": 103.86072,
+          "kind": "landmark",
+          "minutes": 90,
+          "tip": "The rooftop pool is for hotel guests only, so choose the SkyPark deck, or watch the water show from the promenade.",
+          "tipBn": "ছাদের পুল শুধু হোটেলের অতিথিদের জন্য; বাকিরা স্কাইপার্ক ডেকে উঠুন, নয়তো নিচের হাঁটাপথ থেকে পানির শো দেখুন।",
+          "osm": "node/4302905987"
+        },
+        {
+          "id": "merlion-park",
+          "name": "Merlion Park",
+          "nameBn": "মারলায়ন পার্ক",
+          "lat": 1.28696,
+          "lon": 103.85446,
+          "kind": "landmark",
+          "minutes": 45,
+          "tip": "Walk over the Jubilee Bridge from the Esplanade to get the Merlion and Marina Bay Sands in the same photo.",
+          "tipBn": "এসপ্ল্যানেডের দিক থেকে জুবিলি ব্রিজ ধরে হেঁটে আসুন; এক ছবিতেই মারলায়ন আর মেরিনা বে স্যান্ডস ধরা পড়বে।",
+          "osm": "way/164881352"
+        },
+        {
+          "id": "maxwell-food-centre",
+          "name": "Maxwell Food Centre",
+          "nameBn": "ম্যাক্সওয়েল ফুড সেন্টার",
+          "lat": 1.28038,
+          "lon": 103.84471,
+          "kind": "market",
+          "minutes": 60,
+          "tip": "Locals hold a table with a packet of tissues, so do the same while you check each stall for the halal certificate.",
+          "tipBn": "স্থানীয়রা এক প্যাকেট টিস্যু রেখে টেবিল ধরে রাখেন; আপনিও তা-ই করুন, আর দোকানে হালাল সনদ আছে কি না দেখে নিন।",
+          "osm": "way/47298639"
+        },
+        {
+          "id": "sultan-mosque",
+          "name": "Sultan Mosque",
+          "nameBn": "সুলতান মসজিদ",
+          "lat": 1.30222,
+          "lon": 103.859,
+          "kind": "mosque",
+          "minutes": 60,
+          "tip": "Look for the band of glass bottle ends below the golden dome, given by poorer worshippers, then eat on Bussorah Street.",
+          "tipBn": "সোনালি গম্বুজের নিচে কাচের বোতলের তলা বসানো বেড়টা খেয়াল করুন, দরিদ্র মুসল্লিদের দান; তারপর বুসোরাহ স্ট্রিটে খেতে বসুন।",
+          "osm": "way/155990076"
+        },
+        {
+          "id": "tekka-centre",
+          "name": "Tekka Centre, Little India",
+          "nameBn": "টেকা সেন্টার, লিটল ইন্ডিয়া",
+          "lat": 1.30619,
+          "lon": 103.85061,
+          "kind": "market",
+          "minutes": 75,
+          "tip": "Join a biryani queue for lunch; Mustafa Centre, a favourite with Bangladeshi shoppers, is a walk up Serangoon Road.",
+          "tipBn": "দুপুরে বিরিয়ানির লাইনে দাঁড়ান; সেরাঙ্গুন রোড ধরে হাঁটলেই মোস্তফা সেন্টার, বাংলাদেশিদের কেনাকাটার চেনা ঠিকানা।",
+          "osm": "way/47198835"
+        },
+        {
+          "id": "universal-studios-singapore",
+          "name": "Universal Studios Singapore",
+          "nameBn": "ইউনিভার্সাল স্টুডিওস সিঙ্গাপুর",
+          "lat": 1.2542,
+          "lon": 103.82267,
+          "kind": "themepark",
+          "minutes": 360,
+          "tip": "Go on a weekday outside school holidays, start with the rides furthest in, and check height limits before promising any.",
+          "tipBn": "স্কুলের ছুটি নেই, এমন কর্মদিবসে যান; আগে একেবারে ভেতরের রাইডগুলো ধরুন, আর বাচ্চাকে কথা দেওয়ার আগে উচ্চতার সীমা দেখে নিন।",
+          "osm": "way/95756945"
+        }
+      ]
+    }
+  ]
+}

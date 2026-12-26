@@ -1,0 +1,191 @@
+{
+  "id": "oman",
+  "iso": "OM",
+  "name": "Oman",
+  "nameBn": "ওমান",
+  "facts": {
+    "currency": "OMR",
+    "callingCode": "+968",
+    "plugs": "G",
+    "volts": "240 V",
+    "drivesOn": "right",
+    "emergency": [
+      {
+        "label": "Police, ambulance and fire",
+        "number": "9999",
+        "labelBn": "পুলিশ, অ্যাম্বুলেন্স ও ফায়ার সার্ভিস"
+      },
+      {
+        "label": "Emergencies at sea",
+        "number": "24714888",
+        "labelBn": "সাগরে জরুরি পরিস্থিতি"
+      }
+    ],
+    "mission": {
+      "name": "Embassy of Bangladesh, Muscat",
+      "address": "Building 3126-B, Way 3040, Shatti Al Qurum, Muscat",
+      "phone": "+968 2469 8336",
+      "url": "https://muscat.mofa.gov.bd/pages/static-pages/address-7uiw0m-6b1f9cf70b9d2e553db44591"
+    },
+    "sources": [
+      {
+        "title": "GOV.UK travel advice: Oman, getting help",
+        "url": "https://www.gov.uk/foreign-travel-advice/oman/getting-help",
+        "checkedOn": "2026-12-26"
+      },
+      {
+        "title": "Oman government portal: emergency numbers",
+        "url": "https://gov.om/en/emergency-numbers1",
+        "checkedOn": "2026-12-26"
+      },
+      {
+        "title": "GOV.UK travel advice: Oman, safety and security (dress and photography rules)",
+        "url": "https://www.gov.uk/foreign-travel-advice/oman/safety-and-security",
+        "checkedOn": "2026-12-26"
+      },
+      {
+        "title": "Sultan Qaboos Grand Mosque, Diwan of Royal Court: visitor rules",
+        "url": "https://sultanqaboosgrandmosque.com/",
+        "checkedOn": "2026-12-26"
+      },
+      {
+        "title": "Embassy of Bangladesh, Muscat: address and phone",
+        "url": "https://muscat.mofa.gov.bd/pages/static-pages/address-7uiw0m-6b1f9cf70b9d2e553db44591",
+        "checkedOn": "2026-12-26"
+      }
+    ]
+  },
+  "guides": [
+    {
+      "id": "muscat",
+      "name": "Muscat",
+      "nameBn": "মাসকাট",
+      "lat": 23.588,
+      "lon": 58.3829,
+      "zone": "Asia/Muscat",
+      "airport": "MCT",
+      "themes": [
+        "culture",
+        "nature",
+        "beach",
+        "faith"
+      ],
+      "days": 4,
+      "tagline": "Mountain-ringed bays & old souqs",
+      "taglineBn": "পাহাড়ঘেরা উপসাগর আর পুরোনো সুক",
+      "season": "November to March for the coast, forts and wadis",
+      "seasonBn": "নভেম্বর থেকে মার্চ, সাগরপাড়, দুর্গ আর ওয়াদি একসঙ্গে ঘোরার সময়",
+      "bestMonths": [
+        11,
+        12,
+        1,
+        2,
+        3
+      ],
+      "food": "slow-cooked shuwa lamb, then kahwa with sticky halwa.",
+      "foodBn": "ধীরে রাঁধা ভেড়ার মাংস শুওয়া, শেষে আঠালো হালুয়ার সঙ্গে কাহওয়া।",
+      "halal": "Nearly all meat in Muscat is halal, and Ruwi has plenty of Bangladeshi, Indian and Pakistani canteens.",
+      "halalBn": "মাসকাটে প্রায় সব মাংসই হালাল; রুই এলাকায় বাংলাদেশি, ভারতীয় আর পাকিস্তানি খাবারের হোটেল অনেক।",
+      "note": "Everyone dresses modestly at Sultan Qaboos Grand Mosque and women cover their hair. Visitors of other faiths may enter only in set morning hours, never on Fridays.",
+      "noteBn": "সুলতান কাবুস গ্র্যান্ড মসজিদে সবাইকে শালীন পোশাকে যেতে হয়, নারীদের চুল ঢাকতে হয়। অমুসলিম দর্শনার্থীরা সকালের নির্দিষ্ট সময়েই ঢুকতে পারেন, শুক্রবারে নয়।",
+      "places": [
+        {
+          "id": "sultan-qaboos-grand-mosque",
+          "name": "Sultan Qaboos Grand Mosque",
+          "nameBn": "সুলতান কাবুস গ্র্যান্ড মসজিদ",
+          "lat": 23.58376,
+          "lon": 58.3885,
+          "kind": "mosque",
+          "minutes": 90,
+          "tip": "See the main hall's vast hand-knotted carpet and chandelier, then slow down in the cool arcades and gardens outside.",
+          "tipBn": "মূল হলের বিশাল হাতে বোনা কার্পেট আর ঝাড়বাতি দেখে নিন, তারপর বাইরের ছায়াঢাকা খিলানপথ আর বাগানে একটু সময় কাটান।",
+          "osm": "relation/12252336"
+        },
+        {
+          "id": "royal-opera-house-muscat",
+          "name": "Royal Opera House Muscat",
+          "nameBn": "রয়্যাল অপেরা হাউস মাসকাট",
+          "lat": 23.61425,
+          "lon": 58.46856,
+          "kind": "landmark",
+          "minutes": 60,
+          "tip": "Daytime tours show the carved wood and marble even without a concert ticket; cafés in the arcade next door suit families.",
+          "tipBn": "কনসার্টের টিকিট না থাকলেও দিনের ট্যুরে কাঠ আর মার্বেলের কারুকাজ দেখা যায়; পাশের গ্যালেরিয়ার ক্যাফেগুলো পরিবার নিয়ে বসার মতো।",
+          "osm": "way/137570071"
+        },
+        {
+          "id": "national-museum-of-oman",
+          "name": "National Museum of Oman",
+          "nameBn": "ওমান জাতীয় জাদুঘর",
+          "lat": 23.61162,
+          "lon": 58.59358,
+          "kind": "museum",
+          "minutes": 120,
+          "tip": "Give the maritime and Islamic galleries the most time, then step outside: Al Alam Palace faces you across the square.",
+          "tipBn": "সমুদ্রযাত্রা আর ইসলামি নিদর্শনের গ্যালারিতে বেশি সময় দিন; বাইরে বেরোলেই চত্বরের ওপারে আল আলম প্রাসাদ।",
+          "osm": "way/269436905"
+        },
+        {
+          "id": "al-alam-palace",
+          "name": "Al Alam Palace",
+          "nameBn": "আল আলম প্রাসাদ",
+          "lat": 23.6163,
+          "lon": 58.59485,
+          "kind": "palace",
+          "minutes": 45,
+          "tip": "Visitors see the Sultan's palace from outside only; walk round to the water for the two old forts guarding the harbour.",
+          "tipBn": "সুলতানের এই প্রাসাদ শুধু বাইরে থেকেই দেখা যায়; ঘুরে পানির দিকে যান, সেখানে বন্দর পাহারায় দাঁড়িয়ে দুটি পুরোনো দুর্গ।",
+          "osm": "way/66647557"
+        },
+        {
+          "id": "mutrah-souq",
+          "name": "Mutrah Souq",
+          "nameBn": "মুত্রাহ সুক",
+          "lat": 23.61929,
+          "lon": 58.56386,
+          "kind": "market",
+          "minutes": 120,
+          "tip": "Enter from the corniche for frankincense, silver and halwa; some of the shop staff are Bangladeshi, so try bargaining in Bangla.",
+          "tipBn": "কর্নিশের দিক থেকে ঢুকলে মিলবে লোবান, রুপা আর হালুয়া; কোনো কোনো দোকানে বাংলাদেশি কর্মী আছেন, তাই বাংলায় দরদাম করে দেখতে পারেন।",
+          "osm": "way/35683630"
+        },
+        {
+          "id": "qurum-beach",
+          "name": "Qurum Beach",
+          "nameBn": "কুরুম সৈকত",
+          "lat": 23.62557,
+          "lon": 58.47982,
+          "kind": "beach",
+          "minutes": 90,
+          "tip": "Low tide leaves a wide, firm strip for walking and football; cafés along the beach road fill up once the sun goes down.",
+          "tipBn": "ভাটার সময় হাঁটা আর ফুটবল খেলার মতো চওড়া শক্ত বালু জেগে ওঠে; সূর্য ডুবলে সৈকতের রাস্তার ক্যাফেগুলো জমে ওঠে।",
+          "osm": "way/335014829"
+        },
+        {
+          "id": "bimmah-sinkhole",
+          "name": "Bimmah Sinkhole",
+          "nameBn": "বিম্মাহ সিঙ্কহোল",
+          "lat": 23.0359,
+          "lon": 59.07206,
+          "kind": "nature",
+          "minutes": 75,
+          "tip": "Bring modest swimwear and take the long stairs slowly, as they get wet; tiny fish nibble at feet in the shallows.",
+          "tipBn": "শালীন সাঁতারের পোশাক নিন; লম্বা সিঁড়ি ভিজে থাকে, ধীরে নামুন। অল্প পানিতে পা রাখলেই ছোট মাছ এসে ঠোকরায়।",
+          "osm": "way/380819571"
+        },
+        {
+          "id": "wadi-shab",
+          "name": "Wadi Shab",
+          "nameBn": "ওয়াদি শাব",
+          "lat": 22.83971,
+          "lon": 59.24675,
+          "kind": "nature",
+          "minutes": 240,
+          "tip": "A short boat hop leads to a rocky walk and natural pools; do not go if rain is forecast, because wadis flood without warning.",
+          "tipBn": "ছোট্ট নৌকা পারাপারের পর পাথুরে পথে হেঁটে পৌঁছাবেন প্রাকৃতিক কুণ্ডে; বৃষ্টির পূর্বাভাস থাকলে যাবেন না, ওয়াদিতে হঠাৎ ঢল নামে।",
+          "osm": "node/4412909602"
+        }
+      ]
+    }
+  ]
+}

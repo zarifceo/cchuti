@@ -1,0 +1,193 @@
+{
+  "id": "france",
+  "iso": "FR",
+  "name": "France",
+  "nameBn": "ফ্রান্স",
+  "facts": {
+    "currency": "EUR",
+    "callingCode": "+33",
+    "plugs": "C, E",
+    "volts": "230 V",
+    "drivesOn": "right",
+    "emergency": [
+      {
+        "label": "Any emergency",
+        "number": "112",
+        "labelBn": "যেকোনো জরুরি সেবা"
+      },
+      {
+        "label": "Police",
+        "number": "17",
+        "labelBn": "পুলিশ"
+      },
+      {
+        "label": "Ambulance",
+        "number": "15",
+        "labelBn": "অ্যাম্বুলেন্স"
+      },
+      {
+        "label": "Fire",
+        "number": "18",
+        "labelBn": "ফায়ার সার্ভিস"
+      }
+    ],
+    "mission": {
+      "name": "Embassy of Bangladesh, Paris",
+      "address": "109 Avenue Henri Martin, 75116 Paris",
+      "phone": "+33 1 88 61 27 06",
+      "url": "https://paris.mofa.gov.bd/pages/static-pages/office-hour-b3bb17-6952669a35ce18e1c05aa4c3"
+    },
+    "sources": [
+      {
+        "title": "GOV.UK travel advice: France, getting help",
+        "url": "https://www.gov.uk/foreign-travel-advice/france/getting-help",
+        "checkedOn": "2026-12-26"
+      },
+      {
+        "title": "GOV.UK travel advice: France, safety and security (face covering law)",
+        "url": "https://www.gov.uk/foreign-travel-advice/france/safety-and-security",
+        "checkedOn": "2026-12-26"
+      },
+      {
+        "title": "Embassy of Bangladesh, Paris: address",
+        "url": "https://paris.mofa.gov.bd/pages/static-pages/office-hour-b3bb17-6952669a35ce18e1c05aa4c3",
+        "checkedOn": "2026-12-26"
+      },
+      {
+        "title": "Embassy of Bangladesh, Paris: officers and phone numbers",
+        "url": "https://paris.mofa.gov.bd/pages/officers-profile",
+        "checkedOn": "2026-12-26"
+      }
+    ]
+  },
+  "guides": [
+    {
+      "id": "paris",
+      "name": "Paris",
+      "nameBn": "প্যারিস",
+      "lat": 48.8566,
+      "lon": 2.3522,
+      "zone": "Europe/Paris",
+      "airport": "CDG",
+      "themes": [
+        "culture",
+        "romance",
+        "city",
+        "food"
+      ],
+      "days": 4,
+      "tagline": "Art walks along the Seine",
+      "taglineBn": "সেন নদীর ধারে শিল্পের পথে হাঁটা",
+      "season": "May or September for riverside walks",
+      "seasonBn": "মে বা সেপ্টেম্বর, নদীর ধারে হাঁটার আনন্দ নিতে",
+      "bestMonths": [
+        5,
+        9
+      ],
+      "food": "a warm galette in Montparnasse.",
+      "foodBn": "মঁপারনাসে গরম গরম গালেত।",
+      "halal": "Halal restaurants cluster around Barbès, La Chapelle and Belleville, with many South Asian kitchens; elsewhere, ask before you order.",
+      "halalBn": "বারবেস, লা শাপেল আর বেলভিল এলাকায় হালাল রেস্তোরাঁ বেশি, দক্ষিণ এশীয় খাবারের দোকানও অনেক; অন্য জায়গায় অর্ডারের আগে জিজ্ঞেস করুন।",
+      "note": "French law bans covering the face in public, and a niqab counts; police can fine visitors. A headscarf that leaves the face uncovered is not affected.",
+      "noteBn": "ফ্রান্সে জনসমাগমের জায়গায় মুখ ঢাকা আইনত নিষিদ্ধ, নিকাবও এর মধ্যে পড়ে; পর্যটকদেরও জরিমানা হতে পারে। মুখ খোলা রেখে হিজাব বা ওড়না পরায় বাধা নেই।",
+      "places": [
+        {
+          "id": "eiffel-tower",
+          "name": "Eiffel Tower",
+          "nameBn": "আইফেল টাওয়ার",
+          "lat": 48.85826,
+          "lon": 2.2945,
+          "kind": "tower",
+          "minutes": 150,
+          "tip": "Buy a timed ticket on the tower's own site well ahead; if the lifts are sold out, you can climb the stairs to the second floor.",
+          "tipBn": "টাওয়ারের নিজস্ব সাইট থেকে বেশ আগে সময় ধরে টিকিট কাটুন; লিফটের টিকিট শেষ হলে সিঁড়ি বেয়ে দ্বিতীয় তলা পর্যন্ত ওঠা যায়।",
+          "osm": "way/5013364"
+        },
+        {
+          "id": "musee-dorsay",
+          "name": "Musée d’Orsay",
+          "nameBn": "ম্যুজে দ’অরসে",
+          "lat": 48.85992,
+          "lon": 2.32658,
+          "kind": "museum",
+          "minutes": 150,
+          "tip": "Take the escalators straight to the top floor for the Impressionists, then look out over Paris through the old station clock.",
+          "tipBn": "চলন্ত সিঁড়িতে সোজা ওপরের তলায় উঠে ইমপ্রেশনিস্টদের ছবি দেখুন, তারপর পুরোনো স্টেশনের বিশাল ঘড়ির ভেতর দিয়ে প্যারিস দেখুন।",
+          "osm": "way/63178753"
+        },
+        {
+          "id": "louvre-museum",
+          "name": "Louvre Museum",
+          "nameBn": "ল্যুভর জাদুঘর",
+          "lat": 48.86115,
+          "lon": 2.33803,
+          "kind": "museum",
+          "minutes": 180,
+          "tip": "Reserve a time slot and stick to one wing, such as Denon for the Mona Lisa; the museum's site lists the rooms shut for works.",
+          "tipBn": "সময় ধরে স্লট বুক করুন আর একটা অংশই বেছে নিন, যেমন মোনালিসার জন্য ডেনন উইং; সংস্কারের জন্য কোন কোন কক্ষ বন্ধ, তা জাদুঘরের সাইটে লেখা থাকে।",
+          "osm": "relation/7515426"
+        },
+        {
+          "id": "notre-dame",
+          "name": "Notre-Dame",
+          "nameBn": "নটর ডেম",
+          "lat": 48.85294,
+          "lon": 2.35005,
+          "kind": "church",
+          "minutes": 60,
+          "tip": "Restored after the 2019 fire; arrive early to keep the queue short, then cross to the Left Bank to see the new spire.",
+          "tipBn": "২০১৯ সালের আগুনের পর নতুন করে সাজানো; লম্বা লাইন এড়াতে দিনের শুরুতেই যান, পরে নদীর বাঁ তীরে গিয়ে নতুন চূড়াটা দেখুন।",
+          "osm": "way/201611261"
+        },
+        {
+          "id": "luxembourg-gardens",
+          "name": "Luxembourg Gardens",
+          "nameBn": "লুক্সেমবার্গ উদ্যান",
+          "lat": 48.84672,
+          "lon": 2.33641,
+          "kind": "park",
+          "minutes": 90,
+          "tip": "Pull a green metal chair up to the pond, where children can hire toy sailboats and push them off with a stick.",
+          "tipBn": "পুকুরের ধারে সবুজ লোহার চেয়ার টেনে বসুন; বাচ্চারা এখানে খেলনা পালতোলা নৌকা ভাড়া নিয়ে লাঠি দিয়ে ঠেলে ভাসাতে পারে।",
+          "osm": "way/128206209"
+        },
+        {
+          "id": "rue-mouffetard",
+          "name": "Rue Mouffetard",
+          "nameBn": "রু মুফতার",
+          "lat": 48.8423,
+          "lon": 2.34977,
+          "kind": "street",
+          "minutes": 75,
+          "tip": "Shop this old market street in the morning for bread, cheese and fruit, enough for lunch on a bench nearby.",
+          "tipBn": "পুরোনো এই বাজার-রাস্তা সকালেই জমে; রুটি, পনির আর ফল কিনে কাছের কোনো বেঞ্চে বসে দুপুরের খাবার সেরে নিন।",
+          "osm": "way/164010797"
+        },
+        {
+          "id": "grande-mosquee-de-paris",
+          "name": "Grande Mosquée de Paris",
+          "nameBn": "প্যারিস গ্র্যান্ড মসজিদ",
+          "lat": 48.84207,
+          "lon": 2.3551,
+          "kind": "mosque",
+          "minutes": 75,
+          "tip": "See the tiled courtyards outside prayer times, then have mint tea and pastries in the tearoom at the corner.",
+          "tipBn": "নামাজের সময় বাদ দিয়ে টালি বসানো উঠানগুলো দেখুন, তারপর কোণের চা-ঘরে পুদিনার চা আর মিষ্টি খান।",
+          "osm": "way/437812893"
+        },
+        {
+          "id": "sacre-coeur",
+          "name": "Sacré-Cœur",
+          "nameBn": "সাক্রে-ক্যর গির্জা",
+          "lat": 48.88681,
+          "lon": 2.34302,
+          "kind": "church",
+          "minutes": 90,
+          "tip": "Take the little funicular if you have a pushchair, and walk past anyone who tries to tie a bracelet on your wrist.",
+          "tipBn": "সঙ্গে স্ট্রলার থাকলে ছোট ফানিকুলারে উঠুন; কেউ হাতে সুতার ব্রেসলেট বাঁধতে চাইলে না থেমে এগিয়ে যান।",
+          "osm": "way/23762981"
+        }
+      ]
+    }
+  ]
+}

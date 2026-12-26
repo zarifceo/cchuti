@@ -1,0 +1,291 @@
+{
+  "id": "bhutan",
+  "iso": "BT",
+  "name": "Bhutan",
+  "nameBn": "ভুটান",
+  "facts": {
+    "currency": "BTN",
+    "callingCode": "+975",
+    "plugs": "C, D, G",
+    "volts": "230 V",
+    "drivesOn": "left",
+    "emergency": [
+      {
+        "label": "Police",
+        "number": "113",
+        "labelBn": "পুলিশ"
+      },
+      {
+        "label": "Ambulance",
+        "number": "112",
+        "labelBn": "অ্যাম্বুলেন্স"
+      },
+      {
+        "label": "Fire",
+        "number": "110",
+        "labelBn": "ফায়ার সার্ভিস"
+      }
+    ],
+    "mission": {
+      "name": "Embassy of Bangladesh, Thimphu",
+      "address": "Hejo, Thimphu, Bhutan",
+      "phone": "+975 2 332 771",
+      "url": "https://thimphu.mofa.gov.bd/pages/static-pages/6952669335ce18e1c05aa24c"
+    },
+    "sources": [
+      {
+        "title": "GOV.UK travel advice: Bhutan, getting help",
+        "url": "https://www.gov.uk/foreign-travel-advice/bhutan/getting-help",
+        "checkedOn": "2026-12-26"
+      },
+      {
+        "title": "Bhutan Travel: frequently asked questions on guides, dress, fees, plugs and emergencies",
+        "url": "https://bhutan.travel/faqs",
+        "checkedOn": "2026-12-26"
+      },
+      {
+        "title": "Bhutan Travel: visas and permits",
+        "url": "https://bhutan.travel/visa",
+        "checkedOn": "2026-12-26"
+      },
+      {
+        "title": "Embassy of Bangladesh, Thimphu: address and phone number",
+        "url": "https://thimphu.mofa.gov.bd/pages/static-pages/6952669335ce18e1c05aa24c",
+        "checkedOn": "2026-12-26"
+      },
+      {
+        "title": "Mains electricity by country",
+        "url": "https://en.wikipedia.org/wiki/Mains_electricity_by_country",
+        "checkedOn": "2026-12-26"
+      }
+    ]
+  },
+  "guides": [
+    {
+      "id": "thimphu",
+      "name": "Thimphu",
+      "nameBn": "থিম্পু",
+      "lat": 27.4728,
+      "lon": 89.639,
+      "zone": "Asia/Thimphu",
+      "airport": "PBH",
+      "themes": [
+        "culture",
+        "mountains",
+        "city"
+      ],
+      "days": 2,
+      "tagline": "Riverside capital & a pass of 108 stupas",
+      "taglineBn": "নদীর ধারের রাজধানী আর ১০৮ স্তূপের গিরিপথ",
+      "season": "March to May for flowers, October and November for clear skies",
+      "seasonBn": "মার্চ থেকে মে ফুলের সময়, অক্টোবর-নভেম্বরে আকাশ পরিষ্কার",
+      "bestMonths": [
+        3,
+        4,
+        5,
+        10,
+        11
+      ],
+      "food": "ema datshi, chillies in melted cheese, over red rice.",
+      "foodBn": "লাল চালের ভাতের সঙ্গে এমা দাতশি, গলানো পনিরে রান্না করা মরিচ।",
+      "halal": "Halal meat is hard to find here, so tell your guide in advance or choose meat-free dishes such as ema datshi with red rice.",
+      "halalBn": "এখানে হালাল মাংস পাওয়া কঠিন, তাই গাইডকে আগেই জানিয়ে রাখুন, নইলে এমা দাতশি আর লাল চালের ভাতের মতো মাংস ছাড়া খাবার নিন।",
+      "note": "Visitors must travel with a guide certified by the Department of Tourism, who is also required inside dzongs and monuments. Bangladeshis can apply for the visa online or on arrival, and a daily Sustainable Development Fee applies; check the current rate before you book.",
+      "noteBn": "ভুটানে ঘুরতে পর্যটন বিভাগের স্বীকৃত গাইড সঙ্গে রাখা বাধ্যতামূলক, জং বা স্মৃতিস্থাপনায় ঢুকতেও গাইড লাগে। বাংলাদেশিরা ভিসার আবেদন অনলাইনে বা সেখানে পৌঁছে করতে পারেন। প্রতিদিনের জন্য টেকসই উন্নয়ন ফি (এসডিএফ) দিতে হয়; বুকিংয়ের আগে এখনকার হার জেনে নিন।",
+      "places": [
+        {
+          "id": "national-memorial-chorten",
+          "name": "National Memorial Chorten",
+          "nameBn": "ন্যাশনাল মেমোরিয়াল চোর্তেন",
+          "lat": 27.46657,
+          "lon": 89.6379,
+          "kind": "temple",
+          "minutes": 45,
+          "tip": "Walk clockwise round the white chorten with the older residents, who come through the day to pray and turn the big wheels.",
+          "tipBn": "সাদা চোর্তেনটি ঘুরুন ঘড়ির কাঁটার দিকে; শহরের প্রবীণেরা সারা দিনই এখানে প্রার্থনা করতে আর বড় প্রার্থনাচক্র ঘোরাতে আসেন।",
+          "osm": "way/663910123"
+        },
+        {
+          "id": "buddha-dordenma",
+          "name": "Buddha Dordenma",
+          "nameBn": "বুদ্ধ দোরদেনমা",
+          "lat": 27.44358,
+          "lon": 89.64539,
+          "kind": "temple",
+          "minutes": 75,
+          "tip": "Go inside the base to see walls lined with small gilded Buddhas; shoes come off, and photographs are not allowed there.",
+          "tipBn": "মূর্তির বেদির ভেতরে ঢুকে দেয়ালজোড়া ছোট ছোট সোনালি বুদ্ধমূর্তি দেখুন; জুতা খুলে ঢুকতে হয়, ভেতরে ছবি তোলা মানা।",
+          "osm": "way/188067168"
+        },
+        {
+          "id": "tashichho-dzong",
+          "name": "Tashichho Dzong",
+          "nameBn": "তাশিছো জং",
+          "lat": 27.48943,
+          "lon": 89.63502,
+          "kind": "fort",
+          "minutes": 90,
+          "tip": "On weekdays visitors go in after the offices close, so come late in the afternoon and stay for the flag-lowering ceremony.",
+          "tipBn": "কর্মদিবসে অফিস ছুটির পর দর্শনার্থী ঢুকতে দেয়, তাই শেষ বিকেলে আসুন আর পতাকা নামানোর আনুষ্ঠানিকতা দেখে যান।",
+          "osm": "relation/2532733"
+        },
+        {
+          "id": "dochula-pass",
+          "name": "Dochula Pass",
+          "nameBn": "দোচুলা পাস",
+          "lat": 27.49042,
+          "lon": 89.75046,
+          "kind": "viewpoint",
+          "minutes": 120,
+          "tip": "Set out early on a clear morning, before cloud hides the Himalaya, and walk clockwise among the 108 chortens.",
+          "tipBn": "আকাশ পরিষ্কার থাকলে সকাল সকাল বেরোন, মেঘ জমলে হিমালয় আর দেখা যায় না; ১০৮টি চোর্তেন ঘুরুন ঘড়ির কাঁটার দিকে।",
+          "osm": "relation/2586688"
+        },
+        {
+          "id": "motithang-takin-preserve",
+          "name": "Motithang Takin Preserve",
+          "nameBn": "মোতিথাং টাকিন সংরক্ষণকেন্দ্র",
+          "lat": 27.48164,
+          "lon": 89.61203,
+          "kind": "zoo",
+          "minutes": 60,
+          "tip": "Tell children the legend before you go in: a saint is said to have joined a goat’s head to a cow’s body to make the takin.",
+          "tipBn": "ঢোকার আগে বাচ্চাদের গল্পটা বলুন: এক সাধু নাকি গরুর শরীরে ছাগলের মাথা জুড়ে টাকিন বানিয়েছিলেন।",
+          "osm": "way/1380032231"
+        },
+        {
+          "id": "centenary-farmers-market",
+          "name": "Centenary Farmers' Market",
+          "nameBn": "সেন্টেনারি ফার্মার্স মার্কেট",
+          "lat": 27.47566,
+          "lon": 89.64129,
+          "kind": "market",
+          "minutes": 75,
+          "tip": "It is busiest at weekends, when growers bring red rice, dried cheese and chillies from other valleys; ask before photos.",
+          "tipBn": "সপ্তাহান্তে সবচেয়ে জমে, তখন অন্য উপত্যকার চাষিরা লাল চাল, শুকনো পনির আর মরিচ নিয়ে আসেন; ছবি তোলার আগে অনুমতি নিন।",
+          "osm": "way/188008951"
+        }
+      ]
+    },
+    {
+      "id": "paro",
+      "name": "Paro",
+      "nameBn": "পারো",
+      "lat": 27.4287,
+      "lon": 89.4164,
+      "zone": "Asia/Thimphu",
+      "airport": "PBH",
+      "themes": [
+        "mountains",
+        "culture",
+        "adventure"
+      ],
+      "days": 3,
+      "tagline": "Cliff monastery & a quiet river valley",
+      "taglineBn": "পাহাড়ের গায়ে মঠ আর শান্ত নদী-উপত্যকা",
+      "season": "October and November for clear peaks, March and April for blossom",
+      "seasonBn": "অক্টোবর-নভেম্বরে পাহাড়চূড়া পরিষ্কার, মার্চ-এপ্রিলে গাছে গাছে ফুল",
+      "bestMonths": [
+        10,
+        11,
+        3,
+        4
+      ],
+      "food": "kewa datshi, potatoes in cheese, with the valley’s red rice.",
+      "foodBn": "এই উপত্যকার লাল চালের ভাতের সঙ্গে কেওয়া দাতশি, পনিরে রান্না করা আলু।",
+      "halal": "If you eat halal, tell your hotel and guide before you arrive; vegetable, egg and cheese dishes are the simplest choice.",
+      "halalBn": "হালাল খাবার চাইলে পৌঁছানোর আগেই হোটেল আর গাইডকে জানান; সবজি, ডিম আর পনিরের পদ নেওয়াই সবচেয়ে সহজ।",
+      "note": "You need a guide certified by the Department of Tourism to travel here and to enter dzongs and monuments. Wear clothes that cover you from shoulders to knees at religious places. A daily Sustainable Development Fee applies.",
+      "noteBn": "এখানে ঘুরতে এবং জং বা স্মৃতিস্থাপনায় ঢুকতে পর্যটন বিভাগের স্বীকৃত গাইড লাগে। ধর্মীয় জায়গায় কাঁধ থেকে হাঁটু পর্যন্ত ঢাকা পোশাক পরুন। প্রতিদিনের জন্য টেকসই উন্নয়ন ফি (এসডিএফ) দিতে হয়।",
+      "places": [
+        {
+          "id": "national-museum",
+          "name": "National Museum of Bhutan",
+          "nameBn": "ভুটান জাতীয় জাদুঘর",
+          "lat": 27.42878,
+          "lon": 89.4255,
+          "kind": "museum",
+          "minutes": 90,
+          "tip": "See the festival masks in the gallery first, then step outside for the view down over Rinpung Dzong and the river.",
+          "tipBn": "আগে গ্যালারিতে উৎসবের মুখোশগুলো দেখুন, তারপর বাইরে এসে ওপর থেকে রিনপুং জং আর নদীর দৃশ্য দেখুন।",
+          "osm": "way/187025042"
+        },
+        {
+          "id": "rinpung-dzong",
+          "name": "Rinpung Dzong",
+          "nameBn": "রিনপুং জং",
+          "lat": 27.42669,
+          "lon": 89.42267,
+          "kind": "fort",
+          "minutes": 90,
+          "tip": "Walk down from the museum, take your time in the painted courtyards, and leave by the covered wooden bridge below.",
+          "tipBn": "জাদুঘর থেকে হেঁটে নামুন, রঙিন কারুকাজে ভরা উঠানে একটু সময় কাটান, আর বেরোন নিচের ছাউনি দেওয়া কাঠের সেতু ধরে।",
+          "osm": "relation/13127913"
+        },
+        {
+          "id": "tigers-nest",
+          "name": "Tiger's Nest (Paro Taktsang)",
+          "nameBn": "টাইগার্স নেস্ট (পারো তাক্তসাং)",
+          "lat": 27.49193,
+          "lon": 89.36344,
+          "kind": "temple",
+          "minutes": 330,
+          "tip": "Start at first light and allow half a day; bags and phones stay in lockers at the gate, and shoes come off inside.",
+          "tipBn": "ভোরে হাঁটা শুরু করুন, হাতে আধবেলা রাখুন; ফটকের লকারে ব্যাগ আর ফোন জমা দিতে হয়, ভেতরে ঢুকতে হয় জুতা খুলে।",
+          "osm": "way/913509218"
+        },
+        {
+          "id": "kyichu-lhakhang",
+          "name": "Kyichu Lhakhang",
+          "nameBn": "কিচু লাখাং",
+          "lat": 27.44107,
+          "lon": 89.37534,
+          "kind": "temple",
+          "minutes": 45,
+          "tip": "Look for the two orange trees in the inner courtyard, which local people say carry fruit all year round.",
+          "tipBn": "ভেতরের উঠানে দুটি কমলাগাছ খুঁজে দেখুন; স্থানীয়রা বলেন, গাছ দুটিতে সারা বছর ফল ধরে।",
+          "osm": "way/187027931"
+        },
+        {
+          "id": "chele-la-pass",
+          "name": "Chele La Pass",
+          "nameBn": "চেলে লা পাস",
+          "lat": 27.36988,
+          "lon": 89.34667,
+          "kind": "viewpoint",
+          "minutes": 150,
+          "tip": "Bring a windproof jacket and walk slowly at this height; on a clear day Jomolhari shows beyond the prayer flags.",
+          "tipBn": "বাতাস ঠেকানোর জ্যাকেট নিন, এই উচ্চতায় হাঁটুন ধীরে; আকাশ পরিষ্কার থাকলে প্রার্থনা-পতাকার ওপাশে জোমোলহারি দেখা যায়।",
+          "osm": "node/3593276005"
+        },
+        {
+          "id": "paro-town",
+          "name": "Paro Town",
+          "nameBn": "পারো শহর",
+          "lat": 27.43077,
+          "lon": 89.41299,
+          "kind": "street",
+          "minutes": 90,
+          "tip": "Walk the main street of painted wooden shopfronts, and ask for a milder ema datshi if you are not used to chillies.",
+          "tipBn": "রং করা কাঠের দোকানঘরে সাজানো মূল সড়ক ধরে হাঁটুন; ঝালের অভ্যাস না থাকলে এমা দাতশি কম ঝালে রান্না করতে বলুন।",
+          "osm": "node/247439158"
+        }
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "id": "bhutan-valleys",
+      "name": "Thimphu & Paro Valleys",
+      "nameBn": "থিম্পু আর পারো উপত্যকা",
+      "tagline": "The capital, then the climb to Tiger’s Nest",
+      "taglineBn": "আগে রাজধানী, তারপর টাইগার্স নেস্টে ওঠা",
+      "days": 5,
+      "mode": "Car",
+      "guides": [
+        "thimphu",
+        "paro"
+      ]
+    }
+  ]
+}

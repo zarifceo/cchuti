@@ -2,8 +2,9 @@
 // Refreshes the measured data the planner compares destinations with. Nothing in it is estimated by hand.
 //   data/climate.json  monthly highs, lows and rainy days for every guide, from ERA5 weather records via Open-Meteo
 //   data/prices.json   how expensive everyday life is compared with Bangladesh, from World Bank price levels
+//   data/advice.json   whether the UK government advises against travel to a country or parts of it, from GOV.UK
 //
-//   node tools/update-data.mjs climate|prices [--all]
+//   node tools/update-data.mjs climate|prices|advice [--all]
 // Climate normally only fetches guides that are new or have moved. --all fetches everything again.
 import { mkdirSync, readFileSync, readdirSync, writeFileSync, existsSync } from "node:fs"
 import { fileURLToPath } from "node:url"
@@ -110,8 +111,26 @@ async function prices() {
   console.log(levels)
 }
 
+/** The only government travel advice we found as open, dated data. It is written for British travellers, and the app says so. */
+async function advice() {
+  const slugs = { uae: "united-arab-emirates", turkiye: "turkey" }
+  const countries = {}
+  for (const { id } of destinations()) {
+    if (id === "bangladesh" || id === "uk") continue
+    const page = await json(`https://www.gov.uk/api/content/foreign-travel-advice/${slugs[id] ?? id}`)
+    const levels = page.details.alert_status ?? []
+    const odd = levels.filter(level => !/^avoid_all(_but_essential)?_travel_to_(parts|whole_country)$/.test(level))
+    if (odd.length) throw new Error(`Unknown level for ${id}: ${odd}`)
+    countries[id] = { levels, reviewedOn: (page.details.reviewed_at ?? page.public_updated_at).slice(0, 10), url: page.web_url ?? `https://www.gov.uk${page.base_path}` }
+    await pause(200)
+  }
+  save("advice.json", { source: "GOV.UK foreign travel advice (Open Government Licence v3.0)", url: "https://www.gov.uk/foreign-travel-advice", checkedOn: today, countries })
+  console.log(Object.entries(countries).filter(([, a]) => a.levels.length).map(([id, a]) => `${id}: ${a.levels.join(", ")}`).join("\n"))
+}
+
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   if (task === "climate") await climate()
   else if (task === "prices") await prices()
-  else { console.error("Use climate or prices."); process.exit(2) }
+  else if (task === "advice") await advice()
+  else { console.error("Use climate, prices or advice."); process.exit(2) }
 }

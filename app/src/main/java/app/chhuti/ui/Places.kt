@@ -4,6 +4,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -51,6 +52,11 @@ import java.time.LocalDate
     val shelf by stage.book.view.collectAsState()
     val saved = (shelf as? Shelf.Open)?.state?.saved.orEmpty()
     var adding by rememberSaveable { mutableStateOf<Place?>(null) }
+    // Something that decides whether to go at all comes first, everything else before the entry rules.
+    fun LazyListScope.note() {
+        val note = guide.note ?: return
+        item { Banner(if (bengali()) guide.noteBn ?: note else note, Modifier.padding(horizontal = 20.dp, vertical = 8.dp), if (guide.state == null) Tone.WARN else Tone.ERROR, t(guide.state?.let(::stateName) ?: R.string.before_you_go)) }
+    }
     Scaffold(bottomBar = { BottomAction(t(R.string.plan_here), Icons.Rounded.Luggage) { stage.nav.open(Page.NewTrip(guide.place)) } }) { inside ->
         LazyColumn(Modifier.fillMaxSize().padding(bottom = inside.calculateBottomPadding()), contentPadding = PaddingValues(bottom = 24.dp)) {
             item {
@@ -66,6 +72,7 @@ import java.time.LocalDate
                     guide.themes.take(3).forEach { Tag(t(themeName(it)), icon = themeIcon(it)) }
                 }
             }
+            if (guide.state != null) note()
             item { Block(t(R.string.when_to_go)) { Text(if (bengali()) guide.seasonBn else guide.season); stage.content.climate[guide.id]?.let { ClimateChart(it, guide.bestMonths) } } }
             item { Section(t(R.string.places), Modifier.padding(start = 20.dp, end = 20.dp, top = 14.dp)) }
             items(guide.places, key = { it.id }) { point ->
@@ -88,7 +95,7 @@ import java.time.LocalDate
                     (if (bengali()) guide.halalBn else guide.halal)?.let { Text(it, fontWeight = FontWeight.Medium) }
                 }
             }
-            (guide.note to guide.noteBn).let { (note, noteBn) -> if (note != null) item { Banner(if (bengali()) noteBn ?: note else note, Modifier.padding(horizontal = 20.dp, vertical = 8.dp), Tone.WARN, t(R.string.before_you_go)) } }
+            if (guide.state == null) note()
             if (country != null) {
                 item { EntryCard(country, Modifier.padding(horizontal = 20.dp, vertical = 8.dp)) }
                 item { Block(t(R.string.good_to_know)) { FactList(country) } }
@@ -128,6 +135,33 @@ import java.time.LocalDate
             }
             Icon(Icons.Rounded.ChevronRight, null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
         }
+    }
+}
+
+internal fun stateName(state: String) = if (state == "closed") R.string.closed_now else R.string.advised_against
+
+@Composable internal fun adviceText(advice: TravelAdvice): String = t(when {
+    "avoid_all_travel_to_whole_country" in advice.levels -> R.string.advice_all
+    "avoid_all_but_essential_travel_to_whole_country" in advice.levels -> R.string.advice_essential
+    "avoid_all_travel_to_parts" in advice.levels -> R.string.advice_parts_all
+    "avoid_all_but_essential_travel_to_parts" in advice.levels -> R.string.advice_parts_essential
+    else -> R.string.advice_none
+})
+
+/** The official warning level for a country with its date, and the way to the current one. */
+@Composable internal fun AdviceCard(country: String, modifier: Modifier = Modifier) {
+    val file = stage().content.advice ?: return
+    val advice = file.countries[country] ?: return
+    Card(modifier) {
+        Row(horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+            Icon(if (advice.levels.isEmpty()) Icons.Rounded.HealthAndSafety else Icons.Rounded.WarningAmber, null, tint = if (advice.levels.isEmpty()) MaterialTheme.colorScheme.secondary else MaterialTheme.colorScheme.tertiary)
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Hint(t(R.string.advice_title))
+                Text(adviceText(advice))
+                Hint(t(R.string.advice_about, longDate(file.checkedOn)))
+            }
+        }
+        WebLink(t(R.string.advice_open), advice.url)
     }
 }
 
@@ -184,7 +218,7 @@ import java.time.LocalDate
 
 @Composable internal fun RoutePage(id: String) {
     val stage = stage()
-    val route = stage.atlas.countries.flatMap { it.routes }.find { it.id == id }
+    val route = stage.atlas.route(id)
     if (route == null) { LaunchedEffect(Unit) { stage.nav.back() }; return }
     val guides = route.guides.mapNotNull(stage.atlas::guide)
     Scaffold(bottomBar = { BottomAction(t(R.string.plan_route), Icons.Rounded.Luggage) { stage.nav.open(Page.NewTrip(guides.first().place, route.id)) } }) { inside ->
@@ -244,6 +278,7 @@ import java.time.LocalDate
                 Hint(t(R.string.rules_for, rules.passport))
             }
             RulesOld(rules)
+            AdviceCard(id)
             Rule(t(R.string.stay_length), rules.visa.stayDays?.let { many(R.plurals.days, it) } ?: t(R.string.not_published), rules.visa.stayNote, rules.visa.stayConfirmed)
             Fees(rules, view)
             if (VisaEngine.needsApplication(rules)) {
@@ -279,12 +314,13 @@ import java.time.LocalDate
             rules.sources.forEach { source -> WebLink(source.title + " (" + shortDate(source.checkedOn) + ")", source.url) }
             Hint(t(R.string.rules_disclaimer))
         }
+        if (rules == null) AdviceCard(id)
         if (country != null) {
             Section(t(R.string.guides))
             country.guides.chunked(2).forEach { pair ->
                 Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) { pair.forEach { GuideCard(it, Modifier.weight(1f)) }; if (pair.size == 1) Spacer(Modifier.weight(1f)) }
             }
-            country.routes.forEach { RouteCard(it, Modifier.fillMaxWidth()) }
+            country.routes.filter { it in stage.atlas.routes }.forEach { RouteCard(it, Modifier.fillMaxWidth()) }
             Section(t(R.string.good_to_know))
             FactList(country)
         }

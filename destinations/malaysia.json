@@ -1,0 +1,443 @@
+{
+  "id": "malaysia",
+  "iso": "MY",
+  "name": "Malaysia",
+  "nameBn": "মালয়েশিয়া",
+  "facts": {
+    "currency": "MYR",
+    "callingCode": "+60",
+    "plugs": "G",
+    "volts": "230 V",
+    "drivesOn": "left",
+    "emergency": [
+      {
+        "label": "Police and ambulance",
+        "number": "999",
+        "labelBn": "পুলিশ ও অ্যাম্বুলেন্স"
+      },
+      {
+        "label": "Fire",
+        "number": "994",
+        "labelBn": "ফায়ার সার্ভিস"
+      },
+      {
+        "label": "Ambulance, from a mobile",
+        "number": "112",
+        "labelBn": "অ্যাম্বুলেন্স, মোবাইল থেকে"
+      }
+    ],
+    "mission": {
+      "name": "Bangladesh High Commission, Kuala Lumpur",
+      "address": "No 8, Lorong Yap Kwan Seng, 50450 Kuala Lumpur",
+      "phone": "+60 3 2604 0946",
+      "url": "https://kualalumpur.mofa.gov.bd/pages/static-pages/6952669a35ce18e1c05aa49d"
+    },
+    "sources": [
+      {
+        "title": "GOV.UK travel advice: Malaysia, getting help",
+        "url": "https://www.gov.uk/foreign-travel-advice/malaysia/getting-help",
+        "checkedOn": "2026-12-26"
+      },
+      {
+        "title": "Bangladesh High Commission, Kuala Lumpur: address and phone",
+        "url": "https://kualalumpur.mofa.gov.bd/pages/static-pages/6952669a35ce18e1c05aa49d",
+        "checkedOn": "2026-12-26"
+      },
+      {
+        "title": "GOV.UK travel advice: Malaysia, safety and security (ID and dress code)",
+        "url": "https://www.gov.uk/foreign-travel-advice/malaysia/safety-and-security",
+        "checkedOn": "2026-12-26"
+      }
+    ]
+  },
+  "guides": [
+    {
+      "id": "kuala-lumpur",
+      "name": "Kuala Lumpur",
+      "nameBn": "কুয়ালালামপুর",
+      "lat": 3.139,
+      "lon": 101.6869,
+      "zone": "Asia/Kuala_Lumpur",
+      "airport": "KUL",
+      "themes": [
+        "city",
+        "food",
+        "family",
+        "shopping"
+      ],
+      "days": 4,
+      "tagline": "Street food & city lights",
+      "taglineBn": "স্ট্রিট ফুড আর শহরের আলো",
+      "season": "June to August, with morning walks",
+      "seasonBn": "জুন থেকে আগস্ট, হাঁটাহাঁটি সেরে নিন সকালে",
+      "bestMonths": [
+        6,
+        7,
+        8
+      ],
+      "food": "nasi lemak and a glass of teh tarik.",
+      "foodBn": "নাসি লেমাক আর এক গ্লাস তে তারিক।",
+      "halal": "Malay and Mamak restaurants serve halal food across the city; most stalls on Jalan Alor are not halal, so look for the certificate.",
+      "halalBn": "শহরজুড়ে মালয় আর মামাক রেস্তোরাঁয় হালাল খাবার মেলে; জালান আলোরের বেশির ভাগ দোকান হালাল নয়, তাই সনদ দেখে নিন।",
+      "note": "The law requires you to carry ID, so keep your passport with you; cover shoulders and knees at mosques and temples.",
+      "noteBn": "আইন অনুযায়ী পরিচয়পত্র সঙ্গে রাখা বাধ্যতামূলক, তাই পাসপোর্ট সঙ্গে রাখুন; মসজিদ ও মন্দিরে কাঁধ আর হাঁটু ঢাকা পোশাকে যান।",
+      "places": [
+        {
+          "id": "petronas-twin-towers",
+          "name": "Petronas Twin Towers",
+          "nameBn": "পেট্রোনাস টুইন টাওয়ার",
+          "lat": 3.15797,
+          "lon": 101.7112,
+          "kind": "tower",
+          "minutes": 90,
+          "tip": "Book the skybridge online several days ahead; to fit both towers in a photo, stand by the lake in KLCC Park.",
+          "tipBn": "স্কাইব্রিজের টিকিট কয়েক দিন আগেই অনলাইনে কেটে রাখুন; দুই টাওয়ার এক ছবিতে ধরতে দাঁড়ান কেএলসিসি পার্কের লেকের ধারে।",
+          "osm": "way/279944536"
+        },
+        {
+          "id": "klcc-park",
+          "name": "KLCC Park",
+          "nameBn": "কেএলসিসি পার্ক",
+          "lat": 3.15558,
+          "lon": 101.71478,
+          "kind": "park",
+          "minutes": 75,
+          "tip": "Bring dry clothes for children who will want the paddling pool, and stay until the fountains light up in the evening.",
+          "tipBn": "বাচ্চারা অগভীর পুলে নামতে চাইবেই, তাই শুকনা কাপড় আনুন; সন্ধ্যায় ফোয়ারায় আলো জ্বলা পর্যন্ত থাকুন।",
+          "osm": "way/10590000"
+        },
+        {
+          "id": "central-market",
+          "name": "Central Market",
+          "nameBn": "সেন্ট্রাল মার্কেট",
+          "lat": 3.14584,
+          "lon": 101.69551,
+          "kind": "market",
+          "minutes": 75,
+          "tip": "See the batik and craft stalls inside, then cross to the covered lanes of Petaling Street, where bargaining is expected.",
+          "tipBn": "ভেতরে বাটিক আর হস্তশিল্পের দোকান দেখুন, তারপর কাছের পেটালিং স্ট্রিটের ছাউনি দেওয়া গলিতে যান; সেখানে দরদামটাই নিয়ম।",
+          "osm": "way/23768012"
+        },
+        {
+          "id": "jalan-alor",
+          "name": "Jalan Alor",
+          "nameBn": "জালান আলোর",
+          "lat": 3.14566,
+          "lon": 101.70865,
+          "kind": "street",
+          "minutes": 90,
+          "tip": "After dark, come for the lights and fruit stalls; for dinner, the Arab restaurants of Jalan Berangan are a short walk away.",
+          "tipBn": "সন্ধ্যার পর আসুন আলো ঝলমলে গলি আর ফলের দোকানের টানে; রাতের খাবারের জন্য একটু হাঁটলেই জালান বেরাঙ্গানের আরব রেস্তোরাঁ।",
+          "osm": "way/182295691"
+        },
+        {
+          "id": "batu-caves",
+          "name": "Batu Caves",
+          "nameBn": "বাটু কেভস",
+          "lat": 3.23745,
+          "lon": 101.68366,
+          "kind": "temple",
+          "minutes": 120,
+          "tip": "Take an early commuter train to the foot of the hill, and hide any food from the monkeys on the painted stairs.",
+          "tipBn": "সকালের কমিউটার ট্রেনে একেবারে পাহাড়ের গোড়ায় নামুন; রঙিন সিঁড়িতে বানরের চোখ থেকে খাবার লুকিয়ে রাখুন।",
+          "osm": "way/287519972"
+        },
+        {
+          "id": "kl-bird-park",
+          "name": "KL Bird Park",
+          "nameBn": "কেএল বার্ড পার্ক",
+          "lat": 3.14365,
+          "lon": 101.68893,
+          "kind": "zoo",
+          "minutes": 120,
+          "tip": "Visit the walk-in aviary in the morning, when hornbills and peacocks are busiest, and keep snacks zipped away.",
+          "tipBn": "সকালে খোলা পাখিশালার ভেতরে হাঁটুন, ধনেশ আর ময়ূর তখন সবচেয়ে চঞ্চল; খাবার ব্যাগে আটকে রাখুন।",
+          "osm": "relation/21406759"
+        },
+        {
+          "id": "islamic-arts-museum-malaysia",
+          "name": "Islamic Arts Museum Malaysia",
+          "nameBn": "ইসলামিক আর্টস মিউজিয়াম মালয়েশিয়া",
+          "lat": 3.14145,
+          "lon": 101.68987,
+          "kind": "museum",
+          "minutes": 90,
+          "tip": "The scale models of great mosques and the Quran gallery are the place to begin; look up too, as the domes are patterned inside.",
+          "tipBn": "শুরুটা করুন বিখ্যাত মসজিদগুলোর ছোট মডেল আর কোরআন গ্যালারি দিয়ে; ওপরেও তাকাবেন, গম্বুজগুলোর ভেতরটাও নকশা করা।",
+          "osm": "way/659878360"
+        },
+        {
+          "id": "merdeka-square",
+          "name": "Merdeka Square",
+          "nameBn": "মারদেকা স্কয়ার",
+          "lat": 3.14877,
+          "lon": 101.69364,
+          "kind": "square",
+          "minutes": 45,
+          "tip": "Come at dusk, when the copper domes of the Sultan Abdul Samad Building light up, then walk to the River of Life.",
+          "tipBn": "সন্ধ্যার মুখে আসুন, সুলতান আবদুল সামাদ ভবনের তামার গম্বুজে তখন আলো জ্বলে; এরপর হেঁটে যান রিভার অব লাইফের পাড়ে।",
+          "osm": "way/23069513"
+        }
+      ]
+    },
+    {
+      "id": "langkawi",
+      "name": "Langkawi",
+      "nameBn": "লাংকাউই",
+      "lat": 6.292,
+      "lon": 99.729,
+      "zone": "Asia/Kuala_Lumpur",
+      "airport": "LGK",
+      "themes": [
+        "beach",
+        "nature",
+        "family",
+        "adventure"
+      ],
+      "days": 3,
+      "tagline": "Cable cars, mangroves & calm beaches",
+      "taglineBn": "কেবল কার, ম্যানগ্রোভ আর শান্ত সৈকত",
+      "season": "December to March for dry days and calm water",
+      "seasonBn": "ডিসেম্বর থেকে মার্চ, শুকনা দিন আর শান্ত সাগরের মৌসুম",
+      "bestMonths": [
+        12,
+        1,
+        2,
+        3
+      ],
+      "food": "nasi campur for lunch and grilled fish by the beach after dark.",
+      "foodBn": "দুপুরে নাসি চাম্পুর, আর সন্ধ্যার পর সৈকতের ধারে গ্রিল করা মাছ।",
+      "halal": "Most kitchens on Langkawi are Malay-run and halal; Chinese seafood restaurants may not be, so check for the certificate.",
+      "halalBn": "লাংকাউইয়ের বেশির ভাগ রেস্তোরাঁ মালয়দের, খাবারও হালাল; চীনা সি-ফুড রেস্তোরাঁ হালাল না-ও হতে পারে, তাই সনদ দেখে নিন।",
+      "places": [
+        {
+          "id": "langkawi-skycab",
+          "name": "Langkawi SkyCab & Sky Bridge",
+          "nameBn": "লাংকাউই স্কাইক্যাব ও স্কাই ব্রিজ",
+          "lat": 6.37125,
+          "lon": 99.67158,
+          "kind": "activity",
+          "minutes": 180,
+          "tip": "Go up early on a clear morning, because cloud or strong wind can close both the cable car and the curved bridge.",
+          "tipBn": "আকাশ পরিষ্কার দেখে সকাল সকাল উঠুন; মেঘ বা জোর বাতাসে কেবল কার আর বাঁকা সেতু দুটোই বন্ধ হয়ে যেতে পারে।",
+          "osm": "node/604085204"
+        },
+        {
+          "id": "seven-wells-waterfall",
+          "name": "Seven Wells Waterfall",
+          "nameBn": "সেভেন ওয়েলস ঝরনা",
+          "lat": 6.38177,
+          "lon": 99.67288,
+          "kind": "waterfall",
+          "minutes": 90,
+          "tip": "More than 600 steps lead to the upper pools, so bring water and shoes with grip, and turn back if rain sets in.",
+          "tipBn": "ওপরের কুণ্ডগুলোতে যেতে ছয় শতাধিক সিঁড়ি; পানি নিন, পিছলে যায় না এমন জুতা পরুন, বৃষ্টি নামলে ফিরে আসুন।",
+          "osm": "node/2122515522"
+        },
+        {
+          "id": "pantai-cenang",
+          "name": "Pantai Cenang",
+          "nameBn": "পান্তাই চেনাং",
+          "lat": 6.29559,
+          "lon": 99.7228,
+          "kind": "beach",
+          "minutes": 120,
+          "tip": "Swim well clear of the jet ski lanes, then stay for sunset and the food stalls along the road behind the sand.",
+          "tipBn": "জেট স্কি চলার জায়গা থেকে বেশ দূরে সাঁতার কাটুন, তারপর সূর্যাস্ত দেখে সৈকতের পেছনের রাস্তার খাবারের দোকানে যান।",
+          "osm": "way/124322784"
+        },
+        {
+          "id": "kilim-karst-geoforest-park",
+          "name": "Kilim Karst Geoforest Park",
+          "nameBn": "কিলিম কার্স্ট জিওফরেস্ট পার্ক",
+          "lat": 6.40503,
+          "lon": 99.85821,
+          "kind": "nature",
+          "minutes": 180,
+          "tip": "Choose a mangrove boat that does not feed the eagles, and ask for time in the bat cave and the narrow channels.",
+          "tipBn": "ম্যানগ্রোভ ঘুরতে এমন নৌকা বেছে নিন, যারা ইগলকে খাবার দেয় না; বাদুড়ের গুহা আর সরু খাঁড়িতে সময় দিতে বলুন।",
+          "osm": "node/1668865813"
+        },
+        {
+          "id": "tanjung-rhu-beach",
+          "name": "Tanjung Rhu Beach",
+          "nameBn": "তানজুং রু সৈকত",
+          "lat": 6.45851,
+          "lon": 99.82543,
+          "kind": "beach",
+          "minutes": 120,
+          "tip": "Bring your own water and snacks to this quiet northern beach, and walk out on the sandbars when the tide is low.",
+          "tipBn": "উত্তরের এই নিরিবিলি সৈকতে পানি আর নাশতা সঙ্গে আনুন; ভাটার সময় বালুচর ধরে অনেক দূর হেঁটে যাওয়া যায়।",
+          "osm": "relation/4013309"
+        },
+        {
+          "id": "eagle-square",
+          "name": "Eagle Square (Dataran Lang)",
+          "nameBn": "ইগল স্কয়ার (দাতারান লাং)",
+          "lat": 6.30835,
+          "lon": 99.85196,
+          "kind": "square",
+          "minutes": 45,
+          "tip": "Stop before or after a Kuah ferry, since the jetty is next door, and come near dusk when the paving cools down.",
+          "tipBn": "কুয়াহ ফেরিঘাট একেবারে পাশেই, তাই ফেরি ধরার আগে বা পরে থামুন; সন্ধ্যার মুখে গেলে মেঝের তাপও কমে আসে।",
+          "osm": "way/1257682539"
+        },
+        {
+          "id": "tasik-dayang-bunting",
+          "name": "Dayang Bunting Lake",
+          "nameBn": "দায়াং বুন্টিং লেক",
+          "lat": 6.20654,
+          "lon": 99.78627,
+          "kind": "lake",
+          "minutes": 240,
+          "tip": "Wear a life jacket in this deep freshwater lake, and hold on to your bags near the jetty, where macaques snatch food.",
+          "tipBn": "মিঠাপানির এই গভীর লেকে লাইফ জ্যাকেট পরে নামুন; ঘাটের কাছে ব্যাগ শক্ত করে ধরুন, বানর খাবার ছিনিয়ে নেয়।",
+          "osm": "way/288284604"
+        }
+      ]
+    },
+    {
+      "id": "penang",
+      "name": "Penang",
+      "nameBn": "পেনাং",
+      "lat": 5.4141,
+      "lon": 100.3288,
+      "zone": "Asia/Kuala_Lumpur",
+      "airport": "PEN",
+      "themes": [
+        "food",
+        "culture",
+        "family"
+      ],
+      "days": 3,
+      "tagline": "Hawker lanes, street art & clan jetties",
+      "taglineBn": "খাবারের গলি, দেয়ালচিত্র আর জেটিপাড়া",
+      "season": "December to March, when there is less rain and more sun",
+      "seasonBn": "ডিসেম্বর থেকে মার্চ, তখন বৃষ্টি কম, রোদ বেশি",
+      "bestMonths": [
+        12,
+        1,
+        2,
+        3
+      ],
+      "food": "nasi kandar with mixed curries, pasembur and a bowl of sour asam laksa.",
+      "foodBn": "নানা রকম ঝোল মেশানো নাসি কান্দার, পাসেম্বুর আর এক বাটি টক আসাম লাকসা।",
+      "halal": "Nasi kandar shops and Malay stalls are the easy halal choice; many Chinese hawkers cook with pork or lard, so ask first.",
+      "halalBn": "হালাল চাইলে নাসি কান্দারের দোকান আর মালয় স্টল সবচেয়ে সহজ; অনেক চীনা দোকানে শূকরের মাংস বা চর্বি ব্যবহার হয়, তাই আগে জিজ্ঞেস করুন।",
+      "places": [
+        {
+          "id": "armenian-street",
+          "name": "Armenian Street",
+          "nameBn": "আর্মেনিয়ান স্ট্রিট",
+          "lat": 5.41462,
+          "lon": 100.33822,
+          "kind": "street",
+          "minutes": 75,
+          "tip": "Come before queues form at the Children on a Bicycle mural, then follow the iron caricatures down the side lanes.",
+          "tipBn": "সাইকেলে দুই শিশুর দেয়ালচিত্রের সামনে লাইন পড়ার আগেই আসুন, তারপর লোহার ব্যঙ্গচিত্র দেখতে দেখতে পাশের গলিগুলো ঘুরুন।",
+          "osm": "way/1432648580"
+        },
+        {
+          "id": "khoo-kongsi",
+          "name": "Khoo Kongsi",
+          "nameBn": "খু কংসি",
+          "lat": 5.41427,
+          "lon": 100.33759,
+          "kind": "temple",
+          "minutes": 60,
+          "tip": "Look up before you go in, as the roof ridge of this Hokkien clan house is crowded with small ceramic figures.",
+          "tipBn": "ঢোকার আগে ওপরে তাকান; হোক্কিয়েন গোত্রের এই বাড়ির ছাদের কিনারাজুড়ে সিরামিকের ছোট ছোট মূর্তির ভিড়।",
+          "osm": "node/6832811985"
+        },
+        {
+          "id": "kapitan-keling-mosque",
+          "name": "Kapitan Keling Mosque",
+          "nameBn": "কাপিতান কেলিং মসজিদ",
+          "lat": 5.41695,
+          "lon": 100.33705,
+          "kind": "mosque",
+          "minutes": 45,
+          "tip": "Borrow a robe at the entrance if you need one, look round between prayers, then eat nasi kandar a few steps away.",
+          "tipBn": "দরকার হলে ফটক থেকে আলখাল্লা চেয়ে নিন, নামাজের ফাঁকে ঘুরে দেখুন, তারপর দুই কদম দূরেই নাসি কান্দার খান।",
+          "osm": "way/384337966"
+        },
+        {
+          "id": "penang-hill",
+          "name": "Penang Hill",
+          "nameBn": "পেনাং হিল",
+          "lat": 5.40826,
+          "lon": 100.27734,
+          "kind": "viewpoint",
+          "minutes": 150,
+          "tip": "Ride the funicular up early for clear views, and take a light jacket, as the top is noticeably cooler than the town.",
+          "tipBn": "পরিষ্কার দৃশ্য পেতে সকাল সকাল ফানিকুলারে উঠুন; হালকা জ্যাকেট নিন, চূড়ায় শহরের চেয়ে বেশ ঠান্ডা।",
+          "osm": "way/618215848"
+        },
+        {
+          "id": "kek-lok-si",
+          "name": "Kek Lok Si Temple",
+          "nameBn": "কেক লোক সি মন্দির",
+          "lat": 5.39972,
+          "lon": 100.27389,
+          "kind": "temple",
+          "minutes": 90,
+          "tip": "Ride the inclined lift to the giant bronze Kuan Yin, and spot the Chinese, Thai and Burmese styles mixed in the pagoda.",
+          "tipBn": "ঢালু লিফটে উঠে ব্রোঞ্জের বিশাল কুয়ান ইন মূর্তি দেখুন; প্যাগোডার গায়ে খুঁজে নিন চীনা, থাই আর বর্মি নকশার মিশেল।",
+          "osm": "node/7175322691"
+        },
+        {
+          "id": "gurney-drive",
+          "name": "Gurney Drive",
+          "nameBn": "গার্নি ড্রাইভ",
+          "lat": 5.43981,
+          "lon": 100.30913,
+          "kind": "street",
+          "minutes": 90,
+          "tip": "Ask which hawker stalls are halal before ordering pasembur and satay, and walk it off along the seafront.",
+          "tipBn": "পাসেম্বুর আর সাতে কাবাব নেওয়ার আগে জেনে নিন কোন স্টলগুলো হালাল; খাওয়া শেষে সাগরপাড় ধরে হেঁটে আসুন।",
+          "osm": "way/156926499"
+        },
+        {
+          "id": "chew-jetty",
+          "name": "Chew Jetty",
+          "nameBn": "চিউ জেটি",
+          "lat": 5.41197,
+          "lon": 100.34003,
+          "kind": "landmark",
+          "minutes": 45,
+          "tip": "Go early and keep your voice down, because families still live in the wooden houses on both sides of the walkway.",
+          "tipBn": "সকাল সকাল যান, কথা বলুন নিচু গলায়; হাঁটাপথের দুই পাশের কাঠের ঘরগুলোতে এখনো পরিবার থাকে।",
+          "osm": "relation/13314976"
+        },
+        {
+          "id": "batu-ferringhi-beach",
+          "name": "Batu Ferringhi Beach",
+          "nameBn": "বাতু ফেরিঙ্গি সৈকত",
+          "lat": 5.4728,
+          "lon": 100.24536,
+          "kind": "beach",
+          "minutes": 120,
+          "tip": "Sand, sunset and the night market are better reasons to come than swimming, as jellyfish turn up in these waters.",
+          "tipBn": "সাঁতারের চেয়ে বরং বালু, সূর্যাস্ত আর রাতের বাজারের জন্য আসুন; এদিকের পানিতে জেলিফিশ চলে আসে।",
+          "osm": "way/261197672"
+        }
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "id": "malaysia-city-and-islands",
+      "name": "City and islands",
+      "nameBn": "শহর আর দ্বীপ",
+      "tagline": "Kuala Lumpur’s towers, Penang’s food, Langkawi’s beaches",
+      "taglineBn": "কুয়ালালামপুরের টাওয়ার, পেনাংয়ের খাবার, লাংকাউইয়ের সৈকত",
+      "days": 8,
+      "mode": "Flight",
+      "guides": [
+        "kuala-lumpur",
+        "penang",
+        "langkawi"
+      ]
+    }
+  ]
+}

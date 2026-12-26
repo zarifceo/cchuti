@@ -1,0 +1,354 @@
+{
+  "id": "italy",
+  "iso": "IT",
+  "name": "Italy",
+  "nameBn": "ইতালি",
+  "facts": {
+    "currency": "EUR",
+    "callingCode": "+39",
+    "plugs": "C, F, L",
+    "volts": "230 V",
+    "drivesOn": "right",
+    "emergency": [
+      {
+        "label": "Any emergency",
+        "number": "112",
+        "labelBn": "যেকোনো জরুরি সেবা"
+      },
+      {
+        "label": "Ambulance",
+        "number": "118",
+        "labelBn": "অ্যাম্বুলেন্স"
+      },
+      {
+        "label": "Fire",
+        "number": "115",
+        "labelBn": "ফায়ার সার্ভিস"
+      }
+    ],
+    "mission": {
+      "name": "Embassy of Bangladesh, Rome",
+      "address": "Via dell'Antartide 5-7, 00144 Rome",
+      "phone": "+39 06 808 3595",
+      "url": "https://rome.mofa.gov.bd/pages/static-pages/695266a235ce18e1c05aa7e0"
+    },
+    "sources": [
+      {
+        "title": "GOV.UK travel advice: Italy, getting help",
+        "url": "https://www.gov.uk/foreign-travel-advice/italy/getting-help",
+        "checkedOn": "2026-12-26"
+      },
+      {
+        "title": "European Commission: 112, the EU emergency number",
+        "url": "https://digital-strategy.ec.europa.eu/en/policies/112",
+        "checkedOn": "2026-12-26"
+      },
+      {
+        "title": "GOV.UK travel advice: Italy, safety and security (Venice access fee, canal and fountain rules)",
+        "url": "https://www.gov.uk/foreign-travel-advice/italy/safety-and-security",
+        "checkedOn": "2026-12-26"
+      },
+      {
+        "title": "Colosseum Archaeological Park: named tickets and ID",
+        "url": "https://colosseo.it/en/opening-times-and-tickets/",
+        "checkedOn": "2026-12-26"
+      },
+      {
+        "title": "St Peter's Basilica: dress code",
+        "url": "https://www.basilicasanpietro.va/en/faq/what-is-the-dress-code-to-visit-st-peter-s-basilica",
+        "checkedOn": "2026-12-26"
+      },
+      {
+        "title": "Trevi Fountain: official site, access to the basin",
+        "url": "https://fontanaditrevi.roma.it/en",
+        "checkedOn": "2026-12-26"
+      },
+      {
+        "title": "Embassy of Bangladesh, Rome: address and phone",
+        "url": "https://rome.mofa.gov.bd/pages/static-pages/695266a235ce18e1c05aa7e0",
+        "checkedOn": "2026-12-26"
+      },
+      {
+        "title": "Consulate General of Bangladesh, Milan: address",
+        "url": "https://milan.mofa.gov.bd/pages/static-pages/695266b235ce18e1c05aad4f",
+        "checkedOn": "2026-12-26"
+      }
+    ]
+  },
+  "guides": [
+    {
+      "id": "rome",
+      "name": "Rome",
+      "nameBn": "রোম",
+      "lat": 41.9028,
+      "lon": 12.4964,
+      "zone": "Europe/Rome",
+      "airport": "FCO",
+      "themes": [
+        "culture",
+        "city",
+        "food",
+        "family"
+      ],
+      "days": 4,
+      "tagline": "Ruins, fountains & evening piazzas",
+      "taglineBn": "প্রাচীন ধ্বংসাবশেষ, ফোয়ারা আর সন্ধ্যার চত্বর",
+      "season": "April to May, or late September to October, for long walks",
+      "seasonBn": "এপ্রিল-মে কিংবা সেপ্টেম্বরের শেষ থেকে অক্টোবর, অনেকক্ষণ হাঁটার জন্য",
+      "bestMonths": [
+        4,
+        5,
+        9,
+        10
+      ],
+      "food": "pizza al taglio, cut by the slice, then gelato on an evening walk.",
+      "foodBn": "টুকরো করে কেটে দেওয়া পিৎজা আল তাল্যো, তারপর সন্ধ্যায় হাঁটতে হাঁটতে জেলাতো।",
+      "halal": "Assume restaurant meat in Rome is not halal unless the place says so; Piazza Vittorio and Torpignattara have many Bangladeshi shops and kitchens.",
+      "halalBn": "আলাদা করে লেখা না থাকলে রোমের রেস্তোরাঁর মাংস হালাল নয় ধরে নিন; পিয়াৎসা ভিত্তোরিও আর তোরপিনিয়াত্তারায় বাংলাদেশি দোকান ও হোটেল অনেক।",
+      "note": "Colosseum tickets are issued in the visitor's name and checked against ID. St Peter's Basilica requires covered shoulders, with long trousers, or skirts below the knee for women.",
+      "noteBn": "কলোসিয়ামের টিকিট দর্শনার্থীর নামে হয়, ঢোকার সময় পরিচয়পত্রের সঙ্গে মিলিয়ে দেখা হয়। সেন্ট পিটার্স ব্যাসিলিকায় কাঁধ ঢাকা রাখতে হয়, পরতে হয় ফুল প্যান্ট; নারীরা হাঁটুর নিচ পর্যন্ত স্কার্টও পরতে পারেন।",
+      "places": [
+        {
+          "id": "colosseum",
+          "name": "Colosseum",
+          "nameBn": "কলোসিয়াম",
+          "lat": 41.89026,
+          "lon": 12.49238,
+          "kind": "ruins",
+          "minutes": 180,
+          "tip": "The same ticket covers the Roman Forum and Palatine Hill; explore those first and keep your timed Colosseum slot for later.",
+          "tipBn": "একই টিকিটে রোমান ফোরাম আর পালাতিনো পাহাড়ও দেখা যায়; আগে ওগুলো ঘুরে নিন, কলোসিয়ামে ঢোকার নির্ধারিত সময়টা রাখুন পরে।",
+          "osm": "relation/1834818"
+        },
+        {
+          "id": "nuovo-mercato-esquilino",
+          "name": "Nuovo Mercato Esquilino",
+          "nameBn": "এসকুইলিনো বাজার",
+          "lat": 41.89603,
+          "lon": 12.50612,
+          "kind": "market",
+          "minutes": 75,
+          "tip": "Halal butchers, Bangladeshi grocers and fruit stalls share these covered halls near Termini station; go in the morning.",
+          "tipBn": "টার্মিনি স্টেশনের কাছে ছাদঢাকা এই বাজারে হালাল মাংসের দোকান, বাংলাদেশি মুদিদোকান আর ফলের দোকান পাশাপাশি; সকালে যান।",
+          "osm": "relation/1404282"
+        },
+        {
+          "id": "st-peters-basilica",
+          "name": "St Peter's Basilica",
+          "nameBn": "সেন্ট পিটার্স ব্যাসিলিকা",
+          "lat": 41.90216,
+          "lon": 12.45371,
+          "kind": "church",
+          "minutes": 90,
+          "tip": "Join the security line on the square straight after breakfast, before the tour groups gather, and leave big bags at the hotel.",
+          "tipBn": "সকালের নাশতা সেরেই চত্বরের নিরাপত্তা তল্লাশির লাইনে দাঁড়ান, ট্যুরের দলগুলো তখনো জড়ো হয় না; বড় ব্যাগ হোটেলে রেখে যান।",
+          "osm": "way/244159210"
+        },
+        {
+          "id": "vatican-museums",
+          "name": "Vatican Museums",
+          "nameBn": "ভ্যাটিকান জাদুঘর",
+          "lat": 41.90624,
+          "lon": 12.45274,
+          "kind": "museum",
+          "minutes": 210,
+          "tip": "Book a timed entry on the museums' own site, and eat something first, as the one-way route to the Sistine Chapel is long.",
+          "tipBn": "জাদুঘরের নিজস্ব সাইট থেকে সময় ধরে টিকিট কাটুন; সিস্টিন চ্যাপেল পর্যন্ত একমুখী পথটা লম্বা, তাই আগে কিছু খেয়ে নিন।",
+          "osm": "way/112137587"
+        },
+        {
+          "id": "pantheon",
+          "name": "Pantheon",
+          "nameBn": "প্যানথিয়ন",
+          "lat": 41.89862,
+          "lon": 12.47683,
+          "kind": "landmark",
+          "minutes": 45,
+          "tip": "Stand under the open eye of the dome; when it rains, water falls straight in and drains through small holes in the floor.",
+          "tipBn": "গম্বুজের খোলা চোখটার ঠিক নিচে দাঁড়ান; বৃষ্টি হলে পানি সোজা ভেতরে পড়ে, আর মেঝের ছোট ছোট ছিদ্র দিয়ে নেমে যায়।",
+          "osm": "relation/3374342"
+        },
+        {
+          "id": "trastevere",
+          "name": "Trastevere",
+          "nameBn": "ত্রাস্তেভেরে",
+          "lat": 41.89116,
+          "lon": 12.46685,
+          "kind": "street",
+          "minutes": 120,
+          "tip": "Cross the river at dusk, wander the lanes around Piazza di Santa Maria, and check menus for pork before you sit down.",
+          "tipBn": "সন্ধ্যা নামার মুখে নদী পেরিয়ে পিয়াৎসা দি সান্তা মারিয়ার আশপাশের গলিতে হাঁটুন; বসার আগে মেন্যুতে শূকরের মাংস আছে কি না দেখে নিন।",
+          "osm": "relation/2529081"
+        },
+        {
+          "id": "villa-borghese",
+          "name": "Villa Borghese",
+          "nameBn": "ভিলা বোরগেজে",
+          "lat": 41.91441,
+          "lon": 12.48484,
+          "kind": "park",
+          "minutes": 120,
+          "tip": "Hire a family pedal cart, then walk to the Pincio terrace for sunset over Piazza del Popolo and the domes beyond.",
+          "tipBn": "সবাই মিলে চালানোর প্যাডেল-গাড়ি ভাড়া নিন, তারপর পিনচো চত্বরে হেঁটে গিয়ে পিয়াৎসা দেল পোপোলো আর দূরের গম্বুজগুলোর ওপর সূর্যাস্ত দেখুন।",
+          "osm": "relation/2985896"
+        },
+        {
+          "id": "trevi-fountain",
+          "name": "Trevi Fountain",
+          "nameBn": "ট্রেভি ফোয়ারা",
+          "lat": 41.90098,
+          "lon": 12.48328,
+          "kind": "landmark",
+          "minutes": 40,
+          "tip": "Dawn or late evening leaves you room to stand; reaching the basin may need a ticket, the view from the square does not.",
+          "tipBn": "দাঁড়ানোর জায়গা পেতে ভোরে বা বেশ রাতে যান; পানির একেবারে ধারে নামতে টিকিট লাগতে পারে, চত্বর থেকে দেখতে লাগে না।",
+          "osm": "relation/13448560"
+        }
+      ]
+    },
+    {
+      "id": "venice",
+      "name": "Venice",
+      "nameBn": "ভেনিস",
+      "lat": 45.4408,
+      "lon": 12.3155,
+      "zone": "Europe/Rome",
+      "airport": "VCE",
+      "themes": [
+        "culture",
+        "romance",
+        "city"
+      ],
+      "days": 3,
+      "tagline": "Canal bridges & island colours",
+      "taglineBn": "খালের ওপর সেতু আর দ্বীপের রং",
+      "season": "April to May, or September to October, for days out on the lagoon",
+      "seasonBn": "এপ্রিল-মে কিংবা সেপ্টেম্বর-অক্টোবর, লেগুনে ঘুরে দিন কাটানোর জন্য",
+      "bestMonths": [
+        4,
+        5,
+        9,
+        10
+      ],
+      "food": "baccalà mantecato, whipped cod on bread, near the Rialto market.",
+      "foodBn": "রিয়ালতো বাজারের কাছে রুটির ওপর ফেটানো নরম কড মাছ, বাক্কালা মান্তেকাতো।",
+      "halal": "Halal food is scarce in the old city, but Mestre, about ten minutes away by train, has many Bangladeshi and Turkish restaurants.",
+      "halalBn": "পুরোনো শহরে হালাল খাবার কম, তবে ট্রেনে মিনিট দশেক দূরের মেস্ত্রেতে অনেক বাংলাদেশি আর তুর্কি রেস্তোরাঁ আছে।",
+      "note": "Visitors may need to pay an access fee on certain days, so check the city's official site before a day trip. Swimming in the canals is an offence.",
+      "noteBn": "কিছু নির্দিষ্ট দিনে শহরে ঢুকতে প্রবেশ ফি লাগতে পারে, তাই দিনে গিয়ে দিনে ফিরলে আগে শহরের সরকারি সাইট দেখে নিন। খালে সাঁতার কাটা দণ্ডনীয় অপরাধ।",
+      "places": [
+        {
+          "id": "st-marks-basilica",
+          "name": "St Mark's Basilica",
+          "nameBn": "সেন্ট মার্কস ব্যাসিলিকা",
+          "lat": 45.43455,
+          "lon": 12.33982,
+          "kind": "church",
+          "minutes": 90,
+          "tip": "Cover shoulders and knees, leave large bags behind, and once inside look up, because gold mosaic lines every dome.",
+          "tipBn": "কাঁধ আর হাঁটু ঢেকে যান, বড় ব্যাগ রেখে আসুন; ভেতরে ঢুকে ওপরে তাকান, প্রতিটি গম্বুজ সোনালি মোজাইকে মোড়া।",
+          "osm": "way/138800932"
+        },
+        {
+          "id": "doges-palace",
+          "name": "Doge's Palace",
+          "nameBn": "দোজের প্রাসাদ",
+          "lat": 45.43421,
+          "lon": 12.34059,
+          "kind": "palace",
+          "minutes": 120,
+          "tip": "Follow the route to its end, where you cross inside the Bridge of Sighs and see the lagoon through stone, as prisoners did.",
+          "tipBn": "পথের শেষ পর্যন্ত যান; সেখানে ব্রিজ অব সাইসের ভেতর দিয়ে পার হতে হতে পাথরের ফাঁক দিয়ে লেগুন দেখা যায়, একসময় বন্দীরা যেমন দেখত।",
+          "osm": "way/138803915"
+        },
+        {
+          "id": "giardini-park",
+          "name": "Giardini Park",
+          "nameBn": "জার্দিনি পার্ক",
+          "lat": 45.42923,
+          "lon": 12.35662,
+          "kind": "park",
+          "minutes": 60,
+          "tip": "Keep going east along the waterfront to these shady public gardens, where local children play and benches face the lagoon.",
+          "tipBn": "পানির ধার ধরে পুব দিকে হেঁটে এই ছায়াঢাকা পার্কে আসুন; ভেনিসের বাচ্চারা এখানে খেলে, বেঞ্চে বসলে সামনেই লেগুন।",
+          "osm": "relation/16842872"
+        },
+        {
+          "id": "rialto-market",
+          "name": "Rialto Market",
+          "nameBn": "রিয়ালতো বাজার",
+          "lat": 45.43964,
+          "lon": 12.33452,
+          "kind": "market",
+          "minutes": 60,
+          "tip": "Boats unload on the Grand Canal side in the early morning; the fish hall does not open every day, so check before you go.",
+          "tipBn": "ভোরের দিকে গ্র্যান্ড ক্যানেলের ধারে নৌকা থেকে মাল নামে; মাছের হল প্রতিদিন খোলে না, তাই যাওয়ার আগে জেনে নিন।",
+          "osm": "way/233887039"
+        },
+        {
+          "id": "rialto-bridge",
+          "name": "Rialto Bridge",
+          "nameBn": "রিয়ালতো সেতু",
+          "lat": 45.43805,
+          "lon": 12.33593,
+          "kind": "bridge",
+          "minutes": 40,
+          "tip": "Cross it once, then step down to the quay on either side, where you can photograph the whole arch away from the crowd.",
+          "tipBn": "একবার সেতু পার হয়ে যেকোনো পাশের ঘাটে নেমে আসুন; সেখান থেকে ভিড় এড়িয়ে পুরো খিলানটার ছবি তোলা যায়।",
+          "osm": "way/450089490"
+        },
+        {
+          "id": "accademia-bridge",
+          "name": "Accademia Bridge",
+          "nameBn": "আকাদেমিয়া সেতু",
+          "lat": 45.43168,
+          "lon": 12.32895,
+          "kind": "bridge",
+          "minutes": 40,
+          "tip": "This wooden bridge looks down the Grand Canal to the Salute dome; stay on after sunset, when the lamps come on.",
+          "tipBn": "কাঠের এই সেতু থেকে গ্র্যান্ড ক্যানেল বরাবর সালুতে গির্জার গম্বুজ দেখা যায়; সূর্য ডোবার পরও একটু থাকুন, তখন বাতি জ্বলে ওঠে।",
+          "osm": "way/556239027"
+        },
+        {
+          "id": "murano",
+          "name": "Murano",
+          "nameBn": "মুরানো",
+          "lat": 45.45846,
+          "lon": 12.35297,
+          "kind": "island",
+          "minutes": 120,
+          "tip": "Watch glass being blown at a furnace, then compare a few shops and look for the Vetro Artistico Murano mark before you buy.",
+          "tipBn": "চুল্লির সামনে ফুঁ দিয়ে কাচের জিনিস বানানো দেখুন; তারপর কয়েকটা দোকান ঘুরে ‘ভেত্রো আরতিস্তিকো মুরানো’ চিহ্ন দেখে কিনুন।",
+          "osm": "way/16307813"
+        },
+        {
+          "id": "burano",
+          "name": "Burano",
+          "nameBn": "বুরানো",
+          "lat": 45.48536,
+          "lon": 12.41754,
+          "kind": "island",
+          "minutes": 150,
+          "tip": "Stay past mid-afternoon, once the day trips have left, to photograph the brightly painted fishermen's houses in peace.",
+          "tipBn": "বিকেল গড়ানো পর্যন্ত থাকুন; দিনের ট্যুরগুলো ফিরে গেলে জেলেদের রঙিন বাড়িগুলোর ছবি নিরিবিলিতে তোলা যায়।",
+          "osm": "relation/19474065"
+        }
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "id": "rome-and-venice",
+      "name": "Rome and Venice",
+      "nameBn": "রোম ও ভেনিস",
+      "tagline": "Ancient streets, then a city on water",
+      "taglineBn": "প্রাচীন পথঘাট, তারপর পানির ওপর শহর",
+      "days": 7,
+      "mode": "Train",
+      "guides": [
+        "rome",
+        "venice"
+      ]
+    }
+  ]
+}

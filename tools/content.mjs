@@ -113,6 +113,9 @@ export function checkDestination(data, id) {
     need(g.themes?.length > 0 && g.themes.every(t => themes.includes(t)), `${at} themes are invalid: ${g.themes}`)
     need(count(g.days) && g.days >= 1 && g.days <= 14, `${at} days is invalid`)
     need(g.bestMonths?.length > 0 && g.bestMonths.every(m => m >= 1 && m <= 12), `${at} bestMonths are invalid`)
+    // "closed": officials keep visitors out for now. "advised_against": a government advises against all travel there. Both need a note saying who, since when and where to ask.
+    maybe(g.state, `${at} state`, v => ["closed", "advised_against"].includes(v))
+    if (g.state || g.note) { text(g.note, `${at} note`); need(bengali.test(g.noteBn ?? ""), `${at} noteBn must be Bengali`) }
     need(g.places?.length >= 4 && g.places.length <= 14, `${at} needs 4 to 14 places`)
     const ids = (g.places ?? []).map(p => p.id)
     need(new Set(ids).size === ids.length, `${at} place ids repeat`)

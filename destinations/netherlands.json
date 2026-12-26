@@ -1,0 +1,201 @@
+{
+  "id": "netherlands",
+  "iso": "NL",
+  "name": "Netherlands",
+  "nameBn": "নেদারল্যান্ডস",
+  "facts": {
+    "currency": "EUR",
+    "callingCode": "+31",
+    "plugs": "C, F",
+    "volts": "230 V",
+    "drivesOn": "right",
+    "emergency": [
+      {
+        "label": "Police, ambulance and fire",
+        "number": "112",
+        "labelBn": "পুলিশ, অ্যাম্বুলেন্স ও ফায়ার সার্ভিস"
+      },
+      {
+        "label": "Police, not urgent",
+        "number": "0900 8844",
+        "labelBn": "পুলিশ, জরুরি নয় এমন ক্ষেত্রে"
+      }
+    ],
+    "mission": {
+      "name": "Embassy of Bangladesh, The Hague",
+      "address": "Stadhouderslaan 7, 2517 HV The Hague",
+      "phone": "+31 70 328 3722",
+      "url": "https://hague.mofa.gov.bd/pages/static-pages/contact-us-00qv2m-6a4bacf0e38fd9e91778d602"
+    },
+    "sources": [
+      {
+        "title": "GOV.UK travel advice: Netherlands, getting help",
+        "url": "https://www.gov.uk/foreign-travel-advice/netherlands/getting-help",
+        "checkedOn": "2026-12-26"
+      },
+      {
+        "title": "Government of the Netherlands: when to call 112 and 0900 8844",
+        "url": "https://www.government.nl/documents/question-and-answer/emergency-number-112/when-can-i-call-112",
+        "checkedOn": "2026-12-26"
+      },
+      {
+        "title": "Government of the Netherlands: where the face covering ban applies",
+        "url": "https://www.government.nl/documents/question-and-answer/ban-on-face-coverings/where-does-the-ban-on-face-coverings-apply",
+        "checkedOn": "2026-12-26"
+      },
+      {
+        "title": "Anne Frank House: tickets online only",
+        "url": "https://www.annefrank.org/en/museum/tickets/",
+        "checkedOn": "2026-12-26"
+      },
+      {
+        "title": "Zaanse Schans: visiting the village and tickets",
+        "url": "https://www.dezaanseschans.nl/en",
+        "checkedOn": "2026-12-26"
+      },
+      {
+        "title": "GOV.UK travel advice: Netherlands, safety and security (ID and canal rules)",
+        "url": "https://www.gov.uk/foreign-travel-advice/netherlands/safety-and-security",
+        "checkedOn": "2026-12-26"
+      },
+      {
+        "title": "Embassy of Bangladesh, The Hague: address and phone",
+        "url": "https://hague.mofa.gov.bd/pages/static-pages/contact-us-00qv2m-6a4bacf0e38fd9e91778d602",
+        "checkedOn": "2026-12-26"
+      }
+    ]
+  },
+  "guides": [
+    {
+      "id": "amsterdam",
+      "name": "Amsterdam",
+      "nameBn": "আমস্টারডাম",
+      "lat": 52.3676,
+      "lon": 4.9041,
+      "zone": "Europe/Amsterdam",
+      "airport": "AMS",
+      "themes": [
+        "city",
+        "culture",
+        "family",
+        "food"
+      ],
+      "days": 3,
+      "tagline": "Canal houses & windmill days",
+      "taglineBn": "খালপাড়ের বাড়ি আর উইন্ডমিলের দিন",
+      "season": "April to May for tulips, or June to August for long evenings",
+      "seasonBn": "টিউলিপ দেখতে চাইলে এপ্রিল-মে, দীর্ঘ সন্ধ্যা চাইলে জুন থেকে আগস্ট",
+      "bestMonths": [
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "food": "a warm stroopwafel at a market stall, or herring with onions if you are brave.",
+      "foodBn": "বাজারের দোকানের গরম স্ট্রুপওয়াফেল, আর সাহস থাকলে পেঁয়াজ দেওয়া হেরিং মাছ।",
+      "halal": "Halal food is easy to find in De Pijp, Oost and Bos en Lommer, with many Turkish, Moroccan and Surinamese kitchens.",
+      "halalBn": "ডে পাইপ, ওস্ট আর বস এন লমার এলাকায় হালাল খাবার সহজেই মেলে; তুর্কি, মরক্কোর আর সুরিনামি রেস্তোরাঁ সেখানে অনেক।",
+      "note": "Anne Frank House tickets are sold only on its website, never at the door. Clothing that hides the face, a niqab included, is banned inside public transport and in government, health and school buildings.",
+      "noteBn": "আনা ফ্রাঙ্ক হাউসের টিকিট শুধু তাদের ওয়েবসাইটেই মেলে, দরজায় বিক্রি হয় না। গণপরিবহনের ভেতরে এবং সরকারি, স্বাস্থ্য ও শিক্ষাপ্রতিষ্ঠানের ভবনে নিকাবসহ মুখঢাকা পোশাক নিষিদ্ধ।",
+      "places": [
+        {
+          "id": "dam-square",
+          "name": "Dam Square",
+          "nameBn": "ড্যাম স্কয়ার",
+          "lat": 52.37312,
+          "lon": 4.89235,
+          "kind": "square",
+          "minutes": 45,
+          "tip": "Use the square as a starting point, then turn off into the canal lanes; look both ways for bikes, which rarely slow down.",
+          "tipBn": "এই চত্বর থেকে হাঁটা শুরু করে খালপাড়ের গলিতে ঢুকে পড়ুন; দুই দিকেই তাকিয়ে সাইকেল দেখে চলুন, ওরা সহজে গতি কমায় না।",
+          "osm": "way/94756489"
+        },
+        {
+          "id": "anne-frank-house",
+          "name": "Anne Frank House",
+          "nameBn": "আনা ফ্রাঙ্ক হাউস",
+          "lat": 52.37516,
+          "lon": 4.88408,
+          "kind": "museum",
+          "minutes": 90,
+          "tip": "Slots are released weeks ahead and go quickly; the stairs are steep, and children get more from it if they know her story.",
+          "tipBn": "কয়েক সপ্তাহ আগে স্লট ছাড়া হয়, ফুরিয়েও যায় দ্রুত; সিঁড়ি খুব খাড়া, আর আনার গল্প আগে জানা থাকলে বাচ্চারা ভালো বুঝবে।",
+          "osm": "way/601081859"
+        },
+        {
+          "id": "jordaan",
+          "name": "Jordaan",
+          "nameBn": "ইয়োরদান",
+          "lat": 52.37542,
+          "lon": 4.8811,
+          "kind": "street",
+          "minutes": 90,
+          "tip": "Leave the main canals for its narrow side streets, where small courtyards, bakeries and weekend markets are tucked away.",
+          "tipBn": "বড় খালগুলো ছেড়ে সরু পাশরাস্তায় ঢুকুন; সেখানেই লুকিয়ে আছে ছোট উঠান, বেকারি আর সপ্তাহান্তের বাজার।",
+          "osm": "relation/12011952"
+        },
+        {
+          "id": "rijksmuseum",
+          "name": "Rijksmuseum",
+          "nameBn": "রাইকস মিউজিয়াম",
+          "lat": 52.35984,
+          "lon": 4.88504,
+          "kind": "museum",
+          "minutes": 150,
+          "tip": "Go straight to the Gallery of Honour for Rembrandt and Vermeer, then rest in the garden, which needs no museum ticket.",
+          "tipBn": "আগে সোজা গ্যালারি অব অনারে গিয়ে রেমব্রান্ট আর ভারমিয়ারের ছবি দেখুন, পরে বাগানে জিরিয়ে নিন; সেখানে জাদুঘরের টিকিট লাগে না।",
+          "osm": "way/29989787"
+        },
+        {
+          "id": "van-gogh-museum",
+          "name": "Van Gogh Museum",
+          "nameBn": "ভ্যান গঘ মিউজিয়াম",
+          "lat": 52.35837,
+          "lon": 4.88109,
+          "kind": "museum",
+          "minutes": 120,
+          "tip": "Book a start time before you travel, and take the floors in order to watch his browns give way to southern yellows.",
+          "tipBn": "রওনা হওয়ার আগেই সময় ধরে টিকিট কাটুন; তলাগুলো ক্রম ধরে দেখলে বোঝা যায়, তাঁর খয়েরি রং কীভাবে দক্ষিণের হলুদে বদলে গেল।",
+          "osm": "relation/6577680"
+        },
+        {
+          "id": "vondelpark",
+          "name": "Vondelpark",
+          "nameBn": "ভন্ডেলপার্ক",
+          "lat": 52.3572,
+          "lon": 4.86412,
+          "kind": "park",
+          "minutes": 90,
+          "tip": "Hire bikes just outside and circle the ponds; playgrounds and open-air cafés make it an easy stop with children.",
+          "tipBn": "পার্কের বাইরেই সাইকেল ভাড়া নিয়ে পুকুরগুলোর চারপাশে ঘুরুন; খেলার জায়গা আর খোলা ক্যাফে থাকায় বাচ্চাদের নিয়ে আরাম।",
+          "osm": "relation/17080648"
+        },
+        {
+          "id": "zaanse-schans",
+          "name": "Zaanse Schans",
+          "nameBn": "জানসে স্কানস",
+          "lat": 52.47505,
+          "lon": 4.81798,
+          "kind": "landmark",
+          "minutes": 180,
+          "tip": "Take an early train from Amsterdam, before the tour buses, and step inside a mill that still grinds spices and paint or presses oil.",
+          "tipBn": "ট্যুর বাস আসার আগেই সকালের ট্রেনে আমস্টারডাম থেকে চলে যান; এমন উইন্ডমিলের ভেতরে ঢুকুন, যেখানে আজও মসলা বা রং গুঁড়া হয়, কিংবা তেল ভাঙানো হয়।",
+          "osm": "way/177095326"
+        },
+        {
+          "id": "albert-cuyp-market",
+          "name": "Albert Cuyp Market",
+          "nameBn": "আলবার্ট কাউপ মার্কেট",
+          "lat": 52.35523,
+          "lon": 4.89178,
+          "kind": "market",
+          "minutes": 90,
+          "tip": "See the whole street before you choose; look out for fresh stroopwafels, Surinamese roti and halal snack bars.",
+          "tipBn": "খাওয়ার আগে পুরো রাস্তাটা একবার হেঁটে দেখুন; টাটকা স্ট্রুপওয়াফেল, সুরিনামি রুটি আর হালাল স্ন্যাকসের দোকান পাবেন।",
+          "osm": "relation/7112728"
+        }
+      ]
+    }
+  ]
+}

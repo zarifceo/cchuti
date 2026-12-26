@@ -1,0 +1,348 @@
+{
+  "id": "indonesia",
+  "iso": "ID",
+  "name": "Indonesia",
+  "nameBn": "ইন্দোনেশিয়া",
+  "facts": {
+    "currency": "IDR",
+    "callingCode": "+62",
+    "plugs": "C, F",
+    "volts": "230 V",
+    "drivesOn": "left",
+    "emergency": [
+      {
+        "label": "Police",
+        "number": "110",
+        "labelBn": "পুলিশ"
+      },
+      {
+        "label": "Ambulance",
+        "number": "118",
+        "labelBn": "অ্যাম্বুলেন্স"
+      },
+      {
+        "label": "Fire",
+        "number": "112",
+        "labelBn": "ফায়ার সার্ভিস"
+      }
+    ],
+    "mission": {
+      "name": "Embassy of Bangladesh, Jakarta",
+      "address": "Jalan Lembang No. 10, Menteng, Jakarta Pusat 10310",
+      "phone": "+62 21 235 99 482",
+      "url": "https://jakarta.mofa.gov.bd/pages/static-pages/contact-us-3c28f7-695266a835ce18e1c05aa9bd"
+    },
+    "sources": [
+      {
+        "title": "GOV.UK travel advice: Indonesia, getting help",
+        "url": "https://www.gov.uk/foreign-travel-advice/indonesia/getting-help",
+        "checkedOn": "2026-12-26"
+      },
+      {
+        "title": "Embassy of Bangladesh, Jakarta: address and phone",
+        "url": "https://jakarta.mofa.gov.bd/pages/static-pages/contact-us-3c28f7-695266a835ce18e1c05aa9bd",
+        "checkedOn": "2026-12-26"
+      },
+      {
+        "title": "Love Bali, Bali Provincial Government: tourist levy questions",
+        "url": "https://lovebali.baliprov.go.id/faq",
+        "checkedOn": "2026-12-26"
+      },
+      {
+        "title": "GOV.UK travel advice: Indonesia, safety and security (Nyepi and volcano exclusion zones)",
+        "url": "https://www.gov.uk/foreign-travel-advice/indonesia/safety-and-security",
+        "checkedOn": "2026-12-26"
+      },
+      {
+        "title": "InJourney Destination, operator of Borobudur: ticket types and upanat sandals",
+        "url": "https://injourneydestination.id/en/cara-masuk-ke-candi-borobudur/",
+        "checkedOn": "2026-12-26"
+      },
+      {
+        "title": "Keraton Yogyakarta: visitor rules at the palace",
+        "url": "https://tourism.kratonjogja.id/en-US/destination/3-kagungan-dalem-kedhaton",
+        "checkedOn": "2026-12-26"
+      },
+      {
+        "title": "Keraton Yogyakarta: morning performances at Srimanganti",
+        "url": "https://tourism.kratonjogja.id/en-US/destination/9-performances-at-srimanganti",
+        "checkedOn": "2026-12-26"
+      },
+      {
+        "title": "MAGMA Indonesia, Geological Agency: daily volcano report with Merapi’s danger area",
+        "url": "https://magma.esdm.go.id/v1/gunung-api/laporan-harian",
+        "checkedOn": "2026-12-26"
+      },
+      {
+        "title": "Visiting Jogja, provincial tourism office: Kotagede’s old mosque and silver shops",
+        "url": "https://visitingjogja.jogjaprov.go.id/en/17837/legendary-spot-of-kotagede/",
+        "checkedOn": "2026-12-26"
+      }
+    ]
+  },
+  "guides": [
+    {
+      "id": "bali",
+      "name": "Bali",
+      "nameBn": "বালি",
+      "lat": -8.5069,
+      "lon": 115.2625,
+      "zone": "Asia/Makassar",
+      "airport": "DPS",
+      "themes": [
+        "beach",
+        "nature",
+        "culture",
+        "romance"
+      ],
+      "days": 4,
+      "tagline": "Rice terraces, surf & cliff temples",
+      "taglineBn": "ধাপে ধাপে ধানখেত, ঢেউ আর খাড়া পাহাড়ের মন্দির",
+      "season": "April to October for the dry season",
+      "seasonBn": "এপ্রিল থেকে অক্টোবর, শুষ্ক মৌসুমে",
+      "bestMonths": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "food": "slow-roasted ayam betutu, and grilled fish on the sand at Jimbaran.",
+      "foodBn": "মসলা মেখে ঢিমে আঁচে রাঁধা মুরগি আয়াম বেতুতু, আর জিম্বারান সৈকতে বসে গ্রিল করা মাছ।",
+      "halal": "Look for Warung Muslim and Padang signs; babi guling is pork, and the salad called lawar often contains it too.",
+      "halalBn": "‘ওয়ারুং মুসলিম’ আর ‘পাদাং’ লেখা দোকান খুঁজুন; বাবি গুলিং শূকরের মাংস, লাওয়ার নামের সালাদেও প্রায়ই তা থাকে।",
+      "note": "Foreign visitors pay a tourist levy once per trip, by cashless payment and ideally online before flying. On Nyepi, the day of silence, usually in March, the airport closes and everyone stays indoors.",
+      "noteBn": "বিদেশি পর্যটকদের প্রতি সফরে একবার পর্যটন কর দিতে হয়, তবে নগদে নয়; রওনা হওয়ার আগে অনলাইনে দিয়ে রাখাই ভালো। নীরবতার দিন নিয়েপিতে (সাধারণত মার্চে) বিমানবন্দর বন্ধ থাকে, সবাইকে ঘরের ভেতরে থাকতে হয়।",
+      "places": [
+        {
+          "id": "campuhan-ridge-walk",
+          "name": "Campuhan Ridge Walk",
+          "nameBn": "চাম্পুহান রিজ ওয়াক",
+          "lat": -8.50348,
+          "lon": 115.25476,
+          "kind": "nature",
+          "minutes": 90,
+          "tip": "Set out soon after sunrise, as the grassy ridge has little shade, and stop for breakfast in the village at the far end.",
+          "tipBn": "সূর্য ওঠার পরপরই হাঁটা শুরু করুন, ঘাসে ঢাকা এই পাহাড়ি পথে ছায়া কম; পথের শেষ মাথার গ্রামে নাশতা সেরে নিন।",
+          "osm": "way/827349576"
+        },
+        {
+          "id": "sacred-monkey-forest-sanctuary",
+          "name": "Sacred Monkey Forest Sanctuary",
+          "nameBn": "সেক্রেড মাংকি ফরেস্ট",
+          "lat": -8.51873,
+          "lon": 115.25832,
+          "kind": "nature",
+          "minutes": 90,
+          "tip": "Leave sunglasses, bottles and snacks at your hotel or zipped away, and never look a monkey straight in the eye.",
+          "tipBn": "রোদচশমা, বোতল আর খাবার হোটেলে রেখে আসুন বা ব্যাগে আটকে রাখুন; কোনো বানরের চোখে সরাসরি চোখ রাখবেন না।",
+          "osm": "relation/9732447"
+        },
+        {
+          "id": "tegallalang-rice-terraces",
+          "name": "Tegallalang Rice Terraces",
+          "nameBn": "তেগালালাং রাইস টেরেস",
+          "lat": -8.43358,
+          "lon": 115.27946,
+          "kind": "viewpoint",
+          "minutes": 90,
+          "tip": "Arrive before the tour vans, and keep small notes for farmers who ask for a donation on the paths between fields.",
+          "tipBn": "ট্যুরের গাড়ি আসার আগেই পৌঁছান; খেতের আলপথে কৃষকেরা সামান্য অনুদান চাইতে পারেন, তাই ছোট নোট সঙ্গে রাখুন।",
+          "osm": "way/123203251"
+        },
+        {
+          "id": "tirta-empul",
+          "name": "Tirta Empul",
+          "nameBn": "তিরতা এম্পুল",
+          "lat": -8.41436,
+          "lon": 115.31621,
+          "kind": "temple",
+          "minutes": 75,
+          "tip": "Wear a sarong, watch the bathing ritual quietly from the side, and leave the spouts to people who come to pray.",
+          "tipBn": "সারং পরে ঢুকুন, পাশে দাঁড়িয়ে চুপচাপ পুণ্যস্নানের রীতি দেখুন; ঝরনার মুখগুলো প্রার্থনা করতে আসা মানুষের জন্য ছেড়ে দিন।",
+          "osm": "way/391619142"
+        },
+        {
+          "id": "ulun-danu-beratan",
+          "name": "Ulun Danu Beratan Temple",
+          "nameBn": "উলুন দানু বেরাতান মন্দির",
+          "lat": -8.27498,
+          "lon": 115.16572,
+          "kind": "temple",
+          "minutes": 75,
+          "tip": "Go early, before cloud settles on the lake, and pack a jacket, as the highlands around Bedugul are cool.",
+          "tipBn": "লেকের ওপর মেঘ নামার আগে সকাল সকাল যান; বেদুগুলের এই পাহাড়ি এলাকা ঠান্ডা, তাই জ্যাকেট সঙ্গে নিন।",
+          "osm": "way/29567010"
+        },
+        {
+          "id": "tanah-lot",
+          "name": "Tanah Lot",
+          "nameBn": "তানাহ লট",
+          "lat": -8.62123,
+          "lon": 115.08688,
+          "kind": "temple",
+          "minutes": 90,
+          "tip": "Check the tide before you go, as the rock can be reached on foot at low water and becomes an island when it is high.",
+          "tipBn": "যাওয়ার আগে জোয়ার-ভাটার সময় দেখে নিন; ভাটায় হেঁটে পাথরের গোড়া পর্যন্ত যাওয়া যায়, জোয়ারে মন্দিরটি দ্বীপ হয়ে থাকে।",
+          "osm": "way/480035623"
+        },
+        {
+          "id": "uluwatu-temple",
+          "name": "Uluwatu Temple",
+          "nameBn": "উলুওয়াতু মন্দির",
+          "lat": -8.82937,
+          "lon": 115.08434,
+          "kind": "temple",
+          "minutes": 120,
+          "tip": "Take off hats and glasses before the monkeys do, and book ahead for the kecak dance on the cliff at sunset.",
+          "tipBn": "বানর টেনে নেওয়ার আগেই টুপি আর চশমা খুলে রাখুন; সূর্যাস্তে খাড়া পাহাড়ের ওপর কেচাক নাচ দেখতে চাইলে আগেভাগে বুক করুন।",
+          "osm": "way/707659668"
+        },
+        {
+          "id": "jimbaran-beach",
+          "name": "Jimbaran Beach",
+          "nameBn": "জিম্বারান সৈকত",
+          "lat": -8.78089,
+          "lon": 115.16392,
+          "kind": "beach",
+          "minutes": 120,
+          "tip": "Choose your fish by weight and agree the total, rice and side dishes included, before it goes on the grill.",
+          "tipBn": "মাছ বেছে ওজন করান; ভাত আর অন্যান্য পদসহ মোট কত পড়বে, ঠিক করে তবেই গ্রিলে চড়াতে দিন।",
+          "osm": "node/986320558"
+        }
+      ]
+    },
+    {
+      "id": "yogyakarta",
+      "name": "Yogyakarta",
+      "nameBn": "যোগজাকার্তা",
+      "lat": -7.7956,
+      "lon": 110.3695,
+      "zone": "Asia/Jakarta",
+      "airport": "YIA",
+      "themes": [
+        "culture",
+        "food",
+        "shopping"
+      ],
+      "days": 3,
+      "tagline": "Dawn temples, batik & gudeg",
+      "taglineBn": "ভোরের মন্দির, বাটিক আর গুদেগ",
+      "season": "May to September for dry days and clear mornings",
+      "seasonBn": "মে থেকে সেপ্টেম্বর; বৃষ্টি কম, সকালের আকাশও পরিষ্কার",
+      "bestMonths": [
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "food": "gudeg, young jackfruit stewed until sweet, and smoky goat sate klathak.",
+      "foodBn": "মিষ্টি স্বাদে রাঁধা কাঁচা কাঁঠালের পদ গুদেগ, আর কয়লায় পোড়া খাসির কাবাব সাতে ক্লাথাক।",
+      "halal": "Most residents are Muslim, so everyday local food is usually halal; ask only in Chinese or hotel restaurants.",
+      "halalBn": "শহরের বেশির ভাগ মানুষ মুসলমান, তাই স্থানীয় খাবার সাধারণত হালাল; শুধু চীনা বা হোটেলের রেস্তোরাঁয় জিজ্ঞেস করে নিন।",
+      "note": "Borobudur’s courtyard ticket does not let you climb, so buy the temple ticket online early; climbers wear the special sandals provided. Merapi is an active volcano, so check the official no-go zone before you book a jeep tour there.",
+      "noteBn": "বোরোবুদুরের চত্বরের টিকিটে মন্দিরের ওপরে ওঠা যায় না, তাই ওঠার টিকিট আগেভাগে অনলাইনে কাটুন; ওঠার সময় তাদের দেওয়া বিশেষ স্যান্ডেল পরতে হয়। মেরাপি সক্রিয় আগ্নেয়গিরি, তাই সেখানে জিপ ট্যুর বুক করার আগে সরকার ঘোষিত নিষিদ্ধ এলাকা দেখে নিন।",
+      "places": [
+        {
+          "id": "keraton-yogyakarta",
+          "name": "Keraton Yogyakarta",
+          "nameBn": "যোগজাকার্তা রাজপ্রাসাদ (কেরাতন)",
+          "lat": -7.8076,
+          "lon": 110.36387,
+          "kind": "palace",
+          "minutes": 90,
+          "tip": "Go in the morning, when there is palace music, puppetry or dance, and wear long trousers and a top with sleeves.",
+          "tipBn": "সকালে যান, তখন প্রাসাদের গান, পুতুলনাচ বা নাচের আসর বসে; লম্বা প্যান্ট আর হাতাওয়ালা জামা পরুন।",
+          "osm": "way/542298637"
+        },
+        {
+          "id": "taman-sari",
+          "name": "Taman Sari Water Castle",
+          "nameBn": "তামান সারি ওয়াটার ক্যাসেল",
+          "lat": -7.81003,
+          "lon": 110.35915,
+          "kind": "palace",
+          "minutes": 75,
+          "tip": "After the royal bathing pools, wander into the lanes of Kampung Taman, where batik makers work among the old walls.",
+          "tipBn": "রাজপরিবারের গোসলের পুল দেখেই ফিরে যাবেন না; কাম্পুং তামানের গলিতে ঢুকুন, পুরোনো দেয়ালের ফাঁকে সেখানে বাটিকের কারিগরেরা কাজ করেন।",
+          "osm": "way/549662633"
+        },
+        {
+          "id": "malioboro",
+          "name": "Malioboro Street",
+          "nameBn": "মালিওবোরো স্ট্রিট",
+          "lat": -7.79325,
+          "lon": 110.36578,
+          "kind": "street",
+          "minutes": 120,
+          "tip": "Bargain for batik at Beringharjo market near the southern end, then stay for the buskers once the street lights up.",
+          "tipBn": "দক্ষিণ মাথার কাছে বেরিংহারজো বাজারে দরদাম করে বাটিক কিনুন, তারপর আলো জ্বললে পথের গায়কদের গান শুনতে থাকুন।",
+          "osm": "way/357658484"
+        },
+        {
+          "id": "borobudur",
+          "name": "Borobudur",
+          "nameBn": "বোরোবুদুর",
+          "lat": -7.60796,
+          "lon": 110.20433,
+          "kind": "temple",
+          "minutes": 180,
+          "tip": "Book the first climbing slot of the day, and walk clockwise so that the carved panels tell their story in order.",
+          "tipBn": "দিনের প্রথম স্লটেই ওপরে ওঠার টিকিট নিন; ঘড়ির কাঁটার দিকে হাঁটুন, তাহলে খোদাই করা ফলকের গল্প পরপর মেলে।",
+          "osm": "relation/22176009"
+        },
+        {
+          "id": "great-mosque-of-kotagede",
+          "name": "Great Mosque of Kotagede",
+          "nameBn": "কোটাগেদের বড় মসজিদ",
+          "lat": -7.82937,
+          "lon": 110.39821,
+          "kind": "mosque",
+          "minutes": 90,
+          "tip": "Step through Hindu-style gates to Yogyakarta’s oldest mosque, then watch silversmiths at work around Kemasan Street.",
+          "tipBn": "হিন্দু ধাঁচের ফটক পেরিয়ে যোগজাকার্তার সবচেয়ে পুরোনো মসজিদে ঢুকুন, তারপর কেমাসান স্ট্রিটের আশপাশে রুপার কারিগরদের কাজ দেখুন।",
+          "osm": "way/359048957"
+        },
+        {
+          "id": "alun-alun-kidul",
+          "name": "Alun-Alun Kidul",
+          "nameBn": "আলুন-আলুন কিদুল",
+          "lat": -7.81184,
+          "lon": 110.3632,
+          "kind": "square",
+          "minutes": 60,
+          "tip": "At night, try to walk blindfolded between the two banyan trees while pedal cars covered in lights circle the square.",
+          "tipBn": "সন্ধ্যার পর চোখ বেঁধে দুই বটগাছের মাঝখান দিয়ে হাঁটার চেষ্টা করুন; চারপাশে তখন আলোয় মোড়া প্যাডেল গাড়ি ঘোরে।",
+          "osm": "way/550611994"
+        },
+        {
+          "id": "prambanan",
+          "name": "Prambanan",
+          "nameBn": "প্রাম্বানান",
+          "lat": -7.75223,
+          "lon": 110.49153,
+          "kind": "temple",
+          "minutes": 120,
+          "tip": "The Ramayana is carved around the Shiva temple; in the dry season it is also danced at night on an open-air stage nearby.",
+          "tipBn": "শিবমন্দিরের গায়ে খোদাই করা রামায়ণের কাহিনি দেখুন; শুষ্ক মৌসুমে রাতে কাছের খোলা মঞ্চে সেটাই নাচে ফুটে ওঠে।",
+          "osm": "way/1264832884"
+        },
+        {
+          "id": "ratu-boko",
+          "name": "Ratu Boko",
+          "nameBn": "রাতু বোকো",
+          "lat": -7.77051,
+          "lon": 110.48946,
+          "kind": "ruins",
+          "minutes": 90,
+          "tip": "Be at the old stone gateway well before sunset, when the sun drops behind it and everyone wants the same photo.",
+          "tipBn": "সূর্যাস্তের বেশ আগেই পুরোনো পাথরের ফটকে পৌঁছান; সূর্য নামে ঠিক তার পেছনে, আর সবাই একই ছবি তুলতে চান।",
+          "osm": "way/1264965330"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,285 @@
+{
+  "id": "south-korea",
+  "iso": "KR",
+  "name": "South Korea",
+  "nameBn": "দক্ষিণ কোরিয়া",
+  "facts": {
+    "currency": "KRW",
+    "callingCode": "+82",
+    "plugs": "C, F",
+    "volts": "220 V",
+    "drivesOn": "right",
+    "emergency": [
+      { "label": "Police", "labelBn": "পুলিশ", "number": "112" },
+      { "label": "Fire and ambulance", "labelBn": "ফায়ার সার্ভিস ও অ্যাম্বুলেন্স", "number": "119" },
+      { "label": "Travel helpline with interpreters", "labelBn": "পর্যটন হেল্পলাইন, দোভাষীসহ", "number": "1330" }
+    ],
+    "mission": {
+      "name": "Embassy of Bangladesh, Seoul",
+      "address": "17 Jangmun-ro 6-gil, Yongsan-gu, Seoul 04393, South Korea",
+      "phone": "+82 2 796 4056",
+      "url": "https://seoul.mofa.gov.bd/pages/static-pages/6952668b35ce18e1c05a9ee0"
+    },
+    "sources": [
+      { "title": "GOV.UK travel advice: getting help in South Korea", "url": "https://www.gov.uk/foreign-travel-advice/south-korea/getting-help", "checkedOn": "2026-12-26" },
+      { "title": "Embassy of Bangladesh, Seoul: contact", "url": "https://seoul.mofa.gov.bd/pages/static-pages/6952668b35ce18e1c05a9ee0", "checkedOn": "2026-12-26" },
+      { "title": "Seoul Metropolitan Government: visiting hours in Bukchon", "url": "https://english.seoul.go.kr/notice-on-restrictions-for-tourist-visits-to-bukchon-special-management-area-effective-from-november-2024/", "checkedOn": "2026-12-26" },
+      { "title": "Seoul Tourism Organization: Gyeongbokgung Palace", "url": "https://english.visitseoul.net/attractions/Gyeongbokgung/ENP000072", "checkedOn": "2026-12-26" },
+      { "title": "Korea Tourism Organization: Jagalchi Market", "url": "https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=69318", "checkedOn": "2026-12-26" }
+    ]
+  },
+  "guides": [
+    {
+      "id": "seoul",
+      "name": "Seoul",
+      "nameBn": "সিউল",
+      "lat": 37.5665,
+      "lon": 126.978,
+      "zone": "Asia/Seoul",
+      "airport": "ICN",
+      "themes": ["city", "culture", "food", "shopping"],
+      "days": 3,
+      "tagline": "Palace courtyards & city lights",
+      "taglineBn": "প্রাসাদের আঙিনা আর শহরের আলো",
+      "season": "April to May for blossom, or October to early November for autumn leaves",
+      "seasonBn": "এপ্রিল-মেতে ফুলের মৌসুম, কিংবা অক্টোবর থেকে নভেম্বরের শুরুতে শরতের রঙিন পাতা",
+      "bestMonths": [4, 5, 10, 11],
+      "food": "bibimbap, then patbingsu, shaved ice topped with sweet red beans.",
+      "foodBn": "বিবিমবাপ, তারপর পাতবিংসু; কুচি বরফের ওপর মিষ্টি লাল শিমের দানা।",
+      "halal": "Usadan-ro in Itaewon, beside Seoul Central Mosque, is the main street for halal restaurants.",
+      "halalBn": "হালাল রেস্তোরাঁর মূল ঠিকানা ইতেওনের উসাদান-রো সড়ক, সিউল কেন্দ্রীয় মসজিদের ঠিক পাশে।",
+      "note": "Gyeongbokgung Palace is closed on Tuesdays, except on public holidays. Bukchon-ro 11-gil in Bukchon Hanok Village is closed to tourists from 5 p.m. to 10 a.m., and visitors can be fined.",
+      "noteBn": "সরকারি ছুটির দিন না হলে গিয়ংবকগুং প্রাসাদ মঙ্গলবার বন্ধ থাকে। বুকচন হানোক গ্রামের বুকচন-রো ১১-গিল এলাকায় বিকেল ৫টা থেকে পরদিন সকাল ১০টা পর্যন্ত পর্যটক প্রবেশ নিষেধ; না মানলে জরিমানা হতে পারে।",
+      "places": [
+        {
+          "id": "gyeongbokgung-palace",
+          "name": "Gyeongbokgung Palace",
+          "nameBn": "গিয়ংবকগুং প্রাসাদ",
+          "lat": 37.57975,
+          "lon": 126.97668,
+          "kind": "palace",
+          "minutes": 120,
+          "tip": "Rent a hanbok nearby before you enter, and time your visit for the changing of the guard.",
+          "tipBn": "ঢোকার আগে আশপাশের দোকান থেকে হানবক ভাড়া নিন, আর রাজপ্রহরী বদলের অনুষ্ঠানের সময় মিলিয়ে যান।",
+          "osm": "relation/5501517"
+        },
+        {
+          "id": "bukchon-hanok-village",
+          "name": "Bukchon Hanok Village",
+          "nameBn": "বুকচন হানোক গ্রাম",
+          "lat": 37.58239,
+          "lon": 126.98586,
+          "kind": "street",
+          "minutes": 60,
+          "tip": "Families live behind these walls, so speak softly and take photos only from the lanes.",
+          "tipBn": "দেয়ালের ওপাশে মানুষের সংসার, তাই আস্তে কথা বলুন আর ছবি তুলুন শুধু গলি থেকেই।",
+          "osm": "node/2669684119"
+        },
+        {
+          "id": "gwangjang-market",
+          "name": "Gwangjang Market",
+          "nameBn": "গোয়াংজাং মার্কেট",
+          "lat": 37.57019,
+          "lon": 126.9995,
+          "kind": "market",
+          "minutes": 75,
+          "tip": "Try a mung bean pancake hot from the griddle, and ask first whether it contains pork or lard.",
+          "tipBn": "তাওয়া থেকে নামানো গরম মুগ ডালের পিঠা খান, তবে আগে জেনে নিন শূকরের মাংস বা চর্বি আছে কি না।",
+          "osm": "way/607083156"
+        },
+        {
+          "id": "seoul-central-mosque",
+          "name": "Seoul Central Mosque",
+          "nameBn": "সিউল কেন্দ্রীয় মসজিদ",
+          "lat": 37.53343,
+          "lon": 126.99752,
+          "kind": "mosque",
+          "minutes": 75,
+          "tip": "Cover arms and legs before you reach the gate; halal restaurants start right outside on Usadan-ro.",
+          "tipBn": "ফটকে পৌঁছানোর আগেই হাত-পা ঢেকে নিন; বাইরে উসাদান-রোতেই হালাল রেস্তোরাঁর সারি।",
+          "osm": "way/353023147"
+        },
+        {
+          "id": "n-seoul-tower",
+          "name": "N Seoul Tower",
+          "nameBn": "এন সিউল টাওয়ার",
+          "lat": 37.55127,
+          "lon": 126.9883,
+          "kind": "tower",
+          "minutes": 90,
+          "tip": "Walk up through Namsan Park if you can, or join the cable car queue well before sunset.",
+          "tipBn": "পারলে নামসান পার্কের ভেতর দিয়ে হেঁটে উঠুন, নয়তো সূর্যাস্তের বেশ আগেই কেব্‌ল কারের লাইনে দাঁড়ান।",
+          "osm": "relation/16474080"
+        },
+        {
+          "id": "myeongdong",
+          "name": "Myeongdong",
+          "nameBn": "মিয়ংডং",
+          "lat": 37.56271,
+          "lon": 126.98471,
+          "kind": "street",
+          "minutes": 90,
+          "tip": "Carry your passport for shop tax refunds, and come after dark for the street stalls.",
+          "tipBn": "কেনাকাটায় কর ফেরত পেতে পাসপোর্ট সঙ্গে রাখুন, আর রাস্তার খাবারের জন্য সন্ধ্যার পর আসুন।",
+          "osm": "node/12894590901"
+        },
+        {
+          "id": "yeouido-hangang-park",
+          "name": "Yeouido Hangang Park",
+          "nameBn": "ইয়োউইদো হানগাং পার্ক",
+          "lat": 37.52567,
+          "lon": 126.93606,
+          "kind": "park",
+          "minutes": 120,
+          "tip": "Rent a bicycle or a picnic mat and stay until the lights come on across the river.",
+          "tipBn": "সাইকেল বা পিকনিকের মাদুর ভাড়া নিন, আর নদীর ওপারে আলো জ্বলা পর্যন্ত থাকুন।",
+          "osm": "relation/7550666"
+        },
+        {
+          "id": "hongdae",
+          "name": "Hongdae",
+          "nameBn": "হংদে",
+          "lat": 37.55444,
+          "lon": 126.92251,
+          "kind": "street",
+          "minutes": 90,
+          "tip": "Come in the evening, when young bands and dancers perform along the walking street.",
+          "tipBn": "সন্ধ্যায় আসুন; হাঁটার রাস্তাজুড়ে তখন তরুণ ব্যান্ড আর নাচের দল পরিবেশনা করে।",
+          "osm": "node/5821675743"
+        }
+      ]
+    },
+    {
+      "id": "busan",
+      "name": "Busan",
+      "nameBn": "বুসান",
+      "lat": 35.1796,
+      "lon": 129.0756,
+      "zone": "Asia/Seoul",
+      "airport": "PUS",
+      "themes": ["beach", "city", "food", "culture"],
+      "days": 3,
+      "tagline": "Painted hillsides & seaside trains",
+      "taglineBn": "রঙিন পাহাড়ি পাড়া আর সাগরপাড়ের ট্রেন",
+      "season": "April to June, or October to November, for mild days by the sea",
+      "seasonBn": "এপ্রিল থেকে জুন কিংবা অক্টোবর-নভেম্বর, সাগরপাড়ে তখন আবহাওয়া আরামদায়ক",
+      "bestMonths": [4, 5, 6, 10, 11],
+      "food": "grilled fish at Jagalchi and seed-filled hotteok near BIFF Square.",
+      "foodBn": "জাগালচিতে গ্রিল করা মাছ, আর বিআইএফএফ স্কয়ারের কাছে বীজের পুর দেওয়া মিষ্টি পিঠা হোত্তক।",
+      "halal": "A few halal restaurants sit near Al-Fatah Mosque by Dusil Station, with others around Haeundae.",
+      "halalBn": "দুসিল স্টেশনের কাছে আল-ফাতাহ মসজিদের আশপাশে কয়েকটি হালাল রেস্তোরাঁ আছে, হেউন্দেতেও কিছু পাবেন।",
+      "note": "Jagalchi Market usually closes on the first and third Tuesdays of the month.",
+      "noteBn": "জাগালচি মার্কেট সাধারণত মাসের প্রথম ও তৃতীয় মঙ্গলবার বন্ধ থাকে।",
+      "places": [
+        {
+          "id": "gamcheon-culture-village",
+          "name": "Gamcheon Culture Village",
+          "nameBn": "গামচন কালচার ভিলেজ",
+          "lat": 35.09634,
+          "lon": 129.00879,
+          "kind": "street",
+          "minutes": 105,
+          "tip": "Pick up the stamp map and follow the fish-shaped signs, keeping quiet near homes.",
+          "tipBn": "স্ট্যাম্পের মানচিত্র নিয়ে মাছের আকারের চিহ্ন ধরে এগোন, আর বাড়িঘরের কাছে আস্তে কথা বলুন।",
+          "osm": "way/382693934"
+        },
+        {
+          "id": "jagalchi-market",
+          "name": "Jagalchi Market",
+          "nameBn": "জাগালচি মার্কেট",
+          "lat": 35.09661,
+          "lon": 129.03052,
+          "kind": "market",
+          "minutes": 75,
+          "tip": "Choose your fish downstairs, agree the price, then have it cooked on the floor above.",
+          "tipBn": "নিচতলায় মাছ পছন্দ করে দাম ঠিক করুন, তারপর ওপরতলায় রান্না করিয়ে খান।",
+          "osm": "way/382696296"
+        },
+        {
+          "id": "yongdusan-park",
+          "name": "Yongdusan Park",
+          "nameBn": "ইয়ংদুসান পার্ক",
+          "lat": 35.10049,
+          "lon": 129.03263,
+          "kind": "park",
+          "minutes": 60,
+          "tip": "Skip the climb with the escalator from Gwangbok-ro, and rest under the trees by Busan Tower.",
+          "tipBn": "গোয়াংবক-রো সড়ক থেকে চলন্ত সিঁড়িতে উঠলে চড়াই ভাঙতে হয় না; ওপরে বুসান টাওয়ারের পাশে গাছের ছায়ায় বসুন।",
+          "osm": "way/382696295"
+        },
+        {
+          "id": "haedong-yonggungsa",
+          "name": "Haedong Yonggungsa",
+          "nameBn": "হেদং ইয়ংগুংসা মন্দির",
+          "lat": 35.18843,
+          "lon": 129.22298,
+          "kind": "temple",
+          "minutes": 75,
+          "tip": "Come early in the day; the steps down to this seaside temple get narrow and crowded.",
+          "tipBn": "দিনের শুরুতেই আসুন; সাগরপাড়ের এই মন্দিরে নামার সরু সিঁড়িতে পরে ভিড় লেগে যায়।",
+          "osm": "way/382701819"
+        },
+        {
+          "id": "haeundae-blueline-park",
+          "name": "Haeundae Blueline Park",
+          "nameBn": "হেউন্দে ব্লুলাইন পার্ক",
+          "lat": 35.15817,
+          "lon": 129.17283,
+          "kind": "activity",
+          "minutes": 90,
+          "tip": "Book the sky capsule ahead, or ride the beach train, where the seats face the sea.",
+          "tipBn": "স্কাই ক্যাপসুল আগেই বুক করুন, কিংবা বিচ ট্রেনে চড়ুন; ট্রেনের আসনগুলো সাগরমুখী।",
+          "osm": "way/1302530370"
+        },
+        {
+          "id": "haeundae-beach",
+          "name": "Haeundae Beach",
+          "nameBn": "হেউন্দে সৈকত",
+          "lat": 35.15778,
+          "lon": 129.15813,
+          "kind": "beach",
+          "minutes": 120,
+          "tip": "Swim only inside the marked zone in summer; in other months walk on to Dongbaek Island.",
+          "tipBn": "গ্রীষ্মে শুধু চিহ্নিত অংশে সাঁতার কাটুন; অন্য মাসে হেঁটে দোংবেক দ্বীপ ঘুরে আসুন।",
+          "osm": "way/107531972"
+        },
+        {
+          "id": "beomeosa",
+          "name": "Beomeosa Temple",
+          "nameBn": "বমোসা মন্দির",
+          "lat": 35.28408,
+          "lon": 129.06867,
+          "kind": "temple",
+          "minutes": 90,
+          "tip": "Take the local bus up from Beomeosa Station, then walk back down through the trees.",
+          "tipBn": "বমোসা স্টেশন থেকে লোকাল বাসে ওপরে উঠুন, ফেরার সময় গাছপালার ভেতর দিয়ে হেঁটে নামুন।",
+          "osm": "way/131922091"
+        },
+        {
+          "id": "gwangalli-beach",
+          "name": "Gwangalli Beach",
+          "nameBn": "গোয়াংআল্লি সৈকত",
+          "lat": 35.15089,
+          "lon": 129.11678,
+          "kind": "beach",
+          "minutes": 90,
+          "tip": "Stay after dark and sit on the sand to see Gwangan Bridge lit up across the water.",
+          "tipBn": "সন্ধ্যার পরও থাকুন; বালুতে বসে পানির ওপারে আলোকিত গোয়াংআন সেতু দেখুন।",
+          "osm": "way/107642460"
+        }
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "id": "korea-by-train",
+      "name": "Korea by train",
+      "nameBn": "ট্রেনে কোরিয়া",
+      "tagline": "Seoul's palaces, then Busan's beaches",
+      "taglineBn": "সিউলের প্রাসাদ, তারপর বুসানের সৈকত",
+      "days": 6,
+      "mode": "Train",
+      "guides": ["seoul", "busan"]
+    }
+  ]
+}

@@ -1,0 +1,186 @@
+{
+  "id": "germany",
+  "iso": "DE",
+  "name": "Germany",
+  "nameBn": "জার্মানি",
+  "facts": {
+    "currency": "EUR",
+    "callingCode": "+49",
+    "plugs": "C, F",
+    "volts": "230 V",
+    "drivesOn": "right",
+    "emergency": [
+      {
+        "label": "Police",
+        "number": "110",
+        "labelBn": "পুলিশ"
+      },
+      {
+        "label": "Ambulance and fire",
+        "number": "112",
+        "labelBn": "অ্যাম্বুলেন্স ও ফায়ার সার্ভিস"
+      }
+    ],
+    "mission": {
+      "name": "Embassy of Bangladesh, Berlin",
+      "address": "Kaiserin-Augusta-Allee 111, 10553 Berlin",
+      "phone": "+49 30 3989 7531",
+      "url": "https://berlin.mofa.gov.bd/pages/static-pages/6952669b35ce18e1c05aa502"
+    },
+    "sources": [
+      {
+        "title": "GOV.UK travel advice: Germany, getting help",
+        "url": "https://www.gov.uk/foreign-travel-advice/germany/getting-help",
+        "checkedOn": "2026-12-26"
+      },
+      {
+        "title": "German Bundestag: registering to visit the Reichstag dome",
+        "url": "https://www.bundestag.de/en/visittheBundestag/dome/registration-245686",
+        "checkedOn": "2026-12-26"
+      },
+      {
+        "title": "Berlin State Museums: Pergamonmuseum closed for renovation",
+        "url": "https://www.smb.museum/en/museums-institutions/pergamonmuseum/home/",
+        "checkedOn": "2026-12-26"
+      },
+      {
+        "title": "Embassy of Bangladesh, Berlin: address and phone",
+        "url": "https://berlin.mofa.gov.bd/pages/static-pages/6952669b35ce18e1c05aa502",
+        "checkedOn": "2026-12-26"
+      }
+    ]
+  },
+  "guides": [
+    {
+      "id": "berlin",
+      "name": "Berlin",
+      "nameBn": "বার্লিন",
+      "lat": 52.52,
+      "lon": 13.405,
+      "zone": "Europe/Berlin",
+      "airport": "BER",
+      "themes": [
+        "culture",
+        "city",
+        "food",
+        "family"
+      ],
+      "days": 4,
+      "tagline": "Museum island & stories of the Wall",
+      "taglineBn": "জাদুঘরের দ্বীপ আর প্রাচীরের গল্প",
+      "season": "May to September for long, mild evenings",
+      "seasonBn": "মে থেকে সেপ্টেম্বর, দীর্ঘ আর আরামের সন্ধ্যার জন্য",
+      "bestMonths": [
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "food": "a Berlin-style döner, then baklava, on Sonnenallee.",
+      "foodBn": "জোনেনআলেতে বার্লিন ধাঁচের ডোনার, শেষে বাকলাভা।",
+      "halal": "Kreuzberg, Neukölln and Wedding have many halal Turkish and Arab kitchens, but not every döner shop is halal, so ask first.",
+      "halalBn": "ক্রয়ৎসবার্গ, নয়ক্যোলন আর ভেডিংয়ে অনেক হালাল তুর্কি ও আরব রেস্তোরাঁ আছে; তবে সব ডোনারের দোকান হালাল নয়, তাই আগে জিজ্ঞেস করুন।",
+      "note": "The Reichstag dome admits only registered visitors: give every person's full name and date of birth when you book.",
+      "noteBn": "নিবন্ধন ছাড়া রাইখস্টাগের গম্বুজে ওঠা যায় না; বুকিংয়ের সময় সঙ্গের সবার পুরো নাম আর জন্মতারিখ দিতে হয়।",
+      "places": [
+        {
+          "id": "reichstag-building",
+          "name": "Reichstag Building",
+          "nameBn": "রাইখস্টাগ ভবন",
+          "lat": 52.51865,
+          "lon": 13.3761,
+          "kind": "landmark",
+          "minutes": 90,
+          "tip": "Register online for the glass dome well ahead; its spiral ramp climbs above the debating chamber, with Berlin all around.",
+          "tipBn": "কাচের গম্বুজে উঠতে বেশ আগে অনলাইনে নিবন্ধন করুন; পেঁচানো পথটা সংসদকক্ষের ওপর দিয়ে উঠে গেছে, চারপাশে গোটা বার্লিন।",
+          "osm": "relation/2201742"
+        },
+        {
+          "id": "brandenburg-gate",
+          "name": "Brandenburg Gate",
+          "nameBn": "ব্রান্ডেনবুর্গ গেট",
+          "lat": 52.51627,
+          "lon": 13.3777,
+          "kind": "landmark",
+          "minutes": 45,
+          "tip": "Early morning gives a clear view; afterwards walk a block south to the Holocaust Memorial, a place for quiet, not posed photos.",
+          "tipBn": "ভোরের দিকে গেটের সামনেটা ফাঁকা থাকে; পরে এক ব্লক দক্ষিণে হলোকাস্ট স্মৃতিসৌধে হেঁটে যান, সেটি ছবি তোলার নয়, নীরব থাকার জায়গা।",
+          "osm": "way/518071791"
+        },
+        {
+          "id": "museum-island",
+          "name": "Museum Island",
+          "nameBn": "মিউজিয়াম আইল্যান্ড",
+          "lat": 52.52003,
+          "lon": 13.39782,
+          "kind": "museum",
+          "minutes": 240,
+          "tip": "Choose one or two museums rather than all five, and check which are open, as long renovations keep parts of the island shut.",
+          "tipBn": "পাঁচটি জাদুঘর একসঙ্গে নয়, একটি বা দুটি বেছে নিন; দীর্ঘ সংস্কারকাজে কোনো কোনো অংশ বন্ধ থাকে, তাই আগে খোঁজ নিন।",
+          "osm": "way/330840129"
+        },
+        {
+          "id": "berlin-wall-memorial",
+          "name": "Berlin Wall Memorial",
+          "nameBn": "বার্লিন প্রাচীর স্মৃতিসৌধ",
+          "lat": 52.53379,
+          "lon": 13.38745,
+          "kind": "museum",
+          "minutes": 90,
+          "tip": "From the viewing tower across Bernauer Strasse you look down on a full strip of the old border, watchtower and all.",
+          "tipBn": "বার্নাউয়ার স্ট্রাসের ওপাশের টাওয়ার থেকে পাহারাচৌকিসহ পুরোনো সীমান্তের গোটা একটা অংশ দেখা যায়।",
+          "osm": "way/53333454"
+        },
+        {
+          "id": "east-side-gallery",
+          "name": "East Side Gallery",
+          "nameBn": "ইস্ট সাইড গ্যালারি",
+          "lat": 52.50445,
+          "lon": 13.44084,
+          "kind": "landmark",
+          "minutes": 75,
+          "tip": "Walk the painted stretch of Wall from Ostbahnhof to the Oberbaum Bridge, then cross the river to eat in Kreuzberg.",
+          "tipBn": "অস্টবানহফ স্টেশন থেকে ওবারবাউম সেতু পর্যন্ত ছবি আঁকা প্রাচীরটা ধরে হাঁটুন, তারপর নদী পেরিয়ে ক্রয়ৎসবার্গে খেতে যান।",
+          "osm": "relation/6807791"
+        },
+        {
+          "id": "maybachufer-market",
+          "name": "Maybachufer Turkish Market",
+          "nameBn": "মাইবাখউফার তুর্কি বাজার",
+          "lat": 52.49524,
+          "lon": 13.42285,
+          "kind": "market",
+          "minutes": 75,
+          "tip": "This canal-side market runs only on certain days, so check first; look out for gözleme, olives and fruit by the kilo.",
+          "tipBn": "খালপাড়ের এই বাজার সপ্তাহের নির্দিষ্ট কিছু দিনেই বসে, তাই আগে জেনে নিন; মিলবে গোজলেমে, জলপাই আর কেজি দরে ফল।",
+          "osm": "node/949775523"
+        },
+        {
+          "id": "tempelhofer-feld",
+          "name": "Tempelhofer Feld",
+          "nameBn": "টেম্পেলহফার ফেল্ড",
+          "lat": 52.47442,
+          "lon": 13.4026,
+          "kind": "park",
+          "minutes": 120,
+          "tip": "Cycle or fly a kite on the runways of this former airport; bring water and a jacket, as there is little shade or shelter.",
+          "tipBn": "একসময়ের এই বিমানবন্দরের রানওয়েতে সাইকেল চালান বা ঘুড়ি ওড়ান; ছায়া কিংবা আশ্রয় কম, তাই পানি আর জ্যাকেট সঙ্গে নিন।",
+          "osm": "relation/7317281"
+        },
+        {
+          "id": "sonnenallee",
+          "name": "Sonnenallee",
+          "nameBn": "জোনেনআলে",
+          "lat": 52.48638,
+          "lon": 13.42963,
+          "kind": "street",
+          "minutes": 90,
+          "tip": "Syrian, Lebanese and Palestinian kitchens and sweet shops line this street; arrive hungry, and ask which dishes are halal.",
+          "tipBn": "রাস্তাজুড়ে সিরীয়, লেবাননি আর ফিলিস্তিনি রেস্তোরাঁ ও মিষ্টির দোকান; খিদে নিয়ে যান, কোন পদ হালাল জিজ্ঞেস করে নিন।",
+          "osm": "way/27943551"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,472 @@
+{
+  "id": "turkiye",
+  "iso": "TR",
+  "name": "Türkiye",
+  "nameBn": "তুরস্ক",
+  "facts": {
+    "currency": "TRY",
+    "callingCode": "+90",
+    "plugs": "C, F",
+    "volts": "230 V",
+    "drivesOn": "right",
+    "emergency": [
+      {
+        "label": "Police, ambulance and fire",
+        "number": "112",
+        "labelBn": "পুলিশ, অ্যাম্বুলেন্স ও ফায়ার সার্ভিস"
+      },
+      {
+        "label": "Foreigners' helpline",
+        "number": "157",
+        "labelBn": "বিদেশিদের হেল্পলাইন"
+      }
+    ],
+    "mission": {
+      "name": "Embassy of Bangladesh, Ankara",
+      "address": "Oran Mahallesi, Kılıç Ali Caddesi No: 14, Çankaya, Ankara",
+      "phone": "+90 312 495 2719",
+      "url": "https://ankara.mofa.gov.bd/pages/static-pages/695266b735ce18e1c05aaf01"
+    },
+    "sources": [
+      {
+        "title": "GOV.UK travel advice: Turkey, getting help",
+        "url": "https://www.gov.uk/foreign-travel-advice/turkey/getting-help",
+        "checkedOn": "2026-12-26"
+      },
+      {
+        "title": "Presidency of Migration Management: foreigners' communication centre 157",
+        "url": "https://en.goc.gov.tr/foreigners-communication-center",
+        "checkedOn": "2026-12-26"
+      },
+      {
+        "title": "GOV.UK travel advice: Turkey, safety and security (ID, dress and antiquities rules)",
+        "url": "https://www.gov.uk/foreign-travel-advice/turkey/safety-and-security",
+        "checkedOn": "2026-12-26"
+      },
+      {
+        "title": "Directorate General of Foundations: visiting Hagia Sophia",
+        "url": "https://www.vgm.gov.tr/news/with-the-director-general-of-foundations-mr-sinan-aksu",
+        "checkedOn": "2026-12-26"
+      },
+      {
+        "title": "Embassy of Bangladesh, Ankara: address and phone",
+        "url": "https://ankara.mofa.gov.bd/pages/static-pages/695266b735ce18e1c05aaf01",
+        "checkedOn": "2026-12-26"
+      },
+      {
+        "title": "Consulate General of Bangladesh, Istanbul: address and phone (+90 212 216 66 11)",
+        "url": "https://istanbul.mofa.gov.bd/pages/static-pages/695266a335ce18e1c05aa7f6",
+        "checkedOn": "2026-12-26"
+      }
+    ]
+  },
+  "guides": [
+    {
+      "id": "istanbul",
+      "name": "Istanbul",
+      "nameBn": "ইস্তাম্বুল",
+      "lat": 41.0082,
+      "lon": 28.9784,
+      "zone": "Europe/Istanbul",
+      "airport": "IST",
+      "themes": [
+        "culture",
+        "faith",
+        "food",
+        "city",
+        "shopping"
+      ],
+      "days": 4,
+      "tagline": "Ferries & spice markets",
+      "taglineBn": "ফেরি আর মসলার বাজার",
+      "season": "April to May, or September to October, for days by the water",
+      "seasonBn": "এপ্রিল-মে কিংবা সেপ্টেম্বর-অক্টোবর, পানির ধারে দিন কাটানোর মতো আবহাওয়া",
+      "bestMonths": [
+        4,
+        5,
+        9,
+        10
+      ],
+      "food": "simit on the ferry and grilled fish in Karaköy.",
+      "foodBn": "ফেরিতে বসে সিমিত রুটি আর কারাকয়ে গ্রিল করা মাছ।",
+      "halal": "Meat in Istanbul's everyday restaurants is generally halal, though many places also serve alcohol, so check the menu if that matters to you.",
+      "halalBn": "ইস্তাম্বুলের সাধারণ রেস্তোরাঁর মাংস সাধারণত হালাল; তবে অনেক জায়গায় অ্যালকোহলও থাকে, আপত্তি থাকলে মেন্যু দেখে বসুন।",
+      "note": "Sightseers may visit only Hagia Sophia's upper gallery, by ticket; the main hall is for worship. Dress modestly in mosques, and carry your passport, as photo ID is required by law.",
+      "noteBn": "শুধু দেখতে গেলে আয়া সোফিয়ার টিকিটওয়ালা ওপরের গ্যালারিতেই যাওয়া যায়; মূল হল ইবাদতের জন্য। মসজিদে শালীন পোশাক পরুন, আর পাসপোর্ট সঙ্গে রাখুন, কারণ আইন অনুযায়ী ছবিসহ পরিচয়পত্র রাখা বাধ্যতামূলক।",
+      "places": [
+        {
+          "id": "hagia-sophia",
+          "name": "Hagia Sophia",
+          "nameBn": "আয়া সোফিয়া",
+          "lat": 41.00851,
+          "lon": 28.97999,
+          "kind": "mosque",
+          "minutes": 90,
+          "tip": "Muslims coming to pray go straight to the main hall without a ticket; the ticketed upper gallery holds the Byzantine mosaics.",
+          "tipBn": "নামাজ পড়তে গেলে টিকিট ছাড়াই সোজা মূল হলে যাওয়া যায়; বাইজেন্টাইন মোজাইক আছে টিকিটওয়ালা ওপরের গ্যালারিতে।",
+          "osm": "way/109862851"
+        },
+        {
+          "id": "blue-mosque",
+          "name": "Blue Mosque",
+          "nameBn": "নীল মসজিদ",
+          "lat": 41.00538,
+          "lon": 28.97685,
+          "kind": "mosque",
+          "minutes": 75,
+          "tip": "Sightseeing stops around each of the five prayers, so plan for mid-morning; count the six minarets from the park outside.",
+          "tipBn": "পাঁচ ওয়াক্ত নামাজের সময় ঘুরে দেখা বন্ধ থাকে, তাই মাঝসকালে যান; ছয়টি মিনার গুনে দেখুন বাইরের পার্ক থেকে।",
+          "osm": "relation/18055570"
+        },
+        {
+          "id": "grand-bazaar",
+          "name": "Grand Bazaar",
+          "nameBn": "গ্র্যান্ড বাজার",
+          "lat": 41.01095,
+          "lon": 28.96802,
+          "kind": "market",
+          "minutes": 120,
+          "tip": "Remember the name of the gate you came in by, as the lanes look alike, and settle the price before the tea arrives.",
+          "tipBn": "যে ফটক দিয়ে ঢুকলেন তার নাম মনে রাখুন, কারণ গলিগুলো দেখতে একই রকম; আর চা আসার আগেই দাম পাকা করে নিন।",
+          "osm": "way/303807317"
+        },
+        {
+          "id": "galata-tower",
+          "name": "Galata Tower",
+          "nameBn": "গালাতা টাওয়ার",
+          "lat": 41.02564,
+          "lon": 28.97421,
+          "kind": "tower",
+          "minutes": 75,
+          "tip": "An early start misses the longest queue; afterwards follow the lanes downhill to the Karaköy waterfront for a fish sandwich.",
+          "tipBn": "লম্বা লাইন এড়াতে দিনের শুরুতেই যান, পরে ঢালু গলি ধরে কারাকয়ের ঘাটে নেমে মাছের স্যান্ডউইচ খান।",
+          "osm": "way/23236783"
+        },
+        {
+          "id": "topkapi-palace",
+          "name": "Topkapı Palace",
+          "nameBn": "তোপকাপি প্রাসাদ",
+          "lat": 41.01298,
+          "lon": 28.98407,
+          "kind": "palace",
+          "minutes": 180,
+          "tip": "Start with the Sacred Relics rooms, where the Prophet's mantle is kept, because the queue there builds up quickly.",
+          "tipBn": "প্রথমেই পবিত্র নিদর্শনের কক্ষগুলোতে যান, যেখানে মহানবী (সা.)-এর জুব্বা মোবারক রাখা আছে; ওখানকার লাইন দ্রুত লম্বা হয়ে যায়।",
+          "osm": "way/335415778"
+        },
+        {
+          "id": "gulhane-park",
+          "name": "Gülhane Park",
+          "nameBn": "গুলহানে পার্ক",
+          "lat": 41.01303,
+          "lon": 28.9809,
+          "kind": "park",
+          "minutes": 60,
+          "tip": "Just below Topkapı Palace; rest under the plane trees, then follow the main path to the far end for a view over the water.",
+          "tipBn": "তোপকাপি প্রাসাদের ঠিক নিচেই; চিনারগাছের ছায়ায় জিরিয়ে নিন, পরে মূল পথ ধরে শেষ মাথায় গিয়ে পানির দৃশ্য দেখুন।",
+          "osm": "way/25542618"
+        },
+        {
+          "id": "eyup-sultan-mosque",
+          "name": "Eyüp Sultan Mosque",
+          "nameBn": "আইয়ুব সুলতান মসজিদ",
+          "lat": 41.04801,
+          "lon": 28.93375,
+          "kind": "mosque",
+          "minutes": 90,
+          "tip": "Abu Ayyub al-Ansari, who hosted the Prophet (peace be upon him) in Madinah, is buried here; Golden Horn ferries stop nearby.",
+          "tipBn": "মদিনায় মহানবী (সা.)-কে যিনি আতিথ্য দিয়েছিলেন, সেই আবু আইয়ুব আনসারি (রা.) এখানে শায়িত; গোল্ডেন হর্নের ফেরি কাছেই থামে।",
+          "osm": "way/261821356"
+        },
+        {
+          "id": "kadikoy-market",
+          "name": "Kadıköy Market",
+          "nameBn": "কাদিকয় বাজার",
+          "lat": 40.9901,
+          "lon": 29.02335,
+          "kind": "market",
+          "minutes": 150,
+          "tip": "Arrive by ferry for the skyline, then snack your way round the fish, olive and pickle stalls a few minutes from the pier.",
+          "tipBn": "ফেরিতে আসুন, পথে শহরের আকাশরেখা দেখা যাবে; ঘাট থেকে কয়েক মিনিট হেঁটে মাছ, জলপাই আর আচারের দোকান ঘুরে ঘুরে খান।",
+          "osm": "way/236502542"
+        }
+      ]
+    },
+    {
+      "id": "cappadocia",
+      "name": "Cappadocia",
+      "nameBn": "কাপাডোকিয়া",
+      "lat": 38.6431,
+      "lon": 34.8289,
+      "zone": "Europe/Istanbul",
+      "airport": "ASR",
+      "themes": [
+        "nature",
+        "adventure",
+        "culture",
+        "romance"
+      ],
+      "days": 3,
+      "tagline": "Cave homes & balloons at dawn",
+      "taglineBn": "গুহাঘর আর ভোরের আকাশে বেলুন",
+      "season": "April to June, or September to October, for clear mornings",
+      "seasonBn": "এপ্রিল থেকে জুন কিংবা সেপ্টেম্বর-অক্টোবর, পরিষ্কার সকালের আশায়",
+      "bestMonths": [
+        4,
+        5,
+        6,
+        9,
+        10
+      ],
+      "food": "testi kebab, cooked in a sealed clay pot and cracked open at the table.",
+      "foodBn": "মুখবন্ধ মাটির হাঁড়িতে রান্না করে টেবিলেই ভেঙে পরিবেশন করা তেস্তি কাবাব।",
+      "halal": "Meat in Göreme and Avanos is generally halal, but many restaurants also serve wine, so ask if you want a table without it.",
+      "halalBn": "গোরেমে আর আভানোসে মাংস সাধারণত হালাল; তবে অনেক রেস্তোরাঁয় ওয়াইনও পরিবেশন করা হয়, এড়াতে চাইলে আগে জিজ্ঞেস করুন।",
+      "note": "Do not pick up or buy old coins, pottery or carved stone to take home: exporting antiquities from Türkiye is a crime with long prison terms.",
+      "noteBn": "পুরোনো মুদ্রা, মৃৎপাত্র বা খোদাই করা পাথর কুড়াবেন না, দেশে নেওয়ার জন্য কিনবেনও না; তুরস্ক থেকে প্রত্নবস্তু বাইরে নেওয়া দীর্ঘ কারাদণ্ডের অপরাধ।",
+      "places": [
+        {
+          "id": "goreme-open-air-museum",
+          "name": "Göreme Open-Air Museum",
+          "nameBn": "গোরেমে উন্মুক্ত জাদুঘর",
+          "lat": 38.63906,
+          "lon": 34.84558,
+          "kind": "museum",
+          "minutes": 120,
+          "tip": "Arrive ahead of the tour coaches; frescoes in the Dark Church kept their colour because so little daylight reaches them.",
+          "tipBn": "ট্যুর বাসগুলো আসার আগেই পৌঁছান; ডার্ক চার্চে দিনের আলো প্রায় ঢোকে না বলেই ভেতরের দেয়ালচিত্রের রং টিকে আছে।",
+          "osm": "way/26045752"
+        },
+        {
+          "id": "uchisar-castle",
+          "name": "Uçhisar Castle",
+          "nameBn": "উচহিসার দুর্গ",
+          "lat": 38.63054,
+          "lon": 34.80543,
+          "kind": "fort",
+          "minutes": 75,
+          "tip": "Late afternoon suits this honeycombed rock: the valleys lie below, and Mount Erciyes shows from the top on clear days.",
+          "tipBn": "শেষ বিকেলে গর্তে ভরা এই পাথুরে দুর্গে উঠুন; নিচে ছড়ানো উপত্যকা, আকাশ পরিষ্কার থাকলে দূরে এরজিয়েস পর্বতও দেখা যায়।",
+          "osm": "node/306877923"
+        },
+        {
+          "id": "goreme-sunset-point",
+          "name": "Göreme Sunset Point",
+          "nameBn": "গোরেমে সানসেট পয়েন্ট",
+          "lat": 38.6398,
+          "lon": 34.83105,
+          "kind": "viewpoint",
+          "minutes": 60,
+          "tip": "Set an alarm for dawn too, to watch the balloons rise; wind often grounds them, so keep a second morning free just in case.",
+          "tipBn": "শুধু সূর্যাস্ত নয়, ভোরেও আসুন, বেলুন ওড়া দেখতে পাবেন; বাতাস বেশি হলে বেলুন ওড়ে না, তাই আরেকটা সকাল হাতে রাখুন।",
+          "osm": "node/3040944527"
+        },
+        {
+          "id": "pasabag",
+          "name": "Paşabağ",
+          "nameBn": "পাশাবাগ",
+          "lat": 38.67701,
+          "lon": 34.85491,
+          "kind": "nature",
+          "minutes": 60,
+          "tip": "Look for rock chimneys with two or three stone caps; monks once lived in cells cut into them, hence the name Monks Valley.",
+          "tipBn": "দুই বা তিন মাথাওয়ালা পাথরের চিমনিগুলো খুঁজুন; একসময় সন্ন্যাসীরা এগুলোর গায়ে কাটা কুঠুরিতে থাকতেন, তাই এর আরেক নাম সন্ন্যাসী উপত্যকা।",
+          "osm": "node/9382198517"
+        },
+        {
+          "id": "devrent-valley",
+          "name": "Devrent Valley",
+          "nameBn": "দেভরেন্ত উপত্যকা",
+          "lat": 38.67262,
+          "lon": 34.88551,
+          "kind": "nature",
+          "minutes": 40,
+          "tip": "There are no cave churches here, only strange rock shapes; let the children name them, starting with the camel by the road.",
+          "tipBn": "এখানে কোনো গুহা-গির্জা নেই, আছে শুধু অদ্ভুত আকারের পাথর; রাস্তার পাশের উটটা দিয়ে শুরু করে বাচ্চাদের নাম দিতে বলুন।",
+          "osm": "node/297447938"
+        },
+        {
+          "id": "avanos",
+          "name": "Avanos",
+          "nameBn": "আভানোস",
+          "lat": 38.71874,
+          "lon": 34.84687,
+          "kind": "activity",
+          "minutes": 120,
+          "tip": "Try the potter's wheel in a workshop that uses red clay from the Kızılırmak river, then order testi kebab for lunch.",
+          "tipBn": "কিজিলিরমাক নদীর লাল মাটি দিয়ে কাজ করা কোনো কর্মশালায় কুমারের চাকা ঘুরিয়ে দেখুন, তারপর দুপুরে তেস্তি কাবাব খান।",
+          "osm": "relation/6776538"
+        },
+        {
+          "id": "kaymakli-underground-city",
+          "name": "Kaymaklı Underground City",
+          "nameBn": "কায়মাকলি পাতাল শহর",
+          "lat": 38.45993,
+          "lon": 34.75249,
+          "kind": "ruins",
+          "minutes": 90,
+          "tip": "Some passages are low and narrow, so leave big bags behind, and skip it if anyone in the group fears tight spaces.",
+          "tipBn": "কিছু পথ নিচু আর সরু, তাই বড় ব্যাগ রেখে যান; দলের কারও বদ্ধ জায়গায় ভয় থাকলে এটা বাদ দিন।",
+          "osm": "node/27151654"
+        },
+        {
+          "id": "red-valley",
+          "name": "Red Valley",
+          "nameBn": "রেড ভ্যালি",
+          "lat": 38.65155,
+          "lon": 34.86186,
+          "kind": "nature",
+          "minutes": 120,
+          "tip": "The rock glows pink in the last two hours of daylight, so plan the walk for then, and carry a torch for the way back.",
+          "tipBn": "দিনের শেষ দুই ঘণ্টায় পাথরে গোলাপি আভা লাগে, হাঁটার জন্য সময়টা রাখুন; ফেরার পথের জন্য টর্চ নিন।",
+          "osm": "node/6791372415"
+        }
+      ]
+    },
+    {
+      "id": "antalya",
+      "name": "Antalya",
+      "nameBn": "আনতালিয়া",
+      "lat": 36.8969,
+      "lon": 30.7133,
+      "zone": "Europe/Istanbul",
+      "airport": "AYT",
+      "themes": [
+        "beach",
+        "culture",
+        "family",
+        "nature"
+      ],
+      "days": 4,
+      "tagline": "Old harbour lanes & turquoise sea",
+      "taglineBn": "পুরোনো বন্দরের গলি আর ফিরোজা সাগর",
+      "season": "May to June, or September to October, for a warm sea without fierce heat",
+      "seasonBn": "মে-জুন কিংবা সেপ্টেম্বর-অক্টোবর; সাগরের পানি উষ্ণ, অথচ গরম অসহ্য নয়",
+      "bestMonths": [
+        5,
+        6,
+        9,
+        10
+      ],
+      "food": "grilled köfte with piyaz, white beans dressed in tahini.",
+      "foodBn": "গ্রিল করা কোফতার সঙ্গে তাহিনি-মাখা সাদা শিমের সালাদ পিয়াজ।",
+      "halal": "Everyday grills and lokantas in Antalya generally serve halal meat; resort buffets often include alcohol, so ask when you book.",
+      "halalBn": "আনতালিয়ার সাধারণ গ্রিল আর লোকান্তাগুলোতে মাংস সাধারণত হালাল; রিসোর্টের বুফেতে প্রায়ই অ্যালকোহল থাকে, তাই বুকিংয়ের সময় জেনে নিন।",
+      "note": "Pick nothing up at Perge or Aspendos, not even a loose stone or coin: taking antiquities out of Türkiye can mean years in prison.",
+      "noteBn": "পার্গে বা আসপেন্দোস থেকে আলগা পাথর কিংবা মুদ্রাও কুড়াবেন না; তুরস্ক থেকে প্রত্নবস্তু বাইরে নিলে কয়েক বছরের জেল হতে পারে।",
+      "places": [
+        {
+          "id": "hadrians-gate",
+          "name": "Hadrian's Gate",
+          "nameBn": "হাদ্রিয়ানের তোরণ",
+          "lat": 36.88526,
+          "lon": 30.70855,
+          "kind": "landmark",
+          "minutes": 30,
+          "tip": "Look down as you pass under the arches: the Roman paving below still shows grooves worn by cart wheels.",
+          "tipBn": "খিলানের নিচ দিয়ে যাওয়ার সময় মাটির দিকে তাকান; রোমান আমলের পাথরের রাস্তায় গাড়ির চাকার দাগ এখনো আছে।",
+          "osm": "way/91728341"
+        },
+        {
+          "id": "kaleici-old-harbour",
+          "name": "Kaleiçi Old Harbour",
+          "nameBn": "কালেইচির পুরোনো বন্দর",
+          "lat": 36.88436,
+          "lon": 30.70215,
+          "kind": "landmark",
+          "minutes": 90,
+          "tip": "Take the stepped lanes down on foot rather than a taxi, and look over the boats yourself before agreeing to a cliff tour.",
+          "tipBn": "ট্যাক্সি না নিয়ে ধাপওয়ালা গলি ধরে হেঁটে নামুন; খাড়া পাড় ঘোরার নৌকা ঠিক করার আগে নিজে দেখে নিন।",
+          "osm": "node/1420290795"
+        },
+        {
+          "id": "karaalioglu-park",
+          "name": "Karaalioğlu Park",
+          "nameBn": "কারাআলিওলু পার্ক",
+          "lat": 36.87968,
+          "lon": 30.70481,
+          "kind": "park",
+          "minutes": 60,
+          "tip": "Cliff-top paths look across the gulf to the Beydağları mountains; bring tea and sunflower seeds at sunset, as locals do.",
+          "tipBn": "পাড়ের ওপরের পথ থেকে উপসাগরের ওপারে বেইদাগলারি পাহাড় দেখা যায়; সূর্যাস্তে স্থানীয়দের মতো চা আর সূর্যমুখীর বীজ নিয়ে বসুন।",
+          "osm": "way/110321827"
+        },
+        {
+          "id": "kazim-ozalp-street",
+          "name": "Kazım Özalp Street",
+          "nameBn": "কাজিম ওজাল্প স্ট্রিট",
+          "lat": 36.88926,
+          "lon": 30.70466,
+          "kind": "street",
+          "minutes": 60,
+          "tip": "This car-free shopping street runs north from the old town; turn into its side lanes for the grill houses where locals eat.",
+          "tipBn": "গাড়িমুক্ত এই কেনাকাটার রাস্তা পুরোনো শহর থেকে উত্তরে গেছে; পাশের গলিতে ঢুকলে গ্রিল করা মাংসের দোকান পাবেন, স্থানীয়রা সেখানেই খান।",
+          "osm": "way/91735607"
+        },
+        {
+          "id": "lower-duden-waterfall",
+          "name": "Lower Düden Waterfall",
+          "nameBn": "লোয়ার ডুডেন জলপ্রপাত",
+          "lat": 36.85095,
+          "lon": 30.7835,
+          "kind": "waterfall",
+          "minutes": 75,
+          "tip": "Watch it drop straight into the sea from the cliff-top park, then take a harbour boat another day to see it from below.",
+          "tipBn": "পাড়ের ওপরের পার্ক থেকে জলপ্রপাতটির সোজা সাগরে পড়া দেখুন; আরেক দিন বন্দরের নৌকায় গিয়ে নিচ থেকে দেখে আসুন।",
+          "osm": "node/27597250"
+        },
+        {
+          "id": "konyaalti-beach",
+          "name": "Konyaaltı Beach",
+          "nameBn": "কোনিয়ালটি সৈকত",
+          "lat": 36.8626,
+          "lon": 30.64091,
+          "kind": "beach",
+          "minutes": 180,
+          "tip": "The shore is pebbly, so bring water shoes; stay into the evening, when the mountains behind the bay turn blue.",
+          "tipBn": "সৈকতটা নুড়িপাথরের, তাই পানিতে পরার জুতা নিন; সন্ধ্যা পর্যন্ত থাকুন, তখন উপসাগরের ওপারের পাহাড় নীলচে হয়ে আসে।",
+          "osm": "relation/18157790"
+        },
+        {
+          "id": "perge",
+          "name": "Perge",
+          "nameBn": "পার্গে",
+          "lat": 36.96447,
+          "lon": 30.85487,
+          "kind": "ruins",
+          "minutes": 120,
+          "tip": "There is almost no shade on the long colonnaded street, so come early in the day with hats and plenty of water.",
+          "tipBn": "স্তম্ভে ঘেরা লম্বা রাস্তাটায় ছায়া প্রায় নেই, তাই দিনের শুরুতেই যান, সঙ্গে নিন টুপি আর যথেষ্ট পানি।",
+          "osm": "way/131469283"
+        },
+        {
+          "id": "aspendos",
+          "name": "Aspendos",
+          "nameBn": "আসপেন্দোস",
+          "lat": 36.9404,
+          "lon": 31.16969,
+          "kind": "ruins",
+          "minutes": 90,
+          "tip": "From the top gallery, listen while someone speaks on the stage; the Roman theatre still carries an ordinary voice.",
+          "tipBn": "সবচেয়ে ওপরের গ্যালারিতে বসুন, আর একজনকে মঞ্চে দাঁড়িয়ে কথা বলতে বলুন; রোমান এই থিয়েটারে সাধারণ গলার স্বরও ওপর পর্যন্ত শোনা যায়।",
+          "osm": "way/131469472"
+        }
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "id": "turkiye-highlights",
+      "name": "Türkiye highlights",
+      "nameBn": "এক সফরে তুরস্ক",
+      "tagline": "Istanbul's ferries, then Cappadocia's caves",
+      "taglineBn": "ইস্তাম্বুলের ফেরি, তারপর কাপাডোকিয়ার গুহা",
+      "days": 7,
+      "mode": "Flight",
+      "guides": [
+        "istanbul",
+        "cappadocia"
+      ]
+    }
+  ]
+}

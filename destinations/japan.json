@@ -1,0 +1,261 @@
+{
+  "id": "japan",
+  "iso": "JP",
+  "name": "Japan",
+  "nameBn": "জাপান",
+  "facts": {
+    "currency": "JPY",
+    "callingCode": "+81",
+    "plugs": "A, B",
+    "volts": "100 V",
+    "drivesOn": "left",
+    "emergency": [
+      { "label": "Police", "labelBn": "পুলিশ", "number": "110" },
+      { "label": "Fire and ambulance", "labelBn": "ফায়ার সার্ভিস ও অ্যাম্বুলেন্স", "number": "119" },
+      { "label": "Japan Visitor Hotline, day and night", "labelBn": "পর্যটকদের হটলাইন, দিন-রাত", "number": "+81 50 3816 2787" }
+    ],
+    "mission": {
+      "name": "Embassy of Bangladesh, Tokyo",
+      "address": "3-29 Kioicho, Chiyoda-ku, Tokyo 102-0094, Japan",
+      "phone": "+81 3 3234 5801",
+      "url": "https://tokyo.mofa.gov.bd/pages/static-pages/695266b235ce18e1c05aad49"
+    },
+    "sources": [
+      { "title": "GOV.UK travel advice: getting help in Japan", "url": "https://www.gov.uk/foreign-travel-advice/japan/getting-help", "checkedOn": "2026-12-26" },
+      { "title": "Japan National Tourism Organization: Japan Visitor Hotline", "url": "https://www.japan.travel/en/plan/hotline/", "checkedOn": "2026-12-26" },
+      { "title": "Embassy of Bangladesh, Tokyo: contact", "url": "https://tokyo.mofa.gov.bd/pages/static-pages/695266b235ce18e1c05aad49", "checkedOn": "2026-12-26" },
+      { "title": "Kyoto City official travel guide: responsible travel", "url": "https://kyoto.travel/en/responsible-travel/", "checkedOn": "2026-12-26" },
+      { "title": "Kyoto City official travel guide: for Muslim travellers", "url": "https://kyoto.travel/en/muslim/", "checkedOn": "2026-12-26" },
+      { "title": "Ueno Zoo: opening and closing days", "url": "https://www.tokyo-zoo.net/en/ueno/visitor-info/tickets/index.html", "checkedOn": "2026-12-26" },
+      { "title": "GO TOKYO official travel guide: Ueno Park", "url": "https://www.gotokyo.org/en/spot/482/index.html", "checkedOn": "2026-12-26" }
+    ]
+  },
+  "guides": [
+    {
+      "id": "tokyo",
+      "name": "Tokyo",
+      "nameBn": "টোকিও",
+      "lat": 35.6762,
+      "lon": 139.6503,
+      "zone": "Asia/Tokyo",
+      "airport": "NRT",
+      "themes": ["city", "culture", "food", "shopping"],
+      "days": 2,
+      "tagline": "Shrines & neon nights",
+      "taglineBn": "মন্দির আর নিয়ন আলোর রাত",
+      "season": "March to April for spring walks, or October to November for crisp days",
+      "seasonBn": "মার্চ-এপ্রিলে বসন্তের দিনে হেঁটে ঘুরতে, কিংবা অক্টোবর-নভেম্বরের ঝরঝরে আবহাওয়ায়",
+      "bestMonths": [3, 4, 10, 11],
+      "food": "monjayaki in Tsukishima or a bowl of soba.",
+      "foodBn": "সুকিশিমায় মনজায়াকি, কিংবা এক বাটি সোবা নুডলস।",
+      "halal": "Look for halal ramen around Asakusa, and for halal grocers, some of them Bangladeshi, in Shin-Okubo.",
+      "halalBn": "আসাকুসার আশপাশে হালাল রামেন খুঁজুন; শিন-ওকুবোতে হালাল মুদিদোকান আছে, কয়েকটি বাংলাদেশিদের।",
+      "note": "Ueno Zoo and most Ueno Park museums usually close on Mondays, or the day after if Monday is a public holiday.",
+      "noteBn": "উয়েনো চিড়িয়াখানা আর উয়েনো পার্কের বেশির ভাগ জাদুঘর সাধারণত সোমবার বন্ধ থাকে; সোমবার সরকারি ছুটি হলে বন্ধ থাকে পরদিন।",
+      "places": [
+        {
+          "id": "senso-ji",
+          "name": "Sensō-ji",
+          "nameBn": "সেনসো-জি মন্দির",
+          "lat": 35.7134,
+          "lon": 139.79553,
+          "kind": "temple",
+          "minutes": 90,
+          "tip": "Walk in through Kaminarimon before the stalls get busy, or return at night when it is lit.",
+          "tipBn": "দোকানপাট জমে ওঠার আগেই কামিনারিমন তোরণ দিয়ে ঢুকুন, কিংবা রাতে আলো জ্বললে আবার আসুন।",
+          "osm": "way/173154847"
+        },
+        {
+          "id": "ueno-park",
+          "name": "Ueno Park",
+          "nameBn": "উয়েনো পার্ক",
+          "lat": 35.71529,
+          "lon": 139.77383,
+          "kind": "park",
+          "minutes": 120,
+          "tip": "Choose one museum and the lotus pond for a half day; the zoo alone can fill a morning.",
+          "tipBn": "আধা বেলায় একটা জাদুঘর আর পদ্মপুকুর দেখুন; শুধু চিড়িয়াখানাতেই পুরো সকাল কেটে যেতে পারে।",
+          "osm": "relation/18158889"
+        },
+        {
+          "id": "shibuya-crossing",
+          "name": "Shibuya Crossing",
+          "nameBn": "শিবুয়া ক্রসিং",
+          "lat": 35.6595,
+          "lon": 139.7005,
+          "kind": "landmark",
+          "minutes": 60,
+          "tip": "Watch once from above, then cross with everyone and meet again at the Hachiko statue.",
+          "tipBn": "একবার ওপর থেকে দেখুন, তারপর সবাই মিলে রাস্তা পার হয়ে হাচিকোর মূর্তির কাছে জড়ো হোন।",
+          "osm": "way/1335178864"
+        },
+        {
+          "id": "meiji-shrine",
+          "name": "Meiji Shrine",
+          "nameBn": "মেইজি শ্রাইন",
+          "lat": 35.67484,
+          "lon": 139.69963,
+          "kind": "temple",
+          "minutes": 90,
+          "tip": "Keep to the side of the wide forest path; by custom the middle is left for the gods.",
+          "tipBn": "বনের ভেতরের চওড়া পথটার এক পাশ ধরে হাঁটুন; রীতি অনুযায়ী মাঝখানটা দেবতাদের জন্য ছেড়ে রাখা হয়।",
+          "osm": "way/469908925"
+        }
+      ]
+    },
+    {
+      "id": "kyoto",
+      "name": "Kyoto",
+      "nameBn": "কিয়োটো",
+      "lat": 35.0116,
+      "lon": 135.7681,
+      "zone": "Asia/Tokyo",
+      "airport": "KIX",
+      "themes": ["culture", "nature", "food"],
+      "days": 2,
+      "tagline": "Temple paths & tea houses",
+      "taglineBn": "মন্দিরের পথ আর চায়ের ঘর",
+      "season": "March to April for cherry blossom, or November for autumn foliage",
+      "seasonBn": "মার্চ-এপ্রিলে চেরি ফুল, কিংবা নভেম্বরে শরতের রঙিন পাতা",
+      "bestMonths": [3, 4, 11],
+      "food": "yudofu near Nanzen-ji and matcha sweets.",
+      "foodBn": "নানজেন-জির কাছে গরম ঝোলে সেদ্ধ টোফু ইউদোফু, আর মাচা চায়ের মিষ্টি।",
+      "halal": "Kyoto's official tourism site lists halal restaurants and places to pray; check it before you choose where to eat.",
+      "halalBn": "কিয়োটোর সরকারি পর্যটন ওয়েবসাইটে হালাল রেস্তোরাঁ আর নামাজের জায়গার তালিকা আছে; কোথায় খাবেন ঠিক করার আগে দেখে নিন।",
+      "note": "Photography is banned in many parts of Gion, and smoking on any street is banned outside marked areas.",
+      "noteBn": "গিওনের অনেক গলিতে ছবি তোলা নিষেধ; নির্ধারিত জায়গা ছাড়া শহরের কোনো রাস্তাতেই ধূমপান করা যায় না।",
+      "places": [
+        {
+          "id": "fushimi-inari",
+          "name": "Fushimi Inari",
+          "nameBn": "ফুশিমি ইনারি শ্রাইন",
+          "lat": 34.96714,
+          "lon": 135.77324,
+          "kind": "temple",
+          "minutes": 120,
+          "tip": "Go at dawn and keep climbing; the crowd thins out above the Yotsutsuji viewpoint.",
+          "tipBn": "ভোরে গিয়ে ওপরে উঠতে থাকুন; ইয়োৎসুৎসুজি ভিউপয়েন্ট পেরোলে ভিড় কমে আসে।",
+          "osm": "way/1385045207"
+        },
+        {
+          "id": "kiyomizu-dera",
+          "name": "Kiyomizu-dera",
+          "nameBn": "কিয়োমিজু-দেরা মন্দির",
+          "lat": 34.9943,
+          "lon": 135.78444,
+          "kind": "temple",
+          "minutes": 90,
+          "tip": "Walk up through Sannenzaka early, before shoppers and tour groups fill the lanes.",
+          "tipBn": "ক্রেতা আর পর্যটক দলের ভিড় জমার আগেই সান্নেনজাকার গলি ধরে হেঁটে উঠুন।",
+          "osm": "way/336641107"
+        },
+        {
+          "id": "arashiyama-bamboo-grove",
+          "name": "Arashiyama Bamboo Grove",
+          "nameBn": "আরাশিয়ামা বাঁশবন",
+          "lat": 35.01674,
+          "lon": 135.67115,
+          "kind": "nature",
+          "minutes": 60,
+          "tip": "The path is short, so arrive early and add the garden of Tenryu-ji next door.",
+          "tipBn": "বাঁশবনের পথটা ছোট, তাই সকাল সকাল আসুন আর পাশের তেনরিউ-জি মন্দিরের বাগানও দেখে নিন।",
+          "osm": "relation/17656638"
+        },
+        {
+          "id": "kinkaku-ji",
+          "name": "Kinkaku-ji",
+          "nameBn": "কিনকাকু-জি মন্দির",
+          "lat": 35.03953,
+          "lon": 135.72954,
+          "kind": "temple",
+          "minutes": 60,
+          "tip": "The path runs one way, so take your photo across the pond before you move on.",
+          "tipBn": "পথ একমুখী, তাই এগিয়ে যাওয়ার আগেই পুকুরের এপার থেকে ছবি তুলে নিন।",
+          "osm": "way/98115917"
+        }
+      ]
+    },
+    {
+      "id": "osaka",
+      "name": "Osaka",
+      "nameBn": "ওসাকা",
+      "lat": 34.6937,
+      "lon": 135.5023,
+      "zone": "Asia/Tokyo",
+      "airport": "KIX",
+      "themes": ["food", "city", "shopping", "family"],
+      "days": 2,
+      "tagline": "Markets & canals after dark",
+      "taglineBn": "সন্ধ্যার পর বাজার আর খালপাড়",
+      "season": "October to November for cool evenings, or April to May for mild days",
+      "seasonBn": "অক্টোবর-নভেম্বরের শীতল সন্ধ্যা, কিংবা এপ্রিল-মের আরামদায়ক দিন",
+      "bestMonths": [4, 5, 10, 11],
+      "food": "takoyaki along the Dotonbori canal.",
+      "foodBn": "দোতোনবোরি খালের ধারে অক্টোপাসের গোল বড়া তাকোইয়াকি।",
+      "halal": "Halal ramen and takoyaki are easiest to find around Namba and Shinsaibashi.",
+      "halalBn": "হালাল রামেন আর তাকোইয়াকি নামবা ও শিনসাইবাশি এলাকায় সহজে মেলে।",
+      "places": [
+        {
+          "id": "osaka-castle",
+          "name": "Osaka Castle",
+          "nameBn": "ওসাকা দুর্গ",
+          "lat": 34.68737,
+          "lon": 135.52586,
+          "kind": "fort",
+          "minutes": 120,
+          "tip": "Walk the moat and stone walls first; the tower itself is a modern museum with a lift.",
+          "tipBn": "আগে পরিখা আর পাথরের দেয়াল ঘুরে দেখুন; মূল টাওয়ারের ভেতরটা আধুনিক জাদুঘর, লিফটও আছে।",
+          "osm": "way/34619038"
+        },
+        {
+          "id": "dotonbori",
+          "name": "Dotonbori",
+          "nameBn": "দোতোনবোরি",
+          "lat": 34.66872,
+          "lon": 135.50318,
+          "kind": "street",
+          "minutes": 90,
+          "tip": "Come after dark for the neon signs, and walk the canal path a level below the street.",
+          "tipBn": "নিয়ন সাইনবোর্ড দেখতে সন্ধ্যার পর আসুন, আর রাস্তার এক ধাপ নিচের খালপাড়ের পথ ধরে হাঁটুন।",
+          "osm": "way/174727837"
+        },
+        {
+          "id": "kuromon-market",
+          "name": "Kuromon Market",
+          "nameBn": "কুরোমন মার্কেট",
+          "lat": 34.66533,
+          "lon": 135.50698,
+          "kind": "market",
+          "minutes": 75,
+          "tip": "Go hungry before noon; stalls grill seafood to order, so eat there before moving on.",
+          "tipBn": "দুপুরের আগে খালি পেটে যান; দোকানে অর্ডার দিলে সামুদ্রিক মাছ গ্রিল করে দেয়, সেখানেই খেয়ে তারপর এগোন।",
+          "osm": "node/4161997589"
+        },
+        {
+          "id": "shinsekai",
+          "name": "Shinsekai",
+          "nameBn": "শিনসেকাই",
+          "lat": 34.65209,
+          "lon": 135.50619,
+          "kind": "street",
+          "minutes": 90,
+          "tip": "Many skewer shops here fry in beef or pork fat, so ask first; where sauce is shared, dip only once.",
+          "tipBn": "এখানকার অনেক দোকানে কাঠিতে গাঁথা ভাজা হয় গরু বা শূকরের চর্বিতে, তাই আগে জেনে নিন; সবার জন্য রাখা সসে একবারই ডোবাবেন।",
+          "osm": "node/4190308689"
+        }
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "id": "japan-by-rail",
+      "name": "Japan by rail",
+      "nameBn": "রেলে জাপান",
+      "tagline": "Tokyo lights, Kyoto temples, Osaka food",
+      "taglineBn": "টোকিওর আলো, কিয়োটোর মন্দির, ওসাকার খাবার",
+      "days": 6,
+      "mode": "Train",
+      "guides": ["tokyo", "kyoto", "osaka"]
+    }
+  ]
+}

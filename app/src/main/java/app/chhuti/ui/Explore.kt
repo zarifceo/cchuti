@@ -68,7 +68,7 @@ import java.time.LocalDate
         }
         val chosen = theme
         if (chosen != null) {
-            val found = atlas.guides.filter { chosen in it.themes }.sortedBy { it.themes.indexOf(chosen) }
+            val found = atlas.guides.filter { chosen in it.themes }.sortedWith(compareBy({ it.state != null }, { it.themes.indexOf(chosen) }))
             items(found.chunked(2)) { pair ->
                 Row(Modifier.padding(horizontal = 20.dp, vertical = 6.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     pair.forEach { GuideCard(it, Modifier.weight(1f)) }
@@ -76,15 +76,15 @@ import java.time.LocalDate
                 }
             }
         } else {
-            guides(atlas.guides.filter { month in it.bestMonths && it.country != home?.id }.shuffled(kotlin.random.Random(today.toEpochDay())).take(12)) { t(R.string.good_in, monthName(month)) }
-            if (home != null) guides(home.guides.sortedByDescending { month in it.bestMonths }) { t(R.string.in_bangladesh) }
-            val routes = atlas.countries.flatMap { it.routes }
+            guides(atlas.guides.filter { month in it.bestMonths && it.country != home?.id && it.state == null }.shuffled(kotlin.random.Random(today.toEpochDay())).take(12)) { t(R.string.good_in, monthName(month)) }
+            if (home != null) guides(home.guides.sortedWith(compareBy({ it.state != null }, { month !in it.bestMonths }))) { t(R.string.in_bangladesh) }
+            val routes = atlas.routes
             if (routes.isNotEmpty()) item {
                 Section(t(R.string.ready_trips), Modifier.padding(start = 20.dp, end = 12.dp, top = 18.dp))
                 LazyRow(contentPadding = PaddingValues(horizontal = 20.dp, vertical = 6.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) { items(routes, key = { it.id }) { RouteCard(it) } }
             }
             for (name in listOf("faith", "beach", "mountains", "city")) {
-                val list = atlas.guides.filter { it.themes.take(2).contains(name) && it.country != home?.id }.sortedByDescending { month in it.bestMonths }.take(12)
+                val list = atlas.guides.filter { it.themes.take(2).contains(name) && it.country != home?.id && it.state == null }.sortedByDescending { month in it.bestMonths }.take(12)
                 if (list.size > 2) guides(list) { t(themeName(name)) }
             }
             item { Section(t(R.string.countries), Modifier.padding(start = 20.dp, end = 12.dp, top = 18.dp), if (atlas.countries.size > 8) t(if (allCountries) R.string.show_less else R.string.show_all) else null) { allCountries = !allCountries } }
@@ -157,6 +157,7 @@ private fun androidx.compose.foundation.lazy.LazyListScope.guides(list: List<Gui
     Box(modifier.height(height).clip(MaterialTheme.shapes.medium).clickable(role = Role.Button) { onClick?.invoke() ?: stage.nav.open(Page.OfGuide(guide.id)) }) {
         Cover(guide, Modifier.matchParentSize())
         Box(Modifier.matchParentSize().background(shade))
+        guide.state?.let { Tag(t(stateName(it)), Modifier.align(Alignment.TopStart).padding(9.dp), Icons.Rounded.Block, MaterialTheme.colorScheme.errorContainer, MaterialTheme.colorScheme.onErrorContainer) }
         Column(Modifier.align(Alignment.BottomStart).padding(13.dp)) {
             Text(guide.label(), color = Color.White, style = MaterialTheme.typography.titleMedium, maxLines = 2, overflow = TextOverflow.Ellipsis)
             Text(stage.atlas.country(guide.country)?.label() ?: guide.countryName, color = Color.White.copy(alpha = 0.92f), style = MaterialTheme.typography.labelMedium, maxLines = 1)

@@ -1,0 +1,703 @@
+{
+  "id": "thailand",
+  "iso": "TH",
+  "name": "Thailand",
+  "nameBn": "থাইল্যান্ড",
+  "facts": {
+    "currency": "THB",
+    "callingCode": "+66",
+    "plugs": "A, B, C, O",
+    "volts": "230 V",
+    "drivesOn": "left",
+    "emergency": [
+      {
+        "label": "Police",
+        "number": "191",
+        "labelBn": "পুলিশ"
+      },
+      {
+        "label": "Tourist police",
+        "number": "1155",
+        "labelBn": "ট্যুরিস্ট পুলিশ"
+      },
+      {
+        "label": "Ambulance",
+        "number": "1669",
+        "labelBn": "অ্যাম্বুলেন্স"
+      },
+      {
+        "label": "Fire",
+        "number": "199",
+        "labelBn": "ফায়ার সার্ভিস"
+      }
+    ],
+    "mission": {
+      "name": "Embassy of Bangladesh, Bangkok",
+      "address": "47/8 Ekamai Soi 30, Sukhumvit 63, Bangkok 10110",
+      "phone": "+66 2 390 5107",
+      "url": "https://bangkok.mofa.gov.bd/pages/static-pages/695266af35ce18e1c05aac7c"
+    },
+    "sources": [
+      {
+        "title": "GOV.UK travel advice: Thailand, getting help",
+        "url": "https://www.gov.uk/foreign-travel-advice/thailand/getting-help",
+        "checkedOn": "2026-12-26"
+      },
+      {
+        "title": "Embassy of Bangladesh, Bangkok: address and phone",
+        "url": "https://bangkok.mofa.gov.bd/pages/static-pages/695266af35ce18e1c05aac7c",
+        "checkedOn": "2026-12-26"
+      },
+      {
+        "title": "The Grand Palace: dress code and practical information",
+        "url": "https://www.royalgrandpalace.th/en/visit/practical-information",
+        "checkedOn": "2026-12-26"
+      },
+      {
+        "title": "Government Public Relations Department, Thailand: 2026 notice on seasonal park closures",
+        "url": "https://thailand.prd.go.th/en/content/category/detail/id/2078/iid/468202",
+        "checkedOn": "2026-12-26"
+      },
+      {
+        "title": "Department of National Parks, Thailand: 2026 list of annual closures (linked from the notice)",
+        "url": "https://docs.google.com/spreadsheets/d/e/2PACX-1vTYUtL8LOsGzzW7XzLWyODdpfbgc1lv113UCM_ArqEj89YtCn1xyD6P6fQcqLlR1DzeZMDsVdmvaOh4/pubhtml",
+        "checkedOn": "2026-12-26"
+      },
+      {
+        "title": "Government Public Relations Department, Thailand: annual closure of Maya Bay",
+        "url": "https://thailand.prd.go.th/en/content/category/detail/id/2078/iid/313292",
+        "checkedOn": "2026-12-26"
+      },
+      {
+        "title": "Government Public Relations Department, Thailand: seasonal closure of the Similan Islands",
+        "url": "https://thailand.prd.go.th/en/content/category/detail/id/2078/iid/389350",
+        "checkedOn": "2026-12-26"
+      },
+      {
+        "title": "GOV.UK travel advice: Thailand, safety and security (vapes, passport checks, swimming flags)",
+        "url": "https://www.gov.uk/foreign-travel-advice/thailand/safety-and-security",
+        "checkedOn": "2026-12-26"
+      }
+    ]
+  },
+  "guides": [
+    {
+      "id": "krabi",
+      "name": "Krabi",
+      "nameBn": "ক্রাবি",
+      "lat": 8.063,
+      "lon": 98.916,
+      "zone": "Asia/Bangkok",
+      "airport": "KBV",
+      "themes": [
+        "beach",
+        "nature",
+        "adventure"
+      ],
+      "days": 3,
+      "tagline": "Limestone cliffs & island hopping",
+      "taglineBn": "চুনাপাথরের পাহাড় আর দ্বীপ থেকে দ্বীপে ঘোরা",
+      "season": "November to March for drier beach days",
+      "seasonBn": "নভেম্বর থেকে মার্চ, সৈকতে বৃষ্টির ঝামেলা যখন কম",
+      "bestMonths": [
+        11,
+        12,
+        1,
+        2,
+        3
+      ],
+      "food": "southern crab curry and roti in Ao Nang.",
+      "foodBn": "আও নাংয়ে দক্ষিণ থাইল্যান্ডের কাঁকড়ার কারি আর রুটি।",
+      "halal": "Krabi has a large Muslim community, so halal stalls and restaurants are easy to find in Ao Nang and Krabi Town.",
+      "halalBn": "ক্রাবিতে অনেক মুসলমানের বাস, তাই আও নাং আর ক্রাবি শহরে হালাল দোকান ও রেস্তোরাঁ সহজেই মেলে।",
+      "note": "Maya Bay, a favourite stop on Phi Phi boat tours, closes every year from 1 August to 30 September.",
+      "noteBn": "ফি ফি দ্বীপের নৌভ্রমণের জনপ্রিয় গন্তব্য মায়া বে প্রতিবছর ১ আগস্ট থেকে ৩০ সেপ্টেম্বর বন্ধ থাকে।",
+      "places": [
+        {
+          "id": "ao-nang-beach",
+          "name": "Ao Nang Beach",
+          "nameBn": "আও নাং সৈকত",
+          "lat": 8.03109,
+          "lon": 98.82188,
+          "kind": "beach",
+          "minutes": 120,
+          "tip": "Buy longtail boat tickets at the beachfront booths, then walk west to quieter Nopparat Thara for sunset.",
+          "tipBn": "লংটেইল নৌকার টিকিট কিনুন সৈকতের ধারের বুথ থেকে, তারপর সূর্যাস্ত দেখতে পশ্চিমে হেঁটে যান নিরিবিলি নপ্পারাত থারায়।",
+          "osm": "relation/19738774"
+        },
+        {
+          "id": "railay-west",
+          "name": "Railay West",
+          "nameBn": "রাইলে ওয়েস্ট",
+          "lat": 8.01154,
+          "lon": 98.83779,
+          "kind": "beach",
+          "minutes": 150,
+          "tip": "No road reaches Railay, so come by longtail with a dry bag and check the time of the last boat before you settle in.",
+          "tipBn": "রাইলেতে যাওয়ার কোনো সড়ক নেই; পানিরোধী ব্যাগ নিয়ে লংটেইল নৌকায় আসুন, আর শুরুতেই শেষ নৌকার সময় জেনে রাখুন।",
+          "osm": "relation/18543708"
+        },
+        {
+          "id": "phra-nang-cave-beach",
+          "name": "Phra Nang Cave Beach",
+          "nameBn": "ফ্রা নাং কেভ বিচ",
+          "lat": 8.00594,
+          "lon": 98.83766,
+          "kind": "beach",
+          "minutes": 120,
+          "tip": "Reach it on foot along the path from Railay East, and zip your bag shut, because the monkeys here know about snacks.",
+          "tipBn": "রাইলে ইস্ট থেকে হাঁটাপথেই পৌঁছানো যায়; ব্যাগের চেইন আটকে রাখুন, এখানকার বানর খাবারের খোঁজ ভালোই জানে।",
+          "osm": "relation/19741816"
+        },
+        {
+          "id": "tiger-cave-temple",
+          "name": "Tiger Cave Temple",
+          "nameBn": "টাইগার কেভ মন্দির",
+          "lat": 8.12515,
+          "lon": 98.92591,
+          "kind": "temple",
+          "minutes": 120,
+          "tip": "Start the climb of more than 1,200 steps early with plenty of water, and cover your shoulders and knees.",
+          "tipBn": "সিঁড়ি ১ হাজার ২০০টির বেশি, তাই যথেষ্ট পানি নিয়ে সকাল সকাল ওঠা শুরু করুন; কাঁধ আর হাঁটু ঢাকা পোশাক পরুন।",
+          "osm": "way/680305089"
+        },
+        {
+          "id": "emerald-pool",
+          "name": "Emerald Pool",
+          "nameBn": "এমারেল্ড পুল",
+          "lat": 7.9251,
+          "lon": 99.26819,
+          "kind": "nature",
+          "minutes": 150,
+          "tip": "Cool off here before following the forest path to the Blue Pool, which is only for looking and shuts in the rainy months.",
+          "tipBn": "গা ভেজান এখানেই; বনের পথ ধরে আরও এগোলে ব্লু পুল, সেটি শুধু দেখার জন্য, পানিতে নামা নিষেধ, বর্ষার মাসগুলোতে বন্ধও থাকে।",
+          "osm": "way/114853571"
+        },
+        {
+          "id": "krabi-walking-street",
+          "name": "Krabi Walking Street",
+          "nameBn": "ক্রাবি ওয়াকিং স্ট্রিট",
+          "lat": 8.06397,
+          "lon": 98.91618,
+          "kind": "market",
+          "minutes": 90,
+          "tip": "Come hungry on a weekend evening for grilled seafood, coconut pancakes and local bands in the middle of town.",
+          "tipBn": "সপ্তাহান্তের সন্ধ্যায় খালি পেটে আসুন; শহরের মাঝখানেই গ্রিল করা সামুদ্রিক মাছ, নারকেলের ছোট পিঠা আর স্থানীয় ব্যান্ডের গান।",
+          "osm": "way/1106284467"
+        },
+        {
+          "id": "hong-island",
+          "name": "Hong Island",
+          "nameBn": "হং দ্বীপ",
+          "lat": 8.07814,
+          "lon": 98.67726,
+          "kind": "island",
+          "minutes": 240,
+          "tip": "Climb the 400-odd steps to the viewpoint as soon as your boat lands, then swim once the tour groups have thinned.",
+          "tipBn": "নৌকা ভিড়তেই চার শতাধিক সিঁড়ি বেয়ে ভিউপয়েন্টে উঠে যান; পর্যটকের ভিড় কমলে তারপর সাগরে নামুন।",
+          "osm": "relation/5805205"
+        }
+      ]
+    },
+    {
+      "id": "bangkok",
+      "name": "Bangkok",
+      "nameBn": "ব্যাংকক",
+      "lat": 13.7563,
+      "lon": 100.5018,
+      "zone": "Asia/Bangkok",
+      "airport": "BKK",
+      "themes": [
+        "city",
+        "culture",
+        "food",
+        "shopping",
+        "family"
+      ],
+      "days": 3,
+      "tagline": "River temples, malls & street food",
+      "taglineBn": "নদীর ধারের মন্দির, শপিং মল আর স্ট্রিট ফুড",
+      "season": "November to February, when the heat and the rain both ease",
+      "seasonBn": "নভেম্বর থেকে ফেব্রুয়ারি, তখন গরম আর বৃষ্টি দুটোই কম",
+      "bestMonths": [
+        11,
+        12,
+        1,
+        2
+      ],
+      "food": "khao mok gai, the Thai chicken biryani, then mango with sticky rice.",
+      "foodBn": "থাই চিকেন বিরিয়ানি খাও মক গাই, তারপর আম দিয়ে আঠালো ভাত।",
+      "halal": "Halal food is easiest to find around Sukhumvit Soi 3, Pratunam and the lanes by Haroon Mosque; look for the halal sign.",
+      "halalBn": "হালাল খাবার সবচেয়ে সহজে মেলে সুখুমভিত সয় ৩, প্রাতুনাম আর হারুন মসজিদের গলিতে; দোকানে হালাল চিহ্ন দেখে নিন।",
+      "note": "The Grand Palace does not admit visitors in sleeveless or short tops, shorts, mini skirts, or tight or torn trousers. Vapes are illegal in Thailand, for tourists too.",
+      "noteBn": "হাতাকাটা বা খাটো জামা, হাফপ্যান্ট, মিনি স্কার্ট কিংবা আঁটসাঁট বা ছেঁড়া প্যান্ট পরে গ্র্যান্ড প্যালেসে ঢোকা যায় না। থাইল্যান্ডে ভেপ রাখা বা ব্যবহার করা বেআইনি, পর্যটকদের জন্যও।",
+      "places": [
+        {
+          "id": "grand-palace",
+          "name": "Grand Palace",
+          "nameBn": "গ্র্যান্ড প্যালেস",
+          "lat": 13.74935,
+          "lon": 100.49186,
+          "kind": "palace",
+          "minutes": 150,
+          "tip": "Walk straight to the main gate and ignore anyone outside who says the palace is closed, as that is an old trick.",
+          "tipBn": "সোজা মূল ফটকে চলে যান; বাইরে কেউ প্যালেস বন্ধ বললে কান দেবেন না, পর্যটক ঠকানোর এটা পুরোনো কৌশল।",
+          "osm": "way/23482754"
+        },
+        {
+          "id": "wat-pho",
+          "name": "Wat Pho",
+          "nameBn": "ওয়াট ফো",
+          "lat": 13.74635,
+          "lon": 100.49274,
+          "kind": "temple",
+          "minutes": 75,
+          "tip": "The Reclining Buddha is 46 metres long, so follow it to the pearl-inlaid soles; the temple’s own school gives massages too.",
+          "tipBn": "শায়িত বুদ্ধমূর্তিটি ৪৬ মিটার লম্বা, দেখতে দেখতে চলে যান ঝিনুকের কারুকাজ করা পায়ের তলা পর্যন্ত; মন্দিরের নিজস্ব স্কুলে ম্যাসাজও নিতে পারেন।",
+          "osm": "relation/11169995"
+        },
+        {
+          "id": "wat-arun",
+          "name": "Wat Arun",
+          "nameBn": "ওয়াট অরুণ",
+          "lat": 13.7439,
+          "lon": 100.48851,
+          "kind": "temple",
+          "minutes": 60,
+          "tip": "Cross by the small ferry from Tha Tien pier, then look closely at the spires, which are covered in broken porcelain.",
+          "tipBn": "থা তিয়েন ঘাট থেকে ছোট ফেরিতে নদী পার হন, তারপর কাছে গিয়ে চূড়ার গা দেখুন; পুরোটাই চীনামাটির ভাঙা টুকরায় সাজানো।",
+          "osm": "way/23481741"
+        },
+        {
+          "id": "pratunam-market",
+          "name": "Pratunam Market",
+          "nameBn": "প্রাতুনাম মার্কেট",
+          "lat": 13.75227,
+          "lon": 100.54054,
+          "kind": "market",
+          "minutes": 120,
+          "tip": "Shop in the morning and buy three or more pieces of one design, because many stalls then offer the wholesale rate.",
+          "tipBn": "সকালে কেনাকাটা সারুন, একই নকশার তিন বা তার বেশি পিস নিন; অনেক দোকান তখন পাইকারি দরে দেয়।",
+          "osm": "way/1363612934"
+        },
+        {
+          "id": "siam-paragon",
+          "name": "Siam Paragon",
+          "nameBn": "সিয়াম প্যারাগন",
+          "lat": 13.74678,
+          "lon": 100.53495,
+          "kind": "mall",
+          "minutes": 150,
+          "tip": "Take the children to the basement aquarium in the hot hours while others shop, and meet up in the food hall.",
+          "tipBn": "দুপুরের গরমে বাচ্চাদের নিয়ে বেজমেন্টের অ্যাকুয়ারিয়ামে যান, বাকিরা কেনাকাটা করুন; পরে সবাই মিলিত হন ফুড হলে।",
+          "osm": "way/781138575"
+        },
+        {
+          "id": "yaowarat-road",
+          "name": "Yaowarat Road (Chinatown)",
+          "nameBn": "ইয়াওয়ারাত রোড (চায়না টাউন)",
+          "lat": 13.74115,
+          "lon": 100.50831,
+          "kind": "street",
+          "minutes": 120,
+          "tip": "Go after dark for seafood, fruit and dessert stalls, but ask before ordering, since much of the meat here is pork.",
+          "tipBn": "সন্ধ্যার পর যান সি-ফুড, ফল আর মিষ্টির দোকানের টানে; তবে নেওয়ার আগে জিজ্ঞেস করুন, এখানকার অনেক মাংসই শূকরের।",
+          "osm": "way/832948770"
+        },
+        {
+          "id": "chatuchak-weekend-market",
+          "name": "Chatuchak Weekend Market",
+          "nameBn": "চাতুচাক উইকেন্ড মার্কেট",
+          "lat": 13.80027,
+          "lon": 100.55112,
+          "kind": "market",
+          "minutes": 150,
+          "tip": "Fix the clock tower as your meeting point before anyone wanders off, and note the section number of stalls you like.",
+          "tipBn": "সবাই ছড়িয়ে পড়ার আগে ক্লক টাওয়ারকে দেখা করার জায়গা ঠিক করে নিন; পছন্দের দোকানের সেকশন নম্বরও লিখে রাখুন।",
+          "osm": "way/37911198"
+        },
+        {
+          "id": "benjakitti-forest-park",
+          "name": "Benjakitti Forest Park",
+          "nameBn": "বেঞ্জাকিত্তি ফরেস্ট পার্ক",
+          "lat": 13.72908,
+          "lon": 100.55476,
+          "kind": "park",
+          "minutes": 75,
+          "tip": "In the last hour of light, take the raised boardwalk over the wetland and watch the towers behind begin to glow.",
+          "tipBn": "দিনের শেষ আলোয় জলাভূমির ওপরের উঁচু হাঁটাপথে ঘুরুন; পেছনের উঁচু দালানগুলোতে তখন একে একে আলো জ্বলে।",
+          "osm": "way/864170465"
+        }
+      ]
+    },
+    {
+      "id": "phuket",
+      "name": "Phuket",
+      "nameBn": "ফুকেট",
+      "lat": 7.8804,
+      "lon": 98.3923,
+      "zone": "Asia/Bangkok",
+      "airport": "HKT",
+      "themes": [
+        "beach",
+        "family",
+        "food"
+      ],
+      "days": 4,
+      "tagline": "Andaman beaches & old town roti",
+      "taglineBn": "আন্দামান সাগরের সৈকত আর ওল্ড টাউনের রুটি",
+      "season": "November to April for calmer seas and less rain",
+      "seasonBn": "নভেম্বর থেকে এপ্রিল, শান্ত সাগর আর কম বৃষ্টির মৌসুম",
+      "bestMonths": [
+        11,
+        12,
+        1,
+        2,
+        3,
+        4
+      ],
+      "food": "roti with curry for breakfast, and grilled squid by the beach after dark.",
+      "foodBn": "সকালের নাশতায় রুটি আর কারি, রাতে সৈকতের ধারে গ্রিল করা স্কুইড।",
+      "halal": "Kamala, Bang Tao and Phuket Town all have Muslim neighbourhoods, so halal curry and roti shops are easy to find there.",
+      "halalBn": "কামালা, বাং তাও আর ফুকেট টাউনে মুসলিম পাড়া আছে, তাই হালাল কারি আর রুটির দোকান সেখানে সহজেই পাবেন।",
+      "note": "Boat trips depend on the season: the Similan Islands close from mid-May to mid-October, and Maya Bay from 1 August to 30 September.",
+      "noteBn": "নৌভ্রমণ মৌসুম বুঝে ঠিক করুন; সিমিলান দ্বীপপুঞ্জ মে মাসের মাঝামাঝি থেকে অক্টোবরের মাঝামাঝি, আর মায়া বে ১ আগস্ট থেকে ৩০ সেপ্টেম্বর বন্ধ থাকে।",
+      "places": [
+        {
+          "id": "thalang-road",
+          "name": "Thalang Road, Old Phuket Town",
+          "nameBn": "থালাং রোড, ওল্ড ফুকেট টাউন",
+          "lat": 7.88478,
+          "lon": 98.38914,
+          "kind": "street",
+          "minutes": 120,
+          "tip": "Start with roti and curry at one of the Muslim-run shops here, then photograph the painted old shophouses.",
+          "tipBn": "এখানকার কোনো মুসলিম দোকানে রুটি আর কারি দিয়ে দিন শুরু করুন, তারপর রঙিন পুরোনো দোকানঘরগুলোর ছবি তুলুন।",
+          "osm": "way/235838574"
+        },
+        {
+          "id": "wat-chalong",
+          "name": "Wat Chalong",
+          "nameBn": "ওয়াট চালং",
+          "lat": 7.84626,
+          "lon": 98.33747,
+          "kind": "temple",
+          "minutes": 60,
+          "tip": "Climb to the top floor of the tall pagoda for the view, and stand clear of the brick oven where firecrackers go off.",
+          "tipBn": "উঁচু প্যাগোডার একেবারে ওপরের তলায় উঠে চারপাশ দেখুন; ইটের চুল্লিতে পটকা ফোটানো হয়, সেখান থেকে দূরে থাকুন।",
+          "osm": "way/242673271"
+        },
+        {
+          "id": "patong-beach",
+          "name": "Patong Beach",
+          "nameBn": "পাতং সৈকত",
+          "lat": 7.89663,
+          "lon": 98.29543,
+          "kind": "beach",
+          "minutes": 120,
+          "tip": "With children, settle at the quieter northern end, well away from the bars and late crowds of Bangla Road.",
+          "tipBn": "বাচ্চা সঙ্গে থাকলে সৈকতের উত্তরের শান্ত দিকটায় বসুন; বাংলা রোডের বার আর রাতের ভিড় সেখান থেকে বেশ দূরে।",
+          "osm": "relation/14018589"
+        },
+        {
+          "id": "kata-beach",
+          "name": "Kata Beach",
+          "nameBn": "কাতা সৈকত",
+          "lat": 7.81936,
+          "lon": 98.29805,
+          "kind": "beach",
+          "minutes": 120,
+          "tip": "Swim only between the flags, and stay out of the water under a red one, a common sight from May to October.",
+          "tipBn": "সাঁতার কাটুন শুধু দুই পতাকার মাঝখানে; লাল পতাকা উড়লে পানিতে নামবেন না, মে থেকে অক্টোবরে তা প্রায়ই ওড়ে।",
+          "osm": "relation/4235947"
+        },
+        {
+          "id": "karon-viewpoint",
+          "name": "Karon Viewpoint",
+          "nameBn": "কারন ভিউপয়েন্ট",
+          "lat": 7.79725,
+          "lon": 98.30218,
+          "kind": "viewpoint",
+          "minutes": 30,
+          "tip": "Look north from the railing to see Kata Noi, Kata and Karon beaches in one line, clearest in the morning light.",
+          "tipBn": "রেলিংয়ে দাঁড়িয়ে উত্তরে তাকান, কাতা নোই, কাতা আর কারন সৈকত এক সারিতে দেখা যায়; সকালের আলোয় সবচেয়ে পরিষ্কার।",
+          "osm": "node/1562239992"
+        },
+        {
+          "id": "promthep-cape",
+          "name": "Promthep Cape",
+          "nameBn": "প্রমথেপ কেপ",
+          "lat": 7.76189,
+          "lon": 98.30536,
+          "kind": "viewpoint",
+          "minutes": 75,
+          "tip": "Nai Harn beach nearby is good for a swim first; come up well before sunset, as the car park and steps fill quickly.",
+          "tipBn": "কাছের নাই হার্ন সৈকতে আগে সাঁতার কেটে নিন; সূর্যাস্তের বেশ আগেই উঠে আসুন, গাড়ি রাখার জায়গা আর সিঁড়ি দ্রুত ভরে যায়।",
+          "osm": "node/1597528224"
+        },
+        {
+          "id": "khao-phing-kan",
+          "name": "James Bond Island (Khao Phing Kan)",
+          "nameBn": "জেমস বন্ড আইল্যান্ড (খাও ফিং কান)",
+          "lat": 8.27463,
+          "lon": 98.50092,
+          "kind": "island",
+          "minutes": 240,
+          "tip": "Choose a Phang Nga Bay tour that also stops at Ko Panyi, a Muslim stilt village where lunch is halal seafood.",
+          "tipBn": "ফাং এনগা উপসাগরের এমন ট্যুর নিন, যা কো পানয়িতেও থামে; খুঁটির ওপর গড়া এই মুসলিম গ্রামে দুপুরে হালাল সি-ফুড মেলে।",
+          "osm": "way/23492416"
+        }
+      ]
+    },
+    {
+      "id": "chiang-mai",
+      "name": "Chiang Mai",
+      "nameBn": "চিয়াং মাই",
+      "lat": 18.7883,
+      "lon": 98.9853,
+      "zone": "Asia/Bangkok",
+      "airport": "CNX",
+      "themes": [
+        "culture",
+        "mountains",
+        "food",
+        "nature"
+      ],
+      "days": 3,
+      "tagline": "Lanna temples & cool mountain air",
+      "taglineBn": "লানা আমলের মন্দির আর পাহাড়ি ঠান্ডা হাওয়া",
+      "season": "November to early February, before the smoky burning season",
+      "seasonBn": "নভেম্বর থেকে ফেব্রুয়ারির শুরু, খেত পোড়ানোর ধোঁয়া জমার আগে",
+      "bestMonths": [
+        11,
+        12,
+        1,
+        2
+      ],
+      "food": "chicken khao soi in coconut curry broth, and nam prik noom, a roasted green chilli dip.",
+      "foodBn": "নারকেল দুধের ঝোলে চিকেন খাও সয় নুডলস, আর পোড়া কাঁচা মরিচের ভর্তা নাম প্রিক নুম।",
+      "halal": "Muslim cooks serve halal khao soi in the lane by Ban Haw Mosque, close to the Night Bazaar.",
+      "halalBn": "নাইট বাজারের কাছে বান হো মসজিদের গলিতে মুসলিম রাঁধুনিদের হাতের হালাল খাও সয় মেলে।",
+      "note": "The Kio Mae Pan nature trail on Doi Inthanon closes each year from 1 June to 31 October.",
+      "noteBn": "দোই ইন্থানন পাহাড়ের কিও মায়ে পান ট্রেইল প্রতিবছর ১ জুন থেকে ৩১ অক্টোবর বন্ধ থাকে।",
+      "places": [
+        {
+          "id": "wat-phra-singh",
+          "name": "Wat Phra Singh",
+          "nameBn": "ওয়াট ফ্রা সিং",
+          "lat": 18.78821,
+          "lon": 98.98138,
+          "kind": "temple",
+          "minutes": 60,
+          "tip": "Look for the small Lai Kham chapel behind the main hall, where old murals show daily life in the north.",
+          "tipBn": "মূল হলের পেছনে ছোট লাই খাম উপাসনালয়টি খুঁজে নিন; দেয়ালের পুরোনো ছবিতে আছে উত্তর থাইল্যান্ডের দৈনন্দিন জীবন।",
+          "osm": "way/93414647"
+        },
+        {
+          "id": "wat-chedi-luang",
+          "name": "Wat Chedi Luang",
+          "nameBn": "ওয়াট চেদি লুয়াং",
+          "lat": 18.78714,
+          "lon": 98.98678,
+          "kind": "temple",
+          "minutes": 75,
+          "tip": "Sit down for a monk chat under the trees, where young monks practise English and welcome almost any question.",
+          "tipBn": "গাছতলায় ‘মঙ্ক চ্যাট’-এ বসুন; তরুণ ভিক্ষুরা এখানে ইংরেজি চর্চা করেন, প্রায় সব প্রশ্নেরই উত্তর দেন।",
+          "osm": "way/243018795"
+        },
+        {
+          "id": "warorot-market",
+          "name": "Warorot Market",
+          "nameBn": "ওয়ারোরোট মার্কেট",
+          "lat": 18.79024,
+          "lon": 99.00054,
+          "kind": "market",
+          "minutes": 75,
+          "tip": "Taste before you buy in the dried fruit and tea aisles, then step outside to the flower stalls by the river.",
+          "tipBn": "শুকনা ফল আর চায়ের দোকানে চেখে তবেই কিনুন, তারপর বেরিয়ে নদীর ধারের ফুলের দোকানগুলোয় ঢুঁ মারুন।",
+          "osm": "way/89039067"
+        },
+        {
+          "id": "doi-suthep",
+          "name": "Wat Phra That Doi Suthep",
+          "nameBn": "ওয়াট ফ্রা থাট দোই সুথেপ",
+          "lat": 18.80501,
+          "lon": 98.92218,
+          "kind": "temple",
+          "minutes": 120,
+          "tip": "Climb the naga staircase of about 300 steps or ride the funicular, and go early while the city view is clear.",
+          "tipBn": "নাগের মূর্তিওয়ালা সিঁড়ির প্রায় ৩০০ ধাপ হেঁটে উঠুন, নয়তো ফানিকুলারে চড়ুন; সকালে গেলে নিচের শহর পরিষ্কার দেখা যায়।",
+          "osm": "way/114651040"
+        },
+        {
+          "id": "nimmanhaemin-road",
+          "name": "Nimmanhaemin Road",
+          "nameBn": "নিমানহেমিন রোড",
+          "lat": 18.79803,
+          "lon": 98.96665,
+          "kind": "street",
+          "minutes": 90,
+          "tip": "Leave the main road for the numbered side lanes, where most of the coffee roasters and small design shops hide.",
+          "tipBn": "বড় রাস্তা ছেড়ে নম্বর দেওয়া পাশের গলিগুলোতে ঢুকুন; বেশির ভাগ কফিশপ আর শৌখিন জিনিসের ছোট দোকান সেখানেই।",
+          "osm": "way/691529216"
+        },
+        {
+          "id": "chiang-mai-night-bazaar",
+          "name": "Chiang Mai Night Bazaar",
+          "nameBn": "চিয়াং মাই নাইট বাজার",
+          "lat": 18.78444,
+          "lon": 99.00038,
+          "kind": "market",
+          "minutes": 90,
+          "tip": "Eat halal khao soi by Ban Haw Mosque before dusk, then bargain for hill-tribe embroidery along Chang Khlan Road.",
+          "tipBn": "সন্ধ্যার আগেই বান হো মসজিদের পাশে হালাল খাও সয় খেয়ে নিন, তারপর চাং ক্লান রোডে পাহাড়ি সূচিকর্মের কাপড় দরদাম করে কিনুন।",
+          "osm": "way/22981272"
+        },
+        {
+          "id": "doi-inthanon",
+          "name": "Doi Inthanon",
+          "nameBn": "দোই ইন্থানন",
+          "lat": 18.58848,
+          "lon": 98.48746,
+          "kind": "nature",
+          "minutes": 300,
+          "tip": "Take a jacket even in the hot months, and stop at the twin royal chedis just below the summit for the open view.",
+          "tipBn": "গরমের মাসেও জ্যাকেট নিন; চূড়ার একটু নিচে জোড়া রাজকীয় চেদির সামনে থামুন, সেখান থেকে চারপাশ খোলা দেখা যায়।",
+          "osm": "node/259288817"
+        }
+      ]
+    },
+    {
+      "id": "pattaya",
+      "name": "Pattaya",
+      "nameBn": "পাতায়া",
+      "lat": 12.9236,
+      "lon": 100.8825,
+      "zone": "Asia/Bangkok",
+      "airport": "BKK",
+      "themes": [
+        "beach",
+        "family",
+        "adventure"
+      ],
+      "days": 3,
+      "tagline": "Coral Island & seaside family days",
+      "taglineBn": "কোরাল আইল্যান্ড আর সাগরপাড়ে পারিবারিক ছুটি",
+      "season": "November to February for calm seas and cooler evenings",
+      "seasonBn": "নভেম্বর থেকে ফেব্রুয়ারি; সাগর শান্ত, সন্ধ্যাগুলোও তুলনামূলক ঠান্ডা",
+      "bestMonths": [
+        11,
+        12,
+        1,
+        2
+      ],
+      "food": "grilled prawns, som tam papaya salad and coconut ice cream.",
+      "foodBn": "গ্রিল করা চিংড়ি, কাঁচা পেঁপের সালাদ সোম তাম আর নারকেলের আইসক্রিম।",
+      "halal": "Halal Arab and Indian restaurants cluster in South Pattaya; at street stalls, look for the halal sign.",
+      "halalBn": "সাউথ পাতায়ায় বেশ কিছু হালাল আরব ও ভারতীয় রেস্তোরাঁ আছে; রাস্তার দোকানে হালাল চিহ্ন দেখে নিন।",
+      "note": "Vapes are illegal in Thailand, for tourists too, and police may ask to see your passport or a copy of its photo page.",
+      "noteBn": "থাইল্যান্ডে ভেপ রাখা বা ব্যবহার করা বেআইনি, পর্যটকদের জন্যও; পুলিশ পাসপোর্ট বা তার ছবিওয়ালা পাতার ফটোকপি দেখতে চাইতে পারে।",
+      "places": [
+        {
+          "id": "sanctuary-of-truth",
+          "name": "Sanctuary of Truth",
+          "nameBn": "স্যাংচুয়ারি অব ট্রুথ",
+          "lat": 12.97278,
+          "lon": 100.88915,
+          "kind": "landmark",
+          "minutes": 120,
+          "tip": "Cover shoulders and knees, wear a hard hat where staff ask, and watch carvers still at work on the wooden walls.",
+          "tipBn": "কাঁধ আর হাঁটু ঢেকে যান, কর্মীরা বললে হেলমেট পরুন; কাঠের দেয়ালে কারিগরদের খোদাইয়ের কাজ এখনো চলতে দেখবেন।",
+          "osm": "way/223698118"
+        },
+        {
+          "id": "pattaya-beach",
+          "name": "Pattaya Beach",
+          "nameBn": "পাতায়া সৈকত",
+          "lat": 12.93953,
+          "lon": 100.88352,
+          "kind": "beach",
+          "minutes": 90,
+          "tip": "Shared pickups called songthaews loop one way along Beach Road; hop on anywhere, ring the bell to stop and pay as you leave.",
+          "tipBn": "বিচ রোডে সংথাও নামের শেয়ারের পিকআপ গাড়ি একমুখী ঘোরে; যেকোনো জায়গা থেকে উঠুন, নামতে বেল চাপুন, ভাড়া দিন নামার সময়।",
+          "osm": "way/149698464"
+        },
+        {
+          "id": "pattaya-viewpoint",
+          "name": "Pattaya Viewpoint",
+          "nameBn": "পাতায়া ভিউপয়েন্ট",
+          "lat": 12.92226,
+          "lon": 100.86608,
+          "kind": "viewpoint",
+          "minutes": 45,
+          "tip": "From Pratumnak Hill you see the whole curve of the bay light up after sunset, so arrive just before and wait a little.",
+          "tipBn": "প্রাতুমনাক পাহাড় থেকে সূর্যাস্তের পর উপসাগরের পুরো বাঁকজুড়ে আলো জ্বলে উঠতে দেখা যায়; তাই ঠিক আগে গিয়ে একটু অপেক্ষা করুন।",
+          "osm": "node/9975734706"
+        },
+        {
+          "id": "nong-nooch-garden",
+          "name": "Nong Nooch Tropical Garden",
+          "nameBn": "নং নুচ ট্রপিক্যাল গার্ডেন",
+          "lat": 12.76468,
+          "lon": 100.93612,
+          "kind": "park",
+          "minutes": 180,
+          "tip": "Ride the sightseeing bus round the large grounds first, then walk back to the dinosaur valley with the children.",
+          "tipBn": "আগে সাইটসিয়িং বাসে বিশাল বাগানটা ঘুরে নিন, তারপর বাচ্চাদের নিয়ে হেঁটে যান ডাইনোসর ভ্যালিতে।",
+          "osm": "way/318679723"
+        },
+        {
+          "id": "pattaya-floating-market",
+          "name": "Pattaya Floating Market",
+          "nameBn": "পাতায়া ভাসমান বাজার",
+          "lat": 12.86857,
+          "lon": 100.90652,
+          "kind": "market",
+          "minutes": 90,
+          "tip": "Walk the wooden decks first and hire a rowing boat only if you fancy one, as nearly every stall can be reached on foot.",
+          "tipBn": "আগে কাঠের পাটাতন ধরে হেঁটে ঘুরুন, শখ হলে তবেই নৌকা নিন; প্রায় সব দোকানেই হেঁটে পৌঁছানো যায়।",
+          "osm": "way/962535135"
+        },
+        {
+          "id": "thepprasit-night-market",
+          "name": "Thepprasit Night Market",
+          "nameBn": "থেপপ্রাসিত নাইট মার্কেট",
+          "lat": 12.90844,
+          "lon": 100.893,
+          "kind": "market",
+          "minutes": 90,
+          "tip": "It is at its fullest on weekend evenings; eat as you go from the grills, fruit and dessert stalls.",
+          "tipBn": "সপ্তাহান্তের সন্ধ্যায় আসুন, তখন বাজার সবচেয়ে জমজমাট; গ্রিল, ফল আর মিষ্টির দোকানে ঘুরে ঘুরে খান।",
+          "osm": "way/305417056"
+        },
+        {
+          "id": "ko-larn",
+          "name": "Ko Larn (Coral Island)",
+          "nameBn": "কো লান (কোরাল আইল্যান্ড)",
+          "lat": 12.92538,
+          "lon": 100.77975,
+          "kind": "island",
+          "minutes": 300,
+          "tip": "Take the public ferry from Bali Hai Pier on a weekday, then a songthaew across the island to quieter Samae Beach.",
+          "tipBn": "ছুটির দিন বাদ দিয়ে বালি হাই ঘাট থেকে সাধারণ যাত্রী ফেরিতে যান, তারপর সংথাওয়ে দ্বীপ পেরিয়ে নিরিবিলি সামে সৈকতে।",
+          "osm": "way/106843845"
+        }
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "id": "bangkok-and-krabi",
+      "name": "Bangkok & Krabi",
+      "nameBn": "ব্যাংকক আর ক্রাবি",
+      "tagline": "Temples and markets first, then the limestone coast",
+      "taglineBn": "আগে মন্দির আর বাজার, তারপর চুনাপাথরের উপকূল",
+      "days": 6,
+      "mode": "Flight",
+      "guides": [
+        "bangkok",
+        "krabi"
+      ]
+    }
+  ]
+}

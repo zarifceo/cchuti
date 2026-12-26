@@ -1,0 +1,333 @@
+{
+  "id": "uae",
+  "iso": "AE",
+  "name": "United Arab Emirates",
+  "nameBn": "সংযুক্ত আরব আমিরাত",
+  "facts": {
+    "currency": "AED",
+    "callingCode": "+971",
+    "plugs": "G",
+    "volts": "230 V",
+    "drivesOn": "right",
+    "emergency": [
+      {
+        "label": "Police",
+        "number": "999",
+        "labelBn": "পুলিশ"
+      },
+      {
+        "label": "Ambulance",
+        "number": "998",
+        "labelBn": "অ্যাম্বুলেন্স"
+      },
+      {
+        "label": "Fire",
+        "number": "997",
+        "labelBn": "ফায়ার সার্ভিস"
+      }
+    ],
+    "mission": {
+      "name": "Embassy of Bangladesh, Abu Dhabi",
+      "address": "Villa 46 and 48, Sector 19, Zone W31, Al Jawwalah Street, Al Saadah Area, P.O. Box 2504, Abu Dhabi",
+      "phone": "+971 2 446 5100",
+      "url": "https://abudhabi.mofa.gov.bd/pages/static-pages/6952668235ce18e1c05a9ab3"
+    },
+    "sources": [
+      {
+        "title": "GOV.UK travel advice: United Arab Emirates, getting help",
+        "url": "https://www.gov.uk/foreign-travel-advice/united-arab-emirates/getting-help",
+        "checkedOn": "2026-12-26"
+      },
+      {
+        "title": "GOV.UK travel advice: United Arab Emirates, safety and security (dress and photography rules)",
+        "url": "https://www.gov.uk/foreign-travel-advice/united-arab-emirates/safety-and-security",
+        "checkedOn": "2026-12-26"
+      },
+      {
+        "title": "Embassy of Bangladesh, Abu Dhabi: address and phone",
+        "url": "https://abudhabi.mofa.gov.bd/pages/static-pages/6952668235ce18e1c05a9ab3",
+        "checkedOn": "2026-12-26"
+      },
+      {
+        "title": "Consulate General of Bangladesh, Dubai: address and phone (+971 4 238 8199)",
+        "url": "https://dubai.mofa.gov.bd/pages/static-pages/6952669935ce18e1c05aa471",
+        "checkedOn": "2026-12-26"
+      },
+      {
+        "title": "Sheikh Zayed Grand Mosque Centre: visitor questions and dress code",
+        "url": "https://szgmc.gov.ae/en/worshippers/en-v-faqs",
+        "checkedOn": "2026-12-26"
+      },
+      {
+        "title": "Sheikh Zayed Grand Mosque Centre: individual booking",
+        "url": "https://szgmc.gov.ae/en/individual-booking",
+        "checkedOn": "2026-12-26"
+      }
+    ]
+  },
+  "guides": [
+    {
+      "id": "dubai",
+      "name": "Dubai",
+      "nameBn": "দুবাই",
+      "lat": 25.2048,
+      "lon": 55.2708,
+      "zone": "Asia/Dubai",
+      "airport": "DXB",
+      "themes": [
+        "city",
+        "shopping",
+        "family",
+        "beach",
+        "food"
+      ],
+      "days": 4,
+      "tagline": "Creek souks & desert skyline",
+      "taglineBn": "ক্রিকপাড়ের পুরোনো বাজার আর মরুর বুকে উঁচু দালান",
+      "season": "November to March for mild days outdoors",
+      "seasonBn": "নভেম্বর থেকে মার্চ, সারা দিন বাইরে ঘোরার মতো আরামের আবহাওয়া",
+      "bestMonths": [
+        11,
+        12,
+        1,
+        2,
+        3
+      ],
+      "food": "a shawarma in Deira, then karak chai by the Creek.",
+      "foodBn": "দেইরায় শর্মা, তারপর ক্রিকের ধারে বসে এক কাপ কড়ক চা।",
+      "halal": "Nearly all meat served in Dubai is halal, and places that sell pork keep it apart and label it.",
+      "halalBn": "দুবাইয়ের রেস্তোরাঁয় প্রায় সব মাংসই হালাল; যেখানে শূকরের মাংস বিক্রি হয়, সেখানে তা আলাদা করে রাখা হয় এবং লেখা থাকে।",
+      "note": "In malls and other public places women should cover shoulders and knees. Photographing people without permission can lead to arrest.",
+      "noteBn": "শপিং মলসহ জনসমাগমের জায়গায় নারীদের কাঁধ ও হাঁটু ঢাকা পোশাক পরতে হয়। অনুমতি ছাড়া কারও ছবি তুললে গ্রেপ্তার হওয়ার ঝুঁকি আছে।",
+      "places": [
+        {
+          "id": "al-fahidi-historical-neighbourhood",
+          "name": "Al Fahidi Historical Neighbourhood",
+          "nameBn": "আল ফাহিদি ঐতিহাসিক এলাকা",
+          "lat": 25.26423,
+          "lon": 55.30017,
+          "kind": "landmark",
+          "minutes": 90,
+          "tip": "Narrow lanes between the old wind-tower houses stay shaded in the morning; look into the small galleries and a courtyard café.",
+          "tipBn": "উইন্ড টাওয়ার বসানো পুরোনো বাড়ির মাঝের সরু গলিতে সকালে ছায়া থাকে; ছোট গ্যালারিগুলো দেখুন, উঠানের কোনো ক্যাফেতে জিরিয়ে নিন।",
+          "osm": "way/542042595"
+        },
+        {
+          "id": "dubai-creek-abra",
+          "name": "Dubai Creek Abra Ride",
+          "nameBn": "দুবাই ক্রিকে আবরায় পারাপার",
+          "lat": 25.26469,
+          "lon": 55.29304,
+          "kind": "activity",
+          "minutes": 45,
+          "tip": "Skip the tour boats: a shared wooden abra crosses the Creek to the landing near the Deira souks, and you pay in small change.",
+          "tipBn": "ট্যুরের নৌকার দরকার নেই; সবার সঙ্গে কাঠের আবরায় উঠলেই ওপারে দেইরার বাজার। ভাড়ার জন্য খুচরা দিরহাম রাখুন।",
+          "osm": "node/2941645658"
+        },
+        {
+          "id": "gold-souk",
+          "name": "Gold Souk",
+          "nameBn": "গোল্ড সুক",
+          "lat": 25.26998,
+          "lon": 55.29812,
+          "kind": "market",
+          "minutes": 90,
+          "tip": "Jewellery is sold by weight at the day's gold rate plus a making charge, so compare shops and bargain over that charge.",
+          "tipBn": "গয়নার দাম ধরা হয় ওজন আর সেদিনের সোনার দরে, সঙ্গে যোগ হয় মজুরি; তাই কয়েকটা দোকান ঘুরে মজুরি নিয়েই দরদাম করুন।",
+          "osm": "way/28703068"
+        },
+        {
+          "id": "al-rigga-road",
+          "name": "Al Rigga Road",
+          "nameBn": "আল রিগ্গা রোড",
+          "lat": 25.26439,
+          "lon": 55.32169,
+          "kind": "street",
+          "minutes": 90,
+          "tip": "Save this street for dinner: after dark families fill the pavement tables, and Arab grills, juice bars and South Asian kitchens are busy.",
+          "tipBn": "রাতের খাবারটা এখানেই হোক; সন্ধ্যার পর ফুটপাতের টেবিল পরিবারে ভরে যায়, জমে ওঠে আরব গ্রিল, জুস বার আর দক্ষিণ এশীয় খাবারের দোকান।",
+          "osm": "way/499351069"
+        },
+        {
+          "id": "jumeirah-mosque",
+          "name": "Jumeirah Mosque",
+          "nameBn": "জুমেইরাহ মসজিদ",
+          "lat": 25.23406,
+          "lon": 55.26548,
+          "kind": "mosque",
+          "minutes": 75,
+          "tip": "Guided talks welcome visitors of every faith; wear long, loose clothes, and women should bring a scarf for their hair.",
+          "tipBn": "গাইডের সঙ্গে সব ধর্মের মানুষ মসজিদটি ঘুরে দেখতে পারেন; লম্বা ঢিলেঢালা পোশাক পরুন, নারীরা মাথা ঢাকার ওড়না সঙ্গে নিন।",
+          "osm": "way/217936544"
+        },
+        {
+          "id": "kite-beach",
+          "name": "Kite Beach",
+          "nameBn": "কাইট বিচ",
+          "lat": 25.163,
+          "lon": 55.20672,
+          "kind": "beach",
+          "minutes": 120,
+          "tip": "A public beach with a running track, play areas and snack stalls; come late in the afternoon, with the Burj Al Arab in view.",
+          "tipBn": "সবার জন্য খোলা এই সৈকতে দৌড়ানোর পথ, খেলার জায়গা আর নাশতার দোকান আছে; শেষ বিকেলে যান, দূরে বুর্জ আল আরব দেখা যায়।",
+          "osm": "way/89658654"
+        },
+        {
+          "id": "zabeel-park",
+          "name": "Zabeel Park",
+          "nameBn": "জাবিল পার্ক",
+          "lat": 25.2353,
+          "lon": 55.29793,
+          "kind": "park",
+          "minutes": 120,
+          "tip": "Bring a picnic and let children run on the lawns; the Dubai Frame stands in the park, between the old city and the new.",
+          "tipBn": "পিকনিকের খাবার নিয়ে যান, বাচ্চারা ঘাসের মাঠে দৌড়াতে পারবে; পার্কেই দাঁড়িয়ে আছে দুবাই ফ্রেম, এক পাশে পুরোনো শহর, অন্য পাশে নতুন।",
+          "osm": "way/242815345"
+        },
+        {
+          "id": "burj-khalifa",
+          "name": "Burj Khalifa",
+          "nameBn": "বুর্জ খলিফা",
+          "lat": 25.19703,
+          "lon": 55.27413,
+          "kind": "tower",
+          "minutes": 150,
+          "tip": "Book a sunset slot for the viewing deck well ahead; the lakeside by the Dubai Fountain fits the whole tower into one photo.",
+          "tipBn": "সূর্যাস্তের সময় ওপরে উঠতে চাইলে বেশ আগে স্লট বুক করুন; পুরো টাওয়ার এক ছবিতে ধরতে দুবাই ফাউন্টেনের লেকপাড়ে দাঁড়ান।",
+          "osm": "way/446646206"
+        }
+      ]
+    },
+    {
+      "id": "abu-dhabi",
+      "name": "Abu Dhabi",
+      "nameBn": "আবুধাবি",
+      "lat": 24.4539,
+      "lon": 54.3773,
+      "zone": "Asia/Dubai",
+      "airport": "AUH",
+      "themes": [
+        "culture",
+        "faith",
+        "family",
+        "city"
+      ],
+      "days": 3,
+      "tagline": "Marble domes & mangrove creeks",
+      "taglineBn": "মার্বেলের গম্বুজ আর ম্যানগ্রোভের খাঁড়ি",
+      "season": "November to March for beach walks and mangrove kayaking",
+      "seasonBn": "নভেম্বর থেকে মার্চ, সৈকতে হাঁটা আর ম্যানগ্রোভে কায়াক চালানোর সময়",
+      "bestMonths": [
+        11,
+        12,
+        1,
+        2,
+        3
+      ],
+      "food": "the day's catch, grilled to order at the Mina Zayed fish market.",
+      "foodBn": "মিনা জায়েদ মাছবাজারে নিজে বেছে নেওয়া তাজা মাছের গ্রিল।",
+      "halal": "Meat in Abu Dhabi is halal almost everywhere; the few places that serve pork say so on the menu.",
+      "halalBn": "আবুধাবিতে প্রায় সব জায়গার মাংসই হালাল; হাতে গোনা যে কয়টি জায়গায় শূকরের মাংস মেলে, তারা মেন্যুতে তা লিখে রাখে।",
+      "note": "Sightseers at Sheikh Zayed Grand Mosque should book an online pass beforehand; people coming to pray do not need one. Wear loose, ankle-length clothes, and women a headscarf.",
+      "noteBn": "শেখ জায়েদ গ্র্যান্ড মসজিদ ঘুরে দেখতে চাইলে আগেই অনলাইনে পাস নিয়ে রাখুন; নামাজ পড়তে গেলে পাস লাগে না। গোড়ালি পর্যন্ত ঢিলেঢালা পোশাক পরুন, নারীদের মাথায় ওড়না থাকতে হবে।",
+      "places": [
+        {
+          "id": "qasr-al-hosn",
+          "name": "Qasr Al Hosn",
+          "nameBn": "কাসর আল হোসন",
+          "lat": 24.48234,
+          "lon": 54.35528,
+          "kind": "fort",
+          "minutes": 90,
+          "tip": "Begin here: the stone watchtower is older than the city around it, and exhibits follow its growth from pearling settlement to capital.",
+          "tipBn": "শুরুটা এখানেই করুন; পাথরের ওয়াচটাওয়ারটি চারপাশের শহরের চেয়েও পুরোনো, আর প্রদর্শনীতে আছে মুক্তা আহরণের ছোট বসতি থেকে রাজধানী হয়ে ওঠার গল্প।",
+          "osm": "relation/2307153"
+        },
+        {
+          "id": "louvre-abu-dhabi",
+          "name": "Louvre Abu Dhabi",
+          "nameBn": "ল্যুভর আবুধাবি",
+          "lat": 24.53379,
+          "lon": 54.39825,
+          "kind": "museum",
+          "minutes": 150,
+          "tip": "Leave time to sit beneath the latticed dome, where sunlight falls in moving spots and the sea comes right up to the galleries.",
+          "tipBn": "জাফরিকাটা গম্বুজের নিচে একটু বসার সময় রাখুন; রোদ সেখানে ফোঁটা ফোঁটা হয়ে নড়তে থাকে, আর গ্যালারির গা ঘেঁষেই সমুদ্র।",
+          "osm": "node/14491778970"
+        },
+        {
+          "id": "mina-zayed-fish-market",
+          "name": "Mina Zayed Fish Market",
+          "nameBn": "মিনা জায়েদ মাছবাজার",
+          "lat": 24.5144,
+          "lon": 54.37604,
+          "kind": "market",
+          "minutes": 75,
+          "tip": "Choose fish from the stalls, then have it cleaned and grilled at one of the market's own kitchens and eat it there.",
+          "tipBn": "দোকান ঘুরে মাছ বেছে নিন, তারপর বাজারেরই কোনো রান্নাঘরে কাটিয়ে গ্রিল করিয়ে সেখানেই বসে খান।",
+          "osm": "way/158251637"
+        },
+        {
+          "id": "qasr-al-watan",
+          "name": "Qasr Al Watan",
+          "nameBn": "কাসর আল ওয়াতান",
+          "lat": 24.46209,
+          "lon": 54.30516,
+          "kind": "palace",
+          "minutes": 120,
+          "tip": "A working presidential palace: check for closures during official visits before you go, and allow time for the domed Great Hall.",
+          "tipBn": "রাষ্ট্রপতির এই প্রাসাদে এখনো দাপ্তরিক কাজ চলে, রাষ্ট্রীয় সফরের সময় বন্ধ থাকতে পারে, তাই আগে খোঁজ নিন; গম্বুজওয়ালা গ্রেট হলের জন্য সময় রাখুন।",
+          "osm": "node/14495197922"
+        },
+        {
+          "id": "corniche-beach",
+          "name": "Corniche Beach",
+          "nameBn": "কর্নিশ সৈকত",
+          "lat": 24.47419,
+          "lon": 54.34019,
+          "kind": "beach",
+          "minutes": 120,
+          "tip": "The family section has lifeguards and calm, shallow water; afterwards hire a bike for the long path along the seafront.",
+          "tipBn": "পারিবারিক অংশে লাইফগার্ড আছে, পানিও শান্ত আর অগভীর; পরে সাইকেল ভাড়া করে সাগরপাড়ের লম্বা পথটা ঘুরে আসুন।",
+          "osm": "way/1276780607"
+        },
+        {
+          "id": "sheikh-zayed-grand-mosque",
+          "name": "Sheikh Zayed Grand Mosque",
+          "nameBn": "শেখ জায়েদ গ্র্যান্ড মসজিদ",
+          "lat": 24.41245,
+          "lon": 54.47427,
+          "kind": "mosque",
+          "minutes": 120,
+          "tip": "Time your visit for the last hour of daylight, when the white marble turns gold and the courtyard lights start to come on.",
+          "tipBn": "দিনের শেষ ঘণ্টায় যান; তখন সাদা মার্বেলে সোনালি আভা ধরে, আর একে একে জ্বলে ওঠে চত্বরের বাতি।",
+          "osm": "relation/1635169"
+        },
+        {
+          "id": "jubail-mangrove-park",
+          "name": "Jubail Mangrove Park",
+          "nameBn": "জুবাইল ম্যানগ্রোভ পার্ক",
+          "lat": 24.54599,
+          "lon": 54.48673,
+          "kind": "nature",
+          "minutes": 90,
+          "tip": "Check the tide before you set out: at high tide fish swim below the boardwalk, and guided kayak trips can go deep into the channels.",
+          "tipBn": "যাওয়ার আগে জোয়ারের সময় দেখে নিন; জোয়ারে কাঠের হাঁটাপথের নিচে মাছ ঘোরে, আর গাইডের সঙ্গে কায়াকে খাঁড়ির অনেক ভেতরে যাওয়া যায়।",
+          "osm": "node/13826405305"
+        },
+        {
+          "id": "ferrari-world",
+          "name": "Ferrari World",
+          "nameBn": "ফেরারি ওয়ার্ল্ড",
+          "lat": 24.48407,
+          "lon": 54.60989,
+          "kind": "themepark",
+          "minutes": 300,
+          "tip": "Most rides are indoors, so save it for the hottest hours, and check height limits before promising children the fast coasters.",
+          "tipBn": "বেশির ভাগ রাইড ছাদের নিচে, তাই সবচেয়ে গরম সময়টা এখানে কাটান; বাচ্চাদের দ্রুতগতির রোলার কোস্টারের কথা দেওয়ার আগে উচ্চতার শর্ত দেখে নিন।",
+          "osm": "way/855448338"
+        }
+      ]
+    }
+  ]
+}

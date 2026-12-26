@@ -1,0 +1,194 @@
+{
+  "id": "uk",
+  "iso": "GB",
+  "name": "United Kingdom",
+  "nameBn": "যুক্তরাজ্য",
+  "facts": {
+    "currency": "GBP",
+    "callingCode": "+44",
+    "plugs": "G",
+    "volts": "230 V",
+    "drivesOn": "left",
+    "emergency": [
+      {
+        "label": "Police, ambulance and fire",
+        "number": "999",
+        "labelBn": "পুলিশ, অ্যাম্বুলেন্স ও ফায়ার সার্ভিস"
+      },
+      {
+        "label": "Same service as 999",
+        "number": "112",
+        "labelBn": "৯৯৯-এর মতোই জরুরি সেবা"
+      },
+      {
+        "label": "NHS medical advice",
+        "number": "111",
+        "labelBn": "এনএইচএসের চিকিৎসা পরামর্শ"
+      }
+    ],
+    "mission": {
+      "name": "High Commission for Bangladesh, London",
+      "address": "28 Queen's Gate, London SW7 5JA",
+      "phone": "+44 20 7584 0081",
+      "url": "https://london.mofa.gov.bd/"
+    },
+    "sources": [
+      {
+        "title": "GOV.UK: 999 and 112, the UK's national emergency numbers",
+        "url": "https://www.gov.uk/guidance/999-and-112-the-uks-national-emergency-numbers",
+        "checkedOn": "2026-12-26"
+      },
+      {
+        "title": "NHS: when to use 111",
+        "url": "https://www.nhs.uk/nhs-services/urgent-and-emergency-care-services/when-to-use-111/",
+        "checkedOn": "2026-12-26"
+      },
+      {
+        "title": "Tower Hamlets Council: Altab Ali Park and its Shaheed Minar",
+        "url": "https://www.towerhamlets.gov.uk/lgnl/leisure_and_culture/parks_and_open_spaces/altab_ali_park.aspx",
+        "checkedOn": "2026-12-26"
+      },
+      {
+        "title": "Bangladesh mission page giving the London High Commission's address and phone",
+        "url": "https://birmingham.mofa.gov.bd/pages/static-pages/6952668d35ce18e1c05a9fe5",
+        "checkedOn": "2026-12-26"
+      },
+      {
+        "title": "GOV.UK: London Diplomatic List, December 2026 (full postcode)",
+        "url": "https://www.gov.uk/government/publications/foreign-embassies-in-the-uk",
+        "checkedOn": "2026-12-26"
+      }
+    ]
+  },
+  "guides": [
+    {
+      "id": "london",
+      "name": "London",
+      "nameBn": "লন্ডন",
+      "lat": 51.5074,
+      "lon": -0.1278,
+      "zone": "Europe/London",
+      "airport": "LHR",
+      "themes": [
+        "city",
+        "culture",
+        "family",
+        "food"
+      ],
+      "days": 4,
+      "tagline": "Royal parks & Brick Lane curries",
+      "taglineBn": "রাজকীয় পার্ক আর ব্রিক লেনের কারি",
+      "season": "May to September for long, green days",
+      "seasonBn": "মে থেকে সেপ্টেম্বর; দিন বড়, পার্কগুলোও সবুজ",
+      "bestMonths": [
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "food": "a Sylheti curry on Brick Lane, or fish and chips by the river.",
+      "foodBn": "ব্রিক লেনের সিলেটি রান্না কিংবা নদীর ধারে ফিশ অ্যান্ড চিপস।",
+      "halal": "Halal food is easy to find around Whitechapel and Brick Lane and across east London; elsewhere, look for a halal sign or ask.",
+      "halalBn": "হোয়াইটচ্যাপেল, ব্রিক লেন আর পুরো পূর্ব লন্ডনে হালাল খাবার সহজেই মেলে; অন্য এলাকায় হালাল লেখা দেখে নিন বা জিজ্ঞেস করুন।",
+      "places": [
+        {
+          "id": "big-ben",
+          "name": "Big Ben",
+          "nameBn": "বিগ বেন",
+          "lat": 51.5007,
+          "lon": -0.12457,
+          "kind": "tower",
+          "minutes": 45,
+          "tip": "The middle of Westminster Bridge gives the full view of tower and river; be there on the hour to hear the bell.",
+          "tipBn": "ওয়েস্টমিনস্টার ব্রিজের মাঝামাঝি হেঁটে গেলে টাওয়ার আর নদী একসঙ্গে দেখা যায়; ঘণ্টাধ্বনি শুনতে ঠিক ঘণ্টা পূর্ণ হওয়ার সময় থাকুন।",
+          "osm": "node/1802652184"
+        },
+        {
+          "id": "st-jamess-park",
+          "name": "St James's Park",
+          "nameBn": "সেন্ট জেমসেস পার্ক",
+          "lat": 51.50313,
+          "lon": -0.13317,
+          "kind": "park",
+          "minutes": 75,
+          "tip": "Look for the pelicans near Duck Island at the lake's eastern end, then follow the water west to Buckingham Palace.",
+          "tipBn": "লেকের পুব মাথায় ডাক আইল্যান্ডের কাছে পেলিকানগুলো খুঁজুন, তারপর পানির ধার ধরে পশ্চিমে হেঁটে যান বাকিংহাম প্যালেসে।",
+          "osm": "way/374960368"
+        },
+        {
+          "id": "natural-history-museum",
+          "name": "Natural History Museum",
+          "nameBn": "ন্যাচারাল হিস্ট্রি মিউজিয়াম",
+          "lat": 51.49651,
+          "lon": -0.176,
+          "kind": "museum",
+          "minutes": 150,
+          "tip": "Look up at the blue whale in the main hall, then head straight for the dinosaurs before the school groups arrive.",
+          "tipBn": "মূল হলে ঝোলানো নীল তিমির কঙ্কাল দেখে সোজা ডাইনোসরের গ্যালারিতে চলে যান, স্কুলের দলগুলো আসার আগেই।",
+          "osm": "way/24436446"
+        },
+        {
+          "id": "british-museum",
+          "name": "British Museum",
+          "nameBn": "ব্রিটিশ মিউজিয়াম",
+          "lat": 51.51931,
+          "lon": -0.12671,
+          "kind": "museum",
+          "minutes": 150,
+          "tip": "Pick two or three galleries rather than all of it; the Rosetta Stone, the Islamic world and South Asia make a good first round.",
+          "tipBn": "সব দেখার চেষ্টা না করে দুই-তিনটি গ্যালারি বেছে নিন; প্রথমবারের জন্য রোজেটা স্টোন, ইসলামি বিশ্ব আর দক্ষিণ এশিয়াই যথেষ্ট।",
+          "osm": "relation/177044"
+        },
+        {
+          "id": "tower-of-london",
+          "name": "Tower of London",
+          "nameBn": "টাওয়ার অব লন্ডন",
+          "lat": 51.50822,
+          "lon": -0.07619,
+          "kind": "fort",
+          "minutes": 180,
+          "tip": "See the Crown Jewels as soon as you get in, then join a Yeoman Warder's tour, which sets off from just inside the entrance.",
+          "tipBn": "ঢুকেই আগে রাজমুকুট আর রত্নভান্ডার দেখে নিন, তারপর ফটকের ভেতর থেকে শুরু হওয়া ইয়োম্যান ওয়ার্ডারদের ট্যুরে যোগ দিন।",
+          "osm": "way/370870741"
+        },
+        {
+          "id": "tower-bridge",
+          "name": "Tower Bridge",
+          "nameBn": "টাওয়ার ব্রিজ",
+          "lat": 51.50552,
+          "lon": -0.07537,
+          "kind": "bridge",
+          "minutes": 45,
+          "tip": "Check the bridge's published lift times and watch the road open for a ship; the south bank path takes in the whole span.",
+          "tipBn": "সেতু কখন খোলে, ওয়েবসাইটে সময় দেখে গেলে জাহাজের জন্য রাস্তা দুই ভাগ হয়ে উঠে যেতে দেখবেন; পুরো সেতু চোখে পড়ে দক্ষিণ পাড় থেকে।",
+          "osm": "way/378541210"
+        },
+        {
+          "id": "altab-ali-park",
+          "name": "Altab Ali Park",
+          "nameBn": "আলতাব আলী পার্ক",
+          "lat": 51.51619,
+          "lon": -0.06852,
+          "kind": "park",
+          "minutes": 45,
+          "tip": "Named after a Bangladeshi clothing worker murdered nearby in 1978; its Shaheed Minar is a smaller copy of the one in Dhaka.",
+          "tipBn": "১৯৭৮ সালে কাছেই খুন হওয়া বাংলাদেশি পোশাককর্মী আলতাব আলীর নামে এই পার্ক; এখানকার শহীদ মিনারটি ঢাকার শহীদ মিনারের ছোট প্রতিরূপ।",
+          "osm": "way/840740386"
+        },
+        {
+          "id": "brick-lane",
+          "name": "Brick Lane",
+          "nameBn": "ব্রিক লেন",
+          "lat": 51.51771,
+          "lon": -0.07093,
+          "kind": "street",
+          "minutes": 120,
+          "tip": "Street signs here are in Bengali as well as English; ask for Sylheti dishes such as beef with shatkora, not the standard curry.",
+          "tipBn": "এখানে রাস্তার নাম ইংরেজির পাশাপাশি বাংলায়ও লেখা; মেন্যুর চেনা কারি বাদ দিয়ে সাতকরা দিয়ে গরুর মাংসের মতো সিলেটি রান্না চেয়ে নিন।",
+          "osm": "way/172974892"
+        }
+      ]
+    }
+  ]
+}

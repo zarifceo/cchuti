@@ -1,0 +1,294 @@
+{
+  "id": "maldives",
+  "iso": "MV",
+  "name": "Maldives",
+  "nameBn": "মালদ্বীপ",
+  "facts": {
+    "currency": "MVR",
+    "callingCode": "+960",
+    "plugs": "D, G",
+    "volts": "230 V",
+    "drivesOn": "left",
+    "emergency": [
+      {
+        "label": "All emergencies",
+        "number": "911",
+        "labelBn": "সব ধরনের জরুরি সেবা"
+      },
+      {
+        "label": "Tourist police",
+        "number": "1478",
+        "labelBn": "ট্যুরিস্ট পুলিশ"
+      },
+      {
+        "label": "Ambulance",
+        "number": "102",
+        "labelBn": "অ্যাম্বুলেন্স"
+      },
+      {
+        "label": "Fire",
+        "number": "118",
+        "labelBn": "ফায়ার সার্ভিস"
+      }
+    ],
+    "mission": {
+      "name": "High Commission of Bangladesh, Malé",
+      "address": "Plot 10982, Street 16, Nirolhu Magu, Hulhumalé, Maldives",
+      "phone": "+960 3320859",
+      "url": "https://male.mofa.gov.bd/pages/static-pages/6952667235ce18e1c05a9268"
+    },
+    "sources": [
+      {
+        "title": "Maldives Police Service: important contacts",
+        "url": "https://www.police.gov.mv/important-contacts",
+        "checkedOn": "2026-12-26"
+      },
+      {
+        "title": "GOV.UK travel advice: Maldives, getting help",
+        "url": "https://www.gov.uk/foreign-travel-advice/maldives/getting-help",
+        "checkedOn": "2026-12-26"
+      },
+      {
+        "title": "GOV.UK travel advice: Maldives, safety and security",
+        "url": "https://www.gov.uk/foreign-travel-advice/maldives/safety-and-security",
+        "checkedOn": "2026-12-26"
+      },
+      {
+        "title": "High Commission of Bangladesh, Malé: address and phone number",
+        "url": "https://male.mofa.gov.bd/pages/static-pages/6952667235ce18e1c05a9268",
+        "checkedOn": "2026-12-26"
+      },
+      {
+        "title": "Mains electricity by country",
+        "url": "https://en.wikipedia.org/wiki/Mains_electricity_by_country",
+        "checkedOn": "2026-12-26"
+      }
+    ]
+  },
+  "guides": [
+    {
+      "id": "male",
+      "name": "Malé",
+      "nameBn": "মালে",
+      "lat": 4.1755,
+      "lon": 73.5093,
+      "zone": "Indian/Maldives",
+      "airport": "MLE",
+      "themes": [
+        "beach",
+        "city",
+        "culture"
+      ],
+      "days": 2,
+      "tagline": "Coral islands & lagoon swims",
+      "taglineBn": "প্রবাল দ্বীপ আর লেগুনে সাঁতার",
+      "season": "January to March for dry days and lagoon trips",
+      "seasonBn": "জানুয়ারি থেকে মার্চ, তখন বৃষ্টি কম, লেগুনে ঘোরার ভালো সময়",
+      "bestMonths": [
+        1,
+        2,
+        3
+      ],
+      "food": "mas huni, tuna mixed with coconut, with fresh roshi for breakfast.",
+      "foodBn": "সকালের নাশতায় গরম রোশির সঙ্গে মাস হুনি, নারকেল দিয়ে মাখা টুনা মাছ।",
+      "halal": "Food in the city is halal; pork and alcohol are served only at resorts, so ask there if you visit one.",
+      "halalBn": "শহরের খাবার হালাল; শূকরের মাংস আর মদ মেলে শুধু রিসোর্টে, তাই রিসোর্টে গেলে জিজ্ঞেস করে নিন।",
+      "note": "Alcohol is illegal outside resort islands. On city beaches keep your shoulders, arms and upper legs covered, even when you swim. In Ramadan do not eat, drink or smoke in public in the daytime.",
+      "noteBn": "রিসোর্ট-দ্বীপের বাইরে মদ রাখা বা খাওয়া বেআইনি। শহরের সৈকতে সাঁতারের সময়ও কাঁধ, হাত আর ঊরু ঢেকে রাখুন। রমজানে দিনের বেলায় প্রকাশ্যে খাবেন না, পান বা ধূমপানও করবেন না।",
+      "places": [
+        {
+          "id": "sultan-park",
+          "name": "Sultan Park",
+          "nameBn": "সুলতান পার্ক",
+          "lat": 4.17733,
+          "lon": 73.5109,
+          "kind": "park",
+          "minutes": 45,
+          "tip": "Go in the daytime, as parts may close for repair work, and rest under the old trees of the former palace garden.",
+          "tipBn": "দিনের বেলায় যান, মেরামতের জন্য কিছু অংশ বন্ধ থাকতে পারে; পুরোনো প্রাসাদের বাগানের বড় গাছের ছায়ায় একটু জিরিয়ে নিন।",
+          "osm": "way/108729522"
+        },
+        {
+          "id": "male-fish-market",
+          "name": "Malé Fish Market",
+          "nameBn": "মালের মাছবাজার",
+          "lat": 4.17982,
+          "lon": 73.50957,
+          "kind": "market",
+          "minutes": 45,
+          "tip": "Come in the late afternoon, when the dhonis unload their tuna, and wear shoes that can take a wet floor.",
+          "tipBn": "শেষ বিকেলে যান, তখন ধোনি নৌকা থেকে টুনা মাছ নামানো হয়; মেঝে ভেজা থাকে, তাই সেই বুঝে জুতা পরুন।",
+          "osm": "way/649533152"
+        },
+        {
+          "id": "artificial-beach",
+          "name": "Artificial Beach",
+          "nameBn": "আর্টিফিশিয়াল বিচ",
+          "lat": 4.17426,
+          "lon": 73.51856,
+          "kind": "beach",
+          "minutes": 75,
+          "tip": "City families swim here, so go in covered clothes, and stay for snacks when the crowd gathers before sunset.",
+          "tipBn": "শহরের পরিবারগুলো এখানে সাঁতার কাটে, তাই গা ঢাকা পোশাকে নামুন; সূর্যাস্তের আগে ভিড় জমলে নাশতা খেয়ে যান।",
+          "osm": "way/108650591"
+        },
+        {
+          "id": "hulhumale-beach",
+          "name": "Hulhumalé Beach",
+          "nameBn": "হুলহুমালে সৈকত",
+          "lat": 4.21162,
+          "lon": 73.54501,
+          "kind": "beach",
+          "minutes": 120,
+          "tip": "Cross the bridge by bus, walk the long beach late in the day, and choose a café on the road behind it for dinner.",
+          "tipBn": "বাসে সেতু পেরিয়ে আসুন, দিনের শেষে লম্বা সৈকতে হাঁটুন, তারপর পেছনের রাস্তার কোনো ক্যাফেতে রাতের খাবার খান।",
+          "osm": "way/382649132"
+        },
+        {
+          "id": "old-friday-mosque",
+          "name": "Old Friday Mosque (Hukuru Miskiy)",
+          "nameBn": "পুরোনো জুমা মসজিদ (হুকুরু মিসকি)",
+          "lat": 4.17801,
+          "lon": 73.51239,
+          "kind": "mosque",
+          "minutes": 45,
+          "tip": "Look closely at the coral-stone walls, carved as finely as wood, and ask at the gate before you step inside.",
+          "tipBn": "কাঠের কাজের মতো সূক্ষ্ম খোদাই করা প্রবাল-পাথরের দেয়াল কাছ থেকে দেখুন; ভেতরে যাওয়ার আগে ফটকে জিজ্ঞেস করে নিন।",
+          "osm": "way/1317932599"
+        },
+        {
+          "id": "national-museum",
+          "name": "National Museum",
+          "nameBn": "জাতীয় জাদুঘর",
+          "lat": 4.17728,
+          "lon": 73.51014,
+          "kind": "museum",
+          "minutes": 75,
+          "tip": "Ask your hotel to check that it is open, as renovation is planned; look for the royal thrones and carved coral stones.",
+          "tipBn": "সংস্কারের পরিকল্পনা আছে, তাই খোলা কি না, হোটেলে জেনে নিন; ভেতরে রাজসিংহাসন আর খোদাই করা প্রবাল-পাথর দেখুন।",
+          "osm": "way/151408258"
+        },
+        {
+          "id": "villimale-beach",
+          "name": "Villimalé Beach",
+          "nameBn": "ভিলিমালে সৈকত",
+          "lat": 4.17137,
+          "lon": 73.48421,
+          "kind": "beach",
+          "minutes": 150,
+          "tip": "Take the short ferry across, walk the shaded lanes to the beach, and ask locals where the water is calm before you swim.",
+          "tipBn": "অল্প সময়ের ফেরিতে ওপারে যান, ছায়াঢাকা গলি ধরে সৈকতে হাঁটুন; নামার আগে স্থানীয়দের কাছে জেনে নিন কোথায় পানি শান্ত।",
+          "osm": "way/328834950"
+        }
+      ]
+    },
+    {
+      "id": "maafushi",
+      "name": "Maafushi",
+      "nameBn": "মাফুশি",
+      "lat": 3.9423,
+      "lon": 73.4907,
+      "zone": "Indian/Maldives",
+      "airport": "MLE",
+      "themes": [
+        "beach",
+        "adventure",
+        "family",
+        "romance"
+      ],
+      "days": 3,
+      "tagline": "Guesthouse beaches & sandbank boats",
+      "taglineBn": "গেস্টহাউসের সৈকত আর স্যান্ডব্যাংকের নৌকা",
+      "season": "December to April for calm seas and clear water",
+      "seasonBn": "ডিসেম্বর থেকে এপ্রিলের শান্ত সাগর আর স্বচ্ছ পানিতে",
+      "bestMonths": [
+        12,
+        1,
+        2,
+        3,
+        4
+      ],
+      "food": "grilled reef fish with rice, or garudhiya, a clear tuna soup.",
+      "foodBn": "ভাতের সঙ্গে গ্রিল করা সামুদ্রিক মাছ, কিংবা টুনা মাছের পাতলা স্যুপ গারুধিয়া।",
+      "halal": "Food on local islands is halal; if you take a day trip to a resort, ask which dishes are.",
+      "halalBn": "স্থানীয় দ্বীপের খাবার হালাল; দিনের সফরে রিসোর্টে গেলে কোন কোন খাবার হালাল, জেনে নিন।",
+      "note": "This is a local island, not a resort. Outside the marked bikini beach keep your shoulders, arms and upper legs covered, even when you swim. Alcohol is illegal here, and in Ramadan do not eat, drink or smoke in public in the daytime.",
+      "noteBn": "এটি রিসোর্ট নয়, স্থানীয় মানুষের দ্বীপ। চিহ্নিত বিকিনি বিচের বাইরে সাঁতারের সময়ও কাঁধ, হাত আর ঊরু ঢেকে রাখুন। এখানে মদ বেআইনি; রমজানে দিনের বেলায় প্রকাশ্যে খাবেন না, পান বা ধূমপানও করবেন না।",
+      "places": [
+        {
+          "id": "public-beach",
+          "name": "Maafushi Public Beach",
+          "nameBn": "মাফুশি পাবলিক বিচ",
+          "lat": 3.94488,
+          "lon": 73.494,
+          "kind": "beach",
+          "minutes": 120,
+          "tip": "Local families swim here, so keep shoulders and thighs covered even in the water; swimwear belongs on Bikini Beach.",
+          "tipBn": "স্থানীয় পরিবারগুলো এখানে সাঁতার কাটে, তাই পানিতেও কাঁধ আর ঊরু ঢেকে রাখুন; সাঁতারের পোশাক চলে শুধু বিকিনি বিচে।",
+          "osm": "way/549664618"
+        },
+        {
+          "id": "harbour-cafe",
+          "name": "Harbour Cafe",
+          "nameBn": "হারবার ক্যাফে",
+          "lat": 3.94233,
+          "lon": 73.48958,
+          "kind": "cafe",
+          "minutes": 75,
+          "tip": "Ask what came off the boats today and order it grilled with rice; come early with children, as cooking takes time.",
+          "tipBn": "আজ নৌকায় কোন মাছ এসেছে জেনে নিন, সেটাই গ্রিল করে ভাতের সঙ্গে দিতে বলুন; রান্নায় সময় লাগে, তাই বাচ্চা থাকলে আগেভাগে যান।",
+          "osm": "node/4709549789"
+        },
+        {
+          "id": "water-sports-beach",
+          "name": "Water Sports Beach",
+          "nameBn": "ওয়াটার স্পোর্টস বিচ",
+          "lat": 3.94444,
+          "lon": 73.49028,
+          "kind": "activity",
+          "minutes": 180,
+          "tip": "Compare two or three counters before you book a sandbank or snorkelling boat, and try on the life jacket first.",
+          "tipBn": "স্যান্ডব্যাংক বা স্নরকেলিংয়ের নৌকা ঠিক করার আগে দু-তিনটি কাউন্টারে কথা বলুন, লাইফ জ্যাকেটও আগে পরে দেখুন।",
+          "osm": "way/683093459"
+        },
+        {
+          "id": "bikini-beach",
+          "name": "Bikini Beach",
+          "nameBn": "বিকিনি বিচ",
+          "lat": 3.94547,
+          "lon": 73.49117,
+          "kind": "beach",
+          "minutes": 120,
+          "tip": "Swimwear is fine only inside this marked beach, so bring something to cover up before you walk back to the village.",
+          "tipBn": "সাঁতারের পোশাক শুধু এই চিহ্নিত সৈকতেই চলে, তাই গ্রামের দিকে ফেরার আগে গায়ে জড়ানোর কিছু সঙ্গে রাখুন।",
+          "osm": "way/549664619"
+        },
+        {
+          "id": "guraidhoo",
+          "name": "Guraidhoo Island",
+          "nameBn": "গুরাইধু দ্বীপ",
+          "lat": 3.90168,
+          "lon": 73.46777,
+          "kind": "island",
+          "minutes": 180,
+          "tip": "Public ferries are few and may skip Fridays, so fix the return trip first, then walk the village in modest clothes.",
+          "tipBn": "সরকারি ফেরি কম, শুক্রবারে না-ও চলতে পারে, তাই আগে ফেরার ব্যবস্থা করুন; তারপর শালীন পোশাকে গ্রামটা ঘুরে দেখুন।",
+          "osm": "way/19882058"
+        },
+        {
+          "id": "gulhi",
+          "name": "Gulhi Island",
+          "nameBn": "গুলহি দ্বীপ",
+          "lat": 3.9904,
+          "lon": 73.50949,
+          "kind": "island",
+          "minutes": 180,
+          "tip": "The island takes minutes to cross; swim by the swing on its marked bikini beach, and cover up again in the lanes.",
+          "tipBn": "কয়েক মিনিটেই দ্বীপটা হেঁটে পার হওয়া যায়; দোলনার পাশে চিহ্নিত বিকিনি বিচে সাঁতার কাটুন, গলিতে ফিরে আবার গা ঢেকে নিন।",
+          "osm": "way/382002846"
+        }
+      ]
+    }
+  ],
+  "routes": []
+}

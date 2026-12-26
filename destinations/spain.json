@@ -1,0 +1,189 @@
+{
+  "id": "spain",
+  "iso": "ES",
+  "name": "Spain",
+  "nameBn": "স্পেন",
+  "facts": {
+    "currency": "EUR",
+    "callingCode": "+34",
+    "plugs": "C, F",
+    "volts": "230 V",
+    "drivesOn": "right",
+    "emergency": [
+      {
+        "label": "Police, ambulance and fire",
+        "number": "112",
+        "labelBn": "পুলিশ, অ্যাম্বুলেন্স ও ফায়ার সার্ভিস"
+      },
+      {
+        "label": "Medical emergencies in Catalonia",
+        "number": "061",
+        "labelBn": "কাতালোনিয়ায় জরুরি চিকিৎসা"
+      }
+    ],
+    "mission": {
+      "name": "Embassy of Bangladesh, Madrid",
+      "address": "Calle Manuel Marañón 13, 28043 Madrid",
+      "phone": "+34 914 019 932",
+      "url": "https://madrid.mofa.gov.bd/pages/static-pages/6952668735ce18e1c05a9ce5"
+    },
+    "sources": [
+      {
+        "title": "GOV.UK travel advice: Spain, getting help",
+        "url": "https://www.gov.uk/foreign-travel-advice/spain/getting-help",
+        "checkedOn": "2026-12-26"
+      },
+      {
+        "title": "Barcelona City Council: useful phone numbers (061)",
+        "url": "https://www.barcelona.cat/en/living-in-bcn/useful-phone-numbers",
+        "checkedOn": "2026-12-26"
+      },
+      {
+        "title": "GOV.UK travel advice: Spain, safety and security (swimwear in the street)",
+        "url": "https://www.gov.uk/foreign-travel-advice/spain/safety-and-security",
+        "checkedOn": "2026-12-26"
+      },
+      {
+        "title": "Park Güell: official rules on tickets and access",
+        "url": "https://parkguell.barcelona/en/a-park-for-everone/why-are-the-access-points-regulated",
+        "checkedOn": "2026-12-26"
+      },
+      {
+        "title": "Embassy of Bangladesh, Madrid: address and phone",
+        "url": "https://madrid.mofa.gov.bd/pages/static-pages/6952668735ce18e1c05a9ce5",
+        "checkedOn": "2026-12-26"
+      }
+    ]
+  },
+  "guides": [
+    {
+      "id": "barcelona",
+      "name": "Barcelona",
+      "nameBn": "বার্সেলোনা",
+      "lat": 41.3874,
+      "lon": 2.1686,
+      "zone": "Europe/Madrid",
+      "airport": "BCN",
+      "themes": [
+        "culture",
+        "beach",
+        "city",
+        "food"
+      ],
+      "days": 4,
+      "tagline": "Gaudí's towers & city beaches",
+      "taglineBn": "গাউদির মিনার আর শহরের সৈকত",
+      "season": "May to June, or September, for sea and sightseeing",
+      "seasonBn": "মে-জুন কিংবা সেপ্টেম্বর, একই সফরে সাগর আর শহর দেখতে",
+      "bestMonths": [
+        5,
+        6,
+        9
+      ],
+      "food": "seafood paella near the beach, and bread rubbed with tomato.",
+      "foodBn": "সৈকতের কাছে মাছ-চিংড়ির পায়েলা আর টমেটো ঘষা রুটি।",
+      "halal": "El Raval has many halal Pakistani, Bangladeshi and Moroccan restaurants; elsewhere, ask about pork and wine in a dish before you order.",
+      "halalBn": "এল রাভাল এলাকায় পাকিস্তানি, বাংলাদেশি আর মরক্কোর অনেক হালাল রেস্তোরাঁ আছে; অন্য জায়গায় অর্ডারের আগে জেনে নিন খাবারে শূকরের মাংস বা ওয়াইন আছে কি না।",
+      "note": "Park Güell admits visitors only with a ticket for a set time, and slots sell out, so book online first. Walking the streets in swimwear can bring a fine in parts of Spain.",
+      "noteBn": "পার্ক গুয়েলে নির্ধারিত সময়ের টিকিট ছাড়া ঢোকা যায় না, স্লটও শেষ হয়ে যায়, তাই আগেই অনলাইনে কেটে নিন। স্পেনের কোনো কোনো জায়গায় সাঁতারের পোশাকে রাস্তায় হাঁটলে জরিমানা হতে পারে।",
+      "places": [
+        {
+          "id": "sagrada-familia",
+          "name": "Sagrada Família",
+          "nameBn": "সাগরাদা ফামিলিয়া",
+          "lat": 41.4035,
+          "lon": 2.17443,
+          "kind": "church",
+          "minutes": 120,
+          "tip": "Pick your time slot by colour, as morning sun floods the nave with blue and green, and late sun with red and orange.",
+          "tipBn": "কোন রং দেখতে চান, সেই বুঝে সময় বাছুন; সকালের রোদে ভেতরটা নীল-সবুজ, শেষ বিকেলের রোদে লাল-কমলা আলোয় ভরে যায়।",
+          "osm": "relation/9194723"
+        },
+        {
+          "id": "park-guell",
+          "name": "Park Güell",
+          "nameBn": "পার্ক গুয়েল",
+          "lat": 41.41423,
+          "lon": 2.15246,
+          "kind": "park",
+          "minutes": 120,
+          "tip": "Buy a timed ticket online before you climb up, then walk on past the mosaic terrace to the stone viaducts for shade.",
+          "tipBn": "ওপরে ওঠার আগেই অনলাইনে সময় ধরে টিকিট কেটে নিন, তারপর মোজাইকের চত্বর পেরিয়ে ছায়াঢাকা পাথরের খিলানপথ পর্যন্ত হাঁটুন।",
+          "osm": "way/66713401"
+        },
+        {
+          "id": "casa-batllo",
+          "name": "Casa Batlló",
+          "nameBn": "কাসা বাতিও",
+          "lat": 41.39154,
+          "lon": 2.1647,
+          "kind": "landmark",
+          "minutes": 75,
+          "tip": "Pass by again after dark, when the scaly roof and mask-like balconies are lit; the pavement view needs no ticket.",
+          "tipBn": "অন্ধকার নামলে আরেকবার আসুন, তখন আঁশের মতো ছাদ আর মুখোশের মতো বারান্দায় আলো জ্বলে; ফুটপাত থেকে দেখতে কোনো টিকিট লাগে না।",
+          "osm": "relation/9427554"
+        },
+        {
+          "id": "barcelona-cathedral",
+          "name": "Barcelona Cathedral",
+          "nameBn": "বার্সেলোনা ক্যাথেড্রাল",
+          "lat": 41.38393,
+          "lon": 2.17655,
+          "kind": "church",
+          "minutes": 60,
+          "tip": "Find the cloister, where thirteen white geese live beside a mossy fountain, then wander the Gothic lanes behind it.",
+          "tipBn": "ভেতরের উঠানটা খুঁজে নিন, সেখানে শেওলা ধরা ফোয়ারার পাশে তেরোটি সাদা রাজহাঁস থাকে; তারপর পেছনের গথিক গলিগুলোতে ঘুরুন।",
+          "osm": "relation/3298476"
+        },
+        {
+          "id": "la-boqueria",
+          "name": "La Boqueria",
+          "nameBn": "লা বোকেরিয়া বাজার",
+          "lat": 41.38174,
+          "lon": 2.17155,
+          "kind": "market",
+          "minutes": 60,
+          "tip": "Head past the juice stalls at the front to the counters deeper in, where locals shop, and keep bags zipped and in front.",
+          "tipBn": "সামনের জুসের দোকানগুলো পেরিয়ে ভেতরে যান, স্থানীয়রা সেখানেই কেনাকাটা করেন; ব্যাগের চেইন আটকে সামনের দিকে রাখুন।",
+          "osm": "relation/6288735"
+        },
+        {
+          "id": "rambla-del-raval",
+          "name": "Rambla del Raval",
+          "nameBn": "রাম্বলা দেল রাভাল",
+          "lat": 41.37864,
+          "lon": 2.16941,
+          "kind": "street",
+          "minutes": 75,
+          "tip": "Look for Botero's fat bronze cat, then eat nearby, where halal Pakistani, Bangladeshi and Moroccan kitchens fill the side streets.",
+          "tipBn": "শিল্পী বোতেরোর গড়া ব্রোঞ্জের মোটা বিড়ালটা খুঁজে বের করুন, তারপর কাছেই খান; পাশের গলিগুলোতে পাকিস্তানি, বাংলাদেশি আর মরক্কোর হালাল রেস্তোরাঁর সারি।",
+          "osm": "way/911389016"
+        },
+        {
+          "id": "parc-de-la-ciutadella",
+          "name": "Parc de la Ciutadella",
+          "nameBn": "সিউতাদেয়া পার্ক",
+          "lat": 41.38842,
+          "lon": 2.18625,
+          "kind": "park",
+          "minutes": 90,
+          "tip": "Hire a rowing boat on the small lake, then see the cascade fountain, which Gaudí helped to build as a student.",
+          "tipBn": "ছোট লেকটায় দাঁড়-টানা নৌকা ভাড়া নিন, তারপর ধাপে ধাপে নামা ফোয়ারাটা দেখুন; ছাত্রজীবনে গাউদিও এটি গড়ার কাজে ছিলেন।",
+          "osm": "relation/271463"
+        },
+        {
+          "id": "barceloneta-beach",
+          "name": "Barceloneta Beach",
+          "nameBn": "বার্সেলোনেতা সৈকত",
+          "lat": 41.37933,
+          "lon": 2.19297,
+          "kind": "beach",
+          "minutes": 120,
+          "tip": "Swim early, before the sand fills up, and never leave bags unattended; the promenade is calmer the further north you walk.",
+          "tipBn": "বালুতে ভিড় জমার আগেই সাগরে নামুন, ব্যাগ ফেলে কোথাও যাবেন না; সাগরপাড়ের পথ ধরে যত উত্তরে যাবেন, ভিড় তত কম।",
+          "osm": "relation/7333373"
+        }
+      ]
+    }
+  ]
+}

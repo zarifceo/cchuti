@@ -1,0 +1,266 @@
+{
+  "id": "philippines",
+  "iso": "PH",
+  "name": "Philippines",
+  "nameBn": "ফিলিপাইন",
+  "facts": {
+    "currency": "PHP",
+    "callingCode": "+63",
+    "plugs": "A, B, C",
+    "volts": "220 V",
+    "drivesOn": "right",
+    "emergency": [
+      { "label": "Police, fire and ambulance", "labelBn": "পুলিশ, ফায়ার সার্ভিস ও অ্যাম্বুলেন্স", "number": "911" },
+      { "label": "Department of Tourism helpline for tourists", "labelBn": "পর্যটকদের জন্য পর্যটন বিভাগের হেল্পলাইন", "number": "+63 954 253 3215" }
+    ],
+    "mission": {
+      "name": "Embassy of Bangladesh, Manila",
+      "address": "2F, Herco Center, 114 Benavidez Street, Legazpi Village, Makati, 1229 Metro Manila, Philippines",
+      "phone": "+63 2 8817 5001",
+      "url": "https://manila.mofa.gov.bd/pages/static-pages/6952667835ce18e1c05a95c6"
+    },
+    "sources": [
+      { "title": "GOV.UK travel advice: getting help in the Philippines", "url": "https://www.gov.uk/foreign-travel-advice/philippines/getting-help", "checkedOn": "2026-12-26" },
+      { "title": "Embassy of the Philippines, Seoul: Department of Tourism call centre for tourists", "url": "https://philembassy-seoul.com/announcements-advisories/department-of-tourisms-dot-expanded-tourist-assistance-call-center-tacc-now-offering-korean-speaking-support", "checkedOn": "2026-12-26" },
+      { "title": "Embassy of Bangladesh, Manila: contact", "url": "https://manila.mofa.gov.bd/pages/static-pages/6952667835ce18e1c05a95c6", "checkedOn": "2026-12-26" }
+    ]
+  },
+  "guides": [
+    {
+      "id": "cebu",
+      "name": "Cebu",
+      "nameBn": "সেবু",
+      "lat": 10.3157,
+      "lon": 123.8854,
+      "zone": "Asia/Manila",
+      "airport": "CEB",
+      "themes": ["beach", "nature", "adventure", "culture"],
+      "days": 3,
+      "tagline": "Hilltop views & sardine shoals",
+      "taglineBn": "পাহাড়চূড়ার দৃশ্য আর সার্ডিন মাছের ঝাঁক",
+      "season": "December to May for drier days and calmer seas",
+      "seasonBn": "ডিসেম্বর থেকে মে, বৃষ্টি কম আর সাগরও শান্ত",
+      "bestMonths": [12, 1, 2, 3, 4, 5],
+      "food": "grilled seafood, then dried mangoes to take home.",
+      "foodBn": "গ্রিল করা সামুদ্রিক মাছ, আর বাড়ির জন্য শুকনা আম।",
+      "halal": "Certified halal kitchens are few and pork is common, so ask before ordering, above all outside the city.",
+      "halalBn": "সনদপ্রাপ্ত হালাল রেস্তোরাঁ কম, শূকরের মাংসের চল বেশি; তাই অর্ডারের আগে জিজ্ঞেস করুন, বিশেষ করে শহরের বাইরে।",
+      "places": [
+        {
+          "id": "magellans-cross",
+          "name": "Magellan's Cross",
+          "nameBn": "ম্যাগেলানের ক্রস",
+          "lat": 10.29357,
+          "lon": 123.90196,
+          "kind": "landmark",
+          "minutes": 30,
+          "tip": "Look up at the painted ceiling, which shows the first baptisms on the island.",
+          "tipBn": "মাথা তুলে ছাদে আঁকা ছবিটা দেখুন; দ্বীপের প্রথম খ্রিষ্টধর্ম গ্রহণের দৃশ্য সেখানে ফুটে আছে।",
+          "osm": "way/94081127"
+        },
+        {
+          "id": "basilica-del-santo-nino",
+          "name": "Basilica Minore del Santo Niño",
+          "nameBn": "সান্তো নিনো বাসিলিকা",
+          "lat": 10.29434,
+          "lon": 123.9021,
+          "kind": "church",
+          "minutes": 45,
+          "tip": "Friday is the busiest day for worshippers, so pick another day and dress modestly.",
+          "tipBn": "শুক্রবার এখানে প্রার্থনার ভিড় বেশি, তাই অন্য দিন আসুন আর শালীন পোশাক পরুন।",
+          "osm": "relation/18267945"
+        },
+        {
+          "id": "fort-san-pedro",
+          "name": "Fort San Pedro",
+          "nameBn": "ফোর্ট সান পেদ্রো",
+          "lat": 10.29273,
+          "lon": 123.90589,
+          "kind": "fort",
+          "minutes": 60,
+          "tip": "You can walk along the top of the walls; for shade, sit under the trees in the plaza outside.",
+          "tipBn": "দেয়ালের ওপর দিয়ে হাঁটা যায়; ছায়া চাইলে বাইরের চত্বরে গাছের নিচে বসুন।",
+          "osm": "way/332819231"
+        },
+        {
+          "id": "temple-of-leah",
+          "name": "Temple of Leah",
+          "nameBn": "টেম্পল অব লিয়া",
+          "lat": 10.36888,
+          "lon": 123.87332,
+          "kind": "landmark",
+          "minutes": 60,
+          "tip": "Arrive in late afternoon, when the stone steps have cooled and the light is softer.",
+          "tipBn": "বিকেলের দিকে আসুন; পাথরের সিঁড়ি তখন আর তেতে থাকে না, আলোও নরম হয়ে আসে।",
+          "osm": "way/614656886"
+        },
+        {
+          "id": "tops-lookout",
+          "name": "Tops Lookout",
+          "nameBn": "টপস লুকআউট",
+          "lat": 10.37061,
+          "lon": 123.87088,
+          "kind": "viewpoint",
+          "minutes": 60,
+          "tip": "Bring a light jacket; it gets windy after sunset, when the city lights come on below.",
+          "tipBn": "পাতলা একটা জ্যাকেট রাখুন; সূর্যাস্তের পর নিচে শহরের আলো জ্বলে ওঠে, বাতাসও বাড়ে।",
+          "osm": "way/65600726"
+        },
+        {
+          "id": "cebu-it-park",
+          "name": "Cebu IT Park",
+          "nameBn": "সেবু আইটি পার্ক",
+          "lat": 10.3308,
+          "lon": 123.90683,
+          "kind": "market",
+          "minutes": 90,
+          "tip": "Come after dark for Sugbo Mercado, its night food market, and ask which stalls use pork.",
+          "tipBn": "সন্ধ্যার পর এখানকার রাতের খাবারের বাজার সুগবো মেরকাদোতে আসুন, আর কোন দোকানে শূকরের মাংস আছে জেনে নিন।",
+          "osm": "relation/16298925"
+        },
+        {
+          "id": "panagsama-beach",
+          "name": "Panagsama Beach, Moalboal",
+          "nameBn": "পানাগসামা সৈকত, মোয়ালবোয়াল",
+          "lat": 9.94663,
+          "lon": 123.36615,
+          "kind": "beach",
+          "minutes": 150,
+          "tip": "Snorkel just off the shore to meet the sardine shoal, and leave the fish untouched.",
+          "tipBn": "তীরের কাছেই স্নরকেল করে সার্ডিনের ঝাঁক দেখুন, তবে মাছ ছোঁবেন না।",
+          "osm": "way/1379629623"
+        },
+        {
+          "id": "kawasan-falls",
+          "name": "Kawasan Falls",
+          "nameBn": "কাওয়াসান জলপ্রপাত",
+          "lat": 9.802,
+          "lon": 123.37394,
+          "kind": "waterfall",
+          "minutes": 150,
+          "tip": "Start early and wear sandals that grip; the path to the falls gets crowded by midday.",
+          "tipBn": "সকাল সকাল রওনা দিন আর পা পিছলায় না এমন স্যান্ডেল পরুন; দুপুরের মধ্যে ঝরনার পথে ভিড় জমে যায়।",
+          "osm": "node/2503547854"
+        }
+      ]
+    },
+    {
+      "id": "el-nido",
+      "name": "El Nido",
+      "nameBn": "এল নিডো",
+      "lat": 11.1802,
+      "lon": 119.391,
+      "zone": "Asia/Manila",
+      "airport": "ENI",
+      "themes": ["beach", "nature", "adventure", "romance"],
+      "days": 3,
+      "tagline": "Lagoons, limestone & island boats",
+      "taglineBn": "লেগুন, চুনাপাথরের পাহাড় আর দ্বীপে নৌভ্রমণ",
+      "season": "December to May; once the rains start, rough seas can cancel boat trips",
+      "seasonBn": "ডিসেম্বর থেকে মে; বর্ষা নামলে সাগর উত্তাল হয়, নৌভ্রমণও বাতিল হতে পারে",
+      "bestMonths": [12, 1, 2, 3, 4, 5],
+      "food": "grilled fish with rice and a fresh mango shake by the bay.",
+      "foodBn": "সাগরের ধারে ভাতের সঙ্গে গ্রিল করা মাছ আর টাটকা আমের শেক।",
+      "halal": "Certified halal food is scarce here; vegetarian cafes and plain grilled fish are the easier choices.",
+      "halalBn": "এখানে সনদপ্রাপ্ত হালাল খাবার খুব কম; নিরামিষ ক্যাফে আর সাধারণ গ্রিল করা মাছই তুলনামূলক সহজ উপায়।",
+      "places": [
+        {
+          "id": "big-lagoon",
+          "name": "Big Lagoon",
+          "nameBn": "বিগ লেগুন",
+          "lat": 11.15474,
+          "lon": 119.32087,
+          "kind": "nature",
+          "minutes": 90,
+          "tip": "Tour boats wait outside, so share a kayak and paddle in between the tall cliffs.",
+          "tipBn": "ট্যুরের নৌকা বাইরে অপেক্ষা করে; তাই কায়াক ভাগাভাগি করে উঁচু পাহাড়ের মাঝ দিয়ে ভেতরে যান।",
+          "osm": "way/515556511"
+        },
+        {
+          "id": "shimizu-island",
+          "name": "Shimizu Island",
+          "nameBn": "শিমিজু দ্বীপ",
+          "lat": 11.139,
+          "lon": 119.31844,
+          "kind": "island",
+          "minutes": 75,
+          "tip": "Snorkel only on calm days and stay clear of the coral, which is sharp and fragile.",
+          "tipBn": "সাগর শান্ত থাকলে তবেই স্নরকেল করুন; প্রবাল ধারালো, আবার সহজে ভেঙেও যায়, তাই দূরে থাকুন।",
+          "osm": "way/68578552"
+        },
+        {
+          "id": "seven-commandos-beach",
+          "name": "Seven Commandos Beach",
+          "nameBn": "সেভেন কমান্ডোস সৈকত",
+          "lat": 11.17369,
+          "lon": 119.37936,
+          "kind": "beach",
+          "minutes": 75,
+          "tip": "This is often the last boat stop, so keep dry clothes in a waterproof bag for the ride.",
+          "tipBn": "নৌভ্রমণে প্রায়ই এটাই শেষ বিরতি, তাই ফেরার পথের জন্য পানিরোধী ব্যাগে শুকনা কাপড় রাখুন।",
+          "osm": "way/236001070"
+        },
+        {
+          "id": "nacpan-beach",
+          "name": "Nacpan Beach",
+          "nameBn": "নাকপান সৈকত",
+          "lat": 11.32215,
+          "lon": 119.42838,
+          "kind": "beach",
+          "minutes": 180,
+          "tip": "There is little shade on this long beach, so bring hats and go before the midday sun.",
+          "tipBn": "লম্বা এই সৈকতে ছায়া কম, তাই টুপি সঙ্গে নিন আর দুপুরের রোদের আগেই যান।",
+          "osm": "way/576119742"
+        },
+        {
+          "id": "lio-beach",
+          "name": "Lio Beach",
+          "nameBn": "লিও সৈকত",
+          "lat": 11.212,
+          "lon": 119.4173,
+          "kind": "beach",
+          "minutes": 120,
+          "tip": "It is easy with small children: the beach is wide, and cafes sit just behind the sand.",
+          "tipBn": "ছোট শিশু নিয়ে গেলে সুবিধা; সৈকত চওড়া, আর বালুর ঠিক পেছনেই ক্যাফে।",
+          "osm": "way/1225905159"
+        },
+        {
+          "id": "las-cabanas-beach",
+          "name": "Las Cabañas Beach",
+          "nameBn": "লাস কাবানিয়াস সৈকত",
+          "lat": 11.14451,
+          "lon": 119.39373,
+          "kind": "beach",
+          "minutes": 90,
+          "tip": "Fix your tricycle ride back before sunset, because drivers get busy after dark.",
+          "tipBn": "সূর্যাস্তের আগেই ফেরার ট্রাইসাইকেল ঠিক করে রাখুন; অন্ধকার নামলে চালকেরা ব্যস্ত হয়ে পড়েন।",
+          "osm": "node/12506425904"
+        },
+        {
+          "id": "helicopter-island",
+          "name": "Helicopter Island",
+          "nameBn": "হেলিকপ্টার দ্বীপ",
+          "lat": 11.20122,
+          "lon": 119.33834,
+          "kind": "island",
+          "minutes": 75,
+          "tip": "From the boat the island looks like a helicopter; swim only where the crew says it is calm.",
+          "tipBn": "নৌকা থেকে দ্বীপটাকে হেলিকপ্টারের মতো দেখায়; সাঁতারে নামুন শুধু সেখানে, যেখানে মাঝিরা সাগর শান্ত বলবেন।",
+          "osm": "way/4325539"
+        },
+        {
+          "id": "hidden-beach",
+          "name": "Hidden Beach",
+          "nameBn": "হিডেন বিচ",
+          "lat": 11.18984,
+          "lon": 119.28221,
+          "kind": "beach",
+          "minutes": 75,
+          "tip": "You may wade through a gap in the rocks to get in, so wear shoes that can get wet.",
+          "tipBn": "পাথরের ফাঁক দিয়ে পানি ভেঙে ঢুকতে হতে পারে, তাই ভিজলেও চলে এমন জুতা পরুন।",
+          "osm": "way/236058155"
+        }
+      ]
+    }
+  ]
+}

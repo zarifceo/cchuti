@@ -1,0 +1,192 @@
+{
+ "source": "GOV.UK foreign travel advice (Open Government Licence v3.0)",
+ "url": "https://www.gov.uk/foreign-travel-advice",
+ "checkedOn": "2026-12-26",
+ "countries": {
+  "australia": {
+   "levels": [],
+   "reviewedOn": "2026-12-21",
+   "url": "https://www.gov.uk/foreign-travel-advice/australia"
+  },
+  "azerbaijan": {
+   "levels": ["avoid_all_travel_to_parts", "avoid_all_but_essential_travel_to_parts"],
+   "reviewedOn": "2026-12-22",
+   "url": "https://www.gov.uk/foreign-travel-advice/azerbaijan"
+  },
+  "bhutan": {
+   "levels": [],
+   "reviewedOn": "2025-12-10",
+   "url": "https://www.gov.uk/foreign-travel-advice/bhutan"
+  },
+  "cambodia": {
+   "levels": ["avoid_all_but_essential_travel_to_parts"],
+   "reviewedOn": "2026-11-18",
+   "url": "https://www.gov.uk/foreign-travel-advice/cambodia"
+  },
+  "canada": {
+   "levels": [],
+   "reviewedOn": "2026-06-02",
+   "url": "https://www.gov.uk/foreign-travel-advice/canada"
+  },
+  "china": {
+   "levels": [],
+   "reviewedOn": "2026-12-02",
+   "url": "https://www.gov.uk/foreign-travel-advice/china"
+  },
+  "egypt": {
+   "levels": ["avoid_all_travel_to_parts", "avoid_all_but_essential_travel_to_parts"],
+   "reviewedOn": "2026-12-04",
+   "url": "https://www.gov.uk/foreign-travel-advice/egypt"
+  },
+  "france": {
+   "levels": [],
+   "reviewedOn": "2026-12-18",
+   "url": "https://www.gov.uk/foreign-travel-advice/france"
+  },
+  "georgia": {
+   "levels": ["avoid_all_travel_to_parts"],
+   "reviewedOn": "2026-12-21",
+   "url": "https://www.gov.uk/foreign-travel-advice/georgia"
+  },
+  "germany": {
+   "levels": [],
+   "reviewedOn": "2026-12-18",
+   "url": "https://www.gov.uk/foreign-travel-advice/germany"
+  },
+  "greece": {
+   "levels": [],
+   "reviewedOn": "2026-12-18",
+   "url": "https://www.gov.uk/foreign-travel-advice/greece"
+  },
+  "india": {
+   "levels": ["avoid_all_travel_to_parts"],
+   "reviewedOn": "2026-10-07",
+   "url": "https://www.gov.uk/foreign-travel-advice/india"
+  },
+  "indonesia": {
+   "levels": [],
+   "reviewedOn": "2026-12-07",
+   "url": "https://www.gov.uk/foreign-travel-advice/indonesia"
+  },
+  "italy": {
+   "levels": [],
+   "reviewedOn": "2026-12-18",
+   "url": "https://www.gov.uk/foreign-travel-advice/italy"
+  },
+  "japan": {
+   "levels": [],
+   "reviewedOn": "2026-12-19",
+   "url": "https://www.gov.uk/foreign-travel-advice/japan"
+  },
+  "laos": {
+   "levels": ["avoid_all_but_essential_travel_to_parts"],
+   "reviewedOn": "2026-11-19",
+   "url": "https://www.gov.uk/foreign-travel-advice/laos"
+  },
+  "malaysia": {
+   "levels": ["avoid_all_but_essential_travel_to_parts"],
+   "reviewedOn": "2026-11-18",
+   "url": "https://www.gov.uk/foreign-travel-advice/malaysia"
+  },
+  "maldives": {
+   "levels": [],
+   "reviewedOn": "2026-12-23",
+   "url": "https://www.gov.uk/foreign-travel-advice/maldives"
+  },
+  "morocco": {
+   "levels": [],
+   "reviewedOn": "2026-08-19",
+   "url": "https://www.gov.uk/foreign-travel-advice/morocco"
+  },
+  "nepal": {
+   "levels": [],
+   "reviewedOn": "2026-10-01",
+   "url": "https://www.gov.uk/foreign-travel-advice/nepal"
+  },
+  "netherlands": {
+   "levels": [],
+   "reviewedOn": "2026-12-18",
+   "url": "https://www.gov.uk/foreign-travel-advice/netherlands"
+  },
+  "oman": {
+   "levels": [],
+   "reviewedOn": "2026-11-18",
+   "url": "https://www.gov.uk/foreign-travel-advice/oman"
+  },
+  "pakistan": {
+   "levels": ["avoid_all_travel_to_parts", "avoid_all_but_essential_travel_to_parts"],
+   "reviewedOn": "2026-12-23",
+   "url": "https://www.gov.uk/foreign-travel-advice/pakistan"
+  },
+  "philippines": {
+   "levels": ["avoid_all_travel_to_parts"],
+   "reviewedOn": "2026-12-21",
+   "url": "https://www.gov.uk/foreign-travel-advice/philippines"
+  },
+  "qatar": {
+   "levels": [],
+   "reviewedOn": "2026-11-18",
+   "url": "https://www.gov.uk/foreign-travel-advice/qatar"
+  },
+  "saudi-arabia": {
+   "levels": ["avoid_all_travel_to_parts", "avoid_all_but_essential_travel_to_parts"],
+   "reviewedOn": "2026-12-15",
+   "url": "https://www.gov.uk/foreign-travel-advice/saudi-arabia"
+  },
+  "singapore": {
+   "levels": [],
+   "reviewedOn": "2026-03-19",
+   "url": "https://www.gov.uk/foreign-travel-advice/singapore"
+  },
+  "south-korea": {
+   "levels": [],
+   "reviewedOn": "2026-12-09",
+   "url": "https://www.gov.uk/foreign-travel-advice/south-korea"
+  },
+  "spain": {
+   "levels": [],
+   "reviewedOn": "2026-12-18",
+   "url": "https://www.gov.uk/foreign-travel-advice/spain"
+  },
+  "sri-lanka": {
+   "levels": [],
+   "reviewedOn": "2026-12-23",
+   "url": "https://www.gov.uk/foreign-travel-advice/sri-lanka"
+  },
+  "switzerland": {
+   "levels": [],
+   "reviewedOn": "2026-12-18",
+   "url": "https://www.gov.uk/foreign-travel-advice/switzerland"
+  },
+  "taiwan": {
+   "levels": [],
+   "reviewedOn": "2026-11-18",
+   "url": "https://www.gov.uk/foreign-travel-advice/taiwan"
+  },
+  "thailand": {
+   "levels": ["avoid_all_but_essential_travel_to_parts"],
+   "reviewedOn": "2026-12-22",
+   "url": "https://www.gov.uk/foreign-travel-advice/thailand"
+  },
+  "turkiye": {
+   "levels": ["avoid_all_travel_to_parts"],
+   "reviewedOn": "2026-11-18",
+   "url": "https://www.gov.uk/foreign-travel-advice/turkey"
+  },
+  "uae": {
+   "levels": [],
+   "reviewedOn": "2026-11-18",
+   "url": "https://www.gov.uk/foreign-travel-advice/united-arab-emirates"
+  },
+  "usa": {
+   "levels": [],
+   "reviewedOn": "2026-11-20",
+   "url": "https://www.gov.uk/foreign-travel-advice/usa"
+  },
+  "vietnam": {
+   "levels": [],
+   "reviewedOn": "2026-12-11",
+   "url": "https://www.gov.uk/foreign-travel-advice/vietnam"
+  }
+ }
+}

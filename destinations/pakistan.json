@@ -1,0 +1,311 @@
+{
+  "id": "pakistan",
+  "iso": "PK",
+  "name": "Pakistan",
+  "nameBn": "পাকিস্তান",
+  "facts": {
+    "currency": "PKR",
+    "callingCode": "+92",
+    "plugs": "C, D",
+    "volts": "230 V",
+    "drivesOn": "left",
+    "emergency": [
+      {
+        "label": "Police",
+        "number": "15",
+        "labelBn": "পুলিশ"
+      },
+      {
+        "label": "Ambulance and fire",
+        "number": "1122",
+        "labelBn": "অ্যাম্বুলেন্স ও ফায়ার সার্ভিস"
+      }
+    ],
+    "mission": {
+      "name": "Bangladesh High Commission, Islamabad",
+      "address": "Block 15, Street No. 33, Diplomatic Enclave, Islamabad 44000",
+      "phone": "+92 51 2279267",
+      "url": "https://islamabad.mofa.gov.bd/pages/static-pages/695266a135ce18e1c05aa766"
+    },
+    "sources": [
+      {
+        "title": "GOV.UK travel advice: Pakistan, getting help",
+        "url": "https://www.gov.uk/foreign-travel-advice/pakistan/getting-help",
+        "checkedOn": "2026-12-26"
+      },
+      {
+        "title": "Bangladesh High Commission, Islamabad: address and phone",
+        "url": "https://islamabad.mofa.gov.bd/pages/static-pages/695266a135ce18e1c05aa766",
+        "checkedOn": "2026-12-26"
+      },
+      {
+        "title": "GOV.UK travel advice: Pakistan, regional risks (Gilgit-Baltistan and the Karakoram Highway)",
+        "url": "https://www.gov.uk/foreign-travel-advice/pakistan/regional-risks",
+        "checkedOn": "2026-12-26"
+      },
+      {
+        "title": "GOV.UK travel advice: Pakistan, entry requirements (Khunjerab Pass season)",
+        "url": "https://www.gov.uk/foreign-travel-advice/pakistan/entry-requirements",
+        "checkedOn": "2026-12-26"
+      }
+    ]
+  },
+  "guides": [
+    {
+      "id": "lahore",
+      "name": "Lahore",
+      "nameBn": "লাহোর",
+      "lat": 31.5497,
+      "lon": 74.3436,
+      "zone": "Asia/Karachi",
+      "airport": "LHE",
+      "themes": [
+        "culture",
+        "food",
+        "faith",
+        "shopping"
+      ],
+      "days": 3,
+      "tagline": "Mughal courtyards & food streets",
+      "taglineBn": "মোগল আমলের চত্বর আর ফুড স্ট্রিট",
+      "season": "February to April, once the winter smog has lifted",
+      "seasonBn": "ফেব্রুয়ারি থেকে এপ্রিল, শীতের ধোঁয়াশা কেটে যাওয়ার পর",
+      "bestMonths": [
+        2,
+        3,
+        4
+      ],
+      "food": "slow-cooked nihari for breakfast, a shared chicken karahi and a glass of falooda.",
+      "foodBn": "সকালের নাশতায় অল্প আঁচে রাঁধা নিহারি, ভাগ করে খাওয়ার চিকেন কড়াই আর এক গ্লাস ফালুদা।",
+      "halal": "Halal is the norm across Lahore, from roadside karahi shops to hotel buffets.",
+      "halalBn": "লাহোরে রাস্তার ধারের কড়াইয়ের দোকান থেকে হোটেলের বুফে, সবখানেই সাধারণত হালাল খাবার মেলে।",
+      "places": [
+        {
+          "id": "lahore-fort",
+          "name": "Lahore Fort",
+          "nameBn": "লাহোর দুর্গ",
+          "lat": 31.58819,
+          "lon": 74.315,
+          "kind": "fort",
+          "minutes": 150,
+          "tip": "Start outside along the tiled Picture Wall, then go in for the mirrored Sheesh Mahal before the midday crowds.",
+          "tipBn": "আগে বাইরে থেকে টাইলসের ছবিতে সাজানো পিকচার ওয়াল ঘুরে দেখুন, তারপর দুপুরের ভিড়ের আগেই ভেতরের আয়নাঘেরা শিশমহলে যান।",
+          "osm": "way/105841051"
+        },
+        {
+          "id": "badshahi-mosque",
+          "name": "Badshahi Mosque",
+          "nameBn": "বাদশাহি মসজিদ",
+          "lat": 31.58813,
+          "lon": 74.30935,
+          "kind": "mosque",
+          "minutes": 75,
+          "tip": "Carry socks, because the sandstone courtyard burns bare feet by noon, and see the poet Iqbal’s tomb beside the steps.",
+          "tipBn": "সঙ্গে মোজা রাখুন, দুপুর নাগাদ বেলেপাথরের চত্বর এত তেতে ওঠে যে খালি পা পোড়ে; সিঁড়ির পাশেই কবি আল্লামা ইকবালের সমাধি।",
+          "osm": "relation/12271286"
+        },
+        {
+          "id": "fort-road-food-street",
+          "name": "Fort Road Food Street",
+          "nameBn": "ফোর্ট রোড ফুড স্ট্রিট",
+          "lat": 31.58724,
+          "lon": 74.31162,
+          "kind": "street",
+          "minutes": 90,
+          "tip": "Reserve a rooftop table that faces the Badshahi Mosque, and arrive before dark to see its domes light up.",
+          "tipBn": "বাদশাহি মসজিদের দিকে মুখ করা ছাদের টেবিল বুক করে রাখুন; সন্ধ্যার আগে গেলে গম্বুজে আলো জ্বলে ওঠা দেখতে পাবেন।",
+          "osm": "way/474948349"
+        },
+        {
+          "id": "minar-e-pakistan",
+          "name": "Minar-e-Pakistan",
+          "nameBn": "মিনার-ই-পাকিস্তান",
+          "lat": 31.59256,
+          "lon": 74.30948,
+          "kind": "tower",
+          "minutes": 60,
+          "tip": "Find the Bengali text of the 1940 Lahore Resolution, which A. K. Fazlul Huq moved, on the marble slabs at the base.",
+          "tipBn": "গোড়ার মার্বেল ফলকে ১৯৪০ সালের লাহোর প্রস্তাবের বাংলা পাঠ খুঁজে নিন; প্রস্তাবটি তুলেছিলেন শেরেবাংলা এ কে ফজলুল হক।",
+          "osm": "way/232401426"
+        },
+        {
+          "id": "wazir-khan-mosque",
+          "name": "Wazir Khan Mosque",
+          "nameBn": "ওয়াজির খান মসজিদ",
+          "lat": 31.58322,
+          "lon": 74.32396,
+          "kind": "mosque",
+          "minutes": 60,
+          "tip": "Enter the old city by Delhi Gate and look into the Shahi Hammam on the way; the painted tiles are minutes further in.",
+          "tipBn": "দিল্লি ফটক দিয়ে পুরোনো শহরে ঢুকুন, পথে শাহি হাম্মাম দেখে নিন; আর কয়েক মিনিট এগোলেই মসজিদের রঙিন টাইলস।",
+          "osm": "relation/8420214"
+        },
+        {
+          "id": "anarkali-bazaar",
+          "name": "Anarkali Bazaar",
+          "nameBn": "আনারকলি বাজার",
+          "lat": 31.5707,
+          "lon": 74.31148,
+          "kind": "market",
+          "minutes": 90,
+          "tip": "Look for embroidered khussa shoes and unstitched lawn suits, and bargain before you show how much you like them.",
+          "tipBn": "নকশা করা খুসসা জুতা আর সেলাই ছাড়া লনের থ্রি-পিস খুঁজুন; কতটা পছন্দ হয়েছে বুঝতে না দিয়ে আগে দরদাম করুন।",
+          "osm": "node/5265759531"
+        },
+        {
+          "id": "shalimar-gardens",
+          "name": "Shalimar Gardens",
+          "nameBn": "শালিমার বাগান",
+          "lat": 31.58713,
+          "lon": 74.38216,
+          "kind": "park",
+          "minutes": 90,
+          "tip": "Walk all three terraces from the top to see how canal water once ran past marble pavilions into the great tank below.",
+          "tipBn": "ওপর থেকে তিনটি ধাপই হেঁটে নামুন; খালের পানি একসময় কীভাবে মার্বেলের মণ্ডপ পেরিয়ে নিচের বিশাল চৌবাচ্চায় পড়ত, তা বোঝা যাবে।",
+          "osm": "way/232344024"
+        },
+        {
+          "id": "bagh-e-jinnah",
+          "name": "Bagh-e-Jinnah",
+          "nameBn": "বাগে জিন্নাহ",
+          "lat": 31.55456,
+          "lon": 74.33175,
+          "kind": "park",
+          "minutes": 60,
+          "tip": "Come in the late afternoon, when families stroll under the old trees around the white colonnaded library.",
+          "tipBn": "শেষ বিকেলে আসুন; পুরোনো গাছের ছায়ায় সাদা স্তম্ভওয়ালা লাইব্রেরির চারপাশে তখন পরিবার নিয়ে হাঁটেন লাহোরের মানুষ।",
+          "osm": "way/316867818"
+        }
+      ]
+    },
+    {
+      "id": "hunza",
+      "name": "Hunza",
+      "nameBn": "হুনজা",
+      "lat": 36.3271,
+      "lon": 74.6593,
+      "zone": "Asia/Karachi",
+      "airport": "GIL",
+      "themes": [
+        "mountains",
+        "nature",
+        "culture",
+        "adventure"
+      ],
+      "days": 4,
+      "tagline": "Apricot terraces & turquoise lakes",
+      "taglineBn": "ধাপে ধাপে এপ্রিকট বাগান আর ফিরোজা লেক",
+      "season": "April for blossom, or September to October for gold leaves",
+      "seasonBn": "এপ্রিলে গাছভরা ফুল, আর সেপ্টেম্বর-অক্টোবরে সোনালি পাতা",
+      "bestMonths": [
+        4,
+        9,
+        10
+      ],
+      "food": "chapshuro, a flatbread stuffed with meat, then walnut cake with apricot juice.",
+      "foodBn": "মাংসের পুর ভরা রুটি চাপশুরো, তারপর এপ্রিকটের শরবতের সঙ্গে আখরোটের কেক।",
+      "halal": "Meat served in Hunza’s restaurants and guesthouses is normally halal.",
+      "halalBn": "হুনজার রেস্তোরাঁ আর গেস্টহাউসে মাংস সাধারণত হালালই হয়।",
+      "note": "Foreigners must register with the local authorities in Gilgit-Baltistan, so carry passport copies. Gilgit flights can change at short notice, and the UK advises against all travel on the Karakoram Highway between Mansehra and Chilas. Khunjerab usually opens only from April to November, and snow can close it suddenly.",
+      "noteBn": "গিলগিট-বালতিস্তানে বিদেশিদের স্থানীয় কর্তৃপক্ষের কাছে নিবন্ধন করতে হয়, তাই পাসপোর্টের ফটোকপি সঙ্গে রাখুন। গিলগিটের ফ্লাইট হঠাৎ বদলে যেতে পারে; আর কারাকোরাম মহাসড়কের মানসেহরা থেকে চিলাস অংশে সব ধরনের ভ্রমণ এড়িয়ে চলতে বলে যুক্তরাজ্য সরকার। খুনজেরাব সাধারণত শুধু এপ্রিল থেকে নভেম্বর খোলা থাকে, তুষারপাতে হঠাৎ বন্ধও হতে পারে।",
+      "places": [
+        {
+          "id": "baltit-fort",
+          "name": "Baltit Fort",
+          "nameBn": "বালতিত দুর্গ",
+          "lat": 36.32552,
+          "lon": 74.66989,
+          "kind": "fort",
+          "minutes": 90,
+          "tip": "Entry includes a guided tour; save time at the end for the roof terrace, which looks across the valley to Rakaposhi.",
+          "tipBn": "টিকিটের সঙ্গেই গাইড থাকেন; শেষে ছাদে কাটানোর মতো সময় রাখুন, সেখান থেকে উপত্যকার ওপারে রাকাপোশি দেখা যায়।",
+          "osm": "way/400150600"
+        },
+        {
+          "id": "karimabad-bazaar",
+          "name": "Karimabad Bazaar",
+          "nameBn": "করিমাবাদ বাজার",
+          "lat": 36.32523,
+          "lon": 74.66552,
+          "kind": "market",
+          "minutes": 60,
+          "tip": "Stock up on dried apricots, walnuts and hand-stitched caps, then rest over walnut cake with the peaks in view.",
+          "tipBn": "শুকনা এপ্রিকট, আখরোট আর হাতে সেলাই করা টুপি কিনে নিন, তারপর পাহাড় দেখতে দেখতে আখরোটের কেক খান।",
+          "osm": "way/127271152"
+        },
+        {
+          "id": "altit-fort",
+          "name": "Altit Fort",
+          "nameBn": "আলতিত দুর্গ",
+          "lat": 36.31684,
+          "lon": 74.6821,
+          "kind": "fort",
+          "minutes": 90,
+          "tip": "The fort stands right above a river cliff; for lunch, try the orchard cafe below it, which local women run.",
+          "tipBn": "নদীর খাড়া পাড়ের ঠিক ওপরে দাঁড়িয়ে এই দুর্গ; দুপুরের খাবার খান নিচের ফলবাগানের ক্যাফেতে, সেটি চালান স্থানীয় নারীরা।",
+          "osm": "way/400183523"
+        },
+        {
+          "id": "eagles-nest",
+          "name": "Eagle’s Nest Viewpoint",
+          "nameBn": "ইগলস নেস্ট ভিউপয়েন্ট",
+          "lat": 36.32387,
+          "lon": 74.6905,
+          "kind": "viewpoint",
+          "minutes": 90,
+          "tip": "Ride a jeep up to Duikar for sunset, and bring a jacket, as the wind picks up once the light leaves the peaks.",
+          "tipBn": "সূর্যাস্ত দেখতে জিপে চড়ে দুইকার গ্রামে উঠুন; সঙ্গে জ্যাকেট রাখুন, চূড়া থেকে আলো সরে গেলেই ঠান্ডা হাওয়া বাড়ে।",
+          "osm": "node/4151701600"
+        },
+        {
+          "id": "attabad-lake",
+          "name": "Attabad Lake",
+          "nameBn": "আত্তাবাদ লেক",
+          "lat": 36.34601,
+          "lon": 74.86547,
+          "kind": "lake",
+          "minutes": 120,
+          "tip": "Wear the life jacket on the boats, and ask about the 2010 landslide that dammed the river and made this lake.",
+          "tipBn": "নৌকায় লাইফ জ্যাকেট পরুন, আর মাঝির কাছে শুনুন ২০১০ সালের ভূমিধসের কথা; তাতেই নদী আটকে এই লেকের জন্ম।",
+          "osm": "way/60065056"
+        },
+        {
+          "id": "hussaini-suspension-bridge",
+          "name": "Hussaini Suspension Bridge",
+          "nameBn": "হুসাইনি ঝুলন্ত সেতু",
+          "lat": 36.42382,
+          "lon": 74.88254,
+          "kind": "bridge",
+          "minutes": 45,
+          "tip": "Children and anyone unsteady should enjoy it from the bank, as the planks are far apart and the bridge sways in wind.",
+          "tipBn": "বাচ্চারা আর যাঁদের ভারসাম্য রাখতে কষ্ট হয়, তাঁরা পাড় থেকেই দেখুন; তক্তার মাঝের ফাঁক বড়, বাতাসে সেতুও দোলে।",
+          "osm": "way/585631595"
+        },
+        {
+          "id": "passu-cones",
+          "name": "Passu Cones",
+          "nameBn": "পাসু কোনস",
+          "lat": 36.49257,
+          "lon": 74.88073,
+          "kind": "viewpoint",
+          "minutes": 45,
+          "tip": "Stop longest on the way back from Khunjerab, when the afternoon sun lights the jagged spires from the west.",
+          "tipBn": "এখানে সময় নিয়ে থামুন খুনজেরাব থেকে ফেরার পথে; বিকেলের রোদ তখন পশ্চিম দিক থেকে খাঁজকাটা চূড়াগুলোর গায়ে পড়ে।",
+          "osm": "node/10788334706"
+        },
+        {
+          "id": "khunjerab-pass",
+          "name": "Khunjerab Pass",
+          "nameBn": "খুনজেরাব গিরিপথ",
+          "lat": 36.8501,
+          "lon": 75.42834,
+          "kind": "viewpoint",
+          "minutes": 60,
+          "tip": "The air is thin at about 4,700 metres, so walk slowly, drink water, carry your passport and go down if you feel ill.",
+          "tipBn": "প্রায় ৪ হাজার ৭০০ মিটার উঁচুতে বাতাস পাতলা; ধীরে হাঁটুন, পানি খান, পাসপোর্ট সঙ্গে রাখুন, শরীর খারাপ লাগলে নেমে আসুন।",
+          "osm": "node/13681846537"
+        }
+      ]
+    }
+  ]
+}

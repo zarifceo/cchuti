@@ -1,0 +1,573 @@
+{
+  "id": "sri-lanka",
+  "iso": "LK",
+  "name": "Sri Lanka",
+  "nameBn": "শ্রীলঙ্কা",
+  "facts": {
+    "currency": "LKR",
+    "callingCode": "+94",
+    "plugs": "D, G, M",
+    "volts": "230 V",
+    "drivesOn": "left",
+    "emergency": [
+      {
+        "label": "Police",
+        "number": "119",
+        "labelBn": "পুলিশ"
+      },
+      {
+        "label": "Ambulance",
+        "number": "1990",
+        "labelBn": "অ্যাম্বুলেন্স"
+      },
+      {
+        "label": "Fire and rescue",
+        "number": "111",
+        "labelBn": "ফায়ার সার্ভিস"
+      },
+      {
+        "label": "Tourist police",
+        "number": "+94 11 2421052",
+        "labelBn": "ট্যুরিস্ট পুলিশ"
+      }
+    ],
+    "mission": {
+      "name": "High Commission of Bangladesh, Colombo",
+      "address": "No. 3, Srimath R.G. Senanayake Mawatha, Colombo 07, Sri Lanka",
+      "phone": "+94 11 2695744",
+      "url": "https://colombo.mofa.gov.bd/pages/static-pages/695266a635ce18e1c05aa927"
+    },
+    "sources": [
+      {
+        "title": "GOV.UK travel advice: Sri Lanka, getting help",
+        "url": "https://www.gov.uk/foreign-travel-advice/sri-lanka/getting-help",
+        "checkedOn": "2026-12-26"
+      },
+      {
+        "title": "GOV.UK travel advice: Sri Lanka, safety and security",
+        "url": "https://www.gov.uk/foreign-travel-advice/sri-lanka/safety-and-security",
+        "checkedOn": "2026-12-26"
+      },
+      {
+        "title": "Sri Lanka Tourism Development Authority: ambulance and tourism hotlines",
+        "url": "https://www.sltda.gov.lk/en",
+        "checkedOn": "2026-12-26"
+      },
+      {
+        "title": "Government news portal: cyclone damage and the first reopening on the hill railway",
+        "url": "https://www.news.lk/current-affairs/train-services-resume-on-badulla-ambewela-section-after-23-days",
+        "checkedOn": "2026-12-26"
+      },
+      {
+        "title": "High Commission of Bangladesh, Colombo: contact details",
+        "url": "https://colombo.mofa.gov.bd/pages/static-pages/695266a635ce18e1c05aa927",
+        "checkedOn": "2026-12-26"
+      },
+      {
+        "title": "Mains electricity by country",
+        "url": "https://en.wikipedia.org/wiki/Mains_electricity_by_country",
+        "checkedOn": "2026-12-26"
+      }
+    ]
+  },
+  "guides": [
+    {
+      "id": "colombo",
+      "name": "Colombo",
+      "nameBn": "কলম্বো",
+      "lat": 6.9271,
+      "lon": 79.8612,
+      "zone": "Asia/Colombo",
+      "airport": "CMB",
+      "themes": [
+        "city",
+        "food",
+        "shopping",
+        "culture"
+      ],
+      "days": 3,
+      "tagline": "Seafront evenings & busy bazaar lanes",
+      "taglineBn": "সাগরপাড়ের সন্ধ্যা আর জমজমাট বাজারের গলি",
+      "season": "December to March for drier days and calmer seas",
+      "seasonBn": "ডিসেম্বর থেকে মার্চ; বৃষ্টি কম, সাগরও শান্ত",
+      "bestMonths": [
+        12,
+        1,
+        2,
+        3
+      ],
+      "food": "kottu roti off a hot griddle and prawn vadai by the sea at Galle Face.",
+      "foodBn": "গরম তাওয়ায় কুচি করা কোত্তু রুটি আর গল ফেসে সাগরের ধারে চিংড়ির বড়া।",
+      "halal": "Muslim-run eateries are easy to find in Pettah and along Galle Road; look for a halal sign or ask before you order.",
+      "halalBn": "পেট্টা আর গল রোডে মুসলিমদের খাবারের দোকান সহজেই মেলে; হালাল লেখা সাইনবোর্ড দেখুন, না থাকলে জিজ্ঞেস করে নিন।",
+      "note": "At Buddhist temples cover your legs and shoulders, and take off shoes and hats. Disrespect to Buddha images, including in photographs, is a serious offence.",
+      "noteBn": "বৌদ্ধ মন্দিরে পা আর কাঁধ ঢাকা পোশাক পরুন, জুতা ও টুপি খুলে ঢুকুন। বুদ্ধমূর্তির অসম্মান গুরুতর অপরাধ, ছবি তোলার ভঙ্গিতেও সেটা মাথায় রাখুন।",
+      "places": [
+        {
+          "id": "pettah-market",
+          "name": "Pettah Market",
+          "nameBn": "পেট্টা মার্কেট",
+          "lat": 6.93625,
+          "lon": 79.84996,
+          "kind": "market",
+          "minutes": 105,
+          "tip": "Shops are grouped by trade, street by street, so say what you want, follow directions and keep your bag in front of you.",
+          "tipBn": "একেক রাস্তায় একেক জিনিসের দোকান, তাই কী কিনবেন বলে পথ জেনে নিন; ভিড়ে ব্যাগ রাখুন সামনের দিকে।",
+          "osm": "node/5915271185"
+        },
+        {
+          "id": "red-mosque",
+          "name": "Red Mosque (Jami Ul-Alfar)",
+          "nameBn": "লাল মসজিদ (জামি উল আলফার)",
+          "lat": 6.93847,
+          "lon": 79.85186,
+          "kind": "mosque",
+          "minutes": 45,
+          "tip": "Join a prayer, or ask at the door between prayer times; for photographs, stand across Second Cross Street.",
+          "tipBn": "জামাতে নামাজ পড়তে পারেন, শুধু দেখতে গেলে দুই ওয়াক্তের মাঝে দরজায় জিজ্ঞেস করুন; ছবি তুলুন সেকেন্ড ক্রস স্ট্রিটের ওপার থেকে।",
+          "osm": "relation/20279441"
+        },
+        {
+          "id": "galle-face-green",
+          "name": "Galle Face Green",
+          "nameBn": "গল ফেস গ্রিন",
+          "lat": 6.92496,
+          "lon": 79.84446,
+          "kind": "park",
+          "minutes": 105,
+          "tip": "Come before sunset, fly a kite with local families, then look for prawn vadai at the stalls beside the green.",
+          "tipBn": "সূর্যাস্তের আগে আসুন, স্থানীয় পরিবারগুলোর সঙ্গে ঘুড়ি ওড়ান, তারপর মাঠের পাশের দোকানগুলোতে চিংড়ির বড়া খুঁজে নিন।",
+          "osm": "way/27712165"
+        },
+        {
+          "id": "national-museum",
+          "name": "National Museum of Colombo",
+          "nameBn": "কলম্বো জাতীয় জাদুঘর",
+          "lat": 6.91042,
+          "lon": 79.86092,
+          "kind": "museum",
+          "minutes": 105,
+          "tip": "Find the throne and crown of Kandy’s last king first; you will hear his story again when you reach the hills.",
+          "tipBn": "আগে দেখুন ক্যান্ডির শেষ রাজার সিংহাসন আর মুকুট; পাহাড়ে গেলে তাঁর গল্প আবার শুনবেন।",
+          "osm": "way/138991604"
+        },
+        {
+          "id": "viharamahadevi-park",
+          "name": "Viharamahadevi Park",
+          "nameBn": "বিহারমহাদেবী পার্ক",
+          "lat": 6.91382,
+          "lon": 79.86148,
+          "kind": "park",
+          "minutes": 60,
+          "tip": "Cross over from the museum for big shady trees; children get room to run, with the white Town Hall as a backdrop.",
+          "tipBn": "জাদুঘর থেকে রাস্তা পেরোলেই বড় বড় গাছের ছায়া; সাদা টাউন হল পেছনে রেখে বাচ্চারা এখানে ছুটোছুটি করতে পারে।",
+          "osm": "way/22323428"
+        },
+        {
+          "id": "gangaramaya-temple",
+          "name": "Gangaramaya Temple",
+          "nameBn": "গঙ্গারামায়া মন্দির",
+          "lat": 6.91664,
+          "lon": 79.85666,
+          "kind": "temple",
+          "minutes": 75,
+          "tip": "See the packed museum rooms as well as the shrine, then walk on to Seema Malaka, the small temple on Beira Lake.",
+          "tipBn": "প্রার্থনাঘরের সঙ্গে জিনিসে ঠাসা জাদুঘরও দেখুন, তারপর হেঁটে যান বেইরা লেকের ওপর ছোট মন্দির সীমা মালাকায়।",
+          "osm": "node/269366454"
+        },
+        {
+          "id": "independence-square",
+          "name": "Independence Square",
+          "nameBn": "ইনডিপেনডেন্স স্কয়ার",
+          "lat": 6.90411,
+          "lon": 79.86757,
+          "kind": "square",
+          "minutes": 75,
+          "tip": "Walk among the carved columns in the cool of the morning; the restored Arcade next door is handy for tea.",
+          "tipBn": "সকালের ঠান্ডায় খোদাই করা স্তম্ভের সারির ভেতর হাঁটুন; চায়ের জন্য পাশেই আছে সংস্কার করা পুরোনো ভবন আর্কেড।",
+          "osm": "way/1078848223"
+        },
+        {
+          "id": "mount-lavinia-beach",
+          "name": "Mount Lavinia Beach",
+          "nameBn": "মাউন্ট লাভিনিয়া সৈকত",
+          "lat": 6.83173,
+          "lon": 79.86284,
+          "kind": "beach",
+          "minutes": 150,
+          "tip": "Ride the coast train on the sea side and get off at Mount Lavinia station, only a few steps from the sand.",
+          "tipBn": "উপকূলের ট্রেনে সাগরের দিকের সিটে বসুন; মাউন্ট লাভিনিয়া স্টেশনে নামলেই কয়েক পা দূরে সৈকত।",
+          "osm": "relation/6025361"
+        }
+      ]
+    },
+    {
+      "id": "kandy",
+      "name": "Kandy",
+      "nameBn": "ক্যান্ডি",
+      "lat": 7.2906,
+      "lon": 80.6337,
+      "zone": "Asia/Colombo",
+      "airport": "CMB",
+      "themes": [
+        "culture",
+        "nature",
+        "mountains"
+      ],
+      "days": 2,
+      "tagline": "A sacred temple, a lake & tea hills",
+      "taglineBn": "পবিত্র মন্দির, লেক আর চায়ের পাহাড়",
+      "season": "January to April for dry days, July or August for the Perahera",
+      "seasonBn": "জানুয়ারি থেকে এপ্রিল শুষ্ক সময়, জুলাই-আগস্টে পেরাহেরা উৎসব",
+      "bestMonths": [
+        1,
+        2,
+        3,
+        4,
+        7,
+        8
+      ],
+      "food": "string hoppers with dhal and coconut sambol for breakfast.",
+      "foodBn": "সকালের নাশতায় স্ট্রিং হপার, মানে ভাপা চালের সেমাই, সঙ্গে ডাল আর নারকেলের সম্বল।",
+      "halal": "Kandy Muslim Hotel and other Muslim-run eateries in the centre are the simplest places to ask for halal food.",
+      "halalBn": "হালাল খাবারের জন্য শহরের মাঝখানে ক্যান্ডি মুসলিম হোটেল আর আশপাশের মুসলিমদের খাবারের দোকানই সবচেয়ে সহজ ভরসা।",
+      "note": "At the Temple of the Tooth cover your legs and shoulders, and take off shoes and hats. The hill railway is reopening section by section after cyclone damage, so ask Sri Lanka Railways whether trains reach Kandy yet; until they do, come by bus or car.",
+      "noteBn": "টুথ রেলিক মন্দিরে পা আর কাঁধ ঢাকা পোশাক পরুন, জুতা ও টুপি খুলে ঢুকুন। ঘূর্ণিঝড়ে ক্ষতিগ্রস্ত পাহাড়ি রেলপথ ধাপে ধাপে খুলছে, তাই ক্যান্ডি পর্যন্ত ট্রেন চলছে কি না, শ্রীলঙ্কা রেলওয়ের কাছে জেনে নিন; না চললে বাস বা গাড়িতে আসুন।",
+      "places": [
+        {
+          "id": "temple-of-the-tooth",
+          "name": "Temple of the Sacred Tooth Relic",
+          "nameBn": "টুথ রেলিক মন্দির (দালাদা মালিগাওয়া)",
+          "lat": 7.29361,
+          "lon": 80.64135,
+          "kind": "temple",
+          "minutes": 105,
+          "tip": "Time your visit for a drumming ceremony, when the inner door is opened, and join the queue upstairs early.",
+          "tipBn": "ঢোল বাজিয়ে যে পূজা হয়, সেই সময় ধরে যান, তখনই ভেতরের দরজা খোলে; দোতলার লাইনে আগেভাগে দাঁড়ান।",
+          "osm": "way/191377765"
+        },
+        {
+          "id": "kandy-lake",
+          "name": "Kandy Lake",
+          "nameBn": "ক্যান্ডি লেক",
+          "lat": 7.29022,
+          "lon": 80.64323,
+          "kind": "lake",
+          "minutes": 60,
+          "tip": "Walk the shaded path beside the temple and watch the low wall and branches for water monitors and birds.",
+          "tipBn": "মন্দিরের পাশের ছায়াঢাকা পথে হাঁটুন; লেকের নিচু দেয়াল আর গাছের ডালে গুইসাপ আর পাখি খুঁজে দেখুন।",
+          "osm": "relation/8161133"
+        },
+        {
+          "id": "kandy-muslim-hotel",
+          "name": "Kandy Muslim Hotel",
+          "nameBn": "ক্যান্ডি মুসলিম হোটেল",
+          "lat": 7.29329,
+          "lon": 80.63536,
+          "kind": "cafe",
+          "minutes": 60,
+          "tip": "Despite the name it is a restaurant; order kottu chopped on the hot griddle and a glass of sweet milk tea.",
+          "tipBn": "নামে হোটেল, আসলে খাবারের দোকান; গরম তাওয়ায় কুচি করা কোত্তু আর এক গ্লাস মিষ্টি দুধ চা নিন।",
+          "osm": "node/13516943745"
+        },
+        {
+          "id": "royal-botanic-gardens",
+          "name": "Royal Botanic Gardens, Peradeniya",
+          "nameBn": "রয়্যাল বোটানিক গার্ডেনস, পেরাদেনিয়া",
+          "lat": 7.27065,
+          "lon": 80.59634,
+          "kind": "park",
+          "minutes": 150,
+          "tip": "While it is cool, follow the palm avenue to the giant Java fig on the great lawn, then slow down in the orchid house.",
+          "tipBn": "সকালের ঠান্ডায় পাম গাছের সারি ধরে বড় মাঠের বিশাল জাভা ডুমুরগাছ পর্যন্ত যান, তারপর ধীরেসুস্থে অর্কিড ঘর দেখুন।",
+          "osm": "relation/6776379"
+        },
+        {
+          "id": "ceylon-tea-museum",
+          "name": "Ceylon Tea Museum",
+          "nameBn": "সিলন টি মিউজিয়াম",
+          "lat": 7.26864,
+          "lon": 80.63266,
+          "kind": "museum",
+          "minutes": 90,
+          "tip": "Ring to check it is open before taking a tuk-tuk up to Hantana, and follow the old tea machines floor by floor.",
+          "tipBn": "টুকটুকে হানথানা পাহাড়ে ওঠার আগে ফোনে জেনে নিন খোলা কি না; ভেতরে তলায় তলায় চা তৈরির পুরোনো যন্ত্র দেখুন।",
+          "osm": "node/3276843504"
+        },
+        {
+          "id": "arthurs-seat",
+          "name": "Arthur's Seat Viewpoint",
+          "nameBn": "আর্থারস সিট ভিউপয়েন্ট",
+          "lat": 7.28901,
+          "lon": 80.63994,
+          "kind": "viewpoint",
+          "minutes": 45,
+          "tip": "Go up by tuk-tuk before dusk to see the lake, the temple roof and the hills in one view, then stay for the lights.",
+          "tipBn": "সন্ধ্যার আগে টুকটুকে উঠুন, লেক, মন্দিরের ছাদ আর পাহাড় একসঙ্গে দেখা যায়; শহরের বাতি জ্বলা পর্যন্ত থাকুন।",
+          "osm": "node/4157023134"
+        }
+      ]
+    },
+    {
+      "id": "ella",
+      "name": "Ella",
+      "nameBn": "এল্লা",
+      "lat": 6.8667,
+      "lon": 81.0466,
+      "zone": "Asia/Colombo",
+      "themes": [
+        "mountains",
+        "nature",
+        "adventure"
+      ],
+      "days": 3,
+      "tagline": "Stone-bridge trains & tea-hill walks",
+      "taglineBn": "পাথরের সেতুতে ট্রেন আর চা-পাহাড়ে হাঁটা",
+      "season": "January to April for dry trails and clear mornings",
+      "seasonBn": "জানুয়ারি থেকে এপ্রিল, শুকনো পথ আর পরিষ্কার সকালের জন্য",
+      "bestMonths": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "food": "young jackfruit curry with rice, then a pot of tea from the hills around you.",
+      "foodBn": "কাঁচা কাঁঠালের তরকারি দিয়ে ভাত, তারপর আশপাশের পাহাড়েরই এক পট চা।",
+      "halal": "Halal choices are few here, so ask before you order meat; vegetable rice and curry is easy to find.",
+      "halalBn": "এখানে হালাল খাবারের দোকান কম, তাই মাংস নেওয়ার আগে জিজ্ঞেস করুন; সবজি দিয়ে ভাত-তরকারি সহজেই পাওয়া যায়।",
+      "note": "The hill railway is reopening section by section after cyclone damage. Ask Sri Lanka Railways which part runs before you book, and plan a bus or car for the rest of the way.",
+      "noteBn": "ঘূর্ণিঝড়ে ক্ষতিগ্রস্ত পাহাড়ি রেলপথ ধাপে ধাপে খুলছে। বুকিংয়ের আগে শ্রীলঙ্কা রেলওয়ের কাছে জেনে নিন কোন অংশে ট্রেন চলছে; বাকি পথের জন্য বাস বা গাড়ির ব্যবস্থা রাখুন।",
+      "places": [
+        {
+          "id": "nine-arch-bridge",
+          "name": "Nine Arch Bridge",
+          "nameBn": "নাইন আর্চ ব্রিজ",
+          "lat": 6.87686,
+          "lon": 81.06065,
+          "kind": "bridge",
+          "minutes": 105,
+          "tip": "Ask your guesthouse when the next train is due, arrive early, and stand off the track and away from the edge.",
+          "tipBn": "পরের ট্রেন কখন, গেস্টহাউসে জেনে আগেভাগে পৌঁছান; রেললাইন আর সেতুর কিনারা থেকে দূরে দাঁড়ান।",
+          "osm": "way/1427156317"
+        },
+        {
+          "id": "little-adams-peak",
+          "name": "Little Adam's Peak",
+          "nameBn": "লিটল অ্যাডামস পিক",
+          "lat": 6.86505,
+          "lon": 81.06302,
+          "kind": "viewpoint",
+          "minutes": 120,
+          "tip": "Set out an hour before sunset; the path through the tea is easy for most families, with steps only near the top.",
+          "tipBn": "সূর্যাস্তের ঘণ্টাখানেক আগে বেরোন; চা-বাগানের ভেতরের পথটা বেশির ভাগ পরিবারের জন্যই সহজ, সিঁড়ি শুধু শেষের দিকে।",
+          "osm": "node/1105822211"
+        },
+        {
+          "id": "ella-town",
+          "name": "Ella Town",
+          "nameBn": "এল্লা শহর",
+          "lat": 6.87361,
+          "lon": 81.04899,
+          "kind": "street",
+          "minutes": 90,
+          "tip": "Walk the main street in the evening, and order rice and curry early, as small kitchens cook it fresh.",
+          "tipBn": "সন্ধ্যায় মূল সড়ক ধরে হাঁটুন; ভাত-তরকারির অর্ডার দিন আগেভাগে, ছোট রান্নাঘরগুলো তখনই টাটকা রান্না করে।",
+          "osm": "node/41626831"
+        },
+        {
+          "id": "ella-rock",
+          "name": "Ella Rock",
+          "nameBn": "এল্লা রক",
+          "lat": 6.85504,
+          "lon": 81.05238,
+          "kind": "viewpoint",
+          "minutes": 270,
+          "tip": "The path forks often among the trees, so take a local guide or an offline map, start early and carry plenty of water.",
+          "tipBn": "গাছের ভেতর পথ বারবার ভাগ হয়েছে, তাই স্থানীয় গাইড বা অফলাইন ম্যাপ নিন; ভোরে রওনা দিন, সঙ্গে রাখুন যথেষ্ট পানি।",
+          "osm": "node/4683720698"
+        },
+        {
+          "id": "ravana-falls",
+          "name": "Ravana Falls",
+          "nameBn": "রাবণ ঝরনা",
+          "lat": 6.84117,
+          "lon": 81.0551,
+          "kind": "waterfall",
+          "minutes": 45,
+          "tip": "Enjoy it from the roadside and stay out of the pool; the rocks are slippery and the water rises fast after rain.",
+          "tipBn": "রাস্তার পাশ থেকেই দেখুন, পানিতে নামবেন না; পাথর পিচ্ছিল, বৃষ্টির পর পানিও দ্রুত বাড়ে।",
+          "osm": "node/6301206992"
+        },
+        {
+          "id": "halpewatte-tea-factory",
+          "name": "Uva Halpewatte Tea Factory",
+          "nameBn": "উভা হালপেওয়াত্তে চা কারখানা",
+          "lat": 6.88952,
+          "lon": 81.03463,
+          "kind": "activity",
+          "minutes": 90,
+          "tip": "Ask by phone which hours the machines will be running, then take the tour and taste a few grades side by side.",
+          "tipBn": "কখন যন্ত্র চলবে, ফোনে জেনে সেই সময়ে ঘুরতে যান; শেষে কয়েক রকম চা পাশাপাশি চেখে দেখুন।",
+          "osm": "way/332874379"
+        },
+        {
+          "id": "liptons-seat",
+          "name": "Lipton's Seat",
+          "nameBn": "লিপটনস সিট",
+          "lat": 6.78066,
+          "lon": 81.01551,
+          "kind": "viewpoint",
+          "minutes": 150,
+          "tip": "Be up there soon after sunrise, before mist covers the slopes, then walk down through the tea towards Dambatenne.",
+          "tipBn": "সূর্য ওঠার পরপরই ওপরে পৌঁছান, পরে কুয়াশায় ঢাল ঢেকে যায়; ফেরার সময় চা-বাগানের ভেতর দিয়ে ডাম্বাতেনের দিকে হেঁটে নামুন।",
+          "osm": "node/598181176"
+        },
+        {
+          "id": "diyaluma-falls",
+          "name": "Diyaluma Falls",
+          "nameBn": "দিয়ালুমা ঝরনা",
+          "lat": 6.73329,
+          "lon": 81.03149,
+          "kind": "waterfall",
+          "minutes": 150,
+          "tip": "In wet months see it from the road below; in dry weather take a local guide to the upper pools and keep off the edge.",
+          "tipBn": "বর্ষায় নিচের রাস্তা থেকেই দেখুন; শুকনো সময়ে স্থানীয় গাইড নিয়ে ওপরের পাথুরে পুলে যান, কিনারা থেকে দূরে থাকুন।",
+          "osm": "node/1712902149"
+        }
+      ]
+    },
+    {
+      "id": "galle",
+      "name": "Galle",
+      "nameBn": "গল",
+      "lat": 6.0329,
+      "lon": 80.2168,
+      "zone": "Asia/Colombo",
+      "airport": "CMB",
+      "themes": [
+        "culture",
+        "beach",
+        "family",
+        "romance"
+      ],
+      "days": 2,
+      "tagline": "Fort walls & coves on the south coast",
+      "taglineBn": "দুর্গের প্রাচীর আর দক্ষিণ উপকূলের সৈকত",
+      "season": "December to April for calm water and sunny days",
+      "seasonBn": "ডিসেম্বর থেকে এপ্রিল, তখন সাগর শান্ত, দিন রোদেলা",
+      "bestMonths": [
+        12,
+        1,
+        2,
+        3,
+        4
+      ],
+      "food": "ambul thiyal, the south coast’s sour tuna curry, with rice.",
+      "foodBn": "ভাতের সঙ্গে আম্বুল থিয়াল, দক্ষিণ উপকূলের টক স্বাদের টুনা মাছের তরকারি।",
+      "halal": "A Muslim community lives inside the Fort, so ask near the Meeran Mosque for halal eateries.",
+      "halalBn": "দুর্গের ভেতরে মুসলিমদের বসতি আছে, তাই হালাল খাবারের দোকানের খোঁজ নিন মিরান মসজিদের আশপাশে।",
+      "places": [
+        {
+          "id": "national-maritime-museum",
+          "name": "National Maritime Museum",
+          "nameBn": "ন্যাশনাল মেরিটাইম মিউজিয়াম",
+          "lat": 6.02815,
+          "lon": 80.21844,
+          "kind": "museum",
+          "minutes": 60,
+          "tip": "Check its closing days first; finds from old shipwrecks fill the long Dutch warehouse beside the carved Old Gate.",
+          "tipBn": "আগে জেনে নিন কোন কোন দিন বন্ধ থাকে; খোদাই করা ওল্ড গেটের পাশে ডাচ আমলের লম্বা গুদামঘরে আছে পুরোনো জাহাজডুবির জিনিস।",
+          "osm": "way/28239945"
+        },
+        {
+          "id": "pedlar-street",
+          "name": "Pedlar Street",
+          "nameBn": "পেডলার স্ট্রিট",
+          "lat": 6.02619,
+          "lon": 80.21816,
+          "kind": "street",
+          "minutes": 90,
+          "tip": "Come here for lunch: small kitchens serve rice and curry, and the side lanes still have old Dutch verandas.",
+          "tipBn": "দুপুরের খাবার এখানেই খান; ছোট ছোট দোকানে ভাত-তরকারি মেলে, পাশের গলিতে দেখবেন ডাচ আমলের বারান্দা।",
+          "osm": "way/8597107"
+        },
+        {
+          "id": "galle-fort-lighthouse",
+          "name": "Galle Fort Lighthouse",
+          "nameBn": "গল ফোর্ট বাতিঘর",
+          "lat": 6.02455,
+          "lon": 80.21937,
+          "kind": "landmark",
+          "minutes": 45,
+          "tip": "Look across the road at the white Meeran Mosque, which many visitors first take for a church.",
+          "tipBn": "রাস্তার ওপারে সাদা মিরান মসজিদটা খেয়াল করুন; প্রথম দেখায় অনেকে একে গির্জা ভেবে ভুল করেন।",
+          "osm": "way/278295989"
+        },
+        {
+          "id": "flag-rock",
+          "name": "Flag Rock & the Ramparts",
+          "nameBn": "ফ্ল্যাগ রক ও দুর্গের প্রাচীর",
+          "lat": 6.02371,
+          "lon": 80.21755,
+          "kind": "fort",
+          "minutes": 90,
+          "tip": "Walk the wall from the lighthouse and settle here before sunset; the edge is open, so hold children’s hands.",
+          "tipBn": "বাতিঘর থেকে প্রাচীর ধরে হেঁটে সূর্যাস্তের আগে এখানে বসুন; কিনারা খোলা, তাই বাচ্চাদের হাত ধরে রাখুন।",
+          "osm": "way/449260368"
+        },
+        {
+          "id": "japanese-peace-pagoda",
+          "name": "Japanese Peace Pagoda",
+          "nameBn": "জাপানি শান্তি প্যাগোডা",
+          "lat": 6.01587,
+          "lon": 80.23781,
+          "kind": "temple",
+          "minutes": 60,
+          "tip": "Leave your shoes at the steps and walk round the white dome; the terrace looks back to Galle Fort across the bay.",
+          "tipBn": "সিঁড়িতে জুতা খুলে সাদা গম্বুজটা ঘুরে দেখুন; চত্বর থেকে উপসাগরের ওপারে গল ফোর্ট চোখে পড়ে।",
+          "osm": "way/431413175"
+        },
+        {
+          "id": "jungle-beach",
+          "name": "Jungle Beach",
+          "nameBn": "জাঙ্গল বিচ",
+          "lat": 6.01755,
+          "lon": 80.23775,
+          "kind": "beach",
+          "minutes": 120,
+          "tip": "The last stretch is a steep footpath, so wear proper sandals, take water, and carry your rubbish back up.",
+          "tipBn": "শেষের পথটুকু খাড়া, হেঁটে নামতে হয়; তাই ভালো স্যান্ডেল পরুন, পানি নিন, আর নিজের ময়লা ফেরার সময় সঙ্গে আনুন।",
+          "osm": "relation/7371234"
+        },
+        {
+          "id": "unawatuna-beach",
+          "name": "Unawatuna Beach",
+          "nameBn": "উনাওয়াতুনা সৈকত",
+          "lat": 6.00817,
+          "lon": 80.24437,
+          "kind": "beach",
+          "minutes": 150,
+          "tip": "Swim where others are swimming and ask about currents first; from May to September the sea is often rough.",
+          "tipBn": "যেখানে অন্যরা সাঁতার কাটছে সেখানেই নামুন, আগে স্রোতের খবর নিন; মে থেকে সেপ্টেম্বর সাগর প্রায়ই উত্তাল থাকে।",
+          "osm": "way/303723769"
+        }
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "id": "sri-lanka-by-train",
+      "name": "Tea Hills & the Ella Train",
+      "nameBn": "চায়ের পাহাড় আর এল্লার ট্রেন",
+      "tagline": "By road to the hills, then the train to Ella",
+      "taglineBn": "সড়কপথে পাহাড়ে, তারপর ট্রেনে এল্লা",
+      "days": 8,
+      "mode": "Car",
+      "guides": [
+        "colombo",
+        "kandy",
+        "ella"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,200 @@
+{
+  "id": "georgia",
+  "iso": "GE",
+  "name": "Georgia",
+  "nameBn": "জর্জিয়া",
+  "facts": {
+    "currency": "GEL",
+    "callingCode": "+995",
+    "plugs": "C, F",
+    "volts": "220 V",
+    "drivesOn": "right",
+    "emergency": [
+      {
+        "label": "Police, ambulance and fire",
+        "number": "112",
+        "labelBn": "পুলিশ, অ্যাম্বুলেন্স ও ফায়ার সার্ভিস"
+      },
+      {
+        "label": "Tourism information, weekdays",
+        "number": "0 800 800 909",
+        "labelBn": "পর্যটন তথ্য, সোম থেকে শুক্রবার"
+      }
+    ],
+    "mission": {
+      "name": "Embassy of Bangladesh, Ankara (also serves Georgia)",
+      "address": "Oran Mahallesi, Kılıç Ali Caddesi No: 14, Çankaya, Ankara, Türkiye",
+      "phone": "+90 312 495 2719",
+      "url": "https://ankara.mofa.gov.bd/pages/static-pages/695266b735ce18e1c05aaf01"
+    },
+    "sources": [
+      {
+        "title": "GOV.UK travel advice: Georgia, getting help",
+        "url": "https://www.gov.uk/foreign-travel-advice/georgia/getting-help",
+        "checkedOn": "2026-12-26"
+      },
+      {
+        "title": "Georgian National Tourism Administration: contact and helpline",
+        "url": "https://places.georgia.travel/en/contact",
+        "checkedOn": "2026-12-26"
+      },
+      {
+        "title": "GOV.UK travel advice: Georgia, entry requirements (insurance)",
+        "url": "https://www.gov.uk/foreign-travel-advice/georgia/entry-requirements",
+        "checkedOn": "2026-12-26"
+      },
+      {
+        "title": "GOV.UK travel advice: Georgia, safety and security (dress at religious sites)",
+        "url": "https://www.gov.uk/foreign-travel-advice/georgia/safety-and-security",
+        "checkedOn": "2026-12-26"
+      },
+      {
+        "title": "Embassy of Bangladesh, Ankara: the countries it serves",
+        "url": "https://ankara.mofa.gov.bd/pages/notices/6a048d84f284771b36b03608",
+        "checkedOn": "2026-12-26"
+      },
+      {
+        "title": "Embassy of Bangladesh, Ankara: address and phone",
+        "url": "https://ankara.mofa.gov.bd/pages/static-pages/695266b735ce18e1c05aaf01",
+        "checkedOn": "2026-12-26"
+      },
+      {
+        "title": "Embassy of Bangladesh, Ankara: notice on refused entry at Tbilisi airport",
+        "url": "https://ankara.mofa.gov.bd/pages/notices/69a19daf3f04ce6e02420ece",
+        "checkedOn": "2026-12-26"
+      }
+    ]
+  },
+  "guides": [
+    {
+      "id": "tbilisi",
+      "name": "Tbilisi",
+      "nameBn": "তিবিলিসি",
+      "lat": 41.6938,
+      "lon": 44.8015,
+      "zone": "Asia/Tbilisi",
+      "airport": "TBS",
+      "themes": [
+        "culture",
+        "food",
+        "city",
+        "mountains"
+      ],
+      "days": 3,
+      "tagline": "Sulphur baths & balconied old lanes",
+      "taglineBn": "গন্ধকের স্নানাগার আর বারান্দাঘেরা পুরোনো গলি",
+      "season": "May to June, or September to October, for walking weather",
+      "seasonBn": "মে-জুন কিংবা সেপ্টেম্বর-অক্টোবর, পায়ে হেঁটে শহর দেখার মতো আবহাওয়া",
+      "bestMonths": [
+        5,
+        6,
+        9,
+        10
+      ],
+      "food": "khachapuri straight from the oven and aubergine rolls with walnut paste.",
+      "foodBn": "চুলা থেকে নামানো গরম খাচাপুরি আর আখরোট-বাটার পুর দেওয়া বেগুনের রোল।",
+      "halal": "Halal meat is not the norm in Tbilisi, so ask first; several restaurants on Davit Aghmashenebeli Avenue advertise it, or enjoy the many cheese, bean and aubergine dishes.",
+      "halalBn": "তিবিলিসিতে সব জায়গায় হালাল মাংস মেলে না, তাই আগে জিজ্ঞেস করে নিন; দাভিত আগমাশেনেবেলি অ্যাভিনিউয়ের কয়েকটি রেস্তোরাঁ খাবার হালাল বলে জানায়, নয়তো পনির, শিমের বিচি আর বেগুনের নানা পদ খান।",
+      "note": "Every visitor must hold health and accident insurance for the whole stay in Georgia, and may be asked for proof at check-in or on arrival. Border officers can refuse entry even to visa holders, so keep all your papers at hand.",
+      "noteBn": "জর্জিয়ায় পুরো সফরের জন্য স্বাস্থ্য ও দুর্ঘটনা বিমা থাকা বাধ্যতামূলক; বিমানের চেক-ইনে বা পৌঁছানোর পর প্রমাণ দেখাতে হতে পারে। ভিসা থাকলেও সীমান্ত কর্মকর্তারা প্রবেশের অনুমতি না-ও দিতে পারেন, তাই সব কাগজপত্র হাতের কাছে রাখুন।",
+      "places": [
+        {
+          "id": "rike-park",
+          "name": "Rike Park",
+          "nameBn": "রিকে পার্ক",
+          "lat": 41.6932,
+          "lon": 44.80999,
+          "kind": "park",
+          "minutes": 75,
+          "tip": "The cable car here crosses the river to the ridge by Narikala and the Mother of Georgia statue, with the old town below.",
+          "tipBn": "এখান থেকে কেব্‌ল কারে নদী পেরিয়ে নারিকালা দুর্গ আর মাদার অব জর্জিয়া ভাস্কর্যের পাশের পাহাড়চূড়ায় ওঠা যায়, নিচে তখন পুরোনো শহর।",
+          "osm": "relation/9868102"
+        },
+        {
+          "id": "juma-mosque",
+          "name": "Juma Mosque",
+          "nameBn": "জুমা মসজিদ",
+          "lat": 41.68717,
+          "lon": 44.81015,
+          "kind": "mosque",
+          "minutes": 40,
+          "tip": "Sunni and Shia Muslims pray here together; dress modestly, and ask worshippers which restaurants nearby serve halal meat.",
+          "tipBn": "এখানে সুন্নি ও শিয়া মুসলিমরা একসঙ্গে নামাজ পড়েন; শালীন পোশাকে যান, আশপাশের কোন রেস্তোরাঁয় হালাল মাংস মেলে মুসল্লিদের জিজ্ঞেস করুন।",
+          "osm": "way/506741615"
+        },
+        {
+          "id": "abanotubani-sulphur-baths",
+          "name": "Abanotubani Sulphur Baths",
+          "nameBn": "আবানোতুবানি গন্ধক স্নানাগার",
+          "lat": 41.68765,
+          "lon": 44.81148,
+          "kind": "activity",
+          "minutes": 90,
+          "tip": "Book a private room for your family, take off silver jewellery, which the sulphur blackens, and keep each hot soak short.",
+          "tipBn": "পরিবারের জন্য আলাদা কক্ষ বুক করুন; গন্ধকে রুপা কালো হয়ে যায়, তাই গয়না খুলে রাখুন, আর গরম পানিতে একটানা বেশিক্ষণ থাকবেন না।",
+          "osm": "relation/2073134"
+        },
+        {
+          "id": "holy-trinity-cathedral",
+          "name": "Holy Trinity Cathedral (Sameba)",
+          "nameBn": "হোলি ট্রিনিটি ক্যাথেড্রাল (সামেবা)",
+          "lat": 41.69755,
+          "lon": 44.81652,
+          "kind": "church",
+          "minutes": 60,
+          "tip": "Its gold dome shows from most of the city; cover shoulders and knees, and keep to the sides while a service is on.",
+          "tipBn": "এর সোনালি গম্বুজ শহরের প্রায় সব দিক থেকেই চোখে পড়ে; কাঁধ-হাঁটু ঢেকে যান, প্রার্থনা চলার সময় এক পাশে থাকুন।",
+          "osm": "way/585352693"
+        },
+        {
+          "id": "dry-bridge-market",
+          "name": "Dry Bridge Market",
+          "nameBn": "ড্রাই ব্রিজ বাজার",
+          "lat": 41.70124,
+          "lon": 44.80331,
+          "kind": "market",
+          "minutes": 60,
+          "tip": "Choose a dry day, as sellers lay Soviet cameras, medals and old enamel out on the pavement and pack up when it rains.",
+          "tipBn": "বৃষ্টি নেই এমন দিনে যান; সোভিয়েত আমলের ক্যামেরা, মেডেল আর পুরোনো এনামেলের জিনিস ফুটপাতেই সাজানো থাকে, বৃষ্টি নামলে দোকানিরা গুটিয়ে ফেলেন।",
+          "osm": "way/129425892"
+        },
+        {
+          "id": "davit-aghmashenebeli-avenue",
+          "name": "Davit Aghmashenebeli Avenue",
+          "nameBn": "দাভিত আগমাশেনেবেলি অ্যাভিনিউ",
+          "lat": 41.70375,
+          "lon": 44.8028,
+          "kind": "street",
+          "minutes": 90,
+          "tip": "Start at the car-free end by the Dry Bridge; past Marjanishvili Square come Turkish and Indian kitchens that advertise halal meat.",
+          "tipBn": "ড্রাই ব্রিজের কাছের গাড়িমুক্ত অংশ থেকে হাঁটা শুরু করুন; মারজানিশভিলি চত্বর পেরোলে কয়েকটি তুর্কি ও ভারতীয় রেস্তোরাঁ পাবেন, যেগুলো নিজেদের খাবার হালাল বলে জানায়।",
+          "osm": "way/1149272610"
+        },
+        {
+          "id": "jvari-monastery",
+          "name": "Jvari Monastery, Mtskheta",
+          "nameBn": "জভারি মঠ, মৎসখেতা",
+          "lat": 41.83834,
+          "lon": 44.73353,
+          "kind": "church",
+          "minutes": 150,
+          "tip": "From the hilltop wall you see two rivers of different colours meet at Mtskheta, the old capital; allow half a day.",
+          "tipBn": "পাহাড়চূড়ার দেয়াল থেকে দেখা যায়, পুরোনো রাজধানী মৎসখেতায় দুই রঙের দুই নদী এসে মিলেছে; আধা দিন হাতে রাখুন।",
+          "osm": "relation/21668876"
+        },
+        {
+          "id": "mtatsminda-park",
+          "name": "Mtatsminda Park",
+          "nameBn": "মতাৎসমিন্দা পার্ক",
+          "lat": 41.69304,
+          "lon": 44.77948,
+          "kind": "themepark",
+          "minutes": 150,
+          "tip": "Ride the funicular up towards evening; the big wheel stands at the edge of the hill, and city lights come on below.",
+          "tipBn": "বিকেলের দিকে ফানিকুলার ট্রেনে উঠুন; পাহাড়ের কিনারায় বিশাল নাগরদোলা, আর নিচে একে একে জ্বলে ওঠে শহরের আলো।",
+          "osm": "relation/13443464"
+        }
+      ]
+    }
+  ]
+}

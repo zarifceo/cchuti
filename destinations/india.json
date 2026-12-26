@@ -1,0 +1,824 @@
+{
+  "id": "india",
+  "iso": "IN",
+  "name": "India",
+  "nameBn": "ভারত",
+  "facts": {
+    "currency": "INR",
+    "callingCode": "+91",
+    "plugs": "C, D, M",
+    "volts": "230 V",
+    "drivesOn": "left",
+    "emergency": [
+      {
+        "label": "Police, ambulance and fire",
+        "number": "112",
+        "labelBn": "পুলিশ, অ্যাম্বুলেন্স ও ফায়ার সার্ভিস"
+      },
+      {
+        "label": "Tourist helpline",
+        "number": "1800 11 1363",
+        "labelBn": "পর্যটক হেল্পলাইন"
+      }
+    ],
+    "mission": {
+      "name": "Deputy High Commission of Bangladesh, Kolkata",
+      "address": "Kolkata 700017",
+      "phone": "+91 33 4012 7500",
+      "url": "https://kolkata.mofa.gov.bd/pages/static-pages/695266a935ce18e1c05aaa56"
+    },
+    "sources": [
+      {
+        "title": "GOV.UK travel advice: India, getting help",
+        "url": "https://www.gov.uk/foreign-travel-advice/india/getting-help",
+        "checkedOn": "2026-12-26"
+      },
+      {
+        "title": "Deputy High Commission of Bangladesh, Kolkata: address and phone",
+        "url": "https://kolkata.mofa.gov.bd/pages/static-pages/695266a935ce18e1c05aaa56",
+        "checkedOn": "2026-12-26"
+      },
+      {
+        "title": "GOV.UK travel advice: India, regional risks (Jammu and Kashmir)",
+        "url": "https://www.gov.uk/foreign-travel-advice/india/regional-risks",
+        "checkedOn": "2026-12-26"
+      },
+      {
+        "title": "Bureau of Immigration, India: restricted and protected area permits",
+        "url": "https://boi.gov.in/boi/contents/travelling-to-india/entry-to-restricted-protected-prohibited-areas",
+        "checkedOn": "2026-12-26"
+      },
+      {
+        "title": "Government of Sikkim: entry formalities for foreigners",
+        "url": "https://www.sikkim.gov.in/department/departmentmenudetails?url=Menu%3Dtourism-civil-aviation-department%2Fgeneral-info",
+        "checkedOn": "2026-12-26"
+      },
+      {
+        "title": "Taj Mahal official site: visiting hours and Friday closure",
+        "url": "https://www.tajmahal.gov.in/visiting-hours.aspx",
+        "checkedOn": "2026-12-26"
+      },
+      {
+        "title": "Taj Mahal official site: dos and don’ts",
+        "url": "https://www.tajmahal.gov.in/dos-and-donts.aspx",
+        "checkedOn": "2026-12-26"
+      },
+      {
+        "title": "Taj Mahal official site: ticket categories and proof of identity",
+        "url": "https://www.tajmahal.gov.in/ticketing.aspx",
+        "checkedOn": "2026-12-26"
+      }
+    ]
+  },
+  "guides": [
+    {
+      "id": "kolkata",
+      "name": "Kolkata",
+      "nameBn": "কলকাতা",
+      "lat": 22.5726,
+      "lon": 88.3639,
+      "zone": "Asia/Kolkata",
+      "airport": "CCU",
+      "themes": [
+        "culture",
+        "food",
+        "city",
+        "shopping"
+      ],
+      "days": 3,
+      "tagline": "Old books, river ghats & kathi rolls",
+      "taglineBn": "পুরোনো বই, গঙ্গার ঘাট আর কাঠি রোল",
+      "season": "November to February for cool, dry walks",
+      "seasonBn": "নভেম্বর থেকে ফেব্রুয়ারি, হেঁটে ঘোরার মতো ঠান্ডা ও শুকনা আবহাওয়া",
+      "bestMonths": [
+        11,
+        12,
+        1,
+        2
+      ],
+      "food": "mutton biryani with its potato, kathi rolls and, in winter, nolen gur sandesh.",
+      "foodBn": "আলু দেওয়া খাসির বিরিয়ানি, কাঠি রোল আর শীতে নলেন গুড়ের সন্দেশ।",
+      "halal": "Many Mughlai restaurants around New Market, Park Circus and Zakaria Street are Muslim-run; elsewhere, ask before ordering meat.",
+      "halalBn": "নিউ মার্কেট, পার্ক সার্কাস আর জাকারিয়া স্ট্রিটের অনেক মোগলাই রেস্তোরাঁই মুসলিমদের; অন্য এলাকায় মাংস নেওয়ার আগে জিজ্ঞেস করে নিন।",
+      "places": [
+        {
+          "id": "howrah-bridge",
+          "name": "Howrah Bridge",
+          "nameBn": "হাওড়া ব্রিজ",
+          "lat": 22.58509,
+          "lon": 88.34683,
+          "kind": "bridge",
+          "minutes": 45,
+          "tip": "Come early, when Mullick Ghat flower market below is at its liveliest, and take a ferry to see the whole span from the water.",
+          "tipBn": "সকাল সকাল আসুন, ব্রিজের নিচে মল্লিক ঘাটের ফুলের বাজার তখনই সবচেয়ে জমজমাট; পুরো ব্রিজ একসঙ্গে দেখতে ফেরিতে উঠুন।",
+          "osm": "way/325369042"
+        },
+        {
+          "id": "jorasanko-thakur-bari",
+          "name": "Jorasanko Thakur Bari",
+          "nameBn": "জোড়াসাঁকো ঠাকুরবাড়ি",
+          "lat": 22.585,
+          "lon": 88.35905,
+          "kind": "museum",
+          "minutes": 90,
+          "tip": "The rooms where Rabindranath Tagore was born and where he died are both here, so ask the guards to point them out.",
+          "tipBn": "যে ঘরে রবীন্দ্রনাথের জন্ম আর যে ঘরে তাঁর মৃত্যু, দুটিই এ বাড়িতে; কোনটি কোথায়, প্রহরীদের কাছে জেনে নিন।",
+          "osm": "node/7029094686"
+        },
+        {
+          "id": "college-street",
+          "name": "College Street Book Market",
+          "nameBn": "কলেজ স্ট্রিটের বইপাড়া",
+          "lat": 22.57565,
+          "lon": 88.36352,
+          "kind": "market",
+          "minutes": 90,
+          "tip": "Hunt for second-hand books on the pavement, then climb to the Coffee House that Manna Dey sang about for a long adda.",
+          "tipBn": "ফুটপাতের দোকান ঘেঁটে পুরোনো বই কিনুন, তারপর মান্না দের গানের সেই কফি হাউসে উঠে জমিয়ে আড্ডা দিন।",
+          "osm": "way/1126641019"
+        },
+        {
+          "id": "indian-museum",
+          "name": "Indian Museum",
+          "nameBn": "ভারতীয় জাদুঘর",
+          "lat": 22.55759,
+          "lon": 88.35103,
+          "kind": "museum",
+          "minutes": 120,
+          "tip": "Pick two or three galleries instead of all of them; the Bharhut railings and the Egyptian mummy are good places to start.",
+          "tipBn": "সব গ্যালারি একবারে দেখার চেষ্টা না করে দু-তিনটি বেছে নিন; ভারহুতের পাথরের রেলিং আর মিসরের মমি দিয়ে শুরু করতে পারেন।",
+          "osm": "relation/2900062"
+        },
+        {
+          "id": "new-market",
+          "name": "New Market",
+          "nameBn": "নিউ মার্কেট",
+          "lat": 22.56015,
+          "lon": 88.35296,
+          "kind": "market",
+          "minutes": 90,
+          "tip": "Wave off porters who offer to lead you to shops; at Nahoum’s, the old Jewish bakery inside, ask which cakes contain alcohol.",
+          "tipBn": "দোকান চিনিয়ে দিতে কুলিরা এগিয়ে এলে না বলে দিন; ভেতরের পুরোনো ইহুদি বেকারি নাহুমে কেক নেওয়ার আগে জেনে নিন, কোনটিতে অ্যালকোহল আছে।",
+          "osm": "way/213852696"
+        },
+        {
+          "id": "park-street",
+          "name": "Park Street",
+          "nameBn": "পার্ক স্ট্রিট",
+          "lat": 22.55073,
+          "lon": 88.35446,
+          "kind": "street",
+          "minutes": 90,
+          "tip": "Eat a kathi roll at one of the counters, then walk on to the mossy British-era tombs of South Park Street Cemetery.",
+          "tipBn": "কাউন্টারে দাঁড়িয়ে কাঠি রোল খান, তারপর হেঁটে যান সাউথ পার্ক স্ট্রিট সিমেট্রিতে; সেখানে ব্রিটিশ আমলের শ্যাওলা ধরা সব সমাধি।",
+          "osm": "way/1178288173"
+        },
+        {
+          "id": "victoria-memorial",
+          "name": "Victoria Memorial",
+          "nameBn": "ভিক্টোরিয়া মেমোরিয়াল",
+          "lat": 22.54496,
+          "lon": 88.34255,
+          "kind": "museum",
+          "minutes": 120,
+          "tip": "Inside, look for Thomas and William Daniell’s views of old Calcutta; outside, the ponds give you the full white facade.",
+          "tipBn": "ভেতরে খুঁজে নিন টমাস ও উইলিয়াম ড্যানিয়েলের আঁকা পুরোনো কলকাতার ছবি; পুরো সাদা ভবনটা এক নজরে দেখতে বাইরে পুকুরের পাড়ে দাঁড়ান।",
+          "osm": "way/36165294"
+        },
+        {
+          "id": "prinsep-ghat",
+          "name": "Prinsep Ghat",
+          "nameBn": "প্রিন্সেপ ঘাট",
+          "lat": 22.55667,
+          "lon": 88.3312,
+          "kind": "landmark",
+          "minutes": 75,
+          "tip": "Near sunset, wooden boats drift beneath Vidyasagar Setu from here; agree the fare before you step aboard.",
+          "tipBn": "সূর্যাস্তের আগে আগে কাঠের নৌকা এখান থেকে ভেসে যায় বিদ্যাসাগর সেতুর নিচ দিয়ে; ওঠার আগেই ভাড়া ঠিক করে নিন।",
+          "osm": "node/7040422488"
+        }
+      ]
+    },
+    {
+      "id": "darjeeling",
+      "name": "Darjeeling",
+      "nameBn": "দার্জিলিং",
+      "lat": 27.041,
+      "lon": 88.2663,
+      "zone": "Asia/Kolkata",
+      "airport": "IXB",
+      "themes": [
+        "mountains",
+        "nature",
+        "family"
+      ],
+      "days": 3,
+      "tagline": "Toy train, tea slopes & Kanchenjunga",
+      "taglineBn": "টয় ট্রেন, চা-বাগান আর কাঞ্চনজঙ্ঘা",
+      "season": "October to November or March to April for a better chance of clear peaks",
+      "seasonBn": "অক্টোবর-নভেম্বর কিংবা মার্চ-এপ্রিল, পাহাড়চূড়া পরিষ্কার দেখার সম্ভাবনা যখন বেশি",
+      "bestMonths": [
+        10,
+        11,
+        3,
+        4
+      ],
+      "food": "steamed momos, a bowl of thukpa and first-flush Darjeeling tea.",
+      "foodBn": "ভাপা মোমো, এক বাটি থুকপা আর মৌসুমের প্রথম কুঁড়ির দার্জিলিং চা।",
+      "halal": "The Muslim-run kitchens beside the town mosque are the surest choice; many momo stalls use pork, so ask what is inside.",
+      "halalBn": "শহরের মসজিদের পাশের মুসলিম হোটেলগুলোই সবচেয়ে ভরসার; অনেক মোমোর দোকানে শূকরের মাংস থাকে, তাই ভেতরে কী আছে জেনে তবেই নিন।",
+      "note": "Sikkim is close by, but foreigners need a separate permit to enter it; apply through an Indian mission at least 30 days ahead.",
+      "noteBn": "সিকিম কাছেই, তবে সেখানে ঢুকতে বিদেশিদের আলাদা অনুমতি লাগে; যেতে চাইলে অন্তত ৩০ দিন আগে ভারতীয় মিশনের মাধ্যমে আবেদন করুন।",
+      "places": [
+        {
+          "id": "chowrasta",
+          "name": "Chowrasta & The Mall",
+          "nameBn": "চৌরাস্তা ও ম্যাল",
+          "lat": 27.0447,
+          "lon": 88.26773,
+          "kind": "square",
+          "minutes": 60,
+          "tip": "Walk the loop round Observatory Hill early, when Kanchenjunga is most likely to show before the clouds build.",
+          "tipBn": "ভোরে অবজারভেটরি হিল ঘিরে হাঁটাপথটায় এক চক্কর দিন; মেঘ জমার আগে তখনই কাঞ্চনজঙ্ঘা দেখার সম্ভাবনা বেশি।",
+          "osm": "relation/14895297"
+        },
+        {
+          "id": "glenarys",
+          "name": "Glenary’s",
+          "nameBn": "গ্লেনারিজ",
+          "lat": 27.04301,
+          "lon": 88.26693,
+          "kind": "cafe",
+          "minutes": 60,
+          "tip": "Pick a pastry at the bakery counter, then ask for a table by the back windows, which look out over the valley.",
+          "tipBn": "বেকারির কাউন্টার থেকে পেস্ট্রি বেছে নিন, তারপর পেছনের জানালার ধারের একটা টেবিল চেয়ে নিন; সেখান থেকে নিচের উপত্যকা দেখা যায়।",
+          "osm": "node/2084522610"
+        },
+        {
+          "id": "darjeeling-toy-train",
+          "name": "Darjeeling Toy Train",
+          "nameBn": "দার্জিলিং টয় ট্রেন",
+          "lat": 27.03802,
+          "lon": 88.26316,
+          "kind": "activity",
+          "minutes": 120,
+          "tip": "Reserve the joy ride to Ghum well ahead; it pauses at Batasia Loop and climbs to India’s highest railway station.",
+          "tipBn": "ঘুম পর্যন্ত জয় রাইডের টিকিট আগেভাগে কেটে রাখুন; পথে ট্রেন বাতাসিয়া লুপে থামে, তারপর ওঠে ভারতের সবচেয়ে উঁচু রেলস্টেশনে।",
+          "osm": "way/348921854"
+        },
+        {
+          "id": "tiger-hill",
+          "name": "Tiger Hill",
+          "nameBn": "টাইগার হিল",
+          "lat": 26.9949,
+          "lon": 88.28533,
+          "kind": "viewpoint",
+          "minutes": 120,
+          "tip": "Leave about ninety minutes before sunrise in your warmest jacket; on clear days Everest’s tip shows left of Kanchenjunga.",
+          "tipBn": "সূর্যোদয়ের ঘণ্টা দেড়েক আগে মোটা জ্যাকেট পরে বেরিয়ে পড়ুন; আকাশ পরিষ্কার থাকলে কাঞ্চনজঙ্ঘার বাঁয়ে এভারেস্টের চূড়াও চোখে পড়ে।",
+          "osm": "way/350317405"
+        },
+        {
+          "id": "ghum-monastery",
+          "name": "Ghum Monastery (Yiga Choeling)",
+          "nameBn": "ঘুম মনাস্ট্রি (ইগা চোলিং)",
+          "lat": 27.00751,
+          "lon": 88.24635,
+          "kind": "temple",
+          "minutes": 45,
+          "tip": "Step inside to see the tall clay statue of the Maitreya Buddha, and pass the prayer wheels clockwise as the monks do.",
+          "tipBn": "ভেতরে গিয়ে মাটির তৈরি উঁচু মৈত্রেয় বুদ্ধমূর্তিটি দেখুন; প্রার্থনাচক্রের পাশ দিয়ে ভিক্ষুদের মতোই ঘড়ির কাঁটার দিকে হাঁটুন।",
+          "osm": "way/480694730"
+        },
+        {
+          "id": "batasia-loop",
+          "name": "Batasia Loop",
+          "nameBn": "বাতাসিয়া লুপ",
+          "lat": 27.01668,
+          "lon": 88.2471,
+          "kind": "landmark",
+          "minutes": 45,
+          "tip": "Time your stop for a passing toy train, which spirals round the Gorkha war memorial with the snow peaks behind.",
+          "tipBn": "টয় ট্রেন কখন আসবে জেনে সেই হিসাবে যান; গোর্খা যুদ্ধস্মৃতিস্তম্ভ ঘিরে ট্রেন পাক খায়, পেছনে থাকে বরফঢাকা চূড়া।",
+          "osm": "node/343394666"
+        },
+        {
+          "id": "padmaja-naidu-zoo",
+          "name": "Padmaja Naidu Himalayan Zoo",
+          "nameBn": "পদ্মজা নাইডু হিমালয়ান চিড়িয়াখানা",
+          "lat": 27.05693,
+          "lon": 88.2547,
+          "kind": "zoo",
+          "minutes": 120,
+          "tip": "Red pandas are liveliest in the morning, so start with them; the mountaineering museum is on the same hill.",
+          "tipBn": "রেড পান্ডা সকালেই সবচেয়ে চঞ্চল, তাই ওদের দিয়েই শুরু করুন; পর্বতারোহণ জাদুঘরটাও একই পাহাড়ে।",
+          "osm": "way/451951473"
+        },
+        {
+          "id": "happy-valley-tea-estate",
+          "name": "Happy Valley Tea Estate",
+          "nameBn": "হ্যাপি ভ্যালি চা-বাগান",
+          "lat": 27.0511,
+          "lon": 88.25853,
+          "kind": "activity",
+          "minutes": 75,
+          "tip": "Join a factory walk between spring and autumn, when leaves are being processed; the machines rest through winter.",
+          "tipBn": "বসন্ত থেকে শরতের মধ্যে গেলে কারখানায় চা-পাতা তৈরির কাজ দেখতে পাবেন; শীতকালে যন্ত্রপাতি বন্ধ থাকে।",
+          "osm": "node/2084522604"
+        }
+      ]
+    },
+    {
+      "id": "delhi",
+      "name": "Delhi",
+      "nameBn": "দিল্লি",
+      "lat": 28.6139,
+      "lon": 77.209,
+      "zone": "Asia/Kolkata",
+      "airport": "DEL",
+      "themes": [
+        "culture",
+        "food",
+        "faith",
+        "shopping"
+      ],
+      "days": 3,
+      "tagline": "Mughal tombs, old lanes & kebabs",
+      "taglineBn": "মোগল সমাধি, পুরোনো গলি আর কাবাব",
+      "season": "October or February to March, between the smog and the heat",
+      "seasonBn": "অক্টোবর কিংবা ফেব্রুয়ারি-মার্চ, তখন ধোঁয়াশাও কম, গরমও কম",
+      "bestMonths": [
+        10,
+        2,
+        3
+      ],
+      "food": "seekh kebabs and nihari near Jama Masjid, and chaat in Chandni Chowk.",
+      "foodBn": "জামা মসজিদের পাশে শিক কাবাব ও নিহারি, আর চাঁদনি চকের চাট।",
+      "halal": "Kitchens around Jama Masjid and Nizamuddin are mostly Muslim-run; elsewhere some places serve jhatka meat, so ask first.",
+      "halalBn": "জামা মসজিদ আর নিজামুদ্দিন এলাকার বেশির ভাগ খাবারের দোকান মুসলিমদের; অন্য এলাকায় কোথাও কোথাও ঝটকা মাংস দেওয়া হয়, তাই আগে জিজ্ঞেস করুন।",
+      "places": [
+        {
+          "id": "red-fort",
+          "name": "Red Fort",
+          "nameBn": "লালকেল্লা",
+          "lat": 28.65608,
+          "lon": 77.2408,
+          "kind": "fort",
+          "minutes": 120,
+          "tip": "Enter by Lahori Gate through the covered Chhatta Chowk bazaar; the marble Diwan-i-Khas waits at the far side.",
+          "tipBn": "লাহোরি ফটক দিয়ে ঢুকে ছাদঢাকা ছাত্তা চক বাজার পেরিয়ে এগোন; একেবারে শেষ দিকে মার্বেলের দেওয়ান-ই-খাস।",
+          "osm": "way/264863907"
+        },
+        {
+          "id": "chandni-chowk",
+          "name": "Chandni Chowk",
+          "nameBn": "চাঁদনি চক",
+          "lat": 28.65639,
+          "lon": 77.22985,
+          "kind": "market",
+          "minutes": 90,
+          "tip": "Take a cycle rickshaw down the main street, then walk into Paranthe Wali Gali for stuffed flatbreads fried to order.",
+          "tipBn": "বড় রাস্তাটা রিকশায় ঘুরে নিন, তারপর হেঁটে ঢুকুন পরাঠেওয়ালি গলিতে; পুর ভরা পরোটা সেখানে সামনেই ভেজে দেয়।",
+          "osm": "way/80940694"
+        },
+        {
+          "id": "jama-masjid",
+          "name": "Jama Masjid",
+          "nameBn": "জামা মসজিদ",
+          "lat": 28.65068,
+          "lon": 77.23296,
+          "kind": "mosque",
+          "minutes": 60,
+          "tip": "Cover your arms and legs and join a prayer if you like; the kebab and nihari lanes are just across from Gate One.",
+          "tipBn": "হাত-পা ঢাকা পোশাক পরে যান, চাইলে জামাতে নামাজ পড়ুন; কাবাব-নিহারির গলিগুলো এক নম্বর গেটের ঠিক উল্টো দিকে।",
+          "osm": "relation/3926057"
+        },
+        {
+          "id": "lodhi-garden",
+          "name": "Lodhi Garden",
+          "nameBn": "লোদি গার্ডেন",
+          "lat": 28.59362,
+          "lon": 77.22014,
+          "kind": "park",
+          "minutes": 60,
+          "tip": "Loop past the Bara Gumbad and the old Athpula bridge early in the day, when locals come here to jog and stretch.",
+          "tipBn": "সকাল সকাল বড়া গুম্বদ আর পুরোনো আঠপুলা সেতুর পাশ দিয়ে এক চক্কর হাঁটুন; স্থানীয়রা তখন এখানে দৌড়ান, ব্যায়াম করেন।",
+          "osm": "way/80442502"
+        },
+        {
+          "id": "humayuns-tomb",
+          "name": "Humayun’s Tomb",
+          "nameBn": "হুমায়ুনের সমাধি",
+          "lat": 28.59329,
+          "lon": 77.25065,
+          "kind": "landmark",
+          "minutes": 90,
+          "tip": "Turn right inside the gate for Isa Khan Niazi’s eight-sided tomb, built about twenty years before the main one.",
+          "tipBn": "ফটক পেরিয়েই ডানে যান, সেখানে ঈসা খান নিয়াজির আটকোনা সমাধি; মূল সমাধির প্রায় ২০ বছর আগে তৈরি এটি।",
+          "osm": "way/220385654"
+        },
+        {
+          "id": "nizamuddin-dargah",
+          "name": "Nizamuddin Dargah",
+          "nameBn": "নিজামুদ্দিন আউলিয়ার দরগাহ",
+          "lat": 28.59138,
+          "lon": 77.24198,
+          "kind": "mosque",
+          "minutes": 60,
+          "tip": "Come on a Thursday evening for qawwali, keep your head covered, and watch your shoes and wallet in the narrow lanes.",
+          "tipBn": "কাওয়ালি শুনতে চাইলে বৃহস্পতিবার সন্ধ্যায় আসুন; মাথা ঢেকে রাখুন, আর সরু গলির ভিড়ে জুতা ও মানিব্যাগ সামলে রাখুন।",
+          "osm": "way/103505909"
+        },
+        {
+          "id": "qutub-minar",
+          "name": "Qutub Minar",
+          "nameBn": "কুতুব মিনার",
+          "lat": 28.52441,
+          "lon": 77.18545,
+          "kind": "tower",
+          "minutes": 90,
+          "tip": "Before the tour groups arrive, find the Iron Pillar in the courtyard, barely rusted after about sixteen centuries.",
+          "tipBn": "পর্যটকের দল আসার আগেই চত্বরের লৌহস্তম্ভটি দেখে নিন; প্রায় ১ হাজার ৬০০ বছর পরও এতে মরিচা ধরেনি বললেই চলে।",
+          "osm": "way/369140381"
+        },
+        {
+          "id": "india-gate",
+          "name": "India Gate",
+          "nameBn": "ইন্ডিয়া গেট",
+          "lat": 28.61293,
+          "lon": 77.22949,
+          "kind": "landmark",
+          "minutes": 60,
+          "tip": "Walk the circular walls of the National War Memorial before dusk, then stay on the lawns until the arch is lit.",
+          "tipBn": "সন্ধ্যা নামার আগে জাতীয় যুদ্ধ স্মৃতিসৌধের গোল দেয়ালগুলো ঘুরে দেখুন, তারপর গেটে আলো জ্বলা পর্যন্ত লনে বসে থাকুন।",
+          "osm": "way/361709652"
+        }
+      ]
+    },
+    {
+      "id": "agra",
+      "name": "Agra",
+      "nameBn": "আগ্রা",
+      "lat": 27.1767,
+      "lon": 78.0081,
+      "zone": "Asia/Kolkata",
+      "themes": [
+        "culture",
+        "romance",
+        "food"
+      ],
+      "days": 2,
+      "tagline": "Taj sunrise & Mughal marble",
+      "taglineBn": "ভোরের তাজমহল আর মোগল মার্বেল",
+      "season": "October to November or February to March, when fog is less likely to hide the Taj",
+      "seasonBn": "অক্টোবর-নভেম্বর কিংবা ফেব্রুয়ারি-মার্চ, তাজমহল কুয়াশায় ঢাকা পড়ার ভয় যখন কম",
+      "bestMonths": [
+        10,
+        11,
+        2,
+        3
+      ],
+      "food": "crisp bedai with potato curry for breakfast, and petha, a candied gourd sweet, to take home.",
+      "foodBn": "সকালের নাশতায় আলুর তরকারি দিয়ে মচমচে বেড়ই পুরি, আর বাড়ি নেওয়ার জন্য চালকুমড়ার মোরব্বা পেঠা।",
+      "halal": "You will find Muslim-run kebab shops around the old Jama Masjid near Agra Fort; in hotel restaurants, ask before ordering meat.",
+      "halalBn": "আগ্রা দুর্গের কাছে পুরোনো জামা মসজিদের আশপাশে মুসলিমদের কাবাবের দোকান পাবেন; হোটেলের রেস্তোরাঁয় মাংস নেওয়ার আগে জিজ্ঞেস করে নিন।",
+      "note": "The Taj Mahal is closed to general visitors on Fridays, and food, tripods, headphones and chargers are not allowed inside.",
+      "noteBn": "শুক্রবার সাধারণ দর্শনার্থীদের জন্য তাজমহল বন্ধ থাকে; খাবার, ট্রাইপড, হেডফোন আর চার্জার নিয়ে ভেতরে ঢোকা যায় না।",
+      "places": [
+        {
+          "id": "taj-mahal",
+          "name": "Taj Mahal",
+          "nameBn": "তাজমহল",
+          "lat": 27.17501,
+          "lon": 78.0421,
+          "kind": "landmark",
+          "minutes": 180,
+          "tip": "Choose the SAARC ticket, which covers Bangladeshis, carry your passport as proof and be at the gate before sunrise.",
+          "tipBn": "সার্কভুক্ত দেশের টিকিট নিন, বাংলাদেশিরাও তা পান; প্রমাণ হিসেবে পাসপোর্ট সঙ্গে রাখুন আর সূর্যোদয়ের আগেই ফটকে পৌঁছে যান।",
+          "osm": "way/375257537"
+        },
+        {
+          "id": "agra-fort",
+          "name": "Agra Fort",
+          "nameBn": "আগ্রা দুর্গ",
+          "lat": 27.17983,
+          "lon": 78.02082,
+          "kind": "fort",
+          "minutes": 120,
+          "tip": "Stand beside the Musamman Burj, the marble tower where Shah Jahan was held, and look down the river to the Taj.",
+          "tipBn": "মার্বেলের বুরুজ মুসাম্মান বুর্জেই বন্দী ছিলেন শাহজাহান; এর পাশে দাঁড়িয়ে নদীর বাঁকে তাকালে দূরে তাজমহল দেখা যায়।",
+          "osm": "way/310318567"
+        },
+        {
+          "id": "sadar-bazaar",
+          "name": "Sadar Bazaar",
+          "nameBn": "সদর বাজার",
+          "lat": 27.15898,
+          "lon": 78.01106,
+          "kind": "market",
+          "minutes": 75,
+          "tip": "Evenings here are for chaat and kebabs; buy petha from a busy sweet shop, where the trays turn over fast.",
+          "tipBn": "সন্ধ্যাটা এখানে চাট আর কাবাবের; পেঠা কিনুন ভিড় লেগে থাকা দোকান থেকে, সেখানে মিষ্টি টাটকা থাকে।",
+          "osm": "way/312529604"
+        },
+        {
+          "id": "fatehpur-sikri",
+          "name": "Fatehpur Sikri",
+          "nameBn": "ফতেহপুর সিক্রি",
+          "lat": 27.09724,
+          "lon": 77.66523,
+          "kind": "ruins",
+          "minutes": 180,
+          "tip": "Start at the palaces while it is cool, then cross to the mosque courtyard for Salim Chishti’s white marble tomb.",
+          "tipBn": "রোদ চড়ার আগে প্রাসাদগুলো দেখে নিন, তারপর মসজিদ চত্বরে যান; শেখ সেলিম চিশতির সাদা মার্বেলের সমাধি সেখানেই।",
+          "osm": "way/1564172826"
+        },
+        {
+          "id": "itimad-ud-daulah",
+          "name": "Itimad-ud-Daulah’s Tomb",
+          "nameBn": "ইতিমাদ-উদ-দৌলার সমাধি",
+          "lat": 27.19287,
+          "lon": 78.03099,
+          "kind": "landmark",
+          "minutes": 60,
+          "tip": "Look closely at the marble walls, inlaid with flowers and vases that were finished before work on the Taj even began.",
+          "tipBn": "দেয়ালের একেবারে কাছে গিয়ে মার্বেলে বসানো ফুল আর ফুলদানির নকশা দেখুন; তাজমহলের কাজ শুরুর আগেই এগুলো শেষ হয়েছিল।",
+          "osm": "way/378105192"
+        },
+        {
+          "id": "mehtab-bagh",
+          "name": "Mehtab Bagh",
+          "nameBn": "মেহতাব বাগ",
+          "lat": 27.17905,
+          "lon": 78.04208,
+          "kind": "park",
+          "minutes": 60,
+          "tip": "Arrive an hour before sunset and walk to the river end of the garden, directly across the water from the Taj.",
+          "tipBn": "সূর্যাস্তের ঘণ্টাখানেক আগে এসে সোজা বাগানের নদীর দিকের শেষ মাথায় চলে যান; যমুনার ঠিক ওপারেই তাজমহল।",
+          "osm": "way/50288686"
+        }
+      ]
+    },
+    {
+      "id": "jaipur",
+      "name": "Jaipur",
+      "nameBn": "জয়পুর",
+      "lat": 26.9124,
+      "lon": 75.7873,
+      "zone": "Asia/Kolkata",
+      "airport": "JAI",
+      "themes": [
+        "culture",
+        "shopping",
+        "food"
+      ],
+      "days": 3,
+      "tagline": "Pink bazaars & hilltop forts",
+      "taglineBn": "গোলাপি বাজার আর পাহাড়চূড়ার দুর্গ",
+      "season": "November to February for cool days on the forts",
+      "seasonBn": "নভেম্বর থেকে ফেব্রুয়ারি, দুর্গে দুর্গে ঘোরার মতো ঠান্ডা দিন",
+      "bestMonths": [
+        11,
+        12,
+        1,
+        2
+      ],
+      "food": "dal baati churma, a hot pyaaz kachori and lassi in a clay cup.",
+      "foodBn": "ডাল-বাটি-চুরমা, গরম পেঁয়াজের কচুরি আর মাটির ভাঁড়ে লাচ্ছি।",
+      "halal": "Ramganj Bazaar in the old city has many Muslim-run kitchens, while plenty of restaurants elsewhere are purely vegetarian.",
+      "halalBn": "পুরোনো শহরের রামগঞ্জ বাজারে মুসলিমদের খাবারের দোকান অনেক; শহরের অন্য এলাকার বহু রেস্তোরাঁ পুরোপুরি নিরামিষ।",
+      "places": [
+        {
+          "id": "hawa-mahal",
+          "name": "Hawa Mahal",
+          "nameBn": "হাওয়া মহল",
+          "lat": 26.92393,
+          "lon": 75.82687,
+          "kind": "palace",
+          "minutes": 45,
+          "tip": "Look at the facade from across the street in the morning light, then walk round to the back lane to go in.",
+          "tipBn": "সকালের আলোয় রাস্তার ওপার থেকে সামনের দিকটা দেখুন, তারপর ভেতরে ঢুকতে ঘুরে যান পেছনের গলিতে।",
+          "osm": "node/542886858"
+        },
+        {
+          "id": "jantar-mantar",
+          "name": "Jantar Mantar",
+          "nameBn": "যন্তর মন্তর",
+          "lat": 26.92477,
+          "lon": 75.8245,
+          "kind": "landmark",
+          "minutes": 60,
+          "tip": "Visit while the sun is out, because the giant sundial and its neighbours are read by their moving shadows.",
+          "tipBn": "রোদ থাকতে থাকতে যান; বিশাল সূর্যঘড়ি আর পাশের যন্ত্রগুলোর হিসাব মেলাতে হয় ছায়ার নড়াচড়া দেখে।",
+          "osm": "way/102879535"
+        },
+        {
+          "id": "city-palace",
+          "name": "City Palace",
+          "nameBn": "সিটি প্যালেস",
+          "lat": 26.92621,
+          "lon": 75.82383,
+          "kind": "palace",
+          "minutes": 90,
+          "tip": "Find the small inner courtyard, Pritam Niwas Chowk, where four painted gates stand for the four seasons.",
+          "tipBn": "ভেতরের ছোট উঠান প্রীতম নিবাস চক খুঁজে নিন; সেখানে চারটি রঙিন ফটক চার ঋতুর প্রতীক।",
+          "osm": "way/455720627"
+        },
+        {
+          "id": "amber-fort",
+          "name": "Amber Fort",
+          "nameBn": "অ্যাম্বার ফোর্ট",
+          "lat": 26.98607,
+          "lon": 75.85008,
+          "kind": "fort",
+          "minutes": 150,
+          "tip": "Walk up or share a jeep rather than riding an elephant, and see the Sheesh Mahal mirrors before the crowds build.",
+          "tipBn": "হাতির পিঠে না চড়ে হেঁটে বা জিপে উঠুন, আর ভিড় বাড়ার আগেই শিশমহলের আয়নার কাজ দেখে নিন।",
+          "osm": "relation/2591473"
+        },
+        {
+          "id": "panna-meena-ka-kund",
+          "name": "Panna Meena ka Kund",
+          "nameBn": "পান্না মিনা কা কুণ্ড",
+          "lat": 26.99121,
+          "lon": 75.85123,
+          "kind": "landmark",
+          "minutes": 30,
+          "tip": "It is a short walk from Amber Fort; photograph the criss-cross stairs from the rim, as going down them is not allowed.",
+          "tipBn": "অ্যাম্বার ফোর্ট থেকে হেঁটেই আসা যায়; আড়াআড়ি সিঁড়ির ছবি তুলুন ওপরের কিনারা থেকে, নিচে নামা নিষেধ।",
+          "osm": "way/410063780"
+        },
+        {
+          "id": "jal-mahal",
+          "name": "Jal Mahal",
+          "nameBn": "জলমহল",
+          "lat": 26.9534,
+          "lon": 75.84614,
+          "kind": "lake",
+          "minutes": 45,
+          "tip": "The palace itself is closed to visitors, so enjoy it from the lakeside promenade as the lights come on at dusk.",
+          "tipBn": "প্রাসাদের ভেতরে ঢোকা যায় না, তাই সন্ধ্যায় আলো জ্বলে ওঠার সময় লেকপাড়ের হাঁটাপথ থেকেই দেখুন।",
+          "osm": "node/13408677696"
+        },
+        {
+          "id": "johari-bazaar",
+          "name": "Johari Bazaar",
+          "nameBn": "জোহরি বাজার",
+          "lat": 26.91934,
+          "lon": 75.82584,
+          "kind": "market",
+          "minutes": 90,
+          "tip": "Buy tie-dyed bandhani and printed cotton here, and leave gemstones alone unless a lab certificate comes with them.",
+          "tipBn": "বাঁধনি আর ছাপা সুতি কাপড় কিনুন এখান থেকে; ল্যাবের সনদ ছাড়া দামি পাথরের দিকে হাত বাড়াবেন না।",
+          "osm": "way/170101078"
+        },
+        {
+          "id": "nahargarh-fort",
+          "name": "Nahargarh Fort",
+          "nameBn": "নাহারগড় দুর্গ",
+          "lat": 26.94003,
+          "lon": 75.81653,
+          "kind": "fort",
+          "minutes": 90,
+          "tip": "Sunset over the pink city is the draw, but fix your ride back down first, as few cars wait on the ridge after dark.",
+          "tipBn": "গোলাপি শহরের ওপর সূর্যাস্ত দেখতে আসুন, তবে ফেরার গাড়ি আগেই ঠিক রাখুন; অন্ধকার নামলে পাহাড়ের ওপর গাড়ি কম মেলে।",
+          "osm": "node/4394275790"
+        }
+      ]
+    },
+    {
+      "id": "srinagar",
+      "name": "Srinagar",
+      "nameBn": "শ্রীনগর",
+      "lat": 34.0837,
+      "lon": 74.7973,
+      "zone": "Asia/Kolkata",
+      "airport": "SXR",
+      "themes": [
+        "nature",
+        "mountains",
+        "culture"
+      ],
+      "days": 4,
+      "tagline": "Shikara mornings & Mughal gardens",
+      "taglineBn": "শিকারায় সকাল আর মোগল বাগান",
+      "season": "April for tulips, or May, June and October for mild days",
+      "seasonBn": "এপ্রিলে টিউলিপ, আর মে, জুন ও অক্টোবরে আরামদায়ক আবহাওয়া",
+      "bestMonths": [
+        4,
+        5,
+        6,
+        10
+      ],
+      "food": "rogan josh from a shared wazwan platter, and salty pink noon chai.",
+      "foodBn": "কয়েকজনে মিলে ওয়াজওয়ানের থালায় রোগান জোশ, আর নোনতা গোলাপি নুন চা।",
+      "halal": "Most restaurants in Srinagar are Muslim-run, so the meat is usually halal.",
+      "halalBn": "শ্রীনগরের বেশির ভাগ রেস্তোরাঁই মুসলিমদের, তাই মাংস সাধারণত হালাল।",
+      "state": "advised_against",
+      "note": "The UK government advises against all travel here, including Srinagar and Gulmarg, and security can change quickly, so read official advice before you book. Foreigners also need permits for some areas.",
+      "noteBn": "যুক্তরাজ্য সরকার শ্রীনগর ও গুলমার্গসহ এ অঞ্চলে সব ধরনের ভ্রমণ এড়িয়ে চলার পরামর্শ দেয়, আর নিরাপত্তা পরিস্থিতি দ্রুত বদলাতে পারে; তাই বুকিংয়ের আগে সরকারি ভ্রমণ-পরামর্শ পড়ে নিন। কিছু এলাকায় যেতে বিদেশিদের আলাদা অনুমতিও লাগে।",
+      "places": [
+        {
+          "id": "dal-lake",
+          "name": "Dal Lake",
+          "nameBn": "ডাল লেক",
+          "lat": 34.08374,
+          "lon": 74.85345,
+          "kind": "lake",
+          "minutes": 120,
+          "tip": "Agree the route, time and fare before you step into a shikara, and ask to glide through the quiet back channels.",
+          "tipBn": "শিকারায় ওঠার আগেই পথ, সময় আর ভাড়া ঠিক করে নিন; ভেতরের শান্ত খালগুলো ঘুরিয়ে আনতে বলুন।",
+          "osm": "node/9145029476"
+        },
+        {
+          "id": "nishat-bagh",
+          "name": "Nishat Bagh",
+          "nameBn": "নিশাত বাগ",
+          "lat": 34.12535,
+          "lon": 74.88153,
+          "kind": "park",
+          "minutes": 75,
+          "tip": "Climb to the top terrace for the view back over Dal Lake, then come down slowly beside the stepped water channel.",
+          "tipBn": "একেবারে ওপরের ধাপে উঠে পেছন ফিরে ডাল লেক দেখুন, তারপর ধাপে ধাপে নামা পানির নালার পাশ দিয়ে ধীরে নেমে আসুন।",
+          "osm": "way/168097515"
+        },
+        {
+          "id": "shalimar-bagh",
+          "name": "Shalimar Bagh",
+          "nameBn": "শালিমার বাগ",
+          "lat": 34.14971,
+          "lon": 74.87323,
+          "kind": "park",
+          "minutes": 75,
+          "tip": "Walk past the lawns to the top terrace, where a pavilion with black marble pillars stands among the fountains.",
+          "tipBn": "লন পেরিয়ে সবচেয়ে ওপরের ধাপে যান; ফোয়ারার মাঝখানে কালো মার্বেলের স্তম্ভওয়ালা মণ্ডপটি সেখানেই।",
+          "osm": "way/168097578"
+        },
+        {
+          "id": "hazratbal-shrine",
+          "name": "Hazratbal Shrine",
+          "nameBn": "হজরতবাল দরগাহ",
+          "lat": 34.12876,
+          "lon": 74.84138,
+          "kind": "mosque",
+          "minutes": 60,
+          "tip": "Cover your head; women may enter only the outer section, and the Prophet’s relic is displayed only on special days.",
+          "tipBn": "মাথা ঢেকে ঢুকুন; নারীরা শুধু বাইরের অংশে যেতে পারেন, আর মহানবী (সা.)-এর পবিত্র স্মৃতিচিহ্ন দেখানো হয় কেবল বিশেষ দিনে।",
+          "osm": "way/517034329"
+        },
+        {
+          "id": "jamia-masjid",
+          "name": "Jamia Masjid",
+          "nameBn": "জামিয়া মসজিদ",
+          "lat": 34.09847,
+          "lon": 74.80907,
+          "kind": "mosque",
+          "minutes": 60,
+          "tip": "Hundreds of tall deodar pillars hold up this mosque; from here, walk through the old town to the painted Khanqah-e-Moula.",
+          "tipBn": "শত শত উঁচু দেবদারু কাঠের স্তম্ভের ওপর দাঁড়িয়ে এই মসজিদ; এখান থেকে পুরোনো শহর ধরে হেঁটে যান কারুকাজ করা খানকাহ-ই-মওলায়।",
+          "osm": "relation/556899"
+        },
+        {
+          "id": "residency-road",
+          "name": "Residency Road",
+          "nameBn": "রেসিডেন্সি রোড",
+          "lat": 34.07212,
+          "lon": 74.81321,
+          "kind": "street",
+          "minutes": 90,
+          "tip": "Share one wazwan platter between several people, then compare shawls and papier-mâché in the craft shops.",
+          "tipBn": "একটা ওয়াজওয়ান থালা কয়েকজনে মিলে খান, তারপর হস্তশিল্পের দোকান ঘুরে শাল আর পেপারমাশের জিনিস মিলিয়ে দেখুন।",
+          "osm": "way/755696817"
+        },
+        {
+          "id": "gulmarg",
+          "name": "Gulmarg",
+          "nameBn": "গুলমার্গ",
+          "lat": 34.04897,
+          "lon": 74.39212,
+          "kind": "nature",
+          "minutes": 300,
+          "tip": "Book the gondola on the official cable car site before you travel, and carry the same photo ID used for the booking.",
+          "tipBn": "যাওয়ার আগেই সরকারি কেবল কার সংস্থার ওয়েবসাইটে গন্ডোলার টিকিট কাটুন; বুকিংয়ে যে ছবিসহ পরিচয়পত্র দিয়েছেন, সেটিই সঙ্গে রাখুন।",
+          "osm": "node/513158380"
+        }
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "id": "golden-triangle",
+      "name": "The Golden Triangle",
+      "nameBn": "গোল্ডেন ট্রায়াঙ্গল",
+      "tagline": "Old Delhi’s lanes, the Taj at dawn, then Jaipur’s forts",
+      "taglineBn": "পুরান দিল্লির গলি, ভোরের তাজমহল, তারপর জয়পুরের দুর্গ",
+      "days": 7,
+      "mode": "Train",
+      "guides": [
+        "delhi",
+        "agra",
+        "jaipur"
+      ]
+    }
+  ]
+}

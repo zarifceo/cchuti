@@ -1,0 +1,193 @@
+{
+  "id": "switzerland",
+  "iso": "CH",
+  "name": "Switzerland",
+  "nameBn": "সুইজারল্যান্ড",
+  "facts": {
+    "currency": "CHF",
+    "callingCode": "+41",
+    "plugs": "C, J",
+    "volts": "230 V",
+    "drivesOn": "right",
+    "emergency": [
+      {
+        "label": "Any emergency",
+        "number": "112",
+        "labelBn": "যেকোনো জরুরি সেবা"
+      },
+      {
+        "label": "Police",
+        "number": "117",
+        "labelBn": "পুলিশ"
+      },
+      {
+        "label": "Ambulance",
+        "number": "144",
+        "labelBn": "অ্যাম্বুলেন্স"
+      },
+      {
+        "label": "Fire",
+        "number": "118",
+        "labelBn": "ফায়ার সার্ভিস"
+      }
+    ],
+    "mission": {
+      "name": "Permanent Mission of Bangladesh, Geneva",
+      "address": "65 Rue de Lausanne, 1202 Geneva",
+      "phone": "+41 22 906 80 20",
+      "url": "https://geneva.mofa.gov.bd/pages/static-pages/695266b335ce18e1c05aadaf"
+    },
+    "sources": [
+      {
+        "title": "GOV.UK travel advice: Switzerland, getting help",
+        "url": "https://www.gov.uk/foreign-travel-advice/switzerland/getting-help",
+        "checkedOn": "2026-12-26"
+      },
+      {
+        "title": "Swiss Federal Office of Justice: ban on covering the face",
+        "url": "https://www.bj.admin.ch/en/information-on-the-ban-on-covering-the-face-in-switzerland",
+        "checkedOn": "2026-12-26"
+      },
+      {
+        "title": "Made in Bern, cantonal tourism: mountain railways in winter (Harder Kulm closed)",
+        "url": "https://madeinbern.com/en/plan/mountain-railways-operating-times-in-winter",
+        "checkedOn": "2026-12-26"
+      },
+      {
+        "title": "Jungfrau Railways: Harder Kulm",
+        "url": "https://www.jungfrau.ch/en-gb/harder-kulm/",
+        "checkedOn": "2026-12-26"
+      },
+      {
+        "title": "Lauterbrunnen Tourism: Trümmelbach Falls, season and age limit",
+        "url": "https://lauterbrunnen.swiss/en/map/detail/trummelbach-waterfalls-52c355bf-8544-4c9b-9885-427fc77657fb.html",
+        "checkedOn": "2026-12-26"
+      },
+      {
+        "title": "Permanent Mission of Bangladesh, Geneva: address and phone",
+        "url": "https://geneva.mofa.gov.bd/pages/static-pages/695266b335ce18e1c05aadaf",
+        "checkedOn": "2026-12-26"
+      }
+    ]
+  },
+  "guides": [
+    {
+      "id": "interlaken",
+      "name": "Interlaken",
+      "nameBn": "ইন্টারলাকেন",
+      "lat": 46.6863,
+      "lon": 7.8632,
+      "zone": "Europe/Zurich",
+      "airport": "ZRH",
+      "themes": [
+        "mountains",
+        "nature",
+        "adventure",
+        "family"
+      ],
+      "days": 4,
+      "tagline": "Lake villages & mountain railways",
+      "taglineBn": "লেকপাড়ের গ্রাম আর পাহাড়ি ট্রেন",
+      "season": "June to September for open trails and long days",
+      "seasonBn": "জুন থেকে সেপ্টেম্বর; পাহাড়ি পথ খোলা, দিনও লম্বা",
+      "bestMonths": [
+        6,
+        7,
+        8,
+        9
+      ],
+      "food": "crisp potato rösti topped with a fried egg after a cold morning on the peaks.",
+      "foodBn": "পাহাড়চূড়ায় ঠান্ডা সকাল কাটিয়ে ডিমভাজা দেওয়া মচমচে আলুর রোস্টি।",
+      "halal": "Several Indian and Middle Eastern restaurants in Interlaken offer halal meat, but ask first; cheese fondue is usually made with wine.",
+      "halalBn": "ইন্টারলাকেনে কয়েকটি ভারতীয় ও মধ্যপ্রাচ্যের রেস্তোরাঁয় হালাল মাংস মেলে, তবে আগে জিজ্ঞেস করুন; পনিরের ফন্ডু সাধারণত ওয়াইন দিয়ে রান্না হয়।",
+      "note": "Swiss law bans covering the face in public, including with a niqab. Harder Kulm closes in winter; Trümmelbach Falls also closes for the cold months and does not admit children under four.",
+      "noteBn": "সুইজারল্যান্ডে জনসমাগমের জায়গায় নিকাবসহ যেকোনোভাবে মুখ ঢাকা আইনত নিষিদ্ধ। শীতে হার্ডার কুলম বন্ধ থাকে; ট্রুমেলবাখ জলপ্রপাতও ঠান্ডার মাসগুলোতে বন্ধ, আর চার বছরের কম বয়সী শিশুদের ঢুকতে দেওয়া হয় না।",
+      "places": [
+        {
+          "id": "hohematte-park",
+          "name": "Höhematte Park",
+          "nameBn": "হোহেমাটে পার্ক",
+          "lat": 46.68601,
+          "lon": 7.85733,
+          "kind": "park",
+          "minutes": 60,
+          "tip": "Sit on this meadow to watch paragliders land with the Jungfrau behind them; shops and restaurants line the road beside it.",
+          "tipBn": "এই মাঠে বসে জুংফ্রাউ পর্বতকে পেছনে রেখে প্যারাগ্লাইডারদের নামা দেখুন; পাশের রাস্তাজুড়ে দোকান আর রেস্তোরাঁ।",
+          "osm": "relation/1173420"
+        },
+        {
+          "id": "harder-kulm",
+          "name": "Harder Kulm",
+          "nameBn": "হার্ডার কুলম",
+          "lat": 46.69825,
+          "lon": 7.8549,
+          "kind": "viewpoint",
+          "minutes": 120,
+          "tip": "The funicular takes about ten minutes; go up late in the day, when both lakes and the snowy peaks catch the light.",
+          "tipBn": "ফানিকুলারে উঠতে প্রায় দশ মিনিট লাগে; শেষ বিকেলে যান, তখন দুই লেক আর বরফঢাকা চূড়ায় আলো পড়ে।",
+          "osm": "way/991900960"
+        },
+        {
+          "id": "staubbach-falls",
+          "name": "Staubbach Falls",
+          "nameBn": "স্টাউবাখ জলপ্রপাত",
+          "lat": 46.58978,
+          "lon": 7.90543,
+          "kind": "waterfall",
+          "minutes": 60,
+          "tip": "In the warmer months a stepped path climbs behind the falling water from Lauterbrunnen village; wear shoes that grip.",
+          "tipBn": "গরমের মাসগুলোতে লাউটারব্রুনেন গ্রাম থেকে ধাপওয়ালা পথে জলধারার পেছনে ওঠা যায়; পিছলে না যায় এমন জুতা পরুন।",
+          "osm": "node/948595022"
+        },
+        {
+          "id": "trummelbach-falls",
+          "name": "Trümmelbach Falls",
+          "nameBn": "ট্রুমেলবাখ জলপ্রপাত",
+          "lat": 46.57001,
+          "lon": 7.91321,
+          "kind": "waterfall",
+          "minutes": 75,
+          "tip": "Glacier water thunders down inside the mountain here; bring a raincoat even in sunshine and hold the rail on wet steps.",
+          "tipBn": "এখানে হিমবাহের পানি গর্জন করে নামে পাহাড়ের ভেতর দিয়ে; রোদ থাকলেও বর্ষাতি নিন, ভেজা সিঁড়িতে রেলিং ধরে চলুন।",
+          "osm": "node/260938019"
+        },
+        {
+          "id": "grindelwald-first",
+          "name": "Grindelwald First",
+          "nameBn": "গ্রিন্ডেলওয়াল্ড ফার্স্ট",
+          "lat": 46.6599,
+          "lon": 8.05334,
+          "kind": "viewpoint",
+          "minutes": 180,
+          "tip": "Ride the gondola to a walkway fixed to the cliff face; mornings are clearer, before cloud gathers around the Eiger.",
+          "tipBn": "গন্ডোলায় উঠে খাড়া পাহাড়ের গায়ে বসানো হাঁটাপথে ঘুরুন; সকালে দৃশ্য পরিষ্কার থাকে, পরে আইগারের চারপাশে মেঘ জমে।",
+          "osm": "node/4361655612"
+        },
+        {
+          "id": "iseltwald",
+          "name": "Iseltwald",
+          "nameBn": "ইজেল্টওয়াল্ড",
+          "lat": 46.71046,
+          "lon": 7.96346,
+          "kind": "lake",
+          "minutes": 90,
+          "tip": "Take the bus from Interlaken Ost, because parking is tight, and follow the shore path of Lake Brienz beyond the pier.",
+          "tipBn": "গাড়ি রাখার জায়গা কম, তাই ইন্টারলাকেন অস্ট স্টেশন থেকে বাসে যান; ঘাট পেরিয়ে ব্রিয়েনৎস লেকের পাড় ধরে হাঁটুন।",
+          "osm": "relation/1682495"
+        },
+        {
+          "id": "jungfraujoch",
+          "name": "Jungfraujoch",
+          "nameBn": "জুংফ্রাউইয়োখ",
+          "lat": 46.5475,
+          "lon": 7.98271,
+          "kind": "viewpoint",
+          "minutes": 360,
+          "tip": "Check the summit webcam before you buy tickets, dress for freezing wind even in July, and walk slowly in the thin air.",
+          "tipBn": "টিকিট কেনার আগে চূড়ার ওয়েবক্যাম দেখে নিন; জুলাইয়েও হিম বাতাসের পোশাক পরুন, আর পাতলা বাতাসে ধীরে হাঁটুন।",
+          "osm": "node/4313036325"
+        }
+      ]
+    }
+  ]
+}

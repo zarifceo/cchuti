@@ -1,0 +1,338 @@
+{
+  "id": "nepal",
+  "iso": "NP",
+  "name": "Nepal",
+  "nameBn": "নেপাল",
+  "facts": {
+    "currency": "NPR",
+    "callingCode": "+977",
+    "plugs": "C, D, M",
+    "volts": "230 V",
+    "drivesOn": "left",
+    "emergency": [
+      {
+        "label": "Police",
+        "number": "100",
+        "labelBn": "পুলিশ"
+      },
+      {
+        "label": "Tourist police",
+        "number": "1144",
+        "labelBn": "ট্যুরিস্ট পুলিশ"
+      },
+      {
+        "label": "Ambulance",
+        "number": "102",
+        "labelBn": "অ্যাম্বুলেন্স"
+      },
+      {
+        "label": "Fire",
+        "number": "101",
+        "labelBn": "ফায়ার সার্ভিস"
+      }
+    ],
+    "mission": {
+      "name": "Embassy of Bangladesh, Kathmandu",
+      "address": "Basundhara, Ward No. 3, Chakrapath, Kathmandu, Nepal",
+      "phone": "+977 1 4970130",
+      "url": "https://kathmandu.mofa.gov.bd/pages/static-pages/6952667c35ce18e1c05a97c7"
+    },
+    "sources": [
+      {
+        "title": "GOV.UK travel advice: Nepal, getting help",
+        "url": "https://www.gov.uk/foreign-travel-advice/nepal/getting-help",
+        "checkedOn": "2026-12-26"
+      },
+      {
+        "title": "GOV.UK travel advice: Nepal, safety and security",
+        "url": "https://www.gov.uk/foreign-travel-advice/nepal/safety-and-security",
+        "checkedOn": "2026-12-26"
+      },
+      {
+        "title": "Embassy of Bangladesh, Kathmandu: address and phone number",
+        "url": "https://kathmandu.mofa.gov.bd/pages/static-pages/6952667c35ce18e1c05a97c7",
+        "checkedOn": "2026-12-26"
+      },
+      {
+        "title": "Mains electricity by country",
+        "url": "https://en.wikipedia.org/wiki/Mains_electricity_by_country",
+        "checkedOn": "2026-12-26"
+      }
+    ]
+  },
+  "guides": [
+    {
+      "id": "kathmandu",
+      "name": "Kathmandu",
+      "nameBn": "কাঠমান্ডু",
+      "lat": 27.7172,
+      "lon": 85.324,
+      "zone": "Asia/Kathmandu",
+      "airport": "KTM",
+      "themes": [
+        "culture",
+        "city",
+        "mountains"
+      ],
+      "days": 3,
+      "tagline": "Courtyards & mountain views",
+      "taglineBn": "পুরোনো উঠান আর পাহাড়ের দৃশ্য",
+      "season": "October and November for clear skies, March and April for mild days",
+      "seasonBn": "অক্টোবর-নভেম্বরে আকাশ পরিষ্কার, মার্চ-এপ্রিলে আরামের আবহাওয়া",
+      "bestMonths": [
+        10,
+        11,
+        3,
+        4
+      ],
+      "food": "steamed momos and a Newari plate of beaten rice, roasted soybeans and pickles.",
+      "foodBn": "ভাপা মোমো আর চিঁড়া, ভাজা সয়াবিন ও আচারে সাজানো নেওয়ারি থালা।",
+      "halal": "Look for halal eateries near the mosques by Ghantaghar and in Thamel; elsewhere ask what meat is in the momos before ordering.",
+      "halalBn": "ঘণ্টাঘরের মসজিদগুলোর আশপাশে আর থামেলে হালাল খাবারের দোকান খুঁজুন; অন্য জায়গায় মোমো নেওয়ার আগে ভেতরে কী মাংস, জেনে নিন।",
+      "note": "Avoid shorts and sleeveless tops at temples and take off your shoes where asked. Some parts of Hindu temples are closed to non-Hindus.",
+      "noteBn": "মন্দিরে হাফপ্যান্ট বা হাতাকাটা জামা পরবেন না, যেখানে বলা হয় সেখানে জুতা খুলুন। হিন্দু মন্দিরের কিছু অংশে অন্য ধর্মের মানুষের প্রবেশ নিষেধ।",
+      "places": [
+        {
+          "id": "durbar-square",
+          "name": "Durbar Square",
+          "nameBn": "দরবার স্কয়ার",
+          "lat": 27.70429,
+          "lon": 85.30656,
+          "kind": "square",
+          "minutes": 120,
+          "tip": "Step into the carved courtyard of Kumari Ghar, and put cameras away if the living goddess appears: photos of her are not allowed.",
+          "tipBn": "কুমারী ঘরের কারুকাজ করা উঠানে ঢুকুন; জীবন্ত দেবী কুমারী দেখা দিলে ক্যামেরা সরিয়ে রাখুন, তাঁর ছবি তোলা মানা।",
+          "osm": "relation/21498033"
+        },
+        {
+          "id": "garden-of-dreams",
+          "name": "Garden of Dreams",
+          "nameBn": "গার্ডেন অব ড্রিমস",
+          "lat": 27.71412,
+          "lon": 85.31481,
+          "kind": "park",
+          "minutes": 75,
+          "tip": "Use it as a quiet break from Thamel’s traffic, on a shady step by the lawn or over tea at the garden café.",
+          "tipBn": "থামেলের ভিড় থেকে একটু ছুটি নিন এখানে; লনের পাশে ছায়াঘেরা সিঁড়িতে বসুন কিংবা বাগানের ক্যাফেতে চা খান।",
+          "osm": "way/85650618"
+        },
+        {
+          "id": "swayambhunath",
+          "name": "Swayambhunath",
+          "nameBn": "স্বয়ম্ভুনাথ",
+          "lat": 27.71494,
+          "lon": 85.29039,
+          "kind": "temple",
+          "minutes": 90,
+          "tip": "Climb the eastern steps early, walk clockwise round the stupa, and keep snacks zipped away from the monkeys.",
+          "tipBn": "সকাল সকাল পূর্ব দিকের সিঁড়ি বেয়ে উঠুন, স্তূপ ঘুরুন ঘড়ির কাঁটার দিকে, আর বানরের হাত থেকে খাবার বাঁচাতে ব্যাগ বন্ধ রাখুন।",
+          "osm": "way/201223707"
+        },
+        {
+          "id": "boudhanath",
+          "name": "Boudhanath",
+          "nameBn": "বৌদ্ধনাথ",
+          "lat": 27.72143,
+          "lon": 85.36201,
+          "kind": "temple",
+          "minutes": 90,
+          "tip": "Come at dusk to walk clockwise with the evening crowd, then watch the butter lamps from a rooftop café.",
+          "tipBn": "সন্ধ্যায় আসুন, ভক্তদের সঙ্গে ঘড়ির কাঁটার দিকে স্তূপ ঘুরুন, তারপর কোনো ছাদের ক্যাফে থেকে ঘিয়ের প্রদীপের আলো দেখুন।",
+          "osm": "way/56688296"
+        },
+        {
+          "id": "pashupatinath-temple",
+          "name": "Pashupatinath Temple",
+          "nameBn": "পশুপতিনাথ মন্দির",
+          "lat": 27.71046,
+          "lon": 85.34867,
+          "kind": "temple",
+          "minutes": 90,
+          "tip": "Only Hindus may enter the main temple; see it from the terraces across the Bagmati and never photograph a cremation.",
+          "tipBn": "মূল মন্দিরে শুধু হিন্দুরা ঢুকতে পারেন; বাগমতীর ওপারের ধাপ থেকে দেখুন, আর শবদাহের ছবি কখনো তুলবেন না।",
+          "osm": "way/913170315"
+        },
+        {
+          "id": "thamel",
+          "name": "Thamel",
+          "nameBn": "থামেল",
+          "lat": 27.71666,
+          "lon": 85.3127,
+          "kind": "street",
+          "minutes": 90,
+          "tip": "Bargain with a smile for shawls and trekking gear, and look for halal signs on small eateries around Thamel Marg.",
+          "tipBn": "শাল আর ট্রেকিংয়ের জিনিসের দাম হাসিমুখে দরাদরি করুন; থামেল মার্গের আশপাশের ছোট হোটেলে হালাল লেখা সাইনবোর্ড খুঁজুন।",
+          "osm": "node/1349697740"
+        },
+        {
+          "id": "patan-durbar-square",
+          "name": "Patan Durbar Square",
+          "nameBn": "পাটান দরবার স্কয়ার",
+          "lat": 27.67345,
+          "lon": 85.32503,
+          "kind": "square",
+          "minutes": 150,
+          "tip": "Give the Patan Museum a full hour for its bronzes, then walk north through the craft lanes to the Golden Temple.",
+          "tipBn": "পাটান মিউজিয়ামের ব্রোঞ্জের মূর্তি দেখতে পুরো এক ঘণ্টা রাখুন, তারপর কারিগরদের গলি ধরে উত্তরে হেঁটে গোল্ডেন টেম্পলে যান।",
+          "osm": "relation/4557971"
+        },
+        {
+          "id": "bhaktapur-durbar-square",
+          "name": "Bhaktapur Durbar Square",
+          "nameBn": "ভক্তপুর দরবার স্কয়ার",
+          "lat": 27.67219,
+          "lon": 85.4279,
+          "kind": "square",
+          "minutes": 180,
+          "tip": "Walk on to Taumadhi Square for the five-storey Nyatapola Temple and a clay bowl of juju dhau, the local sweet yogurt.",
+          "tipBn": "হেঁটে তৌমাধি স্কয়ারে গিয়ে পাঁচতলা ন্যাতাপোলা মন্দির দেখুন, আর মাটির বাটিতে খান এখানকার মিষ্টি দই জুজু ধৌ।",
+          "osm": "way/1192827651"
+        }
+      ]
+    },
+    {
+      "id": "pokhara",
+      "name": "Pokhara",
+      "nameBn": "পোখারা",
+      "lat": 28.2096,
+      "lon": 83.9856,
+      "zone": "Asia/Kathmandu",
+      "airport": "PHH",
+      "themes": [
+        "mountains",
+        "nature",
+        "adventure"
+      ],
+      "days": 3,
+      "tagline": "Lake boats & Annapurna sunrises",
+      "taglineBn": "লেকের নৌকা আর অন্নপূর্ণার সূর্যোদয়",
+      "season": "October to December, or March, for clear Annapurna views",
+      "seasonBn": "অক্টোবর থেকে ডিসেম্বর কিংবা মার্চ, অন্নপূর্ণা পরিষ্কার দেখতে চাইলে",
+      "bestMonths": [
+        10,
+        11,
+        12,
+        3
+      ],
+      "food": "a dal bhat thali with fried lake fish beside the water.",
+      "foodBn": "লেকের ধারে বসে ডাল-ভাতের থালি, সঙ্গে লেকের মাছ ভাজা।",
+      "halal": "A few halal eateries and a halal shop sit in the lanes off Lakeside; elsewhere ask before you order meat.",
+      "halalBn": "লেকসাইডের গলিতে কয়েকটি হালাল খাবারের দোকান আছে; অন্য কোথাও মাংস নেওয়ার আগে জিজ্ঞেস করে নিন।",
+      "note": "Trekking beyond the city needs a permit and a trekking registration (TIMS) card, and foreign trekkers must take a local guide or porter in national parks and protected areas.",
+      "noteBn": "শহর ছেড়ে ট্রেকিংয়ে গেলে পারমিট আর ট্রেকিং নিবন্ধনের টিআইএমএস কার্ড লাগে; জাতীয় উদ্যান ও সংরক্ষিত এলাকায় বিদেশিদের সঙ্গে স্থানীয় গাইড বা পোর্টার রাখা বাধ্যতামূলক।",
+      "places": [
+        {
+          "id": "phewa-lake",
+          "name": "Phewa Lake",
+          "nameBn": "ফেওয়া লেক",
+          "lat": 28.21231,
+          "lon": 83.95515,
+          "kind": "lake",
+          "minutes": 90,
+          "tip": "Go out in the morning, when the water is stillest and the peaks may be reflected, and wear the life jacket provided.",
+          "tipBn": "সকালে নৌকায় উঠুন, তখন পানি সবচেয়ে শান্ত, পাহাড়ের ছায়াও পড়তে পারে; দেওয়া লাইফ জ্যাকেট অবশ্যই পরুন।",
+          "osm": "node/4703521590"
+        },
+        {
+          "id": "tal-barahi-temple",
+          "name": "Tal Barahi Temple",
+          "nameBn": "তাল বরাহী মন্দির",
+          "lat": 28.20744,
+          "lon": 83.95355,
+          "kind": "temple",
+          "minutes": 45,
+          "tip": "It is a short boat ride to this island temple; take shoes off at the courtyard and keep your ticket for the way back.",
+          "tipBn": "নৌকায় অল্প সময়েই দ্বীপের এই মন্দিরে পৌঁছানো যায়; চত্বরে জুতা খুলুন, আর ফেরার জন্য টিকিটটা সঙ্গে রাখুন।",
+          "osm": "way/44843317"
+        },
+        {
+          "id": "lakeside",
+          "name": "Lakeside",
+          "nameBn": "লেকসাইড",
+          "lat": 28.21314,
+          "lon": 83.95729,
+          "kind": "street",
+          "minutes": 90,
+          "tip": "Stroll the footpath by the water at sunset, then pick a restaurant on the quieter northern stretch for dinner.",
+          "tipBn": "সূর্যাস্তের সময় পানির ধারের পথে হাঁটুন, তারপর উত্তরের নিরিবিলি দিকের কোনো রেস্তোরাঁয় রাতের খাবার খান।",
+          "osm": "way/591300129"
+        },
+        {
+          "id": "sarangkot",
+          "name": "Sarangkot",
+          "nameBn": "সারাংকোট",
+          "lat": 28.24625,
+          "lon": 83.94881,
+          "kind": "viewpoint",
+          "minutes": 120,
+          "tip": "Leave Lakeside while it is still dark, bring a warm layer, and wait for first light to turn Machhapuchhre pink.",
+          "tipBn": "অন্ধকার থাকতেই লেকসাইড থেকে বেরোন, গরম কাপড় নিন; ভোরের প্রথম আলোয় মাছাপুছারের চূড়া গোলাপি হয়ে ওঠে।",
+          "osm": "node/3485963579"
+        },
+        {
+          "id": "bindhyabasini-temple",
+          "name": "Bindhyabasini Temple",
+          "nameBn": "বিন্ধ্যবাসিনী মন্দির",
+          "lat": 28.23751,
+          "lon": 83.98417,
+          "kind": "temple",
+          "minutes": 60,
+          "tip": "It is on the way down from Sarangkot, and the Old Bazaar with its carved Newari shopfronts is a short walk away.",
+          "tipBn": "সারাংকোট থেকে নামার পথেই পড়ে; কাছেই হাঁটাপথে পুরোনো বাজার, সেখানে নেওয়ারি কারুকাজের দোকানঘর দেখুন।",
+          "osm": "way/240403010"
+        },
+        {
+          "id": "international-mountain-museum",
+          "name": "International Mountain Museum",
+          "nameBn": "আন্তর্জাতিক পর্বত জাদুঘর",
+          "lat": 28.18951,
+          "lon": 83.98109,
+          "kind": "museum",
+          "minutes": 90,
+          "tip": "Look at the early climbing gear first; the photographs of the eight-thousand-metre peaks mean more after that.",
+          "tipBn": "আগে দেখুন পুরোনো দিনের পর্বতারোহণের সরঞ্জাম; তারপর আট হাজার মিটারের চূড়াগুলোর ছবি আরও ভালো লাগবে।",
+          "osm": "way/419608190"
+        },
+        {
+          "id": "devis-fall-gupteshwor",
+          "name": "Devi's Fall & Gupteshwor Cave",
+          "nameBn": "ডেভিস ফল ও গুপ্তেশ্বর গুহা",
+          "lat": 28.18919,
+          "lon": 83.95773,
+          "kind": "waterfall",
+          "minutes": 90,
+          "tip": "See the water vanish underground at the fall, then cross the road and climb down into the cave to find it again.",
+          "tipBn": "ঝরনার পানি কীভাবে মাটির নিচে হারিয়ে যায় দেখুন, তারপর রাস্তা পেরিয়ে গুহায় নেমে সেই পানিরই দেখা পান।",
+          "osm": "node/4213348390"
+        },
+        {
+          "id": "world-peace-pagoda",
+          "name": "World Peace Pagoda",
+          "nameBn": "বিশ্ব শান্তি প্যাগোডা",
+          "lat": 28.20102,
+          "lon": 83.94474,
+          "kind": "temple",
+          "minutes": 120,
+          "tip": "If you like walking, cross the lake by boat and climb the forest path; if not, take a taxi and do only the last steps.",
+          "tipBn": "হাঁটতে ভালো লাগলে নৌকায় লেক পেরিয়ে বনের পথ ধরে উঠুন, না হলে ট্যাক্সিতে গিয়ে শেষের সিঁড়িটুকু শুধু হাঁটুন।",
+          "osm": "way/596603713"
+        }
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "id": "nepal-valley-and-lakes",
+      "name": "Valley & Lakes",
+      "nameBn": "উপত্যকা আর লেক",
+      "tagline": "Kathmandu’s old squares, then Pokhara’s lake",
+      "taglineBn": "কাঠমান্ডুর পুরোনো চত্বর, তারপর পোখারার লেক",
+      "days": 6,
+      "mode": "Flight",
+      "guides": [
+        "kathmandu",
+        "pokhara"
+      ]
+    }
+  ]
+}

@@ -43,7 +43,7 @@ import java.time.LocalDate
         return
     }
     fun change(next: Wish) { settings.wish = next; wish = next }
-    val results = remember(current, rates, stage.content) { suggest(current, stage.atlas, stage.content::country, stage.content.prices?.levels.orEmpty(), today, rates?.taka.orEmpty()) }
+    val results = remember(current, rates, stage.content) { suggest(current, stage.atlas, stage.content::country, stage.content.prices?.levels.orEmpty(), today, rates?.taka.orEmpty(), stage.content.advice?.countries.orEmpty()) }
     val groups = results.groupBy { it.answer }
     fun LazyListScope.cards(list: List<Suggestion>) = items(list, key = { it.country.id }) { item ->
         SuggestionCard(item, current, item.country.id in picked, picked.size < 3, { id -> picked = if (id in picked) picked - id else picked + id }) { fare -> change(current.copy(fares = if (fare == null) current.fares - item.country.id else current.fares + (item.country.id to fare))) }
@@ -173,6 +173,7 @@ private fun airportName(code: String) = when (code) { "CGP" -> R.string.city_cha
         }
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             visaLine(item).let { (text, tone) -> Reason(text, tone) }
+            item.advice?.let { Reason(adviceText(it), Tone.ERROR) }
             seasonLine(item, wish).let { (text, tone) -> Reason(text, tone) }
             moneyLine(item)?.let { (text, tone) -> Reason(text, tone) }
             if (wish.themes.isNotEmpty()) Reason(if (item.themes.isEmpty()) t(R.string.no_match) else t(R.string.matches, item.themes.map { t(themeName(it)) }.joinToString(", ")), if (item.themes.size == wish.themes.size) Tone.GOOD else if (item.themes.isEmpty()) Tone.WARN else Tone.INFO)

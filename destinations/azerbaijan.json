@@ -1,0 +1,191 @@
+{
+  "id": "azerbaijan",
+  "iso": "AZ",
+  "name": "Azerbaijan",
+  "nameBn": "আজারবাইজান",
+  "facts": {
+    "currency": "AZN",
+    "callingCode": "+994",
+    "plugs": "C, F",
+    "volts": "220 V",
+    "drivesOn": "right",
+    "emergency": [
+      {
+        "label": "Police",
+        "number": "102",
+        "labelBn": "পুলিশ"
+      },
+      {
+        "label": "Ambulance",
+        "number": "103",
+        "labelBn": "অ্যাম্বুলেন্স"
+      },
+      {
+        "label": "Fire",
+        "number": "101",
+        "labelBn": "ফায়ার সার্ভিস"
+      }
+    ],
+    "mission": {
+      "name": "Embassy of Bangladesh, Ankara (also serves Azerbaijan)",
+      "address": "Oran Mahallesi, Kılıç Ali Caddesi No: 14, Çankaya, Ankara, Türkiye",
+      "phone": "+90 312 495 2719",
+      "url": "https://ankara.mofa.gov.bd/pages/static-pages/695266b735ce18e1c05aaf01"
+    },
+    "sources": [
+      {
+        "title": "GOV.UK travel advice: Azerbaijan, getting help",
+        "url": "https://www.gov.uk/foreign-travel-advice/azerbaijan/getting-help",
+        "checkedOn": "2026-12-26"
+      },
+      {
+        "title": "GOV.UK travel advice: Azerbaijan, safety and security (ID and conduct at Martyrs' Alley)",
+        "url": "https://www.gov.uk/foreign-travel-advice/azerbaijan/safety-and-security",
+        "checkedOn": "2026-12-26"
+      },
+      {
+        "title": "Embassy of Bangladesh, Ankara: the countries it serves",
+        "url": "https://ankara.mofa.gov.bd/pages/notices/6a048d84f284771b36b03608",
+        "checkedOn": "2026-12-26"
+      },
+      {
+        "title": "Embassy of Bangladesh, Ankara: address and phone",
+        "url": "https://ankara.mofa.gov.bd/pages/static-pages/695266b735ce18e1c05aaf01",
+        "checkedOn": "2026-12-26"
+      }
+    ]
+  },
+  "guides": [
+    {
+      "id": "baku",
+      "name": "Baku",
+      "nameBn": "বাকু",
+      "lat": 40.4093,
+      "lon": 49.8671,
+      "zone": "Asia/Baku",
+      "airport": "GYD",
+      "themes": [
+        "culture",
+        "city",
+        "food",
+        "family"
+      ],
+      "days": 3,
+      "tagline": "Walled old city & Caspian breezes",
+      "taglineBn": "প্রাচীরঘেরা পুরোনো শহর আর কাস্পিয়ানের হাওয়া",
+      "season": "April to June, or September to October, before the heat and winter wind",
+      "seasonBn": "এপ্রিল থেকে জুন কিংবা সেপ্টেম্বর-অক্টোবর; কড়া গরম নেই, শীতের কনকনে বাতাসও নেই",
+      "bestMonths": [
+        4,
+        5,
+        6,
+        9,
+        10
+      ],
+      "food": "saffron plov with dried fruit, and qutab hot off the griddle.",
+      "foodBn": "শুকনা ফল দেওয়া জাফরানি পোলাও ‘প্লভ’ আর তাওয়া থেকে নামানো গরম কুতাব।",
+      "halal": "Most people in Azerbaijan are Muslim, but restaurants do not always state that meat is halal and alcohol is common, so ask first.",
+      "halalBn": "আজারবাইজানের বেশির ভাগ মানুষ মুসলিম, তবে রেস্তোরাঁয় মাংস হালাল কি না সব সময় লেখা থাকে না, অ্যালকোহলও চলে; তাই আগে জিজ্ঞেস করুন।",
+      "note": "Police may ask for ID, so carry your passport or a notarised copy. The Alley of Martyrs is a solemn memorial, and disrespectful conduct there can bring a fine.",
+      "noteBn": "পুলিশ পরিচয়পত্র দেখতে চাইতে পারে, তাই পাসপোর্ট বা নোটারি করা কপি সঙ্গে রাখুন। শহীদ সরণি শোকের স্মৃতিস্থান, সেখানে অসম্মানজনক আচরণে জরিমানা হতে পারে।",
+      "places": [
+        {
+          "id": "maiden-tower",
+          "name": "Maiden Tower",
+          "nameBn": "মেইডেন টাওয়ার",
+          "lat": 40.36615,
+          "lon": 49.83723,
+          "kind": "tower",
+          "minutes": 60,
+          "tip": "The stairs are narrow, so go before the crowds; from the roof the old city lies on one side and the Caspian on the other.",
+          "tipBn": "সিঁড়ি সরু, তাই ভিড় জমার আগেই উঠুন; ছাদ থেকে এক পাশে পুরোনো শহর, অন্য পাশে কাস্পিয়ান সাগর।",
+          "osm": "way/299418016"
+        },
+        {
+          "id": "palace-of-the-shirvanshahs",
+          "name": "Palace of the Shirvanshahs",
+          "nameBn": "শিরভানশাহদের প্রাসাদ",
+          "lat": 40.36619,
+          "lon": 49.83313,
+          "kind": "palace",
+          "minutes": 90,
+          "tip": "Do not stop at the throne pavilion; the royal mosque and bathhouse ruins are in the lower courts, where fewer people go.",
+          "tipBn": "শুধু দরবারঘর দেখেই ফিরবেন না; নিচের উঠানগুলোতে আছে রাজকীয় মসজিদ আর হাম্মামের ধ্বংসাবশেষ, সেখানে ভিড়ও কম।",
+          "osm": "way/299450008"
+        },
+        {
+          "id": "baku-boulevard",
+          "name": "Baku Boulevard",
+          "nameBn": "বাকু বুলেভার্ড",
+          "lat": 40.36619,
+          "lon": 49.83947,
+          "kind": "park",
+          "minutes": 120,
+          "tip": "Families stroll here after dinner, so come late, and bring a jacket, as the wind off the Caspian can rise quickly.",
+          "tipBn": "রাতের খাবারের পর পরিবারগুলো এখানে হাঁটতে আসে, তাই একটু দেরি করে যান; কাস্পিয়ানের বাতাস হঠাৎ বেড়ে যায়, জ্যাকেট সঙ্গে রাখুন।",
+          "osm": "way/249016043"
+        },
+        {
+          "id": "heydar-aliyev-center",
+          "name": "Heydar Aliyev Center",
+          "nameBn": "হায়দার আলিয়েভ সেন্টার",
+          "lat": 40.39616,
+          "lon": 49.86768,
+          "kind": "museum",
+          "minutes": 120,
+          "tip": "Walk right round Zaha Hadid's white curves before you go in; from the foot of the sloping lawn you see the whole shape.",
+          "tipBn": "ভেতরে ঢোকার আগে জাহা হাদিদের নকশা করা সাদা বাঁকানো ভবনটা পুরো ঘুরে দেখুন; ঢালু মাঠের নিচ থেকে গোটা আকৃতিটা চোখে পড়ে।",
+          "osm": "relation/19380164"
+        },
+        {
+          "id": "nizami-street",
+          "name": "Nizami Street",
+          "nameBn": "নিজামি স্ট্রিট",
+          "lat": 40.37359,
+          "lon": 49.84288,
+          "kind": "street",
+          "minutes": 120,
+          "tip": "Traffic-free and bright after dark; turn into the side streets for plov houses and black tea served with jam.",
+          "tipBn": "গাড়িমুক্ত এই রাস্তা রাতে আলোয় ঝলমল করে; পাশের গলিগুলোতে ঢুকলে প্লভের রেস্তোরাঁ আর জ্যাম দিয়ে পরিবেশন করা রং চা পাবেন।",
+          "osm": "way/25403663"
+        },
+        {
+          "id": "highland-park",
+          "name": "Highland Park",
+          "nameBn": "হাইল্যান্ড পার্ক",
+          "lat": 40.35748,
+          "lon": 49.82961,
+          "kind": "viewpoint",
+          "minutes": 60,
+          "tip": "Sunset lights up the bay and the Flame Towers; the Alley of Martyrs beside the terrace is a memorial, so keep your voice low.",
+          "tipBn": "সূর্যাস্তের আলোয় উপসাগর আর ফ্লেম টাওয়ারস দুটোই দেখা যায়; পাশের শহীদ সরণি স্মৃতিস্থান, তাই নিচু গলায় কথা বলুন।",
+          "osm": "way/1411059572"
+        },
+        {
+          "id": "bibi-heybat-mosque",
+          "name": "Bibi-Heybat Mosque",
+          "nameBn": "বিবি হেইবাত মসজিদ",
+          "lat": 40.30866,
+          "lon": 49.8203,
+          "kind": "mosque",
+          "minutes": 45,
+          "tip": "Rebuilt in the 1990s on the site of a far older mosque; stop here on the coast road towards Gobustan.",
+          "tipBn": "অনেক পুরোনো এক মসজিদের জায়গায় নব্বইয়ের দশকে এটি নতুন করে গড়া; গোবুস্তানের পথে সাগরপাড়ের রাস্তায় এখানে থামুন।",
+          "osm": "node/2947442051"
+        },
+        {
+          "id": "gobustan-rock-art",
+          "name": "Gobustan Rock Art",
+          "nameBn": "গোবুস্তানের শিলাচিত্র",
+          "lat": 40.11174,
+          "lon": 49.3788,
+          "kind": "ruins",
+          "minutes": 150,
+          "tip": "See the small museum first so you can read the carvings, then walk the rocky loop among them in closed shoes.",
+          "tipBn": "আগে ছোট জাদুঘরটা দেখে নিন, তাহলে খোদাই করা ছবিগুলোর মানে বোঝা যাবে; তারপর পা-ঢাকা জুতা পরে পাথুরে পথটা ঘুরুন।",
+          "osm": "node/244398416"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,199 @@
+{
+  "id": "egypt",
+  "iso": "EG",
+  "name": "Egypt",
+  "nameBn": "মিসর",
+  "facts": {
+    "currency": "EGP",
+    "callingCode": "+20",
+    "plugs": "C, F",
+    "volts": "220 V",
+    "drivesOn": "right",
+    "emergency": [
+      {
+        "label": "Police",
+        "number": "122",
+        "labelBn": "পুলিশ"
+      },
+      {
+        "label": "Ambulance",
+        "number": "123",
+        "labelBn": "অ্যাম্বুলেন্স"
+      },
+      {
+        "label": "Fire",
+        "number": "180",
+        "labelBn": "ফায়ার সার্ভিস"
+      },
+      {
+        "label": "Tourist police",
+        "number": "126",
+        "labelBn": "ট্যুরিস্ট পুলিশ"
+      }
+    ],
+    "mission": {
+      "name": "Embassy of Bangladesh, Cairo",
+      "address": "House 03, Street 259, New Maadi, Cairo",
+      "phone": "+20 2 2516 2808",
+      "url": "https://cairo.mofa.gov.bd/pages/static-pages/6952667635ce18e1c05a949a"
+    },
+    "sources": [
+      {
+        "title": "GOV.UK travel advice: Egypt, getting help",
+        "url": "https://www.gov.uk/foreign-travel-advice/egypt/getting-help",
+        "checkedOn": "2026-12-26"
+      },
+      {
+        "title": "GOV.UK travel advice: Egypt, safety and security (photography and dress rules)",
+        "url": "https://www.gov.uk/foreign-travel-advice/egypt/safety-and-security",
+        "checkedOn": "2026-12-26"
+      },
+      {
+        "title": "Grand Egyptian Museum: official ticketing site and visit rules",
+        "url": "https://tickets.gem.eg/",
+        "checkedOn": "2026-12-26"
+      },
+      {
+        "title": "Embassy of Bangladesh, Cairo: address and phone",
+        "url": "https://cairo.mofa.gov.bd/pages/static-pages/6952667635ce18e1c05a949a",
+        "checkedOn": "2026-12-26"
+      }
+    ]
+  },
+  "guides": [
+    {
+      "id": "cairo",
+      "name": "Cairo",
+      "nameBn": "কায়রো",
+      "lat": 30.0444,
+      "lon": 31.2357,
+      "zone": "Africa/Cairo",
+      "airport": "CAI",
+      "themes": [
+        "culture",
+        "faith",
+        "city",
+        "family",
+        "food"
+      ],
+      "days": 4,
+      "tagline": "Pyramids & lantern-lit bazaars",
+      "taglineBn": "পিরামিড আর লন্ঠনের আলোয় ঝলমলে বাজার",
+      "season": "October to April for cooler days at Giza",
+      "seasonBn": "অক্টোবর থেকে এপ্রিল, গিজার রোদ যখন সহনীয়",
+      "bestMonths": [
+        10,
+        11,
+        12,
+        1,
+        2,
+        3,
+        4
+      ],
+      "food": "hot taameya at breakfast and a bowl of koshari for lunch.",
+      "foodBn": "সকালের নাশতায় গরম তামিয়া আর দুপুরে এক বাটি কোশারি।",
+      "halal": "Almost all meat in Cairo is halal, but some hotels and restaurants serve alcohol and a few serve pork, so check the menu there.",
+      "halalBn": "কায়রোতে প্রায় সব মাংসই হালাল; তবে কিছু হোটেল-রেস্তোরাঁয় অ্যালকোহল থাকে, দু-একটিতে শূকরের মাংসও মেলে, তাই সেখানে মেন্যু দেখে নিন।",
+      "note": "Egypt's photography rules ask for an Egyptian citizen's written permission before you take their picture, and photographing children is prohibited. Leave drones at home.",
+      "noteBn": "মিসরের নিয়ম অনুযায়ী কোনো মিসরীয় নাগরিকের ছবি তুলতে তাঁর লিখিত অনুমতি লাগে, শিশুদের ছবি তোলা নিষেধ। ড্রোন সঙ্গে নেবেন না।",
+      "places": [
+        {
+          "id": "pyramids-of-giza",
+          "name": "Pyramids of Giza",
+          "nameBn": "গিজার পিরামিড",
+          "lat": 29.97916,
+          "lon": 31.13421,
+          "kind": "ruins",
+          "minutes": 240,
+          "tip": "Go in early and use the site shuttle to reach the panorama; for a camel ride, fix both price and length before you mount.",
+          "tipBn": "দিনের শুরুতেই ঢুকুন, দূরের প্যানোরামা পয়েন্টে যেতে শাটল নিন; উটে চড়লে ওঠার আগেই ভাড়া আর সময় দুটোই ঠিক করে নিন।",
+          "osm": "way/4420397"
+        },
+        {
+          "id": "grand-egyptian-museum",
+          "name": "Grand Egyptian Museum",
+          "nameBn": "গ্র্যান্ড ইজিপশিয়ান মিউজিয়াম",
+          "lat": 29.99458,
+          "lon": 31.11907,
+          "kind": "museum",
+          "minutes": 240,
+          "tip": "Tickets are tied to a date and time, so book on the museum's own site; see the Tutankhamun galleries while you are fresh.",
+          "tipBn": "টিকিটে তারিখ আর সময় বাঁধা থাকে, তাই জাদুঘরের নিজস্ব সাইট থেকেই কাটুন; শরীর চাঙা থাকতে থাকতে তুতানখামেনের গ্যালারি দেখে নিন।",
+          "osm": "relation/16783121"
+        },
+        {
+          "id": "cairo-citadel",
+          "name": "Cairo Citadel",
+          "nameBn": "কায়রো সিটাডেল (সালাহউদ্দিনের দুর্গ)",
+          "lat": 30.0293,
+          "lon": 31.26158,
+          "kind": "fort",
+          "minutes": 120,
+          "tip": "From the terrace by the Muhammad Ali Mosque the city spreads out below, and the pyramids show on a clear day.",
+          "tipBn": "মুহাম্মদ আলী মসজিদের পাশের চত্বর থেকে নিচে পুরো শহর দেখা যায়, আকাশ পরিষ্কার থাকলে দূরে পিরামিডও চোখে পড়ে।",
+          "osm": "way/24908286"
+        },
+        {
+          "id": "sultan-hassan-mosque",
+          "name": "Mosque and Madrasa of Sultan Hassan",
+          "nameBn": "সুলতান হাসান মসজিদ ও মাদরাসা",
+          "lat": 30.03241,
+          "lon": 31.25624,
+          "kind": "mosque",
+          "minutes": 60,
+          "tip": "Stand in the courtyard between four towering halls, one for each Sunni school of law, and notice how the street noise fades.",
+          "tipBn": "উঠানের মাঝখানে দাঁড়ান; চার পাশের চারটি বিশাল হল সুন্নি চার মাজহাবের জন্য, আর রাস্তার কোলাহলও এখানে মিলিয়ে যায়।",
+          "osm": "way/24908268"
+        },
+        {
+          "id": "al-azhar-mosque",
+          "name": "Al-Azhar Mosque",
+          "nameBn": "আল-আজহার মসজিদ",
+          "lat": 30.04575,
+          "lon": 31.26268,
+          "kind": "mosque",
+          "minutes": 60,
+          "tip": "Study circles still meet in this thousand-year-old seat of learning; sit quietly near a pillar and you may listen in.",
+          "tipBn": "হাজার বছরের পুরোনো এই বিদ্যাপীঠে এখনো পাঠচক্র বসে; কোনো স্তম্ভের পাশে চুপচাপ বসলে আপনিও শুনতে পারেন।",
+          "osm": "way/24749059"
+        },
+        {
+          "id": "al-azhar-park",
+          "name": "Al-Azhar Park",
+          "nameBn": "আল-আজহার পার্ক",
+          "lat": 30.0401,
+          "lon": 31.26408,
+          "kind": "park",
+          "minutes": 120,
+          "tip": "Pick a lawn facing the old city's minarets before the sun goes down, and stay for dinner on one of the terraces.",
+          "tipBn": "সূর্যাস্তের আগে যান, পুরোনো শহরের মিনারগুলোর দিকে মুখ করা কোনো ঘাসের ঢালে বসুন, রাতের খাবারটা সারুন খোলা চত্বরের রেস্তোরাঁয়।",
+          "osm": "way/24745061"
+        },
+        {
+          "id": "al-muizz-street",
+          "name": "Al-Muizz Street",
+          "nameBn": "আল-মুইজ সড়ক",
+          "lat": 30.05338,
+          "lon": 31.26235,
+          "kind": "street",
+          "minutes": 90,
+          "tip": "Enter at Bab al-Futuh and walk south, so the tall domes of Qalawun's complex appear as you near the bazaar.",
+          "tipBn": "বাব আল-ফুতুহ ফটক দিয়ে ঢুকে দক্ষিণে হাঁটুন, তাহলে বাজারের কাছাকাছি এসে সামনে পড়বে কালাউন কমপ্লেক্সের উঁচু গম্বুজ।",
+          "osm": "way/28831547"
+        },
+        {
+          "id": "khan-el-khalili",
+          "name": "Khan el-Khalili",
+          "nameBn": "খান আল-খলিলি বাজার",
+          "lat": 30.04805,
+          "lon": 31.26122,
+          "kind": "market",
+          "minutes": 120,
+          "tip": "The lanes behind the main square have the copper, lamps and spices; open well below the first price you hear.",
+          "tipBn": "মূল চত্বরের পেছনের গলিগুলোতে মিলবে তামার জিনিস, লন্ঠন আর মসলা; প্রথম শোনা দামের অনেক নিচ থেকে দরদাম শুরু করুন।",
+          "osm": "way/34204980"
+        }
+      ]
+    }
+  ]
+}

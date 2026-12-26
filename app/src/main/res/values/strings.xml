@@ -319,6 +319,16 @@
     <string name="fees_total">Fees for the group: %1$s.</string>
     <string name="other_passports">Rules were not checked for %1$s, who has another passport.</string>
     <string name="passport_until">Passports must be valid until %1$s.</string>
+    <string name="closed_now">Closed to visitors</string>
+    <string name="advised_against">Advised against</string>
+    <string name="advice_title">Safety advice</string>
+    <string name="advice_all">The UK government advises against all travel to this country.</string>
+    <string name="advice_essential">The UK government advises against all but essential travel to this country.</string>
+    <string name="advice_parts_all">The UK government advises against all travel to parts of this country. Look at its map before you choose a place.</string>
+    <string name="advice_parts_essential">The UK government advises against all but essential travel to parts of this country. Look at its map before you choose a place.</string>
+    <string name="advice_none">The UK government does not advise against travelling here. Its page lists the usual risks.</string>
+    <string name="advice_about">Read on %1$s. It is written for British travellers and may have changed since.</string>
+    <string name="advice_open">Read the current advice</string>
 
     <!-- 06-trips -->
     <string name="plan_a_trip">Plan a trip</string>

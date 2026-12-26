@@ -1,0 +1,182 @@
+{
+  "id": "laos",
+  "iso": "LA",
+  "name": "Laos",
+  "nameBn": "লাওস",
+  "facts": {
+    "currency": "LAK",
+    "callingCode": "+856",
+    "plugs": "A, B, C, E, F",
+    "volts": "230 V",
+    "drivesOn": "right",
+    "emergency": [
+      {
+        "label": "Police",
+        "number": "1191",
+        "labelBn": "পুলিশ"
+      },
+      {
+        "label": "Ambulance",
+        "number": "1195",
+        "labelBn": "অ্যাম্বুলেন্স"
+      },
+      {
+        "label": "Fire",
+        "number": "1190",
+        "labelBn": "ফায়ার সার্ভিস"
+      },
+      {
+        "label": "Tourist police, Vientiane",
+        "number": "021 251 128",
+        "labelBn": "ট্যুরিস্ট পুলিশ, ভিয়েনতিয়েন"
+      }
+    ],
+    "mission": {
+      "name": "Embassy of Bangladesh, Hanoi (also covers Laos)",
+      "address": "Villa D-6b-05, Vuon Dao Compound, Subway 675 Lac Long Quan Str, Tay Ho Dist, Hanoi, Vietnam",
+      "phone": "+84 24 3771 6625",
+      "url": "https://hanoi.mofa.gov.bd/pages/static-pages/6952667f35ce18e1c05a993e"
+    },
+    "sources": [
+      {
+        "title": "GOV.UK travel advice: Laos, getting help",
+        "url": "https://www.gov.uk/foreign-travel-advice/laos/getting-help",
+        "checkedOn": "2026-12-26"
+      },
+      {
+        "title": "Embassy of Bangladesh, Hanoi: address and phone",
+        "url": "https://hanoi.mofa.gov.bd/pages/static-pages/6952667f35ce18e1c05a993e",
+        "checkedOn": "2026-12-26"
+      },
+      {
+        "title": "Lao News Agency (KPL): Bangladesh’s embassy to Laos is based in Hanoi",
+        "url": "https://kpl.gov.la/En/detail.aspx?id=93061",
+        "checkedOn": "2026-12-26"
+      },
+      {
+        "title": "GOV.UK travel advice: Laos, safety and security (dress codes and vapes)",
+        "url": "https://www.gov.uk/foreign-travel-advice/laos/safety-and-security",
+        "checkedOn": "2026-12-26"
+      }
+    ]
+  },
+  "guides": [
+    {
+      "id": "luang-prabang",
+      "name": "Luang Prabang",
+      "nameBn": "লুয়াং প্রাবাং",
+      "lat": 19.8856,
+      "lon": 102.1347,
+      "zone": "Asia/Vientiane",
+      "airport": "LPQ",
+      "themes": [
+        "culture",
+        "nature",
+        "food"
+      ],
+      "days": 3,
+      "tagline": "Golden temples & turquoise falls",
+      "taglineBn": "সোনালি মন্দির আর ফিরোজা রঙের ঝরনা",
+      "season": "November to February, the cool, dry part of the year",
+      "seasonBn": "নভেম্বর থেকে ফেব্রুয়ারি, বছরের ঠান্ডা ও শুষ্ক সময়",
+      "bestMonths": [
+        11,
+        12,
+        1,
+        2
+      ],
+      "food": "crisp river weed with sesame, grilled Mekong fish and sticky rice.",
+      "foodBn": "তিল দেওয়া মচমচে নদীর শেওলা, মেকংয়ের গ্রিল করা মাছ আর আঠালো ভাত।",
+      "halal": "Halal kitchens are few; ask at the town’s handful of Indian restaurants, or choose fish and vegetarian dishes.",
+      "halalBn": "হালাল রেস্তোরাঁ হাতে গোনা; শহরের কয়েকটি ভারতীয় রেস্তোরাঁয় জিজ্ঞেস করে দেখুন, নইলে মাছ বা নিরামিষ বেছে নিন।",
+      "note": "Cover your shoulders and knees at temples, and change out of swimwear before you leave the waterfalls. Vapes are illegal in Laos.",
+      "noteBn": "মন্দিরে কাঁধ ও হাঁটু ঢাকা পোশাক পরুন, আর ঝরনা থেকে বেরোনোর আগে সাঁতারের পোশাক বদলে নিন। লাওসে ভেপ বেআইনি।",
+      "places": [
+        {
+          "id": "royal-palace-museum",
+          "name": "Royal Palace Museum",
+          "nameBn": "রয়্যাল প্যালেস মিউজিয়াম",
+          "lat": 19.89225,
+          "lon": 102.13556,
+          "kind": "museum",
+          "minutes": 75,
+          "tip": "Shoes, bags and cameras stay in the lockers, so wear slip-ons and dress modestly before you join the line.",
+          "tipBn": "জুতা, ব্যাগ আর ক্যামেরা লকারে রেখে ঢুকতে হয়; তাই সহজে খোলা যায় এমন জুতা আর শালীন পোশাক পরে লাইনে দাঁড়ান।",
+          "osm": "way/203194601"
+        },
+        {
+          "id": "wat-xieng-thong",
+          "name": "Wat Xieng Thong",
+          "nameBn": "ওয়াট শিয়েং থং",
+          "lat": 19.89746,
+          "lon": 102.14316,
+          "kind": "temple",
+          "minutes": 60,
+          "tip": "Walk round to the back wall for the Tree of Life mosaic, which glitters most when the afternoon sun reaches it.",
+          "tipBn": "ঘুরে পেছনের দেয়ালে যান ‘জীবনবৃক্ষ’ মোজাইক দেখতে; বিকেলের রোদ পড়লে সেটি সবচেয়ে বেশি ঝিলমিল করে।",
+          "osm": "way/272647001"
+        },
+        {
+          "id": "mount-phousi",
+          "name": "Mount Phousi",
+          "nameBn": "ফুসি পাহাড়",
+          "lat": 19.89024,
+          "lon": 102.13695,
+          "kind": "viewpoint",
+          "minutes": 75,
+          "tip": "Climb the 300-odd steps well before sunset to find a place, or come at sunrise and share the top with only a few.",
+          "tipBn": "শ তিনেক সিঁড়ি বেয়ে সূর্যাস্তের বেশ আগেই উঠে জায়গা নিন, কিংবা ভোরে আসুন; তখন চূড়ায় মানুষ থাকে হাতে গোনা।",
+          "osm": "node/2616613656"
+        },
+        {
+          "id": "traditional-arts-and-ethnology-centre",
+          "name": "Traditional Arts and Ethnology Centre",
+          "nameBn": "ট্র্যাডিশনাল আর্টস অ্যান্ড এথনোলজি সেন্টার",
+          "lat": 19.88862,
+          "lon": 102.13531,
+          "kind": "museum",
+          "minutes": 60,
+          "tip": "Ask for the children’s treasure hunt as you go in, and buy textiles in its shop, where half of each sale goes to the makers.",
+          "tipBn": "ঢোকার সময় বাচ্চাদের গুপ্তধন খোঁজার খেলাটি চেয়ে নিন; কাপড় কিনতে চাইলে এখানকার দোকান থেকেই কিনুন, দামের অর্ধেক পান কারিগরেরা।",
+          "osm": "way/374819318"
+        },
+        {
+          "id": "kuang-si-falls",
+          "name": "Kuang Si Falls",
+          "nameBn": "কুয়াং সি ঝরনা",
+          "lat": 19.74993,
+          "lon": 101.99217,
+          "kind": "waterfall",
+          "minutes": 180,
+          "tip": "Swim only in the marked pools, and stop at the bear rescue centre near the entrance on your way up.",
+          "tipBn": "শুধু চিহ্ন দেওয়া কুণ্ডগুলোতেই সাঁতার কাটুন; ওপরে ওঠার পথে ফটকের কাছে উদ্ধার করা ভালুকের আশ্রয়কেন্দ্রটাও দেখে নিন।",
+          "osm": "way/1347235970"
+        },
+        {
+          "id": "night-market",
+          "name": "Luang Prabang Night Market",
+          "nameBn": "লুয়াং প্রাবাং নাইট মার্কেট",
+          "lat": 19.8904,
+          "lon": 102.13517,
+          "kind": "market",
+          "minutes": 75,
+          "tip": "Buy from sellers who are still stitching as you browse, smile while you bargain, and keep your voice as low as theirs.",
+          "tipBn": "যে বিক্রেতা বসে বসে সেলাই করছেন, তাঁর কাছ থেকেই কিনুন; হাসিমুখে দরদাম করুন, কথা বলুন তাঁদের মতোই নিচু গলায়।",
+          "osm": "way/203194598"
+        },
+        {
+          "id": "pak-ou-caves",
+          "name": "Pak Ou Caves",
+          "nameBn": "পাক ওউ গুহা",
+          "lat": 20.04907,
+          "lon": 102.21097,
+          "kind": "temple",
+          "minutes": 180,
+          "tip": "Take a torch for the dark upper cave, and go at least one way by slow boat to watch village life along the Mekong.",
+          "tipBn": "ওপরের অন্ধকার গুহার জন্য টর্চ নিন; অন্তত এক দিকের পথ ধীরগতির নৌকায় যান, মেকংয়ের পাড়ের গ্রামজীবন দেখতে পাবেন।",
+          "osm": "node/325953214"
+        }
+      ]
+    }
+  ]
+}

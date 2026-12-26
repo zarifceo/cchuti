@@ -1,0 +1,1245 @@
+{
+  "id": "bangladesh",
+  "iso": "BD",
+  "name": "Bangladesh",
+  "nameBn": "বাংলাদেশ",
+  "facts": {
+    "currency": "BDT",
+    "callingCode": "+880",
+    "plugs": "A, C, D, G",
+    "volts": "220 V",
+    "drivesOn": "left",
+    "emergency": [
+      {
+        "label": "Police, fire, ambulance",
+        "number": "999",
+        "labelBn": "পুলিশ, ফায়ার সার্ভিস, অ্যাম্বুলেন্স"
+      },
+      {
+        "label": "Tourist Police",
+        "number": "01320 222222",
+        "labelBn": "ট্যুরিস্ট পুলিশ"
+      },
+      {
+        "label": "Coast Guard",
+        "number": "16111",
+        "labelBn": "কোস্টগার্ড"
+      },
+      {
+        "label": "Women and children helpline",
+        "number": "109",
+        "labelBn": "নারী ও শিশু সহায়তা"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Bangladesh National Portal: national helplines",
+        "url": "https://bangladesh.gov.bd",
+        "checkedOn": "2026-12-26"
+      },
+      {
+        "title": "Tourist Police Bangladesh: helpline",
+        "url": "https://touristpolice.gov.bd/pages/static-pages/6922dc13933eb65569e0e4c1",
+        "checkedOn": "2026-12-26"
+      },
+      {
+        "title": "GOV.UK travel advice: Bangladesh, getting help",
+        "url": "https://www.gov.uk/foreign-travel-advice/bangladesh/getting-help",
+        "checkedOn": "2026-12-26"
+      },
+      {
+        "title": "Environment Ministry: rules for visiting Saint Martin’s Island (22 October 2025)",
+        "url": "https://moefcc.gov.bd/pages/notices/6940368135ce18e1c0584499",
+        "checkedOn": "2026-12-26"
+      },
+      {
+        "title": "Environment Ministry: press release on the 2026–27 Saint Martin season (12 October 2026)",
+        "url": "https://moef.gov.bd/pages/press-briefings/6acd1dc7e15f56481485b15d",
+        "checkedOn": "2026-12-26"
+      },
+      {
+        "title": "Environment Ministry: guideline on Saint Martin’s environment and tourism (2023)",
+        "url": "https://moef.gov.bd/pages/static-pages/6940329b35ce18e1c055f3d8",
+        "checkedOn": "2026-12-26"
+      },
+      {
+        "title": "Official Saint Martin travel pass portal",
+        "url": "https://www.travelpass.gov.bd/",
+        "checkedOn": "2026-12-26"
+      },
+      {
+        "title": "Bandarban district administration: ban on travel to Ruma, Thanchi and Rowangchhari (19 December 2026)",
+        "url": "https://bandarban.gov.bd/pages/notices/6b26274ecc3205c8cbb7b57f",
+        "checkedOn": "2026-12-26"
+      },
+      {
+        "title": "Bandarban district administration: public notice on Chimbuk and nearby spots (10 December 2026)",
+        "url": "https://bandarban.gov.bd/pages/notices/6b1b7913e79943b17e86341b",
+        "checkedOn": "2026-12-26"
+      },
+      {
+        "title": "Bandarban district administration: travel guide",
+        "url": "https://bandarban.gov.bd/pages/static-pages/699128e7516a96d4de406501",
+        "checkedOn": "2026-12-26"
+      },
+      {
+        "title": "Rangamati district administration: Sajek closed to visitors (21 October 2026)",
+        "url": "https://rangamati.gov.bd/pages/notices/6ad8ccc35703c40cec820f64",
+        "checkedOn": "2026-12-26"
+      },
+      {
+        "title": "Rangamati district administration: permission for foreign visitors",
+        "url": "https://foreigner.rangamati.gov.bd/home",
+        "checkedOn": "2026-12-26"
+      },
+      {
+        "title": "Forest Department: Sundarbans dos and don’ts for visitors",
+        "url": "https://sundarbantourism.bforest.gov.bd/en/content/page/eco-tourism-dos-and-donts",
+        "checkedOn": "2026-12-26"
+      },
+      {
+        "title": "Sundarban West Forest Division: June to August closure",
+        "url": "https://forestwest.khulna.gov.bd/pages/news/6980d95bc4774958d7c5fc84",
+        "checkedOn": "2026-12-26"
+      },
+      {
+        "title": "Tourist Police, Sylhet Region: flood closure of tourist spots",
+        "url": "https://sylreg.touristpolice.gov.bd/pages/news/6922d8e5933eb65569dfb00d",
+        "checkedOn": "2026-12-26"
+      },
+      {
+        "title": "Mains electricity by country",
+        "url": "https://en.wikipedia.org/wiki/Mains_electricity_by_country",
+        "checkedOn": "2026-12-26"
+      }
+    ]
+  },
+  "guides": [
+    {
+      "id": "dhaka",
+      "name": "Dhaka",
+      "nameBn": "ঢাকা",
+      "lat": 23.764,
+      "lon": 90.389,
+      "zone": "Asia/Dhaka",
+      "airport": "DAC",
+      "themes": [
+        "city",
+        "culture",
+        "food"
+      ],
+      "days": 3,
+      "tagline": "Mughal forts & Old Dhaka biryani",
+      "taglineBn": "মোগল দুর্গ আর পুরান ঢাকার বিরিয়ানি",
+      "season": "November to February for cooler, drier walks",
+      "seasonBn": "নভেম্বর থেকে ফেব্রুয়ারির শুকনো, আরামদায়ক দিনে",
+      "bestMonths": [
+        11,
+        12,
+        1,
+        2
+      ],
+      "food": "kacchi biryani with a cold glass of borhani in Old Dhaka.",
+      "foodBn": "পুরান ঢাকার কাচ্চি বিরিয়ানি, সঙ্গে এক গ্লাস ঠান্ডা বোরহানি।",
+      "places": [
+        {
+          "id": "lalbagh-fort",
+          "name": "Lalbagh Fort",
+          "nameBn": "লালবাগ কেল্লা",
+          "lat": 23.71884,
+          "lon": 90.38815,
+          "kind": "fort",
+          "minutes": 75,
+          "tip": "See Pari Bibi’s tomb and the old hammam first, then rest on the lawns; check the weekly closing day before you go.",
+          "tipBn": "আগে পরীবিবির সমাধি আর পুরোনো হাম্মামখানা দেখুন, পরে বাগানে জিরিয়ে নিন; বেরোনোর আগে সাপ্তাহিক ছুটির দিনটা জেনে নিন।",
+          "osm": "relation/8665449"
+        },
+        {
+          "id": "ahsan-manzil",
+          "name": "Ahsan Manzil",
+          "nameBn": "আহসান মঞ্জিল",
+          "lat": 23.70848,
+          "lon": 90.4056,
+          "kind": "palace",
+          "minutes": 75,
+          "tip": "Photograph the pink palace from the lawn below its grand stairs, then walk to Sadarghat to watch the launches load.",
+          "tipBn": "বড় সিঁড়ির নিচের লন থেকে গোলাপি প্রাসাদের ছবি তুলুন, তারপর হেঁটে সদরঘাটে গিয়ে লঞ্চে যাত্রী আর মালপত্র ওঠার ব্যস্ততা দেখুন।",
+          "osm": "relation/8665455"
+        },
+        {
+          "id": "nazira-bazar",
+          "name": "Nazira Bazar",
+          "nameBn": "নাজিরাবাজার",
+          "lat": 23.71916,
+          "lon": 90.40739,
+          "kind": "street",
+          "minutes": 75,
+          "tip": "Come hungry after dark for biryani, kebabs and bakarkhani, and order small plates so you can try several shops.",
+          "tipBn": "সন্ধ্যার পর খালি পেটে আসুন; বিরিয়ানি, কাবাব আর বাকরখানি অল্প অল্প করে নিলে কয়েকটা দোকানের স্বাদ নেওয়া যায়।",
+          "osm": "node/9087435013"
+        },
+        {
+          "id": "liberation-war-museum",
+          "name": "Liberation War Museum",
+          "nameBn": "মুক্তিযুদ্ধ জাদুঘর",
+          "lat": 23.77556,
+          "lon": 90.36943,
+          "kind": "museum",
+          "minutes": 120,
+          "tip": "Carry as little as you can and follow the four galleries in number order, as they tell the story of 1971 in steps.",
+          "tipBn": "সঙ্গে জিনিসপত্র যত কম রাখবেন তত ভালো; চারটি গ্যালারি নম্বর ধরে ঘুরলে ১৯৭১-এর কাহিনি ধাপে ধাপে বোঝা যায়।",
+          "osm": "way/478326295"
+        },
+        {
+          "id": "national-parliament-house",
+          "name": "National Parliament House",
+          "nameBn": "জাতীয় সংসদ ভবন",
+          "lat": 23.76229,
+          "lon": 90.37855,
+          "kind": "landmark",
+          "minutes": 45,
+          "tip": "See Louis Kahn’s building from Manik Mia Avenue in late light; going inside needs permission from the Parliament Secretariat.",
+          "tipBn": "বিকেলের আলোয় মানিক মিয়া অ্যাভিনিউ থেকে লুই আই কানের নকশা করা ভবনটি দেখুন; ভেতরে ঢুকতে সংসদ সচিবালয়ের অনুমতি লাগে।",
+          "osm": "way/24448328"
+        },
+        {
+          "id": "hatirjheel",
+          "name": "Hatirjheel",
+          "nameBn": "হাতিরঝিল",
+          "lat": 23.76363,
+          "lon": 90.41084,
+          "kind": "lake",
+          "minutes": 90,
+          "tip": "Walk a stretch of the lakeside path once the bridge lights come on, and add a water taxi ride if the boats are running.",
+          "tipBn": "সেতুর আলো জ্বলে উঠলে লেকের পাড় ধরে খানিকটা হাঁটুন; ওয়াটার ট্যাক্সি চালু থাকলে একবার চড়েও নিন।",
+          "osm": "way/315929350"
+        },
+        {
+          "id": "sonargaon-folk-art-museum",
+          "name": "Sonargaon Folk Art Museum",
+          "nameBn": "সোনারগাঁ লোক ও কারুশিল্প জাদুঘর",
+          "lat": 23.64916,
+          "lon": 90.60017,
+          "kind": "museum",
+          "minutes": 120,
+          "tip": "The restored Boro Sardar Bari mansion stands by the pond; leave time for the jamdani and wooden crafts sold on the grounds.",
+          "tipBn": "দিঘির ধারেই সংস্কার করা বড় সর্দারবাড়ি; চত্বরের দোকানে জামদানি আর কাঠের কারুপণ্য দেখার জন্যও হাতে সময় রাখুন।",
+          "osm": "way/658081795"
+        },
+        {
+          "id": "panam-city",
+          "name": "Panam City",
+          "nameBn": "পানাম নগর",
+          "lat": 23.65602,
+          "lon": 90.60414,
+          "kind": "ruins",
+          "minutes": 75,
+          "tip": "Come early on a working day for photos of an empty street, and stay off the upper floors, as the old houses are fragile.",
+          "tipBn": "ফাঁকা রাস্তার ছবি চাইলে ছুটির দিন এড়িয়ে সকাল সকাল আসুন; পুরোনো বাড়িগুলো নড়বড়ে, তাই ওপরতলায় উঠবেন না।",
+          "osm": "way/1272650741"
+        }
+      ]
+    },
+    {
+      "id": "coxs-bazar",
+      "name": "Cox's Bazar",
+      "nameBn": "কক্সবাজার",
+      "lat": 21.435,
+      "lon": 91.98,
+      "zone": "Asia/Dhaka",
+      "airport": "CXB",
+      "themes": [
+        "beach",
+        "family",
+        "food"
+      ],
+      "days": 3,
+      "tagline": "Long sands, seafood & the Marine Drive",
+      "taglineBn": "লম্বা সৈকত, সাগরের মাছ আর মেরিন ড্রাইভ",
+      "season": "November to March for dry days and a calmer sea",
+      "seasonBn": "নভেম্বর থেকে মার্চ, তখন বৃষ্টি কম, সাগরও শান্ত",
+      "bestMonths": [
+        11,
+        12,
+        1,
+        2,
+        3
+      ],
+      "food": "fried rupchanda, crisp loitta fish and dried-fish bhorta with hot rice.",
+      "foodBn": "রূপচাঁদা ভাজা, মচমচে লইট্টা ফ্রাই আর গরম ভাতে শুঁটকি ভর্তা।",
+      "places": [
+        {
+          "id": "laboni-beach",
+          "name": "Laboni Beach",
+          "nameBn": "লাবণী সৈকত",
+          "lat": 21.42807,
+          "lon": 91.97053,
+          "kind": "beach",
+          "minutes": 120,
+          "tip": "Ask which stretch has lifeguards on duty before you swim, and stay out of the sea while the tide is going out.",
+          "tipBn": "নামার আগে জেনে নিন সৈকতের কোন অংশে লাইফগার্ড আছে, আর ভাটার সময় সাগরে নামবেন না।",
+          "osm": "node/7134888888"
+        },
+        {
+          "id": "burmese-market",
+          "name": "Burmese Market",
+          "nameBn": "বার্মিজ মার্কেট",
+          "lat": 21.44233,
+          "lon": 91.98062,
+          "kind": "market",
+          "minutes": 60,
+          "tip": "Compare a few shops before buying Rakhine handloom, pickles or sandals, and leave anything made of coral on the shelf.",
+          "tipBn": "রাখাইন তাঁতের কাপড়, আচার বা স্যান্ডেল কেনার আগে কয়েকটা দোকানে দর মেলান; প্রবালের তৈরি কিছু কিনবেন না।",
+          "osm": "way/163640015"
+        },
+        {
+          "id": "poushee-restaurant",
+          "name": "Poushee Restaurant",
+          "nameBn": "পউষী রেস্টুরেন্ট",
+          "lat": 21.44268,
+          "lon": 91.97047,
+          "kind": "cafe",
+          "minutes": 60,
+          "tip": "Order the mixed bhorta platter with plain rice, and ask how fish is priced by weight before choosing one.",
+          "tipBn": "সাদা ভাতের সঙ্গে নানা পদের ভর্তার থালা নিন; মাছ বাছার আগে ওজন ধরে দাম কত, জেনে নিন।",
+          "osm": "node/4544141189"
+        },
+        {
+          "id": "himchari",
+          "name": "Himchari",
+          "nameBn": "হিমছড়ি",
+          "lat": 21.35506,
+          "lon": 92.02572,
+          "kind": "viewpoint",
+          "minutes": 75,
+          "tip": "Climb the steps for a view over the sea and Marine Drive; the small waterfall runs strongest during the rains.",
+          "tipBn": "সিঁড়ি বেয়ে চূড়ায় উঠলে সাগর আর মেরিন ড্রাইভ একসঙ্গে দেখা যায়; ছোট ঝরনাটিতে পানি বেশি থাকে বর্ষায়।",
+          "osm": "node/2831144466"
+        },
+        {
+          "id": "inani-beach",
+          "name": "Inani Beach",
+          "nameBn": "ইনানী সৈকত",
+          "lat": 21.22707,
+          "lon": 92.05035,
+          "kind": "beach",
+          "minutes": 90,
+          "tip": "Check the tide and come at low water, when the rocks Inani is known for rise out of the sand.",
+          "tipBn": "জোয়ার-ভাটার সময় দেখে ভাটায় আসুন; পানি নামলে তবেই বালুর ওপর জেগে ওঠে ইনানীর চেনা পাথরগুলো।",
+          "osm": "node/11607141769"
+        },
+        {
+          "id": "patuartek-beach",
+          "name": "Patuartek Beach",
+          "nameBn": "পাটুয়ারটেক সৈকত",
+          "lat": 21.18446,
+          "lon": 92.05104,
+          "kind": "beach",
+          "minutes": 75,
+          "tip": "Break the drive here for thinner crowds and a clear sunset, then start back to town before it is fully dark.",
+          "tipBn": "ভিড় এড়িয়ে খোলা আকাশে সূর্যাস্ত দেখতে এখানে থামুন, তবে পুরো অন্ধকার নামার আগেই শহরের পথ ধরুন।",
+          "osm": "node/11607141764"
+        },
+        {
+          "id": "adinath-temple",
+          "name": "Adinath Temple, Maheshkhali",
+          "nameBn": "আদিনাথ মন্দির, মহেশখালী",
+          "lat": 21.52842,
+          "lon": 91.97499,
+          "kind": "temple",
+          "minutes": 150,
+          "tip": "Cross to Maheshkhali with a life jacket on, then take the hill steps slowly for a view across the island.",
+          "tipBn": "লাইফ জ্যাকেট পরে মহেশখালী পার হন, তারপর ধীরে ধীরে পাহাড়ের সিঁড়ি বেয়ে উঠুন; ওপর থেকে দ্বীপটা দেখা যায়।",
+          "osm": "way/866399046"
+        },
+        {
+          "id": "ramu-buddha",
+          "name": "Ramu 100-foot Buddha",
+          "nameBn": "রামুর ১০০ ফুট বুদ্ধমূর্তি",
+          "lat": 21.44786,
+          "lon": 92.09319,
+          "kind": "temple",
+          "minutes": 60,
+          "tip": "Take off your shoes at the platform and speak softly; people here can point you to the older monasteries in Ramu town.",
+          "tipBn": "চাতালে ওঠার আগে জুতা খুলুন, কথা বলুন নিচু স্বরে; রামু শহরের পুরোনো বিহারগুলোর পথ এখানেই জেনে নিতে পারেন।",
+          "osm": "way/830652555"
+        }
+      ]
+    },
+    {
+      "id": "saint-martin",
+      "name": "Saint Martin's Island",
+      "nameBn": "সেন্ট মার্টিন",
+      "lat": 20.627,
+      "lon": 92.322,
+      "zone": "Asia/Dhaka",
+      "airport": "CXB",
+      "themes": [
+        "beach",
+        "nature",
+        "romance"
+      ],
+      "days": 2,
+      "tagline": "Coral shore, coconut palms & clear water",
+      "taglineBn": "প্রবাল, নারকেলগাছ আর স্বচ্ছ নীল পানি",
+      "season": "December and January, inside the official visitor season",
+      "seasonBn": "ডিসেম্বর আর জানুয়ারি, সরকারের ঘোষিত ভ্রমণ মৌসুমের ভেতরে",
+      "bestMonths": [
+        12,
+        1
+      ],
+      "food": "fish straight off the boats, fried or grilled, with a green coconut.",
+      "foodBn": "ট্রলার থেকে নামা টাটকা মাছ ভাজা বা গ্রিল, সঙ্গে কচি ডাব।",
+      "note": "Go only in the season the Environment Ministry announces, on an approved ship, with an online ticket that carries your travel pass and QR code. Visitor numbers are capped each day and the ministry decides in which months you may stay overnight, so check travelpass.gov.bd before booking. Lights, loud music and barbecues on the beach at night, motorbikes on the sand, and taking coral, shells or keya fruit are banned.",
+      "noteBn": "পরিবেশ মন্ত্রণালয়ের ঘোষিত মৌসুমেই কেবল যাওয়া যায়, সেটাও অনুমোদিত জাহাজে; অনলাইনে কাটা টিকিটে ট্রাভেল পাস আর কিউআর কোড থাকতে হবে। দিনে কতজন যেতে পারবেন আর কোন মাসে রাতে থাকা যাবে, তা মন্ত্রণালয় ঠিক করে; তাই টিকিট কাটার আগে travelpass.gov.bd দেখে নিন। রাতে সৈকতে আলো জ্বালানো, উচ্চ শব্দ ও বারবিকিউ, বালুতে মোটরসাইকেল চালানো এবং প্রবাল, শামুক-ঝিনুক বা কেয়া ফল নেওয়া নিষেধ।",
+      "places": [
+        {
+          "id": "saint-martin-bazar",
+          "name": "Saint Martin Bazar",
+          "nameBn": "সেন্ট মার্টিন বাজার",
+          "lat": 20.63324,
+          "lon": 92.32479,
+          "kind": "market",
+          "minutes": 60,
+          "tip": "Eat a fish lunch here soon after the ship docks, and fill your own flask so you buy no plastic bottles on the island.",
+          "tipBn": "জাহাজ থেকে নেমে দুপুরে এখানেই মাছ-ভাত খেয়ে নিন; নিজের ফ্লাস্কে পানি ভরে নিন, যাতে দ্বীপে প্লাস্টিকের বোতল কিনতে না হয়।",
+          "osm": "node/9226902903"
+        },
+        {
+          "id": "north-beach",
+          "name": "North Beach",
+          "nameBn": "উত্তর সৈকত",
+          "lat": 20.63368,
+          "lon": 92.3185,
+          "kind": "beach",
+          "minutes": 120,
+          "tip": "Ask a local about the currents before you swim, stay close to the shore, and never let children go in alone.",
+          "tipBn": "নামার আগে স্থানীয় কাউকে স্রোতের কথা জিজ্ঞেস করুন, তীরের কাছেই থাকুন, আর বাচ্চাদের একা পানিতে নামতে দেবেন না।",
+          "osm": "way/160442591"
+        },
+        {
+          "id": "lighthouse",
+          "name": "Saint Martin Lighthouse",
+          "nameBn": "সেন্ট মার্টিন বাতিঘর",
+          "lat": 20.63271,
+          "lon": 92.32007,
+          "kind": "tower",
+          "minutes": 30,
+          "tip": "Make this your group’s meeting point, since the lanes look alike after sunset, and keep torches off near the beach.",
+          "tipBn": "সন্ধ্যার পর গলিগুলো একই রকম লাগে, তাই দল বেঁধে গেলে এটাকেই মিলনস্থল করুন; সৈকতের কাছে টর্চ জ্বালাবেন না।",
+          "osm": "way/1081060650"
+        },
+        {
+          "id": "village-road",
+          "name": "Village road by bicycle",
+          "nameBn": "সাইকেলে গ্রামের পথ",
+          "lat": 20.63321,
+          "lon": 92.32235,
+          "kind": "activity",
+          "minutes": 90,
+          "tip": "Hire a bicycle near the bazar and stay on the village road, because cycles are not allowed on the sand.",
+          "tipBn": "বাজারের কাছ থেকে সাইকেল ভাড়া নিয়ে গ্রামের রাস্তা ধরেই চালান; সৈকতের বালুতে সাইকেল চালানো নিষেধ।",
+          "osm": "way/113156503"
+        },
+        {
+          "id": "west-beach",
+          "name": "West Beach",
+          "nameBn": "পশ্চিম সৈকত",
+          "lat": 20.62544,
+          "lon": 92.31839,
+          "kind": "beach",
+          "minutes": 120,
+          "tip": "Walk here for sunset, step on sand rather than coral or mossy rock, and leave shells and keya fruit where they are.",
+          "tipBn": "সূর্যাস্ত দেখতে হেঁটে আসুন; প্রবাল বা শেওলা-ধরা পাথরে নয়, পা ফেলুন বালুতে, আর ঝিনুক বা কেয়া ফল তুলবেন না।",
+          "osm": "way/160610925"
+        }
+      ]
+    },
+    {
+      "id": "sylhet",
+      "name": "Sylhet",
+      "nameBn": "সিলেট",
+      "lat": 24.895,
+      "lon": 91.869,
+      "zone": "Asia/Dhaka",
+      "airport": "ZYL",
+      "themes": [
+        "nature",
+        "faith",
+        "adventure"
+      ],
+      "days": 3,
+      "tagline": "Shrines, a swamp forest & hill rivers",
+      "taglineBn": "মাজার, জলাবন আর পাহাড়ি নদী",
+      "season": "September to November, when rivers are full and floods ease",
+      "seasonBn": "সেপ্টেম্বর থেকে নভেম্বর; নদী ভরা থাকে, বন্যার ভয়ও কমে আসে",
+      "bestMonths": [
+        9,
+        10,
+        11
+      ],
+      "food": "beef cooked with satkora, the local citrus, and a spread of bhortas.",
+      "foodBn": "সাতকরা দিয়ে গরুর মাংস আর টেবিলভর্তি নানা পদের ভর্তা।",
+      "note": "When rivers flood, the local administration closes Jaflong, Ratargul and Bichnakandi to visitors. In the monsoon, check with the Gowainghat Upazila administration or the Tourist Police before you leave the city.",
+      "noteBn": "নদীতে বন্যা দেখা দিলে স্থানীয় প্রশাসন জাফলং, রাতারগুল আর বিছনাকান্দি পর্যটকদের জন্য বন্ধ করে দেয়। বর্ষাকালে শহর থেকে রওনা হওয়ার আগে গোয়াইনঘাট উপজেলা প্রশাসন বা ট্যুরিস্ট পুলিশের কাছে খোঁজ নিন।",
+      "places": [
+        {
+          "id": "shah-jalal-shrine",
+          "name": "Shrine of Shah Jalal",
+          "nameBn": "হজরত শাহজালাল (রহ.)-এর মাজার",
+          "lat": 24.90219,
+          "lon": 91.86637,
+          "kind": "mosque",
+          "minutes": 60,
+          "tip": "Dress modestly and leave your shoes where asked, then see the pond of gozar fish and the flock of jalali pigeons.",
+          "tipBn": "শালীন পোশাকে যান, জুতা রাখুন নির্ধারিত জায়গায়; তারপর দেখুন পুকুরের গজার মাছ আর জালালি কবুতরের ঝাঁক।",
+          "osm": "node/765894619"
+        },
+        {
+          "id": "panshi-restaurant",
+          "name": "Panshi Restaurant",
+          "nameBn": "পানসী রেস্টুরেন্ট",
+          "lat": 24.8944,
+          "lon": 91.86757,
+          "kind": "cafe",
+          "minutes": 60,
+          "tip": "Lunch gets crowded, so come a little early and fill the table with small bowls of bhorta to share.",
+          "tipBn": "দুপুরে খুব ভিড় হয়, তাই একটু আগেভাগে আসুন; ছোট ছোট বাটিতে নানা পদের ভর্তা নিয়ে সবাই ভাগ করে খান।",
+          "osm": "node/3720250374"
+        },
+        {
+          "id": "keane-bridge",
+          "name": "Keane Bridge",
+          "nameBn": "কিনব্রিজ",
+          "lat": 24.88742,
+          "lon": 91.86809,
+          "kind": "bridge",
+          "minutes": 45,
+          "tip": "Cross on foot towards sunset, then stop by Ali Amjad’s clock tower and the Surma riverside next to it.",
+          "tipBn": "সূর্যাস্তের আগে হেঁটে সেতু পার হন, তারপর পাশের আলী আমজদের ঘড়িঘর আর সুরমার পাড়ে খানিকটা সময় কাটান।",
+          "osm": "way/280833529"
+        },
+        {
+          "id": "shah-paran-shrine",
+          "name": "Shrine of Shah Paran",
+          "nameBn": "হজরত শাহপরান (রহ.)-এর মাজার",
+          "lat": 24.90677,
+          "lon": 91.93466,
+          "kind": "mosque",
+          "minutes": 45,
+          "tip": "Stop here on the Tamabil road before the river trips, and take the hill steps slowly with older relatives.",
+          "tipBn": "নদী দেখতে যাওয়ার পথে তামাবিল সড়কের পাশেই পড়ে, তাই আগে এখানে থামুন; টিলার সিঁড়িতে বয়স্কদের নিয়ে ধীরে উঠুন।",
+          "osm": "way/1287950182"
+        },
+        {
+          "id": "lalakhal",
+          "name": "Lalakhal",
+          "nameBn": "লালাখাল",
+          "lat": 25.11653,
+          "lon": 92.18419,
+          "kind": "nature",
+          "minutes": 120,
+          "tip": "Hire one boat from Sarighat for the whole group, and go in winter to see the river at its clearest blue-green.",
+          "tipBn": "দলের সবাই মিলে সারিঘাট থেকে একটা নৌকা নিন; নদীর স্বচ্ছ নীলচে সবুজ পানি সবচেয়ে ভালো দেখা যায় শীতে।",
+          "osm": "node/7934373785"
+        },
+        {
+          "id": "jaflong",
+          "name": "Jaflong",
+          "nameBn": "জাফলং",
+          "lat": 25.17297,
+          "lon": 92.02029,
+          "kind": "nature",
+          "minutes": 120,
+          "tip": "The border is only steps away across the riverbed, so stay on the Bangladesh side and keep children out of the current.",
+          "tipBn": "পাথুরে নদীর কয়েক কদম ওপারেই সীমান্ত, তাই বাংলাদেশ অংশেই থাকুন; বাচ্চাদের স্রোতের পানিতে নামতে দেবেন না।",
+          "osm": "node/5379578776"
+        },
+        {
+          "id": "ratargul",
+          "name": "Ratargul Swamp Forest",
+          "nameBn": "রাতারগুল জলাবন",
+          "lat": 25.01211,
+          "lon": 91.92293,
+          "kind": "nature",
+          "minutes": 150,
+          "tip": "Come during or just after the rains to float between the trees, and keep hands off low branches, where snakes rest.",
+          "tipBn": "বর্ষায় বা তার ঠিক পরে আসুন, তখন গাছের ফাঁকে ফাঁকে নৌকা চলে; নিচু ডালে হাত দেবেন না, সাপ থাকতে পারে।",
+          "osm": "way/449462135"
+        },
+        {
+          "id": "bichnakandi",
+          "name": "Bichnakandi",
+          "nameBn": "বিছনাকান্দি",
+          "lat": 25.16724,
+          "lon": 91.89014,
+          "kind": "nature",
+          "minutes": 150,
+          "tip": "Take a boat from Hadarpar, wear sandals that grip wet stone, and turn back at once if the water starts rising.",
+          "tipBn": "হাদারপাড় থেকে নৌকা নিন, পরুন ভেজা পাথরে পিছলায় না এমন স্যান্ডেল; পানি বাড়তে দেখলে দেরি না করে ফিরে আসুন।",
+          "osm": "node/14111587495"
+        }
+      ]
+    },
+    {
+      "id": "sreemangal",
+      "name": "Sreemangal",
+      "nameBn": "শ্রীমঙ্গল",
+      "lat": 24.3065,
+      "lon": 91.7296,
+      "zone": "Asia/Dhaka",
+      "themes": [
+        "nature",
+        "wildlife",
+        "food"
+      ],
+      "days": 2,
+      "tagline": "Tea gardens, gibbons & wetland birds",
+      "taglineBn": "চা-বাগান, উল্লুক আর বিলের পাখি",
+      "season": "October to March for dry trails and winter birds",
+      "seasonBn": "অক্টোবর থেকে মার্চ, শুকনো বনপথ আর শীতের পাখির মৌসুমে",
+      "bestMonths": [
+        10,
+        11,
+        12,
+        1,
+        2,
+        3
+      ],
+      "food": "seven-layer tea, and pineapple from the nearby hills.",
+      "foodBn": "সাত রঙের চা আর আশপাশের টিলার আনারস।",
+      "places": [
+        {
+          "id": "lawachara-national-park",
+          "name": "Lawachara National Park",
+          "nameBn": "লাউয়াছড়া জাতীয় উদ্যান",
+          "lat": 24.32923,
+          "lon": 91.78793,
+          "kind": "nature",
+          "minutes": 180,
+          "tip": "Go in early with a local guide and listen for hoolock gibbons, whose calls carry from the treetops in the morning.",
+          "tipBn": "স্থানীয় গাইড নিয়ে সকাল সকাল ঢুকুন আর কান পাতুন; সকালেই গাছের মগডাল থেকে উল্লুকের ডাক ভেসে আসে।",
+          "osm": "way/1012210638"
+        },
+        {
+          "id": "madhabpur-lake",
+          "name": "Madhabpur Lake",
+          "nameBn": "মাধবপুর লেক",
+          "lat": 24.28104,
+          "lon": 91.81733,
+          "kind": "lake",
+          "minutes": 75,
+          "tip": "Take the path above the water through the tea rows, but pick neither leaves nor lilies, as this is a working garden.",
+          "tipBn": "চায়ের সারির ভেতর দিয়ে লেকের ওপরের পথ ধরে হাঁটুন; চা-পাতা বা শাপলা তুলবেন না, বাগানটিতে নিয়মিত কাজ চলে।",
+          "osm": "way/29278148"
+        },
+        {
+          "id": "nilkantha-tea-cabin",
+          "name": "Nilkantha Tea Cabin",
+          "nameBn": "নীলকণ্ঠ টি কেবিন",
+          "lat": 24.29213,
+          "lon": 91.74097,
+          "kind": "cafe",
+          "minutes": 45,
+          "tip": "Hold the glass to the light to count the layers, then sip without stirring so each flavour comes through in turn.",
+          "tipBn": "গ্লাসটা আলোয় ধরে রঙের স্তর গুনুন, তারপর না নেড়ে চুমুক দিন; একেক স্তরে একেক স্বাদ পাবেন।",
+          "osm": "node/5464008821"
+        },
+        {
+          "id": "baikka-beel",
+          "name": "Baikka Beel",
+          "nameBn": "বাইক্কা বিল",
+          "lat": 24.3502,
+          "lon": 91.69931,
+          "kind": "nature",
+          "minutes": 150,
+          "tip": "Arrive near sunrise in winter, climb the watchtower quietly, and bring binoculars for ducks out on the open water.",
+          "tipBn": "শীতের ভোরে আসুন, চুপচাপ পর্যবেক্ষণ টাওয়ারে উঠুন; দূরের পানিতে হাঁসের ঝাঁক দেখতে দুরবিন সঙ্গে রাখুন।",
+          "osm": "way/662227904"
+        },
+        {
+          "id": "tea-museum",
+          "name": "Tea Museum",
+          "nameBn": "চা জাদুঘর",
+          "lat": 24.29996,
+          "lon": 91.75999,
+          "kind": "museum",
+          "minutes": 45,
+          "tip": "See the tools and household objects from British-era gardens here first; the tea rows outside then make more sense.",
+          "tipBn": "ব্রিটিশ আমলের বাগানের যন্ত্রপাতি আর ব্যবহার্য জিনিস আগে দেখে নিন; বাইরের চা-বাগান তখন আরও ভালো বুঝবেন।",
+          "osm": "way/34580584"
+        },
+        {
+          "id": "badhyabhumi-71",
+          "name": "Badhyabhumi 71",
+          "nameBn": "বধ্যভূমি ৭১",
+          "lat": 24.30394,
+          "lon": 91.74131,
+          "kind": "landmark",
+          "minutes": 45,
+          "tip": "Pause at the memorial to those killed here in 1971 and keep voices low, then follow the path beside the stream.",
+          "tipBn": "১৯৭১ সালে এখানে শহীদ হওয়া মানুষদের স্মৃতিস্তম্ভের সামনে নীরবে দাঁড়ান, তারপর ছড়ার ধারের পথ ধরে হাঁটুন।",
+          "osm": "node/4892361668"
+        }
+      ]
+    },
+    {
+      "id": "bandarban",
+      "name": "Bandarban",
+      "nameBn": "বান্দরবান",
+      "lat": 22.195,
+      "lon": 92.218,
+      "zone": "Asia/Dhaka",
+      "airport": "CGP",
+      "themes": [
+        "mountains",
+        "nature",
+        "culture"
+      ],
+      "days": 2,
+      "tagline": "Green ridges & a golden temple",
+      "taglineBn": "সবুজ পাহাড়ের সারি আর স্বর্ণমন্দির",
+      "season": "October to March for dry roads and clear hill views",
+      "seasonBn": "অক্টোবর থেকে মার্চ, তখন রাস্তা শুকনো, পাহাড়ও পরিষ্কার দেখা যায়",
+      "bestMonths": [
+        10,
+        11,
+        12,
+        1,
+        2,
+        3
+      ],
+      "food": "chicken cooked in bamboo and mundi, the Marma rice noodle soup.",
+      "foodBn": "বাঁশের ভেতর রান্না করা মুরগি আর মারমাদের চালের নুডলস স্যুপ মুন্ডি।",
+      "note": "A district order of 19 December 2026 bars visitors from Ruma, Thanchi and Rowangchhari until further notice, and a notice of 10 December advises against Chimbuk and the stops beyond it on the Thanchi road. Every place listed here is in Bandarban Sadar, outside those areas. Foreign nationals need permission before visiting the district. Check with the Bandarban Deputy Commissioner’s office before you travel.",
+      "noteBn": "রুমা, থানচি আর রোয়াংছড়িতে পরবর্তী নির্দেশ না দেওয়া পর্যন্ত পর্যটকদের যাওয়া নিষেধ (জেলা প্রশাসনের আদেশ, ১৯ ডিসেম্বর ২০২৬)। চিম্বুক আর সেখান থেকে থানচির পথের স্পটগুলোতেও যেতে নিরুৎসাহিত করা হয়েছে (গণবিজ্ঞপ্তি, ১০ ডিসেম্বর ২০২৬)। এখানে দেওয়া সব জায়গা বান্দরবান সদরে, ওই এলাকাগুলোর বাইরে। বিদেশি নাগরিকদের এই জেলায় আসার আগে অনুমতি নিতে হয়। রওনা হওয়ার আগে বান্দরবান জেলা প্রশাসকের কার্যালয়ে খোঁজ নিন।",
+      "places": [
+        {
+          "id": "golden-temple",
+          "name": "Golden Temple (Buddha Dhatu Jadi)",
+          "nameBn": "স্বর্ণমন্দির (বুদ্ধ ধাতু জাদি)",
+          "lat": 22.22311,
+          "lon": 92.19772,
+          "kind": "temple",
+          "minutes": 60,
+          "tip": "Cover shoulders and knees and climb barefoot; prayer comes first here, so ask at the gate whether visitors may enter.",
+          "tipBn": "কাঁধ-হাঁটু ঢাকা পোশাকে খালি পায়ে উঠুন; এখানে প্রার্থনাই আগে, তাই ঢোকা যাবে কি না ফটকে জিজ্ঞেস করে নিন।",
+          "osm": "node/1544979770"
+        },
+        {
+          "id": "burmese-market",
+          "name": "Burmese Market",
+          "nameBn": "বার্মিজ মার্কেট",
+          "lat": 22.19871,
+          "lon": 92.21887,
+          "kind": "market",
+          "minutes": 60,
+          "tip": "Look for thami cloth and shawls woven by hill communities, then try a bowl of mundi at a stall close by.",
+          "tipBn": "পাহাড়ি তাঁতিদের বোনা থামি আর চাদর দেখুন, তারপর কাছের কোনো দোকানে এক বাটি মুন্ডি খেয়ে নিন।",
+          "osm": "node/4707928665"
+        },
+        {
+          "id": "nilachal",
+          "name": "Nilachal",
+          "nameBn": "নীলাচল",
+          "lat": 22.16863,
+          "lon": 92.20988,
+          "kind": "viewpoint",
+          "minutes": 90,
+          "tip": "Stay until the town lights come on below, and agree the jeep’s waiting time with the driver before you go up.",
+          "tipBn": "নিচে শহরের আলো জ্বলে ওঠা পর্যন্ত থাকুন; ওঠার আগেই চালকের সঙ্গে ঠিক করে নিন চাঁদের গাড়ি কতক্ষণ অপেক্ষা করবে।",
+          "osm": "node/10089049705"
+        },
+        {
+          "id": "ram-jadi",
+          "name": "Ram Jadi",
+          "nameBn": "রামজাদি",
+          "lat": 22.19552,
+          "lon": 92.24441,
+          "kind": "temple",
+          "minutes": 45,
+          "tip": "Go in the morning while the steps are cool underfoot, keep your knees covered, and walk quietly round the terrace.",
+          "tipBn": "সকালে যান, তখন সিঁড়ি পায়ে গরম লাগে না; হাঁটু ঢাকা পোশাক পরুন, চত্বরটা ঘুরুন নীরবে।",
+          "osm": "node/4707929090"
+        },
+        {
+          "id": "shoilo-propat",
+          "name": "Shoilo Propat",
+          "nameBn": "শৈলপ্রপাত",
+          "lat": 22.15081,
+          "lon": 92.21659,
+          "kind": "waterfall",
+          "minutes": 60,
+          "tip": "Watch your step on the wet rock, then buy a handwoven shawl or hill fruit from the local stalls by the road.",
+          "tipBn": "ভেজা পাথরে সাবধানে পা ফেলুন, তারপর রাস্তার ধারে স্থানীয়দের দোকান থেকে হাতে বোনা চাদর বা পাহাড়ি ফল কিনুন।",
+          "osm": "node/2830479892"
+        },
+        {
+          "id": "prantik-lake",
+          "name": "Prantik Lake",
+          "nameBn": "প্রান্তিক লেক",
+          "lat": 22.10559,
+          "lon": 92.17317,
+          "kind": "lake",
+          "minutes": 75,
+          "tip": "Bring lunch and a mat from town, because there is little to buy here, and carry all your rubbish back with you.",
+          "tipBn": "এখানে কেনার মতো খাবার তেমন মেলে না, তাই শহর থেকে দুপুরের খাবার আর মাদুর আনুন; ময়লা সঙ্গে করেই ফেরত নিন।",
+          "osm": "node/4707929117"
+        }
+      ]
+    },
+    {
+      "id": "rangamati",
+      "name": "Rangamati",
+      "nameBn": "রাঙামাটি",
+      "lat": 22.653,
+      "lon": 92.175,
+      "zone": "Asia/Dhaka",
+      "airport": "CGP",
+      "themes": [
+        "nature",
+        "culture",
+        "family"
+      ],
+      "days": 2,
+      "tagline": "Boat days on Kaptai Lake",
+      "taglineBn": "কাপ্তাই হ্রদে নৌকায় সারা দিন",
+      "season": "October to February for calm water and clear hills",
+      "seasonBn": "অক্টোবর থেকে ফেব্রুয়ারি; হ্রদ শান্ত, পাহাড়ও পরিষ্কার দেখা যায়",
+      "bestMonths": [
+        10,
+        11,
+        12,
+        1,
+        2
+      ],
+      "food": "chicken cooked in bamboo and fried kechki or chapila from the lake.",
+      "foodBn": "বাঁশের ভেতর রান্না করা মুরগি আর হ্রদের কাচকি বা চাপিলা মাছ ভাজা।",
+      "note": "Foreign nationals need permission before visiting this district and can apply on the district administration’s website. Access rules in the hills change, so everyone should check with the Rangamati Deputy Commissioner’s office before setting out.",
+      "noteBn": "বিদেশি নাগরিকদের এই জেলায় আসার আগে অনুমতি নিতে হয়; জেলা প্রশাসনের ওয়েবসাইটে আবেদন করা যায়। পাহাড়ে যাতায়াতের নিয়ম বদলায়, তাই রওনা হওয়ার আগে সবাই রাঙামাটি জেলা প্রশাসকের কার্যালয়ে খোঁজ নিন।",
+      "places": [
+        {
+          "id": "ethnic-culture-museum",
+          "name": "Ethnic Culture Museum",
+          "nameBn": "ক্ষুদ্র নৃগোষ্ঠীর সাংস্কৃতিক জাদুঘর",
+          "lat": 22.66121,
+          "lon": 92.15549,
+          "kind": "museum",
+          "minutes": 45,
+          "tip": "Stop on your way into town; after seeing the looms and ornaments, you will know the patterns sold in the markets.",
+          "tipBn": "শহরে ঢোকার পথেই থামুন; এখানকার তাঁত আর অলংকার দেখে রাখলে বাজারে কাপড়ের নকশা চিনতে সুবিধা হবে।",
+          "osm": "node/4707811087"
+        },
+        {
+          "id": "rajban-vihara",
+          "name": "Rajban Vihara",
+          "nameBn": "রাজবন বিহার",
+          "lat": 22.66576,
+          "lon": 92.17061,
+          "kind": "temple",
+          "minutes": 60,
+          "tip": "Take shoes off before the prayer halls, speak softly, and ask before photographing monks or people at prayer.",
+          "tipBn": "প্রার্থনাকক্ষে ঢোকার আগে জুতা খুলুন, নিচু স্বরে কথা বলুন; ভিক্ষু বা প্রার্থনারত কারও ছবি তোলার আগে অনুমতি নিন।",
+          "osm": "node/1841677930"
+        },
+        {
+          "id": "banarupa-bazar",
+          "name": "Banarupa Bazar",
+          "nameBn": "বনরূপা বাজার",
+          "lat": 22.65548,
+          "lon": 92.17892,
+          "kind": "market",
+          "minutes": 60,
+          "tip": "Come in the morning for bamboo shoots, hill vegetables and fruit, sold by growers who reach the market by boat.",
+          "tipBn": "সকালে আসুন; বাঁশকোড়ল, পাহাড়ি সবজি আর ফল নিয়ে চাষিরা নৌকায় করে এই বাজারে আসেন।",
+          "osm": "node/4707811118"
+        },
+        {
+          "id": "hanging-bridge",
+          "name": "Hanging Bridge",
+          "nameBn": "ঝুলন্ত সেতু",
+          "lat": 22.63204,
+          "lon": 92.18745,
+          "kind": "bridge",
+          "minutes": 60,
+          "tip": "Late in the monsoon the lake can cover the deck, so ask first; at other times cross on foot for views of the water.",
+          "tipBn": "বর্ষার শেষ দিকে হ্রদের পানিতে সেতুর পাটাতন ডুবে যেতে পারে, তাই আগে খোঁজ নিন; অন্য সময় হেঁটে পার হয়ে হ্রদ দেখুন।",
+          "osm": "way/178167928"
+        },
+        {
+          "id": "reserve-bazar-ghat",
+          "name": "Reserve Bazar Launch Ghat",
+          "nameBn": "রিজার্ভ বাজার লঞ্চঘাট",
+          "lat": 22.65579,
+          "lon": 92.19587,
+          "kind": "activity",
+          "minutes": 45,
+          "tip": "Hire a boat for the day, settle the stops and return time first, and put on a life jacket before it moves.",
+          "tipBn": "সারা দিনের জন্য নৌকা নিন; কোথায় থামবে আর কখন ফিরবে আগে ঠিক করুন, ছাড়ার আগেই লাইফ জ্যাকেট পরুন।",
+          "osm": "node/4707811099"
+        },
+        {
+          "id": "shuvolong-waterfall",
+          "name": "Shuvolong Waterfall",
+          "nameBn": "শুভলং ঝরনা",
+          "lat": 22.71311,
+          "lon": 92.24905,
+          "kind": "waterfall",
+          "minutes": 180,
+          "tip": "The falls thin out in winter, so go then for the cliffs and boat ride, or come just after the rains for full water.",
+          "tipBn": "শীতে ঝরনায় পানি কমে যায়, তখন আসুন পাহাড়ঘেরা নৌপথের টানে; ভরা ঝরনা চাইলে বর্ষার ঠিক পরে আসুন।",
+          "osm": "node/4707867074"
+        },
+        {
+          "id": "polwel-park",
+          "name": "Polwel Park",
+          "nameBn": "পলওয়েল পার্ক",
+          "lat": 22.64057,
+          "lon": 92.19886,
+          "kind": "park",
+          "minutes": 75,
+          "tip": "End the boat day here, where benches look out over the lake and children have room to run before dinner in town.",
+          "tipBn": "নৌভ্রমণের দিনটা শেষ করুন এখানে; হ্রদের দিকে মুখ করা বেঞ্চে বসুন, শহরে রাতের খাবারের আগে বাচ্চারাও একটু দৌড়ঝাঁপ করুক।",
+          "osm": "node/4707811106"
+        }
+      ]
+    },
+    {
+      "id": "sajek",
+      "name": "Sajek Valley",
+      "nameBn": "সাজেক ভ্যালি",
+      "lat": 23.382,
+      "lon": 92.294,
+      "zone": "Asia/Dhaka",
+      "themes": [
+        "mountains",
+        "nature",
+        "adventure"
+      ],
+      "days": 2,
+      "tagline": "Ridge-top villages above the clouds",
+      "taglineBn": "মেঘের ওপরে পাহাড়চূড়ার গ্রাম",
+      "season": "October to March for clear ridge views, once it reopens",
+      "seasonBn": "আবার খুললে অক্টোবর থেকে মার্চ, তখন পাহাড় সবচেয়ে পরিষ্কার দেখা যায়",
+      "bestMonths": [
+        10,
+        11,
+        12,
+        1,
+        2,
+        3
+      ],
+      "food": "chicken cooked in bamboo with jum rice from the hillsides.",
+      "foodBn": "ব্যাম্বু চিকেন আর পাহাড়ি জুমের চালের গরম ভাত।",
+      "state": "closed",
+      "note": "Sajek is closed to visitors. The Rangamati district administration stopped travel there on 21 October 2026 until further notice, and no reopening notice had been published when we checked on 26 December 2026. Ask the Rangamati Deputy Commissioner’s office or the Baghaichhari Upazila Nirbahi Officer before you plan. When it is open, vehicles usually go up with an escort and the timings change. The Khagrachhari stops in this guide are outside that order.",
+      "noteBn": "সাজেক এখন পর্যটকদের জন্য বন্ধ। রাঙামাটি জেলা প্রশাসন ২১ অক্টোবর ২০২৬ থেকে পরবর্তী নির্দেশ না দেওয়া পর্যন্ত সেখানে ভ্রমণ বন্ধ রেখেছে; ২৬ ডিসেম্বর ২০২৬ পর্যন্ত খুলে দেওয়ার কোনো বিজ্ঞপ্তি আমরা পাইনি। পরিকল্পনা করার আগে রাঙামাটি জেলা প্রশাসকের কার্যালয় বা বাঘাইছড়ির ইউএনওর কাছে জেনে নিন। খোলা থাকলে গাড়ি সাধারণত এসকর্ট, মানে নিরাপত্তা পাহারায় চলে, আর সেই সময়সূচি বদলায়। এই গাইডের খাগড়াছড়ির জায়গাগুলো ওই আদেশের বাইরে।",
+      "places": [
+        {
+          "id": "alutila-cave",
+          "name": "Alutila Cave",
+          "nameBn": "আলুটিলা গুহা",
+          "lat": 23.08606,
+          "lon": 91.95515,
+          "kind": "nature",
+          "minutes": 75,
+          "tip": "Carry a phone torch and wear shoes that can get wet, because a stream runs along the floor of the dark tunnel.",
+          "tipBn": "ফোনের টর্চ রাখুন, আর ভিজলে ক্ষতি নেই এমন জুতা পরুন; অন্ধকার সুড়ঙ্গের মেঝে দিয়ে ঝিরির পানি বয়ে যায়।",
+          "osm": "node/5158676885"
+        },
+        {
+          "id": "risang-waterfall",
+          "name": "Risang Waterfall",
+          "nameBn": "রিছাং ঝরনা",
+          "lat": 23.06636,
+          "lon": 91.94376,
+          "kind": "waterfall",
+          "minutes": 90,
+          "tip": "The sloping rock below the falls is slick and people get hurt sliding down it, so watch from the side with children.",
+          "tipBn": "ঝরনার নিচের ঢালু পাথরটা ভীষণ পিচ্ছিল, পিছলে নামতে গিয়ে অনেকে চোট পান; বাচ্চাদের নিয়ে পাশ থেকেই দেখুন।",
+          "osm": "node/4609763098"
+        },
+        {
+          "id": "khagrachhari-hanging-bridge",
+          "name": "Khagrachhari Hanging Bridge",
+          "nameBn": "খাগড়াছড়ির ঝুলন্ত সেতু",
+          "lat": 23.09801,
+          "lon": 91.97164,
+          "kind": "bridge",
+          "minutes": 45,
+          "tip": "Let the bridge stop swaying before the next group steps on; the park around it has shady trees for a rest afterwards.",
+          "tipBn": "সেতুর দুলুনি থামলে তবেই পরের দল উঠুন; পার হয়ে চারপাশের পার্কে গাছের ছায়ায় একটু জিরিয়ে নিতে পারেন।",
+          "osm": "way/531422409"
+        },
+        {
+          "id": "baghaihat-bazar",
+          "name": "Baghaihat Bazar",
+          "nameBn": "বাঘাইহাট বাজার",
+          "lat": 23.2632,
+          "lon": 92.12784,
+          "kind": "market",
+          "minutes": 45,
+          "tip": "Vehicles for Sajek usually gather here for the escort, so come early, eat, and refill your water before the climb.",
+          "tipBn": "সাজেকের গাড়ি এসকর্টের জন্য সাধারণত এখানেই জড়ো হয়; আগেভাগে এসে খেয়ে নিন, পাহাড়ে ওঠার আগে পানিও ভরে নিন।",
+          "osm": "node/5160194533"
+        },
+        {
+          "id": "ruilui-para",
+          "name": "Ruilui Para",
+          "nameBn": "রুইলুই পাড়া",
+          "lat": 23.38697,
+          "lon": 92.29096,
+          "kind": "landmark",
+          "minutes": 120,
+          "tip": "See the ridge road on foot, ask before photographing homes or families, and keep music low, as people live here.",
+          "tipBn": "পাহাড়চূড়ার রাস্তাটা হেঁটে ঘুরুন; বাড়ি বা মানুষের ছবি তোলার আগে অনুমতি নিন, গান বাজান আস্তে, এখানে মানুষ বাস করেন।",
+          "osm": "way/1108564929"
+        },
+        {
+          "id": "sajek-viewpoint",
+          "name": "Sajek Valley Viewpoint",
+          "nameBn": "সাজেক ভ্যালি ভিউ পয়েন্ট",
+          "lat": 23.39092,
+          "lon": 92.28551,
+          "kind": "viewpoint",
+          "minutes": 90,
+          "tip": "Be here before sunrise, when cloud often fills the valley below, then walk on towards Konglak Para if the path is open.",
+          "tipBn": "সূর্য ওঠার আগেই আসুন, তখন নিচের উপত্যকা প্রায়ই মেঘে ভরা থাকে; পথ খোলা থাকলে এরপর কংলাক পাড়ার দিকে হাঁটুন।",
+          "osm": "node/9873260928"
+        }
+      ]
+    },
+    {
+      "id": "sundarbans",
+      "name": "Sundarbans",
+      "nameBn": "সুন্দরবন",
+      "lat": 22.15,
+      "lon": 89.6,
+      "zone": "Asia/Dhaka",
+      "airport": "JSR",
+      "themes": [
+        "wildlife",
+        "nature",
+        "adventure"
+      ],
+      "days": 3,
+      "tagline": "Mangrove creeks, deer & tiger tracks",
+      "taglineBn": "ম্যানগ্রোভের খাল, হরিণ আর বাঘের পায়ের ছাপ",
+      "season": "November to February for calm rivers and cool days",
+      "seasonBn": "নভেম্বর থেকে ফেব্রুয়ারির শান্ত নদী আর ঠান্ডা দিনে",
+      "bestMonths": [
+        11,
+        12,
+        1,
+        2
+      ],
+      "food": "beef with chui jhal in Khulna before you board, and river prawns on the boat.",
+      "foodBn": "নৌযানে ওঠার আগে খুলনার চুইঝাল গরুর মাংস, আর নৌযানে নদীর চিংড়ি।",
+      "note": "You need a Forest Department permit. Apply at least three days ahead, report to the forest station named on the permit and pay the fees there; staying overnight needs approval in advance, and bathing or swimming is not allowed. The forest closes to visitors from June to August. Check with the Sundarban East Forest Division in Bagerhat or the Sundarban West Forest Division in Khulna.",
+      "noteBn": "সুন্দরবনে যেতে বন বিভাগের অনুমতি লাগে। অন্তত তিন দিন আগে আবেদন করুন, অনুমতিপত্রে যে বন স্টেশনের নাম থাকবে সেখানে গিয়ে ফি জমা দিন; রাতে থাকতে আগে থেকে অনুমোদন লাগে, আর পানিতে নেমে গোসল বা সাঁতার নিষেধ। জুন থেকে আগস্ট পর্যটকদের জন্য বন বন্ধ থাকে। খোঁজ নিন বাগেরহাটের সুন্দরবন পূর্ব বন বিভাগ বা খুলনার সুন্দরবন পশ্চিম বন বিভাগে।",
+      "places": [
+        {
+          "id": "sixty-dome-mosque",
+          "name": "Sixty Dome Mosque",
+          "nameBn": "ষাটগম্বুজ মসজিদ",
+          "lat": 22.6745,
+          "lon": 89.74182,
+          "kind": "mosque",
+          "minutes": 75,
+          "tip": "Break the drive to Mongla here, dress modestly, and count the domes as you walk round: there are 77, not sixty.",
+          "tipBn": "মোংলা যাওয়ার পথে এখানে থামুন, শালীন পোশাকে ঢুকুন; ঘুরতে ঘুরতে গম্বুজ গুনে দেখুন, ষাট নয়, আছে ৭৭টি।",
+          "osm": "way/447800259"
+        },
+        {
+          "id": "karamjal",
+          "name": "Karamjal",
+          "nameBn": "করমজল",
+          "lat": 22.43489,
+          "lon": 89.59406,
+          "kind": "nature",
+          "minutes": 90,
+          "tip": "Keep food and shiny things out of sight on the boardwalk, because the monkeys here are quick and not at all shy.",
+          "tipBn": "কাঠের পথে হাঁটার সময় খাবার আর চকচকে জিনিস ব্যাগে রাখুন; এখানকার বানরগুলো চটপটে, মানুষকে ভয়ও পায় না।",
+          "osm": "way/1012210602"
+        },
+        {
+          "id": "harbaria",
+          "name": "Harbaria",
+          "nameBn": "হাড়বাড়িয়া",
+          "lat": 22.29924,
+          "lon": 89.61482,
+          "kind": "nature",
+          "minutes": 90,
+          "tip": "Walk the wooden trail in single file behind the guard, speak softly, and look for deer and tiger tracks in the mud.",
+          "tipBn": "বনরক্ষীর পেছনে এক সারিতে কাঠের পথে হাঁটুন, কথা বলুন আস্তে; দুই পাশের কাদায় হরিণ আর বাঘের পায়ের ছাপ খুঁজুন।",
+          "osm": "node/5226264625"
+        },
+        {
+          "id": "jamtola-beach",
+          "name": "Jamtola Beach",
+          "nameBn": "জামতলা সৈকত",
+          "lat": 21.85019,
+          "lon": 89.83293,
+          "kind": "beach",
+          "minutes": 120,
+          "tip": "Walk out at first light with an armed guard and stay out of the water: swimming is banned and the pull is strong.",
+          "tipBn": "ভোরের আলোয় অস্ত্রধারী বনরক্ষীর সঙ্গে হেঁটে যান; পানিতে নামবেন না, সাঁতার নিষেধ, স্রোতের টানও প্রবল।",
+          "osm": "relation/16848406"
+        },
+        {
+          "id": "kotka-watchtower",
+          "name": "Kotka Watchtower",
+          "nameBn": "কটকা পর্যবেক্ষণ টাওয়ার",
+          "lat": 21.85411,
+          "lon": 89.78239,
+          "kind": "tower",
+          "minutes": 75,
+          "tip": "Climb in small groups late in the day, when spotted deer come out to graze on the open grass below.",
+          "tipBn": "বিকেলের দিকে ছোট ছোট দলে উঠুন, তখন নিচের খোলা ঘাসে চিত্রা হরিণের পাল চরতে আসে।",
+          "osm": "node/5226301922"
+        },
+        {
+          "id": "dublar-char",
+          "name": "Dublar Char",
+          "nameBn": "দুবলার চর",
+          "lat": 21.78336,
+          "lon": 89.57322,
+          "kind": "island",
+          "minutes": 90,
+          "tip": "Come in the winter fishing season to see fish drying on racks, and ask the workers before you take photos.",
+          "tipBn": "শীতের মাছ ধরার মৌসুমে আসুন, তখন মাচায় মাচায় মাছ শুকানো দেখা যায়; ছবি তোলার আগে জেলেদের অনুমতি নিন।",
+          "osm": "way/312425708"
+        },
+        {
+          "id": "hiron-point",
+          "name": "Hiron Point",
+          "nameBn": "হিরণ পয়েন্ট",
+          "lat": 21.81483,
+          "lon": 89.46883,
+          "kind": "viewpoint",
+          "minutes": 75,
+          "tip": "Watch both banks from the upper deck as the boat turns into the creek; crocodiles and deer often show at low tide.",
+          "tipBn": "নৌযান খালে ঢোকার সময় ওপরের ডেক থেকে দুই পাড়ে নজর রাখুন; ভাটার সময় কুমির আর হরিণ প্রায়ই চোখে পড়ে।",
+          "osm": "way/1348165047"
+        }
+      ]
+    },
+    {
+      "id": "kuakata",
+      "name": "Kuakata",
+      "nameBn": "কুয়াকাটা",
+      "lat": 21.817,
+      "lon": 90.12,
+      "zone": "Asia/Dhaka",
+      "themes": [
+        "beach",
+        "nature",
+        "family"
+      ],
+      "days": 2,
+      "tagline": "Sunrise and sunset over one sea",
+      "taglineBn": "এক সৈকতেই সূর্যোদয় আর সূর্যাস্ত",
+      "season": "November to March for clear skies and a calm sea",
+      "seasonBn": "নভেম্বর থেকে মার্চ, পরিষ্কার আকাশ আর শান্ত সাগরের সময়",
+      "bestMonths": [
+        11,
+        12,
+        1,
+        2,
+        3
+      ],
+      "food": "fried crab, tuna and koral (barramundi) from the beach stalls after dark.",
+      "foodBn": "সন্ধ্যার পর সৈকতের দোকানে কাঁকড়া, টুনা আর কোরাল মাছ ভাজা।",
+      "places": [
+        {
+          "id": "kuakata-town",
+          "name": "Kuakata Town & Old Well",
+          "nameBn": "কুয়াকাটা শহর ও পুরোনো কুয়া",
+          "lat": 21.81905,
+          "lon": 90.12035,
+          "kind": "landmark",
+          "minutes": 60,
+          "tip": "Find the old well that gave the town its name, beside the Buddhist temple, then browse the Rakhine weaving stalls.",
+          "tipBn": "বৌদ্ধমন্দিরের পাশের যে কুয়া থেকে শহরের নাম, সেটি খুঁজে দেখুন; তারপর রাখাইনদের তাঁতের কাপড়ের দোকান ঘুরুন।",
+          "osm": "node/2477818671"
+        },
+        {
+          "id": "fatrar-char",
+          "name": "Fatrar Char",
+          "nameBn": "ফাতরার চর",
+          "lat": 21.89536,
+          "lon": 90.05813,
+          "kind": "nature",
+          "minutes": 150,
+          "tip": "Go by boat with life jackets on, keep to the forest path, and start back while there is still plenty of light.",
+          "tipBn": "লাইফ জ্যাকেট পরে নৌকায় যান, বনের পথ ছেড়ে ভেতরে ঢুকবেন না, আর আলো থাকতে থাকতেই ফেরার নৌকা ধরুন।",
+          "osm": "node/9136719469"
+        },
+        {
+          "id": "kuakata-sea-beach",
+          "name": "Kuakata Sea Beach",
+          "nameBn": "কুয়াকাটা সমুদ্রসৈকত",
+          "lat": 21.81308,
+          "lon": 90.12265,
+          "kind": "beach",
+          "minutes": 120,
+          "tip": "Step carefully round the slippery sandbags near the main access, then walk west for an open view of the sunset.",
+          "tipBn": "জিরো পয়েন্টের কাছে শেওলা-ধরা জিও ব্যাগে পা পিছলাতে পারে, সাবধানে নামুন; তারপর পশ্চিমে হেঁটে সূর্যাস্ত দেখুন।",
+          "osm": "node/2477823292"
+        },
+        {
+          "id": "gangamati-beach",
+          "name": "Gangamati Beach",
+          "nameBn": "গঙ্গামতির সৈকত",
+          "lat": 21.79993,
+          "lon": 90.18542,
+          "kind": "beach",
+          "minutes": 120,
+          "tip": "Book a motorbike or van the night before so you reach this end of the beach while it is still dark, before sunrise.",
+          "tipBn": "আগের রাতেই মোটরসাইকেল বা ভ্যান ঠিক করে রাখুন, যাতে সূর্য ওঠার আগে অন্ধকার থাকতেই সৈকতের এই প্রান্তে পৌঁছাতে পারেন।",
+          "osm": "node/3500104483"
+        },
+        {
+          "id": "kuakata-national-park",
+          "name": "Kuakata National Park",
+          "nameBn": "কুয়াকাটা জাতীয় উদ্যান",
+          "lat": 21.81047,
+          "lon": 90.19139,
+          "kind": "park",
+          "minutes": 75,
+          "tip": "Follow sunrise with a walk under the jhau trees, and look for red crabs on the sand where the forest meets the sea.",
+          "tipBn": "সূর্যোদয়ের পর ঝাউবনের ছায়ায় হাঁটুন; বন যেখানে সাগরে মিশেছে, সেখানকার বালুতে লাল কাঁকড়া খুঁজুন।",
+          "osm": "relation/13604447"
+        }
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "id": "sylhet-tea-country",
+      "name": "Sylhet Tea Country",
+      "nameBn": "সিলেটের চায়ের দেশ",
+      "tagline": "Rivers and shrines first, then the tea hills",
+      "taglineBn": "আগে নদী আর মাজার, তারপর চায়ের টিলা",
+      "days": 5,
+      "mode": "Train",
+      "guides": [
+        "sylhet",
+        "sreemangal"
+      ]
+    },
+    {
+      "id": "hill-tracts",
+      "name": "Rangamati & Sajek",
+      "nameBn": "রাঙামাটি আর সাজেক",
+      "tagline": "Kaptai Lake first, then Sajek once it reopens",
+      "taglineBn": "আগে কাপ্তাই হ্রদ, তারপর সাজেক আবার খুললে",
+      "days": 5,
+      "mode": "Car",
+      "guides": [
+        "rangamati",
+        "sajek"
+      ]
+    }
+  ]
+}

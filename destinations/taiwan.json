@@ -1,0 +1,147 @@
+{
+  "id": "taiwan",
+  "iso": "TW",
+  "name": "Taiwan",
+  "nameBn": "তাইওয়ান",
+  "facts": {
+    "currency": "TWD",
+    "callingCode": "+886",
+    "plugs": "A, B",
+    "volts": "110 V",
+    "drivesOn": "right",
+    "emergency": [
+      { "label": "Police", "labelBn": "পুলিশ", "number": "110" },
+      { "label": "Fire and ambulance", "labelBn": "ফায়ার সার্ভিস ও অ্যাম্বুলেন্স", "number": "119" },
+      { "label": "Information for Foreigners helpline", "labelBn": "বিদেশিদের জন্য তথ্য হেল্পলাইন", "number": "0800 024 111" }
+    ],
+    "sources": [
+      { "title": "GOV.UK travel advice: getting help in Taiwan", "url": "https://www.gov.uk/foreign-travel-advice/taiwan/getting-help", "checkedOn": "2026-12-26" },
+      { "title": "Taipei Metro: regulations for passengers", "url": "https://web.metro.taipei/QRCode/Regulations%20for%20Use%20of%20the%20Taipei%20Metro%20System-English.pdf?date=20250930", "checkedOn": "2026-12-26" },
+      { "title": "Taipei City official travel guide: halal travel", "url": "https://travel.taipei/en/must-visit/halal", "checkedOn": "2026-12-26" },
+      { "title": "Taipei City official travel guide: National Palace Museum", "url": "https://www.travel.taipei/en/attraction/details/441", "checkedOn": "2026-12-26" },
+      { "title": "Taipei City official travel guide: Beitou Geothermal Valley", "url": "https://www.travel.taipei/en/attraction/details/536", "checkedOn": "2026-12-26" }
+    ]
+  },
+  "guides": [
+    {
+      "id": "taipei",
+      "name": "Taipei",
+      "nameBn": "তাইপে",
+      "lat": 25.033,
+      "lon": 121.5654,
+      "zone": "Asia/Taipei",
+      "airport": "TPE",
+      "themes": ["city", "food", "culture", "nature"],
+      "days": 3,
+      "tagline": "Night markets & hot-spring valleys",
+      "taglineBn": "রাতের বাজার আর উষ্ণ প্রস্রবণের উপত্যকা",
+      "season": "October to November, or March to April; summers are hot and bring typhoons",
+      "seasonBn": "অক্টোবর-নভেম্বর কিংবা মার্চ-এপ্রিল; গ্রীষ্মে গরম বেশি, টাইফুনও আসে",
+      "bestMonths": [3, 4, 10, 11],
+      "food": "beef noodle soup at a halal kitchen, then mango shaved ice.",
+      "foodBn": "হালাল রেস্তোরাঁয় গরুর মাংসের নুডলস স্যুপ, তারপর আম দেওয়া কুচি বরফ।",
+      "halal": "Halal kitchens gather around Taipei Grand Mosque, and the city's tourism site lists certified restaurants.",
+      "halalBn": "তাইপে গ্র্যান্ড মসজিদের আশপাশে হালাল রেস্তোরাঁ আছে; শহরের পর্যটন ওয়েবসাইটে সনদপ্রাপ্ত রেস্তোরাঁর তালিকা পাবেন।",
+      "note": "The National Palace Museum and Beitou Thermal Valley usually close on Mondays. On the Metro, eating, drinking or chewing gum in the no-food zones can bring a fine.",
+      "noteBn": "ন্যাশনাল প্যালেস মিউজিয়াম আর বেইতো থার্মাল ভ্যালি সাধারণত সোমবার বন্ধ থাকে। মেট্রোর খাবার-নিষিদ্ধ এলাকায় খাওয়া, পান করা বা চুইংগাম চিবানোর জন্য জরিমানা হতে পারে।",
+      "places": [
+        {
+          "id": "longshan-temple",
+          "name": "Longshan Temple",
+          "nameBn": "লংশান মন্দির",
+          "lat": 25.03728,
+          "lon": 121.49988,
+          "kind": "temple",
+          "minutes": 60,
+          "tip": "Enter by the door on the right, leave by the left, and do not photograph worshippers.",
+          "tipBn": "ডান দিকের দরজা দিয়ে ঢুকে বাঁ দিক দিয়ে বেরোন, আর প্রার্থনারত মানুষের ছবি তুলবেন না।",
+          "osm": "way/198401479"
+        },
+        {
+          "id": "taipei-grand-mosque",
+          "name": "Taipei Grand Mosque",
+          "nameBn": "তাইপে গ্র্যান্ড মসজিদ",
+          "lat": 25.02793,
+          "lon": 121.53402,
+          "kind": "mosque",
+          "minutes": 75,
+          "tip": "Daan Forest Park is across the road, so pair prayers here with a shady walk.",
+          "tipBn": "রাস্তার ওপারেই দাআন ফরেস্ট পার্ক; নামাজ শেষে গাছের ছায়ায় একটু হেঁটে আসুন।",
+          "osm": "relation/9078558"
+        },
+        {
+          "id": "taipei-101",
+          "name": "Taipei 101",
+          "nameBn": "তাইপে ১০১",
+          "lat": 25.03384,
+          "lon": 121.5645,
+          "kind": "tower",
+          "minutes": 90,
+          "tip": "For a photo with the tower in it, climb the Elephant Mountain steps before sunset.",
+          "tipBn": "টাওয়ারসহ ছবি তুলতে চাইলে সূর্যাস্তের আগে এলিফ্যান্ট মাউন্টেনের সিঁড়ি বেয়ে উঠুন।",
+          "osm": "way/1159328965"
+        },
+        {
+          "id": "beitou-thermal-valley",
+          "name": "Beitou Thermal Valley",
+          "nameBn": "বেইতো থার্মাল ভ্যালি",
+          "lat": 25.13805,
+          "lon": 121.51181,
+          "kind": "nature",
+          "minutes": 60,
+          "tip": "Keep children behind the rails; the green water under the steam is close to boiling.",
+          "tipBn": "শিশুদের রেলিংয়ের এপাশেই রাখুন; ধোঁয়ার নিচের সবুজ পানি প্রায় ফুটন্ত।",
+          "osm": "way/1248749181"
+        },
+        {
+          "id": "national-palace-museum",
+          "name": "National Palace Museum",
+          "nameBn": "ন্যাশনাল প্যালেস মিউজিয়াম",
+          "lat": 25.10157,
+          "lon": 121.54886,
+          "kind": "museum",
+          "minutes": 150,
+          "tip": "Pick two galleries, such as jade and bronzes; the collection is too big for one visit.",
+          "tipBn": "জেড আর ব্রোঞ্জের মতো দুটি গ্যালারি বেছে নিন; পুরো সংগ্রহ একবারে দেখা সম্ভব নয়।",
+          "osm": "way/827791918"
+        },
+        {
+          "id": "shilin-night-market",
+          "name": "Shilin Night Market",
+          "nameBn": "শিলিন নাইট মার্কেট",
+          "lat": 25.08839,
+          "lon": 121.5243,
+          "kind": "market",
+          "minutes": 90,
+          "tip": "Ask before you order, as pork and lard are common; cut fruit and grilled corn are safer.",
+          "tipBn": "অর্ডারের আগে জিজ্ঞেস করুন, এখানে শূকরের মাংস ও চর্বির ব্যবহার বেশি; কাটা ফল আর পোড়া ভুট্টা তুলনামূলক নিশ্চিন্তে খাওয়া যায়।",
+          "osm": "way/262526188"
+        },
+        {
+          "id": "yehliu-geopark",
+          "name": "Yehliu Geopark",
+          "nameBn": "ইয়েলিউ জিওপার্ক",
+          "lat": 25.21135,
+          "lon": 121.69638,
+          "kind": "nature",
+          "minutes": 120,
+          "tip": "Join the Queen's Head rock queue first, and stay behind the red line near the waves.",
+          "tipBn": "আগে কুইনস হেড পাথরের লাইনে দাঁড়ান, আর ঢেউয়ের কাছে লাল দাগ পেরোবেন না।",
+          "osm": "relation/10279515"
+        },
+        {
+          "id": "jiufen-old-street",
+          "name": "Jiufen Old Street",
+          "nameBn": "জিউফেন ওল্ড স্ট্রিট",
+          "lat": 25.10873,
+          "lon": 121.84357,
+          "kind": "street",
+          "minutes": 120,
+          "tip": "The lanes are steep and often wet, so wear good shoes and stay until lanterns are lit.",
+          "tipBn": "গলিগুলো খাড়া আর প্রায়ই ভেজা থাকে, তাই ভালো জুতা পরুন; লণ্ঠন জ্বলা পর্যন্ত থাকুন।",
+          "osm": "node/4786064121"
+        }
+      ]
+    }
+  ]
+}
