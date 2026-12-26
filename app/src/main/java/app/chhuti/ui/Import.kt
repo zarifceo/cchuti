@@ -40,6 +40,21 @@ import java.time.LocalDate
 
 // Confirmations and receipts. Astra reads them, the person ticks what is right, and only then something is saved.
 
+/** A photo taken here is only for reading, so it goes as soon as it was read or isn't wanted any more. */
+internal fun android.content.Context.dropPapers(keep: List<Uri> = emptyList(), before: Long = Long.MAX_VALUE) {
+    File(cacheDir, "exports").listFiles { file -> file.name.startsWith("paper-") && file.lastModified() < before && keep.none { it.lastPathSegment == file.name } }?.forEach { it.delete() }
+}
+private fun Uri.isPaper() = lastPathSegment.orEmpty().startsWith("paper-")
+
+/** Removes the photos taken on [page] once [read] or when it is left for good. */
+@Composable internal fun PapersGo(page: Page, busy: Boolean, read: Boolean, files: List<Uri>, change: (List<Uri>) -> Unit) {
+    val context = LocalContext.current
+    val nav = stage().nav
+    val working by rememberUpdatedState(busy)
+    LaunchedEffect(read) { if (read) { context.dropPapers(); if (files.any(Uri::isPaper)) change(files.filterNot(Uri::isPaper)) } }
+    DisposableEffect(Unit) { onDispose { if (!working && !nav.holds(page)) context.dropPapers() } }
+}
+
 /** The ways to bring a picture or a file, three at most. */
 @Composable internal fun Sources(have: List<Uri>, change: (List<Uri>) -> Unit, pdf: Boolean = true) {
     val context = LocalContext.current
@@ -47,7 +62,7 @@ import java.time.LocalDate
     val put by rememberUpdatedState(change)
     fun add(more: List<Uri>) = put((now + more).distinct().take(3))
     var taking by rememberSaveable { mutableStateOf("") }
-    val camera = rememberLauncherForActivityResult(ActivityResultContracts.TakePicture()) { ok -> if (ok && taking.isNotEmpty()) add(listOf(Uri.parse(taking))) }
+    val camera = rememberLauncherForActivityResult(ActivityResultContracts.TakePicture()) { ok -> if (ok && taking.isNotEmpty()) add(listOf(Uri.parse(taking))) else context.dropPapers(now) }
     val gallery = rememberLauncherForActivityResult(ActivityResultContracts.PickMultipleVisualMedia(3)) { add(it) }
     val papers = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { it?.let { uri -> add(listOf(uri)) } }
     val none = t(R.string.no_app)
@@ -56,8 +71,6 @@ import java.time.LocalDate
     Row(Modifier.height(IntrinsicSize.Max), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
         Source(Icons.Rounded.PhotoCamera, t(R.string.astra_camera), have.size < 3) {
             val folder = File(context.cacheDir, "exports").apply { mkdirs() }
-            // Photos of papers don't stay behind.
-            folder.listFiles { file -> file.name.startsWith("paper-") && file.lastModified() < System.currentTimeMillis() - 3_600_000 }?.forEach { it.delete() }
             val uri = FileProvider.getUriForFile(context, "${context.packageName}.files", File(folder, "paper-${System.currentTimeMillis()}.jpg"))
             taking = uri.toString()
             open { camera.launch(uri) }
@@ -65,7 +78,7 @@ import java.time.LocalDate
         Source(Icons.Rounded.PhotoLibrary, t(R.string.astra_gallery), have.size < 3) { open { gallery.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) } }
         if (pdf) Source(Icons.Rounded.PictureAsPdf, t(R.string.astra_pdf), have.size < 3) { open { papers.launch(arrayOf("application/pdf")) } }
     }
-    if (have.isNotEmpty()) Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) { have.forEach { uri -> Paper(uri) { put(now - uri) } } }
+    if (have.isNotEmpty()) Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) { have.forEach { uri -> Paper(uri) { val rest = now - uri; put(rest); context.dropPapers(rest) } } }
 }
 
 @Composable private fun RowScope.Source(icon: ImageVector, label: String, enabled: Boolean, onClick: () -> Unit) =
@@ -78,9 +91,10 @@ import java.time.LocalDate
     val files = LocalContext.current.contentResolver
     val look by produceState<ImageBitmap?>(null, uri) {
         value = withContext(Dispatchers.IO) { runCatching {
-            if (files.getType(uri) == "application/pdf") files.openFileDescriptor(uri, "r")!!.use { file -> PdfRenderer(file).use { pdf -> pdf.openPage(0).use { page ->
-                createBitmap(240, 240 * page.height / page.width.coerceAtLeast(1)).also { it.eraseColor(android.graphics.Color.WHITE); page.render(it, null, null, PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY) } } } }
-            else files.openInputStream(uri)!!.use { BitmapFactory.decodeStream(it, null, BitmapFactory.Options().apply { inSampleSize = 8 }) }
+            if (files.isPdf(uri)) files.openFileDescriptor(uri, "r")!!.use { file -> PdfRenderer(file).use { pdf -> pdf.openPage(0).use { page ->
+                createBitmap(240, (240L * page.height / page.width.coerceAtLeast(1)).coerceIn(1, 480).toInt()).also { it.eraseColor(android.graphics.Color.WHITE); page.render(it, null, null, PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY) } } } }
+            // Never larger than this, whatever another app shared. A huge bitmap ends the app when it is drawn.
+            else shot(files, uri, 360).jpeg.let { BitmapFactory.decodeByteArray(it, 0, it.size) }
         }.getOrNull()?.asImageBitmap() }
     }
     Box(Modifier.size(96.dp, 118.dp)) {
@@ -104,7 +118,14 @@ import java.time.LocalDate
     val given = page.trip?.let(stage.book::trip)
     // What was read for the last visit doesn't belong to this one.
     var begun by rememberSaveable { mutableStateOf(false) }
-    LaunchedEffect(Unit) { if (!begun) { if (work != Work.Busy) desk.importing.clear(); if (bill != Work.Busy) desk.receipt.clear(); begun = true } }
+    LaunchedEffect(Unit) {
+        if (begun) return@LaunchedEffect
+        // Something new was brought, so the answer about the one before would be taken for this one.
+        val new = page.text.isNotEmpty() || page.files.isNotEmpty()
+        if (new || work != Work.Busy) desk.importing.clear()
+        if (new || bill != Work.Busy) desk.receipt.clear()
+        begun = true
+    }
 
     fun read() = gate.pass {
         val uris = files.map(Uri::parse)
@@ -114,6 +135,7 @@ import java.time.LocalDate
     val now = if (receipt) bill else work
     val brought = work.value
     val paid = bill.value
+    PapersGo(page, now == Work.Busy, begun && (if (receipt) paid else brought) != null, files.map(Uri::parse)) { files = ArrayList(it.map(Uri::toString)) }
     if (begun && !receipt && brought != null) { Found(brought, given, { desk.importing.clear() }); return }
     Page(t(if (receipt) R.string.astra_way_receipt else R.string.astra_way_import), nav::back, gap = 18.dp, bottom = if (now == Work.Busy || paid != null && receipt) null else ({
         BigButton(t(R.string.astra_read_it), enabled = files.isNotEmpty() || !receipt && text.isNotBlank(), icon = Icons.Rounded.AutoAwesome, onClick = ::read)
@@ -132,16 +154,16 @@ import java.time.LocalDate
     }
 }
 
-private fun by(receipt: Boolean, trip: Trip?, nav: Nav) = if (trip == null) nav.home(Tab.HOME) else nav.replace(if (receipt) Page.OfBill(trip.id) else Page.OfTrip(trip.id, "prepare"))
+private fun by(receipt: Boolean, trip: Trip?, nav: Nav) = if (trip == null) nav.home(Tab.HOME) else nav.replace(if (receipt) Page.OfBill(trip.id) else Page.OfTrip(trip.id, "book"))
 
-/** The trips somebody may add to, the one the dates belong to first. */
-private fun Stage.openTrips(dates: List<String>): List<Trip> = book.state?.trips.orEmpty().filter { trip -> book.link(trip.id).let { it == null || it.ended.isNotEmpty() || it.role != "viewer" } }
-    .sortedWith(compareByDescending<Trip> { trip -> dates.count { it in trip.startDate..trip.endDate } }.thenByDescending { it.endDate >= Dates.format(LocalDate.now()) }.thenBy { it.startDate })
+/** The trips somebody may add to: the [given] one first, then the one the dates belong to. */
+private fun Stage.openTrips(dates: List<String>, given: Trip?): List<Trip> = book.state?.trips.orEmpty().filter { trip -> book.link(trip.id).let { it == null || it.ended.isNotEmpty() || it.role != "viewer" } }
+    .sortedWith(compareByDescending<Trip> { it.id == given?.id }.thenByDescending { trip -> dates.count { it in trip.startDate..trip.endDate } }.thenByDescending { it.endDate >= Dates.format(LocalDate.now()) }.thenBy { it.startDate })
 
 @Composable private fun Bill(paid: AstraReceipt, given: Trip?, again: () -> Unit) {
     val stage = stage()
-    val trips = remember { stage.openTrips(listOf(paid.date)) }
-    var chosen by rememberSaveable { mutableStateOf(given?.id ?: trips.firstOrNull()?.id) }
+    val trips = remember { stage.openTrips(listOf(paid.date), given) }
+    var chosen by rememberSaveable { mutableStateOf(trips.firstOrNull()?.id) }
     Ticket(foot = {
         Row(verticalAlignment = Alignment.CenterVertically) { Text(t(R.string.astra_total), Modifier.weight(1f), style = MaterialTheme.typography.titleMedium); Text(paid.total?.let { num(plainAmount(it)) + " " + paid.currency } ?: t(R.string.astra_no_total), color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.headlineSmall) }
     }) {
@@ -168,17 +190,20 @@ private fun Stage.openTrips(dates: List<String>): List<Trip> = book.state?.trips
 @Composable private fun Found(brought: Brought, given: Trip?, again: () -> Unit) {
     val stage = stage()
     val found = brought.found
-    val trips = remember { stage.openTrips(found.bookings.map { it.date }) }
+    val trips = remember { stage.openTrips(found.bookings.map { it.date }, given) }
     val fits = trips.firstOrNull { trip -> found.bookings.any { it.date in trip.startDate..trip.endDate } }
-    var target by rememberSaveable { mutableStateOf(given?.id ?: fits?.id ?: "new") }
+    var target by rememberSaveable { mutableStateOf(trips.find { it.id == given?.id }?.id ?: fits?.id ?: "new") }
     val shelf by stage.book.view.collectAsState()
     val trip = (shelf as? Shelf.Open)?.state?.trips?.find { it.id == target }
     val table by stage.home.rates.table.collectAsState()
     val rates = remember(trip, table) { table?.taka.orEmpty().mapValues { it.value.toPlainString() } + trip?.rates.orEmpty() }
     val bills = found.costs.map { it.toCost(rates, t(costName(it.category))) }
+    // The same thing on two papers.
+    fun again(booking: Int) = found.bookings.take(booking).any { found.bookings[booking].repeats(it) }
+    fun known(place: Int) = brought.places[place].second?.let { here -> trip?.stops.orEmpty().any { it.place.sameAs(here) } || brought.places.take(place).any { it.second?.sameAs(here) == true } } == true
     // Keyed by the trip, because what is double depends on it.
-    var bookings by rememberSaveable(target) { mutableStateOf(found.bookings.indices.filter { trip?.twin(found.bookings[it]) == null }) }
-    var places by rememberSaveable(target) { mutableStateOf(brought.places.indices.filter { i -> brought.places[i].second.let { place -> place == null || trip == null || trip.stops.none { it.place.sameAs(place) } } }) }
+    var bookings by rememberSaveable(target) { mutableStateOf(found.bookings.indices.filter { i -> trip?.twin(found.bookings[i]) == null && !again(i) }) }
+    var places by rememberSaveable(target) { mutableStateOf(brought.places.indices.filter { !known(it) }) }
     var costs by rememberSaveable(target) { mutableStateOf(found.costs.indices.filter { trip?.twin(found.costs[it]) == null }) }
     var days by rememberSaveable { mutableStateOf(mapOf<Int, String>()) }
     var dating by rememberSaveable { mutableStateOf<Int?>(null) }
@@ -198,7 +223,10 @@ private fun Stage.openTrips(dates: List<String>): List<Trip> = book.state?.trips
     val start = used.firstOrNull() ?: Dates.format(LocalDate.now().plusDays(30))
     val end = minOf(maxOf(used.lastOrNull() ?: Dates.format(Dates.parse(start).plusDays(3)), Dates.format(Dates.parse(start).plusDays((places.maxOfOrNull { brought.places[it].first.day ?: 1 } ?: 1).coerceIn(1, 60) - 1L))), Dates.format(Dates.parse(start).plusDays(59)))
 
+    var saving by remember { mutableStateOf(false) }
     fun save() {
+        if (saving) return
+        saving = true
         val all = bookings.map { i -> found.bookings[i].copy(date = found.bookings[i].day(i)).toBooking(kinds[i]) }
         fun Trip.filled(): Trip {
             val stops = places.mapNotNull { i -> brought.places[i].let { (from, place) -> place?.let { Stop(it, from.day?.let { day -> this.days.getOrNull(day - 1)?.date }.orEmpty(), minutes = stage.atlas.pointFor(it)?.minutes ?: 60, notes = from.note) } } }
@@ -234,7 +262,7 @@ private fun Stage.openTrips(dates: List<String>): List<Trip> = book.state?.trips
                 val double = trip?.twin(booking)
                 val on = i in bookings
                 Ticket(Modifier.alpha(if (on) 1f else 0.62f), { bookings = if (on) bookings - i else bookings + i }, foot = {
-                    Ticked(t(if (double != null) R.string.astra_double else R.string.astra_keep_this), on, double?.name) { bookings = if (it) bookings + i else bookings - i }
+                    Ticked(t(if (double != null || again(i)) R.string.astra_double else R.string.astra_keep_this), on, double?.name) { bookings = if (it) bookings + i else bookings - i }
                 }) {
                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) { Icon(bookingIcon(booking.kind), null, Modifier.size(19.dp), tint = MaterialTheme.colorScheme.secondary); Hint(kinds[i]) }
                     Text(booking.name, style = MaterialTheme.typography.titleLarge)
@@ -252,7 +280,7 @@ private fun Stage.openTrips(dates: List<String>): List<Trip> = book.state?.trips
                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                         if (place != null) PlacePhoto(place, Modifier.size(72.dp).clip(MaterialTheme.shapes.small), 330) else KindTile("sight", from.name, Modifier.size(72.dp).clip(MaterialTheme.shapes.small))
                         Box(Modifier.weight(1f)) {
-                            Ticked(place?.label() ?: from.name, i in places, when { place == null -> t(R.string.astra_not_on_map); trip?.stops.orEmpty().any { it.place.sameAs(place) } -> t(R.string.astra_double); else -> listOf(place.area, from.note).filter { it.isNotBlank() }.joinToString(" · ") }) { places = if (it) places + i else places - i }
+                            Ticked(place?.label() ?: from.name, i in places, when { place == null -> t(R.string.astra_not_on_map); known(i) -> t(R.string.astra_double); else -> listOf(place.area, from.note).filter { it.isNotBlank() }.joinToString(" · ") }) { places = if (it) places + i else places - i }
                         }
                     }
                 }

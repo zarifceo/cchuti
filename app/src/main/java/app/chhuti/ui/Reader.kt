@@ -46,6 +46,7 @@ import app.chhuti.R
     LaunchedEffect(Unit) { if (!begun) { if (work != Work.Busy) desk.reading.clear(); begun = true } }
     fun read() = gate.pass { val uris = files.map(Uri::parse); desk.read(bengali, to, text) { context.contentResolver.forAstra(uris) } }
     val result = work.value.takeIf { begun }
+    PapersGo(Page.Reader(country), work == Work.Busy, result != null, files.map(Uri::parse)) { files = ArrayList(it.map(Uri::toString)) }
 
     Page(t(R.string.astra_way_read), stage.nav::back, gap = 16.dp, bottom = if (work == Work.Busy) null else if (result != null) ({ SoftButton(t(R.string.astra_read_other), Modifier.fillMaxWidth(), icon = Icons.Rounded.PhotoCamera) { desk.reading.clear(); files = arrayListOf(); text = "" } })
         else ({ BigButton(t(R.string.astra_translate), enabled = files.isNotEmpty() || text.isNotBlank(), icon = Icons.Rounded.Translate, onClick = ::read) })) {
