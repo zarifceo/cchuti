@@ -179,6 +179,8 @@ import java.time.temporal.ChronoUnit
     val trip = view.trip
     val opened = remember { trip }
     val old = opened.costs.find { it.id == id }
+    // What Astra read on a receipt fills the form of a new bill. Nothing is saved before the person says so.
+    val given = old ?: remember { if (id == null) stage.astra.takeBill(opened.id) else null }
     // Chosen when the form opens, so that saving twice or syncing twice can never make two bills.
     val billId = rememberSaveable { id ?: newId() }
     val everyone = trip.travellers.map { it.id }
@@ -187,12 +189,12 @@ import java.time.temporal.ChronoUnit
     val local = view.borders.firstNotNullOfOrNull { stage.atlas.country(it.id)?.facts?.code() } ?: stage.atlas.country(trip.mainCountry(stage.atlas))?.facts?.code()
     fun rateFor(code: String) = if (code == "BDT") "1" else trip.rates[code] ?: trip.costs.lastOrNull { it.currency == code && it.rate.isNotBlank() }?.rate.orEmpty()
 
-    var label by rememberSaveable { mutableStateOf(old?.label.orEmpty()) }
-    var amount by rememberSaveable { mutableStateOf(old?.let { it.original.ifBlank { it.amountBdt.toString() } }.orEmpty()) }
-    var currency by rememberSaveable { mutableStateOf(old?.currency ?: local?.takeIf { during } ?: "BDT") }
-    var rate by rememberSaveable { mutableStateOf(old?.rate?.ifBlank { null } ?: rateFor(currency)) }
-    var category by rememberSaveable { mutableStateOf(old?.category?.takeIf { it in costKinds } ?: if (during) "Food" else "Transport") }
-    var date by rememberSaveable { mutableStateOf(old?.date ?: if (during) Dates.format(view.today) else "") }
+    var label by rememberSaveable { mutableStateOf(given?.label.orEmpty()) }
+    var amount by rememberSaveable { mutableStateOf(given?.let { it.original.ifBlank { it.amountBdt.toString() } }.orEmpty()) }
+    var currency by rememberSaveable { mutableStateOf(given?.currency ?: local?.takeIf { during } ?: "BDT") }
+    var rate by rememberSaveable { mutableStateOf(given?.rate?.ifBlank { null } ?: rateFor(currency)) }
+    var category by rememberSaveable { mutableStateOf(given?.category?.takeIf { it in costKinds } ?: if (during) "Food" else "Transport") }
+    var date by rememberSaveable { mutableStateOf(given?.date?.takeIf { old != null || it.isNotBlank() } ?: if (during) Dates.format(view.today) else "") }
     var payer by rememberSaveable { mutableStateOf(if (old != null) old.payerId else me.takeIf { during }) }
     var people by rememberSaveable { mutableStateOf(ArrayList(old?.participants?.filter { it in everyone }?.ifEmpty { null } ?: everyone)) }
     var split by rememberSaveable { mutableStateOf(old?.split ?: "equal") }
