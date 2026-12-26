@@ -1,6 +1,7 @@
 package app.chhuti.ui
 
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -68,44 +69,30 @@ internal val LocalMapCanvas = staticCompositionLocalOf<MapCanvas> { { picture, p
     LaunchedEffect(picked, route) { route.indexOfFirst { it.id == picked }.takeIf { it >= 0 }?.let { cards.animateScrollToItem(it) } }
     val said = t(R.string.map_of, if (date == null) t(R.string.all_days) else shortDate(date), many(R.plurals.stops, route.size))
 
-    Column(Modifier.fillMaxSize()) {
-        DayChips(trip, index, all = true, pick = pick)
-        Box(Modifier.fillMaxWidth().weight(1f).clipToBounds()) {
-            LocalMapCanvas.current(picture, picked, fit, events, Modifier.fillMaxSize().semantics { contentDescription = said })
-            Column(Modifier.align(Alignment.TopEnd).padding(12.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                RoundButton(Icons.Rounded.CenterFocusStrong, t(R.string.map_fit)) { picked = null; fit++ }
-                if (view.canEdit) RoundButton(Icons.Rounded.Add, t(R.string.add_place)) { adding = true }
-                if (city != null) RoundButton(Icons.Rounded.NearMe, t(R.string.tool_nearby)) { around = true }
+    // The map fills the whole part. Days, buttons and cards lie on it, clear of Astra's bar at the bottom.
+    Box(Modifier.fillMaxSize().clipToBounds()) {
+        LocalMapCanvas.current(picture, picked, fit, events, Modifier.fillMaxSize().semantics { contentDescription = said })
+        Column(Modifier.align(Alignment.TopCenter).fillMaxWidth()) {
+            DayPills(trip, index, pick = pick)
+            Column(Modifier.align(Alignment.End).padding(horizontal = 12.dp), Arrangement.spacedBy(10.dp)) {
+                RoundButton(Icons.Rounded.CenterFocusStrong, t(R.string.map_fit), Modifier.lift(CircleShape, 8.dp)) { picked = null; fit++ }
+                if (view.canEdit) RoundButton(Icons.Rounded.Add, t(R.string.add_place), Modifier.lift(CircleShape, 8.dp)) { adding = true }
+                if (city != null) RoundButton(Icons.Rounded.NearMe, t(R.string.tool_nearby), Modifier.lift(CircleShape, 8.dp)) { around = true }
             }
-            Column(Modifier.align(Alignment.BottomCenter).fillMaxWidth()) {
-                // The licences of the map data ask for this line, with a way to read more.
-                Text(t(R.string.map_credit), Modifier.padding(start = 12.dp, bottom = 6.dp).clip(MaterialTheme.shapes.extraSmall).background(MaterialTheme.colorScheme.surface.copy(alpha = 0.86f))
-                    .clickable(role = Role.Button) { context.openPage("https://www.openstreetmap.org/copyright") }.padding(horizontal = 8.dp, vertical = 5.dp), style = MaterialTheme.typography.labelSmall)
-                if (route.isEmpty()) Card(Modifier.padding(start = 12.dp, end = 12.dp, bottom = 12.dp), gap = 3.dp) {
-                    Text(t(R.string.map_empty), style = MaterialTheme.typography.titleSmall)
-                    if (view.canEdit) Hint(t(R.string.map_empty_text))
-                }
-                LazyRow(state = cards, contentPadding = PaddingValues(start = 12.dp, end = 12.dp, bottom = 12.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                    itemsIndexed(route, key = { _, stop -> stop.id }) { i, stop ->
-                        val on = stop.id == picked
-                        val timed = plan.getOrNull(i)
-                        val detail = if (timed != null) clock(timed.arrive) + " · " + duration(stop.minutes) else if (stop.date.isEmpty()) t(R.string.unplanned) else shortDate(stop.date)
-                        Surface({ if (on) stage.nav.open(Page.OfStop(trip.id, stop.id)) else picked = stop.id }, Modifier.width(248.dp), shape = MaterialTheme.shapes.medium,
-                            color = if (on) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.surfaceContainerLowest,
-                            contentColor = if (on) MaterialTheme.colorScheme.onSecondaryContainer else MaterialTheme.colorScheme.onSurface, shadowElevation = 3.dp) {
-                            Row(Modifier.heightIn(min = 72.dp).padding(start = 12.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                                Box(Modifier.size(28.dp).background(if (stop.date.isEmpty()) MaterialTheme.colorScheme.outline else MaterialTheme.colorScheme.primary, CircleShape), Alignment.Center) {
-                                    if (labels[i].isEmpty()) Icon(Icons.Rounded.Bookmark, null, Modifier.size(15.dp), tint = MaterialTheme.colorScheme.surface)
-                                    else Text(labels[i], color = MaterialTheme.colorScheme.onPrimary, style = MaterialTheme.typography.labelMedium)
-                                }
-                                Column(Modifier.weight(1f)) {
-                                    Text(stop.place.label(), style = MaterialTheme.typography.titleSmall, maxLines = 2, overflow = TextOverflow.Ellipsis)
-                                    Text(detail, style = MaterialTheme.typography.labelMedium)
-                                }
-                                IconButton({ stage.nav.open(Page.OfStop(trip.id, stop.id)) }) { Icon(Icons.Rounded.ChevronRight, t(R.string.open_named, stop.place.label())) }
-                            }
-                        }
-                    }
+        }
+        Column(Modifier.align(Alignment.BottomCenter).fillMaxWidth().padding(bottom = (LocalRoom.current - 10.dp).coerceAtLeast(0.dp))) {
+            // The licences of the map data ask for this line, with a way to read more.
+            Text(t(R.string.map_credit), Modifier.padding(start = 12.dp).clip(MaterialTheme.shapes.extraSmall).clickable(role = Role.Button) { context.openPage("https://www.openstreetmap.org/copyright") }.padding(vertical = 8.dp)
+                .background(MaterialTheme.colorScheme.surface.copy(alpha = 0.88f), MaterialTheme.shapes.extraSmall).padding(horizontal = 8.dp, vertical = 5.dp), style = MaterialTheme.typography.labelSmall)
+            if (route.isEmpty()) Card(Modifier.padding(horizontal = 12.dp), gap = 3.dp) {
+                Text(t(R.string.map_empty), style = MaterialTheme.typography.titleSmall)
+                if (view.canEdit) Hint(t(R.string.map_empty_text))
+            }
+            LazyRow(state = cards, contentPadding = PaddingValues(horizontal = 12.dp, vertical = 4.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                itemsIndexed(route, key = { _, stop -> stop.id }) { i, stop ->
+                    val timed = plan.getOrNull(i)
+                    val detail = if (timed != null) clock(timed.arrive) + " · " + duration(stop.minutes) else if (stop.date.isEmpty()) t(R.string.unplanned) else shortDate(stop.date)
+                    MapCard(stop, labels[i], detail, stop.id == picked, { stage.nav.open(Page.OfStop(trip.id, stop.id)) }) { if (stop.id == picked) stage.nav.open(Page.OfStop(trip.id, stop.id)) else picked = stop.id }
                 }
             }
         }
@@ -115,6 +102,28 @@ internal val LocalMapCanvas = staticCompositionLocalOf<MapCanvas> { { picture, p
     if (adding) PlaceSearch(t(R.string.add_place), city, { adding = false }, stage.atlas.guideFor(city)?.stops.orEmpty().filter { idea -> trip.stops.none { it.place.sameAs(idea) } }) { adding = false; add(it) }
     if (around && city != null) NearbySheet((listOf(city) + route.map { it.place }).distinct(), route.find { it.id == picked }?.place ?: city, trip.id, date) { around = false }
     spot?.let { at -> SpotSheet(view, at, date, { spot = null }) { spot = null; add(it) } }
+}
+
+/** A stop under the map. The first tap finds it there, the next opens it. */
+@Composable private fun MapCard(stop: Stop, label: String, detail: String, on: Boolean, open: () -> Unit, tap: () -> Unit) {
+    val scheme = MaterialTheme.colorScheme
+    val shape = MaterialTheme.shapes.medium
+    Surface(tap, Modifier.width(264.dp).lift(shape, 10.dp).semantics { selected = on }, shape = shape, color = scheme.surfaceContainerLowest, border = if (on) BorderStroke(2.5.dp, scheme.secondary) else null) {
+        Row(Modifier.height(IntrinsicSize.Min), verticalAlignment = Alignment.CenterVertically) {
+            Box(Modifier.width(80.dp).fillMaxHeight().beside) {
+                PlacePhoto(stop.place, Modifier.matchParentSize(), 280)
+                Box(Modifier.padding(7.dp).size(27.dp).background(if (on) scheme.secondary else if (label.isEmpty()) scheme.outline else scheme.primary, CircleShape), Alignment.Center) {
+                    if (label.isEmpty()) Icon(Icons.Rounded.Bookmark, null, Modifier.size(15.dp), tint = scheme.surface)
+                    else Text(label, color = if (on) scheme.onSecondary else scheme.onPrimary, style = MaterialTheme.typography.labelMedium)
+                }
+            }
+            Column(Modifier.weight(1f).heightIn(min = 84.dp).padding(start = 12.dp, top = 8.dp, bottom = 8.dp), Arrangement.Center) {
+                Text(stop.place.label(), style = MaterialTheme.typography.titleSmall, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                Hint(detail)
+            }
+            IconButton(open) { Icon(Icons.Rounded.ChevronRight, t(R.string.open_named, stop.place.label())) }
+        }
+    }
 }
 
 private fun way(from: Place, to: Place, leg: Leg?): Way {
@@ -140,7 +149,7 @@ private fun way(from: Place, to: Place, leg: Leg?): Way {
 
 /** Says that the streets are missing without hiding the stops. */
 @Composable internal fun BoxScope.NoStreets(shown: Boolean, retry: () -> Unit) {
-    AnimatedVisibility(shown, Modifier.align(Alignment.TopStart).padding(start = 12.dp, top = 12.dp, end = 70.dp)) {
+    AnimatedVisibility(shown, Modifier.align(Alignment.TopStart).padding(start = 12.dp, top = 70.dp, end = 74.dp)) {
         Surface(retry, shape = MaterialTheme.shapes.small, color = MaterialTheme.colorScheme.tertiaryContainer, contentColor = MaterialTheme.colorScheme.onTertiaryContainer) {
             Column(Modifier.padding(horizontal = 12.dp, vertical = 9.dp)) {
                 Text(t(R.string.map_offline), style = MaterialTheme.typography.bodySmall)

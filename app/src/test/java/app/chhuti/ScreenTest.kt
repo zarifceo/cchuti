@@ -57,7 +57,8 @@ abstract class ScreenTest {
     protected fun press(text: String) {
         ui.waitForIdle()
         // Long lists only hold what is near the screen.
-        if (!shows(text)) runCatching { ui.onAllNodes(hasScrollToNodeAction()).onFirst().performScrollToNode(hasText(text)) }
+        val lists = ui.onAllNodes(hasScrollToNodeAction())
+        for (i in lists.fetchSemanticsNodes().indices) if (!shows(text)) runCatching { lists[i].performScrollToNode(hasAnyDescendant(hasText(text) or hasContentDescription(text)) or hasText(text) or hasContentDescription(text)) }
         sees(text)
         ui.onAllNodes((hasText(text) or hasContentDescription(text)) and hasClickAction()).onLast().run { runCatching { performScrollTo() }; performSemanticsAction(SemanticsActions.OnClick) }
         ui.waitForIdle()

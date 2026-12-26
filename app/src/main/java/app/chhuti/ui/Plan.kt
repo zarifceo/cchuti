@@ -1,6 +1,18 @@
 package app.chhuti.ui
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.gestures.detectDragGesturesAfterLongPress
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.material.icons.outlined.ThumbUp
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.state.ToggleableState
+import androidx.compose.ui.zIndex
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -49,22 +61,51 @@ internal const val UNPLANNED = -1
     return legs
 }
 
-@Composable internal fun DayChips(trip: Trip, day: Int, all: Boolean = false, pick: (Int) -> Unit) {
+/** The city of a day is its picture. */
+@Composable private fun DayCover(trip: Trip, date: String, modifier: Modifier) =
+    CityPhoto(trip.cityOn(date), trip.name, modifier)
+
+/** The days of the trip as small round pictures. A dot below says that something is planned. */
+@Composable internal fun DayStrip(trip: Trip, day: Int, pick: (Int) -> Unit) {
     val scheme = MaterialTheme.colorScheme
     val list = rememberLazyListState(maxOf(0, day))
-    LazyRow(state = list, contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        itemsIndexed(listOf(UNPLANNED) + trip.days.indices) { _, index ->
+    LazyRow(state = list, contentPadding = PaddingValues(horizontal = 14.dp, vertical = 4.dp), horizontalArrangement = Arrangement.spacedBy(2.dp)) {
+        items(listOf(UNPLANNED) + trip.days.indices, key = { it }) { index ->
             val on = index == day
-            val stops = trip.stops.count { it.date == (trip.days.getOrNull(index)?.date ?: "") }
-            val said = if (index == UNPLANNED) t(if (all) R.string.all_days else R.string.unplanned) else t(R.string.day_number, index + 1) + ", " + shortDate(trip.days[index].date)
-            val count = many(R.plurals.stops, if (index == UNPLANNED && all) trip.stops.size else stops)
-            Surface({ pick(index) }, Modifier.heightIn(min = 60.dp).widthIn(min = 58.dp).clearAndSetSemantics { contentDescription = "$said, $count"; selected = on; role = Role.Tab; onClick { pick(index); true } },
-                shape = MaterialTheme.shapes.small, color = if (on) scheme.secondary else scheme.surfaceContainerLowest, contentColor = if (on) scheme.onSecondary else scheme.onSurface,
-                border = if (on) null else androidx.compose.foundation.BorderStroke(1.dp, scheme.outlineVariant)) {
-                Column(Modifier.padding(horizontal = 12.dp, vertical = 7.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
-                    if (index == UNPLANNED) { Icon(if (all) Icons.Rounded.Layers else Icons.Rounded.BookmarkBorder, null, Modifier.size(20.dp)); Text(if (all) t(R.string.all_days) else t(R.string.unplanned_short, stops), style = MaterialTheme.typography.labelSmall) }
-                    else { Text(Dates.show(Dates.parse(trip.days[index].date), "EEE", locale()), style = MaterialTheme.typography.labelSmall); Text(Dates.show(Dates.parse(trip.days[index].date), "d", locale()), style = MaterialTheme.typography.titleMedium)
-                        Box(Modifier.size(5.dp).background(if (stops == 0) androidx.compose.ui.graphics.Color.Transparent else if (on) scheme.onSecondary else scheme.primary, CircleShape)) }
+            val date = trip.days.getOrNull(index)?.date.orEmpty()
+            val stops = trip.stops.count { it.date == date }
+            val said = dayLabel(trip, index, all = false) + ", " + many(R.plurals.stops, stops)
+            Column(Modifier.widthIn(min = 62.dp).clip(MaterialTheme.shapes.small).clickable(role = Role.Tab) { pick(index) }.clearAndSetSemantics { contentDescription = said; selected = on; role = Role.Tab; onClick { pick(index); true } }.padding(vertical = 5.dp),
+                Arrangement.spacedBy(3.dp), Alignment.CenterHorizontally) {
+                Box(Modifier.size(54.dp).then(if (on) Modifier.border(2.5.dp, scheme.primary, CircleShape) else Modifier).padding(5.dp).clip(CircleShape), Alignment.Center) {
+                    if (index == UNPLANNED) Box(Modifier.fillMaxSize().background(scheme.tertiaryContainer), Alignment.Center) { Icon(Icons.Rounded.Bookmark, null, Modifier.size(21.dp), tint = scheme.onTertiaryContainer) }
+                    else {
+                        DayCover(trip, date, Modifier.fillMaxSize())
+                        Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.4f)), Alignment.Center) { Text(Dates.show(Dates.parse(date), "d", locale()), color = Color.White, style = MaterialTheme.typography.titleMedium) }
+                    }
+                }
+                Text(if (index == UNPLANNED) t(R.string.unplanned_short, stops) else Dates.show(Dates.parse(date), "EEE", locale()), style = MaterialTheme.typography.labelMedium, color = if (on) scheme.onSurface else scheme.onSurfaceVariant, fontWeight = if (on) FontWeight.SemiBold else null)
+                Box(Modifier.size(5.dp).background(if (stops == 0 || index == UNPLANNED) Color.Transparent else scheme.primary, CircleShape))
+            }
+        }
+    }
+}
+
+@Composable private fun dayLabel(trip: Trip, index: Int, all: Boolean) = if (index == UNPLANNED) t(if (all) R.string.all_days else R.string.unplanned) else t(R.string.day_number, index + 1) + ", " + shortDate(trip.days[index].date)
+
+/** The same days as short pills, for lying on a map. */
+@Composable internal fun DayPills(trip: Trip, day: Int, modifier: Modifier = Modifier, pick: (Int) -> Unit) {
+    val scheme = MaterialTheme.colorScheme
+    val list = rememberLazyListState(maxOf(0, day))
+    LazyRow(modifier, list, PaddingValues(horizontal = 12.dp, vertical = 10.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        items(listOf(UNPLANNED) + trip.days.indices, key = { it }) { index ->
+            val on = index == day
+            val stops = if (index == UNPLANNED) trip.stops.size else trip.stops.count { it.date == trip.days[index].date }
+            val said = dayLabel(trip, index, all = true) + ", " + many(R.plurals.stops, stops)
+            Surface({ pick(index) }, Modifier.lift(CircleShape, 8.dp).clearAndSetSemantics { contentDescription = said; selected = on; role = Role.Tab; onClick { pick(index); true } }, shape = CircleShape, color = if (on) scheme.onSurface else scheme.surfaceContainerLowest, contentColor = if (on) scheme.surface else scheme.onSurface) {
+                Row(Modifier.heightIn(min = 44.dp).padding(horizontal = 15.dp), Arrangement.spacedBy(6.dp), Alignment.CenterVertically) {
+                    if (index == UNPLANNED) { Icon(Icons.Rounded.Layers, null, Modifier.size(18.dp)); Text(t(R.string.all_days), style = MaterialTheme.typography.labelLarge) }
+                    else Text(Dates.show(Dates.parse(trip.days[index].date), "EEE d", locale()), style = MaterialTheme.typography.labelLarge)
                 }
             }
         }
@@ -85,61 +126,90 @@ internal const val UNPLANNED = -1
     var travelling by rememberSaveable { mutableStateOf<String?>(null) }
     val legs = if (index == UNPLANNED) emptyList() else rememberLegs(route)
     val plan = timeline(route, legs.toList())
-    val large = LocalConfiguration.current.fontScale > 1.3f
+    val saidAdded = t(R.string.added_to_day)
+    val saidMoved = t(R.string.stop_moved)
+    fun add(place: Place) = view.edit(saidAdded) { it.putStop(Stop(place, date, minutes = stage.atlas.pointFor(place)?.minutes ?: 60)) }
+    // Near the day's own stops first, so that a tap on + doesn't send anybody across town.
+    val ideas = remember(trip.stops, city, date) {
+        val middle = route.lastOrNull()?.place ?: city
+        stage.atlas.guideFor(city)?.stops.orEmpty().filter { idea -> trip.stops.none { it.place.sameAs(idea) } }.sortedBy { idea -> middle?.distance(idea) ?: 0.0 }
+    }
+    val waiting = remember(trip.stops, city) { trip.stops.filter { stop -> stop.date.isEmpty() && (city == null || stop.place.distance(city) < 80) }.sortedByDescending { it.votes.values.sum() } }
+    val list = rememberLazyListState()
+    var held by remember { mutableStateOf<String?>(null) }
+    var pulled by remember { mutableFloatStateOf(0f) }
+
+    /** Moves a stop past its neighbours one by one, so that times go over as they do with the menu. */
+    fun drop(id: String) {
+        val rows = list.layoutInfo.visibleItemsInfo
+        val own = rows.find { it.key == id }
+        val from = route.indexOfFirst { it.id == id }
+        val middle = own?.let { it.offset + it.size / 2 + pulled }
+        val to = middle?.let { at -> rows.filter { row -> route.any { it.id == row.key } }.minByOrNull { kotlin.math.abs(it.offset + it.size / 2 - at) } }?.let { row -> route.indexOfFirst { it.id == row.key } } ?: from
+        held = null
+        pulled = 0f
+        if (from < 0 || to == from) return
+        view.edit(saidMoved) { old ->
+            var now = old.stops.filter { it.date == date }
+            if (now.map { it.id } != route.map { it.id }) return@edit old
+            var at = from
+            while (at != to) { val next = if (to > at) at + 1 else at - 1; now = now.swapped(at, next); at = next }
+            old.replaceDay(date, now).let { it.copy(stops = it.stops.ordered()) }
+        }
+    }
+    val wide = Modifier.padding(horizontal = 20.dp)
     Column(Modifier.fillMaxSize()) {
-        DayChips(trip, index, pick = pick)
-        LazyColumn(Modifier.weight(1f), contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 6.dp, bottom = 32.dp)) {
-            item {
-                if (index == UNPLANNED) { Section(t(R.string.unplanned)); Hint(t(R.string.unplanned_text), Modifier.padding(bottom = 8.dp)) }
-                else DayHead(view, index) { writing = date }
+        DayStrip(trip, index, pick)
+        LazyColumn(Modifier.weight(1f), list, PaddingValues(top = 8.dp, bottom = LocalRoom.current)) {
+            item(key = "head") {
+                if (index == UNPLANNED) Column(wide) { Section(t(R.string.unplanned)); Hint(t(R.string.unplanned_text), Modifier.padding(bottom = 8.dp)) }
+                else DayHead(view, index, plan, wide) { writing = date }
             }
-            if (view.canEdit) item {
-                FlowRow(Modifier.padding(vertical = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    SoftButton(t(R.string.add_place), icon = Icons.Rounded.Add) { adding = true }
-                    if (city != null) SoftButton(t(R.string.tool_nearby), icon = Icons.Rounded.NearMe) { around = true }
-                    if (route.size > 2 && index != UNPLANNED) SoftButton(t(R.string.best_order), icon = Icons.Rounded.AutoAwesome) { ordering = true }
+            if (view.canEdit) item(key = "ways") {
+                Row(Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 20.dp, vertical = 14.dp), Arrangement.spacedBy(8.dp)) {
+                    Pill(t(R.string.add_place), icon = Icons.Rounded.Add, on = true) { adding = true }
+                    if (route.size > 2 && index != UNPLANNED) Pill(t(R.string.best_order), icon = Icons.Rounded.Route) { ordering = true }
+                    if (city != null) Pill(t(R.string.tool_nearby), icon = Icons.Rounded.NearMe) { around = true }
                     if (route.size > 1 && index != UNPLANNED) MapsRoute(route)
                 }
             }
-            if (route.isEmpty()) item {
+            if (route.isEmpty()) item(key = "empty") {
                 Empty(if (index == UNPLANNED) Icons.Rounded.BookmarkBorder else Icons.Rounded.WbSunny, t(if (index == UNPLANNED) R.string.unplanned_empty else R.string.day_empty), t(if (index == UNPLANNED) R.string.unplanned_empty_text else R.string.day_empty_text))
             }
-            if (index == UNPLANNED) itemsIndexed(route.sortedByDescending { it.votes.values.sum() }, key = { _, stop -> stop.id }) { _, stop -> StopCard(view, stop, Modifier.padding(vertical = 5.dp)) }
+            if (index == UNPLANNED) items(route.sortedByDescending { it.votes.values.sum() }, key = { it.id }) { stop -> StopCard(view, stop, null, wide.padding(vertical = 6.dp)) }
             else itemsIndexed(plan, key = { _, item -> item.stop.id }) { i, item ->
-                Column(Modifier.animateItem()) {
+                val mine = held == item.stop.id
+                Column((if (mine) Modifier else Modifier.animateItem()).zIndex(if (mine) 1f else 0f).graphicsLayer { if (mine) { translationY = pulled; scaleX = 1.02f; scaleY = 1.02f } }.then(wide)) {
                     if (item.leg != null) LegRow(item, if (view.canEdit) ({ travelling = item.stop.id }) else null)
-                    // Large text leaves no room for a time beside the card, so it goes above.
-                    if (large) Row(Modifier.padding(top = 10.dp, bottom = 4.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        Text(clock(item.arrive), style = MaterialTheme.typography.titleSmall)
-                        Hint(t(if (item.fixed) R.string.time_set else R.string.time_guess))
+                    val drag = if (!view.canEdit || route.size < 2) Modifier else Modifier.pointerInput(item.stop.id, route) {
+                        detectDragGesturesAfterLongPress({ held = item.stop.id; pulled = 0f }, { drop(item.stop.id) }, { held = null; pulled = 0f }) { change, by -> change.consume(); pulled += by.y }
                     }
-                    if (large) StopCard(view, item.stop, Modifier, i, route)
-                    else Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                        Column(Modifier.width(74.dp).padding(top = 12.dp), horizontalAlignment = Alignment.End) {
-                            Text(clock(item.arrive), style = MaterialTheme.typography.titleSmall, fontWeight = if (item.fixed) FontWeight.Bold else FontWeight.Normal, color = if (item.fixed) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.End)
-                            Hint(t(if (item.fixed) R.string.time_set else R.string.time_guess), align = TextAlign.End)
-                        }
-                        StopCard(view, item.stop, Modifier.weight(1f), i, route)
+                    if (tight()) StopCard(view, item.stop, item, drag, i, route)
+                    else Row(Modifier.height(IntrinsicSize.Min), Arrangement.spacedBy(12.dp)) {
+                        Thread(i, i < plan.lastIndex)
+                        StopCard(view, item.stop, item, Modifier.weight(1f).then(drag), i, route)
                     }
-                    if (item.late > 0) Banner(t(R.string.late_by, duration(item.late), item.stop.place.label()), Modifier.padding(start = if (large) 0.dp else 84.dp, top = 6.dp), Tone.WARN)
+                    if (item.late > 0) Banner(t(R.string.late_by, duration(item.late), item.stop.place.label()), Modifier.padding(start = if (tight()) 0.dp else 42.dp, top = 8.dp), Tone.WARN)
                 }
             }
-            if (plan.isNotEmpty() && index != UNPLANNED) item {
-                val moving = plan.mapNotNull { it.leg }
-                if (moving.isNotEmpty()) Hint(t(R.string.day_sum, duration(moving.sumOf { it.minutes }), clock(plan.last().leave)) + if (moving.any { !it.routed }) " " + t(R.string.some_estimates) else "", Modifier.padding(top = 14.dp))
-                if (moving.any { it.routed }) Hint(t(R.string.route_credit))
+            if (plan.any { it.leg?.routed == true } && index != UNPLANNED) item(key = "credit") { Hint(t(R.string.route_credit), wide.padding(top = 12.dp)) }
+            if (view.canEdit && index != UNPLANNED && waiting.isNotEmpty()) item(key = "waiting") {
+                Rail(t(R.string.trip_shelf), Modifier.padding(top = 18.dp), t(R.string.show_all), { pick(UNPLANNED) }) {
+                    items(waiting, key = { it.id }) { stop -> IdeaCard(stop.place, null, { stage.nav.open(Page.OfStop(trip.id, stop.id)) }) { view.edit(saidAdded) { old -> old.stops.find { it.id == stop.id }?.let { old.putStop(it.copy(date = date, time = "")) } ?: old } } }
+                }
+            }
+            if (view.canEdit && ideas.isNotEmpty()) item(key = "ideas") {
+                val from = route.lastOrNull()?.place
+                Rail(t(R.string.trip_ideas_near, (route.lastOrNull()?.place ?: city)!!.label()), Modifier.padding(top = 18.dp)) {
+                    items(ideas.take(12), key = { it.guide ?: it.name }) { idea -> IdeaCard(idea, from?.let { distance(it.distance(idea)) }, { stage.nav.open(Page.OfPlace(idea, trip.id)) }) { add(idea) } }
+                }
             }
         }
     }
-    val saidAdded = t(R.string.added_to_day)
     if (adding) {
         val shelf by stage.book.view.collectAsState()
         val saved = (shelf as? Shelf.Open)?.state?.saved.orEmpty().filter { it.guide == null || '/' in it.guide }.filter { city != null && it.distance(city) < 80 }
-        val ideas = (saved + stage.atlas.guideFor(city)?.stops.orEmpty()).filter { idea -> trip.stops.none { it.place.sameAs(idea) } }.distinctBy { it.name }
-        PlaceSearch(t(R.string.add_place), city, { adding = false }, ideas) { place ->
-            adding = false
-            view.edit(saidAdded) { it.putStop(Stop(place, date, minutes = stage.atlas.pointFor(place)?.minutes ?: 60)) }
-        }
+        PlaceSearch(t(R.string.add_place), city, { adding = false }, (saved + stage.atlas.guideFor(city)?.stops.orEmpty()).filter { idea -> trip.stops.none { it.place.sameAs(idea) } }.distinctBy { it.name }) { place -> adding = false; add(place) }
     }
     if (around && city != null) NearbySheet((listOf(city) + route.map { it.place }).distinct(), route.lastOrNull()?.place ?: city, trip.id, date) { around = false }
     if (ordering) OrderSheet(view, date, route) { ordering = false }
@@ -147,82 +217,162 @@ internal const val UNPLANNED = -1
     travelling?.let { id -> plan.find { it.stop.id == id }?.let { TravelSheet(view, it) { travelling = null } } ?: run { travelling = null } }
 }
 
-@Composable private fun DayHead(view: TripView, index: Int, edit: () -> Unit) {
-    val day = view.trip.days[index]
-    val city = view.trip.cityOn(day.date)
+/** The line that ties a day together, with the stop's place in it. */
+@Composable private fun Thread(at: Int, more: Boolean) {
+    val scheme = MaterialTheme.colorScheme
+    Column(Modifier.width(30.dp).fillMaxHeight().clearAndSetSemantics { }, horizontalAlignment = Alignment.CenterHorizontally) {
+        Box(Modifier.padding(top = 14.dp).size(30.dp).background(scheme.primary, CircleShape), Alignment.Center) { Text(num(at + 1), color = scheme.onPrimary, style = MaterialTheme.typography.labelLarge) }
+        if (more) Box(Modifier.padding(top = 6.dp).width(2.dp).weight(1f).background(scheme.outlineVariant))
+    }
+}
+
+/** A place that could join the day: a look at it, and one tap to take it. */
+@Composable private fun IdeaCard(place: Place, line: String?, open: () -> Unit, add: () -> Unit) = Box {
+    PhotoCard(place.label(), Modifier.size(156.dp, 176.dp), line, picture = { PlacePhoto(place, it) }, onClick = open)
+    FilledIconButton(add, Modifier.align(Alignment.TopEnd).padding(8.dp).size(44.dp)) { Icon(Icons.Rounded.Add, t(R.string.trip_add_named, place.label())) }
+}
+
+/** The city behind the day, what it is about, its weather and how full it is. */
+@Composable private fun DayHead(view: TripView, index: Int, plan: List<TimedStop>, modifier: Modifier, edit: () -> Unit) {
+    val trip = view.trip
+    val day = trip.days[index]
+    val city = trip.cityOn(day.date)
     val (forecast) = rememberForecast(city.takeIf { day.date in Dates.format(view.today)..Dates.format(view.today.plusDays(15)) })
-    Row(Modifier.fillMaxWidth().clip(MaterialTheme.shapes.small).then(if (view.canEdit) Modifier.clickable(role = Role.Button, onClick = edit) else Modifier).padding(vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
-        Column(Modifier.weight(1f)) {
-            Hint(t(R.string.day_number, index + 1) + " · " + shortDate(day.date) + (city?.let { " · " + it.label() } ?: ""))
-            Text(day.title.ifBlank { t(R.string.name_this_day) }, Modifier.semantics { heading() }, style = MaterialTheme.typography.titleLarge, color = if (day.title.isBlank()) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.onSurface)
+    val weather = forecast?.days?.find { it.date == day.date }
+    val shape = MaterialTheme.shapes.large
+    Column(modifier, Arrangement.spacedBy(10.dp)) {
+        Box(Modifier.fillMaxWidth().heightIn(min = 156.dp).lift(shape).clip(shape).then(if (view.canEdit) Modifier.clickable(role = Role.Button, onClick = edit) else Modifier)) {
+            DayCover(trip, day.date, Modifier.matchParentSize())
+            Box(Modifier.matchParentSize().background(shade))
+            if (weather != null) FlowRow(Modifier.padding(14.dp), Arrangement.spacedBy(8.dp), Arrangement.spacedBy(6.dp)) {
+                val back = MaterialTheme.colorScheme.surfaceContainerLowest
+                Tag(t(R.string.low_high, weather.low, weather.high) + " " + t(skyName(weather.code)), icon = skyIcon(weather.code), back = back)
+                if (weather.rain != null && weather.rain >= 40) Tag(t(R.string.percent, weather.rain), icon = Icons.Rounded.Umbrella, back = back)
+                Dates.minutes(weather.sunset)?.let { Tag(t(R.string.sunset, clock(it)), icon = Icons.Rounded.WbTwilight, back = back) }
+            }
+            Row(Modifier.align(Alignment.BottomStart).caption(60.dp).padding(start = 18.dp, end = 14.dp, bottom = 16.dp), Arrangement.spacedBy(10.dp), Alignment.Bottom) {
+                Column(Modifier.weight(1f)) {
+                    Text(t(R.string.day_number, index + 1) + " · " + shortDate(day.date) + (city?.let { " · " + it.label() } ?: ""), color = Color.White, style = MaterialTheme.typography.labelLarge)
+                    Text(day.title.ifBlank { t(if (view.canEdit) R.string.name_this_day else R.string.trip_a_day) }, Modifier.semantics { heading() }, color = Color.White, style = MaterialTheme.typography.headlineMedium, maxLines = 3, overflow = TextOverflow.Ellipsis)
+                }
+                if (view.canEdit) Icon(Icons.Rounded.Edit, t(R.string.change), Modifier.padding(bottom = 5.dp).size(20.dp), tint = Color.White)
+            }
         }
-        if (view.canEdit) Icon(Icons.Rounded.Edit, t(R.string.change), Modifier.size(19.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
-    }
-    forecast?.days?.find { it.date == day.date }?.let { weather ->
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            Tag(t(R.string.low_high, weather.low, weather.high) + " " + t(skyName(weather.code)), icon = skyIcon(weather.code))
-            if (weather.rain != null && weather.rain >= 40) Tag(t(R.string.percent, weather.rain), icon = Icons.Rounded.Umbrella)
-            Dates.minutes(weather.sunset)?.let { Tag(t(R.string.sunset, clock(it)), icon = Icons.Rounded.WbTwilight) }
+        if (day.notes.isNotBlank()) Text(day.notes)
+        if (plan.isNotEmpty()) {
+            val moving = plan.mapNotNull { it.leg }
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                @Composable fun fact(icon: ImageVector, text: String) = Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) { Icon(icon, null, Modifier.size(18.dp), tint = MaterialTheme.colorScheme.secondary); Text(text, style = MaterialTheme.typography.labelLarge) }
+                fact(Icons.Rounded.Place, many(R.plurals.stops, plan.size))
+                if (moving.isNotEmpty()) fact(Icons.Rounded.Route, t(R.string.trip_on_the_way, duration(moving.sumOf { it.minutes })) + if (moving.any { !it.routed }) " · " + t(R.string.estimate) else "")
+                fact(Icons.Rounded.Flag, t(R.string.trip_until, clock(plan.last().leave)))
+            }
         }
-    }
-    if (day.notes.isNotBlank()) Text(day.notes, Modifier.padding(top = 4.dp))
-    view.trip.bookings.filter { it.date == day.date }.sortedBy { it.time }.forEach { booking ->
-        Line((Dates.minutes(booking.time)?.let { clock(it) + " · " } ?: "") + booking.name, detail = booking.details, icon = bookingIcon(booking.kind))
+        val bookings = trip.bookings.filter { it.date == day.date }.sortedBy { it.time }
+        if (bookings.isNotEmpty()) Card(padding = 2.dp, gap = 0.dp) { bookings.forEach { booking -> Line((Dates.minutes(booking.time)?.let { clock(it) + " · " } ?: "") + booking.name, Modifier.padding(horizontal = 14.dp), booking.details.lineSequence().first(), icon = bookingIcon(booking.kind)) } }
     }
 }
 
 @Composable private fun LegRow(item: TimedStop, change: (() -> Unit)?) {
     val leg = item.leg ?: return
+    val tight = tight()
     val words = duration(leg.minutes) + " · " + distance(leg.km) + if (leg.routed) "" else " · " + t(R.string.estimate)
     val icon = when (leg.mode) { "walk" -> Icons.AutoMirrored.Rounded.DirectionsWalk; "flight" -> Icons.Rounded.Flight; else -> Icons.Rounded.DirectionsCar }
-    Row(Modifier.fillMaxWidth().padding(start = if (LocalConfiguration.current.fontScale > 1.3f) 0.dp else 72.dp).clip(MaterialTheme.shapes.small).then(if (change != null && leg.mode != "flight") Modifier.clickable(role = Role.Button, onClick = change) else Modifier).heightIn(min = 44.dp),
-        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(9.dp)) {
-        Box(Modifier.padding(start = 20.dp).width(2.dp).height(38.dp).background(MaterialTheme.colorScheme.outlineVariant))
-        Icon(icon, t(when (leg.mode) { "walk" -> R.string.by_walk; "flight" -> R.string.by_flight; else -> R.string.by_car }), Modifier.size(18.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
-        Column {
-            Text(words, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            if (leg.noRoad) Hint(t(R.string.no_road), color = MaterialTheme.colorScheme.tertiary)
-            item.leaveBy?.let { Text(t(R.string.leave_by, clock(it)), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.secondary) }
-        }
-    }
-}
-
-/** A stop in a list. With [route] it can be moved within its day. */
-@Composable private fun StopCard(view: TripView, stop: Stop, modifier: Modifier = Modifier, at: Int = 0, route: List<Stop>? = null) {
-    val stage = stage()
-    var menu by remember { mutableStateOf(false) }
-    var moving by rememberSaveable { mutableStateOf(false) }
-    val point = stage.atlas.pointFor(stop.place)
-    val removed = t(R.string.stop_removed)
-    val moved = t(R.string.stop_moved)
-    Card(modifier, { stage.nav.open(Page.OfStop(view.id, stop.id)) }, padding = 12.dp, gap = 4.dp) {
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            Icon(if (point != null) kindIcon(point.kind) else Icons.Rounded.Place, null, Modifier.size(22.dp), tint = MaterialTheme.colorScheme.primary)
-            Column(Modifier.weight(1f)) { Text(stop.place.label(), style = MaterialTheme.typography.titleSmall, maxLines = 2, overflow = TextOverflow.Ellipsis); Hint(duration(stop.minutes) + if (route == null && stop.place.area.isNotBlank()) " · " + stop.place.area else "") }
-            if (view.canEdit) Box {
-                IconButton({ menu = true }) { Icon(Icons.Rounded.MoreVert, t(R.string.more_for, stop.place.label())) }
-                DropdownMenu(menu, { menu = false }) {
-                    @Composable fun item(text: Int, action: () -> Unit) = DropdownMenuItem({ Text(t(text)) }, { menu = false; action() })
-                    fun swap(with: Int) = view.edit { trip -> trip.replaceDay(stop.date, trip.stops.filter { it.date == stop.date }.let { day -> if (day.map { it.id } == route?.map { it.id }) day.swapped(at, with) else day }).let { it.copy(stops = it.stops.ordered()) } }
-                    if (route != null && at > 0) item(R.string.move_earlier) { swap(at - 1) }
-                    if (route != null && at < route.lastIndex) item(R.string.move_later) { swap(at + 1) }
-                    item(if (route == null) R.string.put_on_day else R.string.move_day) { moving = true }
-                    if (route != null) item(R.string.unplan) { view.edit(moved) { it.putStop(stop.copy(date = "", time = "")) } }
-                    item(R.string.remove_stop) { view.edit(removed) { trip -> trip.copy(stops = trip.stops.filterNot { it.id == stop.id }) } }
-                }
+    val line = MaterialTheme.colorScheme.outlineVariant
+    Row(Modifier.fillMaxWidth().heightIn(min = 52.dp).height(IntrinsicSize.Min), Arrangement.spacedBy(12.dp), Alignment.CenterVertically) {
+        if (!tight) Box(Modifier.width(30.dp).fillMaxHeight(), Alignment.Center) { Box(Modifier.width(2.dp).fillMaxHeight().background(line)) }
+        Row(Modifier.clip(CircleShape).then(if (change != null && leg.mode != "flight") Modifier.clickable(role = Role.Button, onClick = change) else Modifier).heightIn(min = 44.dp).padding(horizontal = 8.dp), Arrangement.spacedBy(8.dp), Alignment.CenterVertically) {
+            Icon(icon, t(when (leg.mode) { "walk" -> R.string.by_walk; "flight" -> R.string.by_flight; else -> R.string.by_car }), Modifier.size(18.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+            Column {
+                Text(words, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                if (leg.noRoad) Hint(t(R.string.no_road), color = MaterialTheme.colorScheme.tertiary)
+                item.leaveBy?.let { Text(t(R.string.leave_by, clock(it)), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.secondary) }
             }
         }
-        if (stop.notes.isNotBlank()) Hint(stop.notes.take(160))
-        if (view.shared && stop.votes.isNotEmpty()) Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            stop.votes.values.count { it > 0 }.takeIf { it > 0 }?.let { n -> val said = t(R.string.vote_yes, n); Tag(num(n), Modifier.clearAndSetSemantics { contentDescription = said }, Icons.Rounded.ThumbUp) }
-            stop.votes.values.count { it < 0 }.takeIf { it > 0 }?.let { n -> val said = t(R.string.vote_no, n); Tag(num(n), Modifier.clearAndSetSemantics { contentDescription = said }, Icons.Rounded.ThumbDown) }
-        }
-        if (stop.stars > 0) { val said = many(R.plurals.stars, stop.stars); Text("★".repeat(stop.stars), Modifier.clearAndSetSemantics { contentDescription = said }, color = MaterialTheme.colorScheme.tertiary) }
     }
-    if (moving) DaySheetPick(view.trip, stop.date, { moving = false }) { date -> moving = false; view.edit(moved) { trip -> (trip.stops.find { it.id == stop.id })?.let { trip.putStop(it.copy(date = date, time = "")) } ?: trip } }
 }
 
-@Composable private fun DaySheetPick(trip: Trip, now: String, close: () -> Unit, pick: (String) -> Unit) = Sheet(t(R.string.which_day), close) {
+/** A stop with its picture. With [route] it has its place [at] in a day, with [timed] a time. */
+@Composable private fun StopCard(view: TripView, stop: Stop, timed: TimedStop?, modifier: Modifier = Modifier, at: Int = 0, route: List<Stop>? = null) {
+    val stage = stage()
+    val scheme = MaterialTheme.colorScheme
+    var menu by remember { mutableStateOf(false) }
+    var moving by rememberSaveable { mutableStateOf(false) }
+    var timing by rememberSaveable { mutableStateOf(false) }
+    val removed = t(R.string.stop_removed)
+    val moved = t(R.string.stop_moved)
+    val name = stop.place.label()
+    val large = tight()
+    fun swap(with: Int) = view.edit { trip -> trip.replaceDay(stop.date, trip.stops.filter { it.date == stop.date }.let { day -> if (day.map { it.id } == route?.map { it.id }) day.swapped(at, with) else day }).let { it.copy(stops = it.stops.ordered()) } }
+    val earlier = t(R.string.move_earlier)
+    val later = t(R.string.move_later)
+    // The same moves as in the menu, for whoever can't see or hold the card.
+    val moves = if (!view.canEdit || route == null) emptyList() else listOfNotNull(if (at > 0) CustomAccessibilityAction(earlier) { swap(at - 1); true } else null, if (at < route.lastIndex) CustomAccessibilityAction(later) { swap(at + 1); true } else null)
+    Surface({ stage.nav.open(Page.OfStop(view.id, stop.id)) }, modifier.fillMaxWidth().lift(MaterialTheme.shapes.medium, 10.dp).semantics { customActions = moves }, shape = MaterialTheme.shapes.medium, color = scheme.surfaceContainerLowest) {
+        Row(Modifier.height(IntrinsicSize.Min)) {
+            if (!large) PlacePhoto(stop.place, Modifier.width(96.dp).fillMaxHeight().beside, 320)
+            Column(Modifier.weight(1f).heightIn(min = 104.dp).padding(start = 14.dp, top = 10.dp, bottom = 12.dp), Arrangement.spacedBy(4.dp)) {
+                Row {
+                    Column(Modifier.weight(1f).padding(top = 5.dp)) {
+                        Text(name, style = MaterialTheme.typography.titleMedium, maxLines = 3, overflow = TextOverflow.Ellipsis)
+                        if (route == null) Hint(listOf(duration(stop.minutes), stop.place.area).filter { it.isNotBlank() }.joinToString(" · "))
+                    }
+                    if (view.canEdit) Box {
+                        IconButton({ menu = true }, Modifier.size(44.dp)) { Icon(Icons.Rounded.MoreVert, t(R.string.more_for, name), tint = scheme.onSurfaceVariant) }
+                        DropdownMenu(menu, { menu = false }) {
+                            @Composable fun item(text: Int, action: () -> Unit) = DropdownMenuItem({ Text(t(text)) }, { menu = false; action() })
+                            if (route != null && at > 0) item(R.string.move_earlier) { swap(at - 1) }
+                            if (route != null && at < route.lastIndex) item(R.string.move_later) { swap(at + 1) }
+                            item(if (route == null) R.string.put_on_day else R.string.move_day) { moving = true }
+                            if (route != null) item(R.string.unplan) { view.edit(moved) { it.putStop(stop.copy(date = "", time = "")) } }
+                            item(R.string.remove_stop) { view.edit(removed) { trip -> trip.copy(stops = trip.stops.filterNot { it.id == stop.id }) } }
+                        }
+                    }
+                }
+                if (stop.notes.isNotBlank()) Text(stop.notes, Modifier.padding(end = 12.dp), color = scheme.onSurfaceVariant, style = MaterialTheme.typography.bodySmall, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                if (timed != null) {
+                    val told = clock(timed.arrive) + ", " + t(if (timed.fixed) R.string.time_set else R.string.time_guess)
+                    FlowRow(Modifier.padding(end = 8.dp), Arrangement.spacedBy(10.dp), itemVerticalAlignment = Alignment.CenterVertically) {
+                        // A set time is solid. A time worked out from the stop before is only said to be about right.
+                        Row(Modifier.clip(CircleShape).then(if (view.canEdit) Modifier.clickable(role = Role.Button) { timing = true } else Modifier).heightIn(min = 44.dp).semantics(mergeDescendants = true) { contentDescription = told }, verticalAlignment = Alignment.CenterVertically) {
+                            Text(if (timed.fixed) clock(timed.arrive) else t(R.string.trip_about, clock(timed.arrive)), Modifier.clearAndSetSemantics { }.background(if (timed.fixed) scheme.secondaryContainer else Color.Transparent, CircleShape).then(if (timed.fixed) Modifier else Modifier.border(1.dp, scheme.outlineVariant, CircleShape)).padding(horizontal = 11.dp, vertical = 5.dp),
+                                color = if (timed.fixed) scheme.onSecondaryContainer else scheme.onSurfaceVariant, style = MaterialTheme.typography.labelLarge)
+                        }
+                        Hint(duration(stop.minutes))
+                    }
+                }
+                Marks(view, stop)
+            }
+        }
+    }
+    if (moving) DaySheetPick(view.trip, stop.date, { moving = false }) { date -> moving = false; view.edit(moved) { trip -> (trip.stops.find { it.id == stop.id })?.let { trip.putStop(it.copy(date = date, time = "")) } ?: trip } }
+    if (timing) ClockPicker(stop.time.ifEmpty { timed?.let { Dates.clock(it.arrive) } ?: "10:00" }, { timing = false }) { time -> view.edit { trip -> trip.stops.find { it.id == stop.id }?.let { trip.putStop(it.copy(time = time)) } ?: trip } }
+}
+
+/** What the group thinks of a stop, and the traveller's own stars. A thumb up is one tap. */
+@Composable private fun Marks(view: TripView, stop: Stop) {
+    val me = view.me
+    val yes = stop.votes.values.count { it > 0 }
+    val no = stop.votes.values.count { it < 0 }
+    val words = view.trip.comments.count { it.about == stop.id }
+    val scheme = MaterialTheme.colorScheme
+    if (!view.shared && stop.stars == 0) return
+    Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
+        if (view.shared && me != null) {
+            val mine = stop.votes[me] == 1
+            val said = t(R.string.vote_yes, yes)
+            fun vote() = view.edit { trip -> trip.copy(stops = trip.stops.map { if (it.id == stop.id) it.copy(votes = if (mine) it.votes - me else it.votes + (me to 1)) else it }) }
+            Row(Modifier.clip(CircleShape).clickable(view.canEdit) { vote() }.clearAndSetSemantics { contentDescription = said; toggleableState = ToggleableState(mine); role = Role.Checkbox; if (view.canEdit) onClick { vote(); true } }.heightIn(min = 44.dp).padding(end = 6.dp),
+                Arrangement.spacedBy(5.dp), Alignment.CenterVertically) { Icon(if (mine) Icons.Rounded.ThumbUp else Icons.Outlined.ThumbUp, null, Modifier.size(18.dp), tint = if (mine) scheme.primary else scheme.onSurfaceVariant); Text(num(yes), style = MaterialTheme.typography.labelLarge) }
+        }
+        @Composable fun mark(icon: ImageVector, count: Int, said: String) = Tag(num(count), Modifier.clearAndSetSemantics { contentDescription = said }, icon)
+        if (no > 0) mark(Icons.Rounded.ThumbDown, no, t(R.string.vote_no, no))
+        if (words > 0) mark(Icons.Rounded.ChatBubbleOutline, words, many(R.plurals.trip_comments, words))
+        if (stop.stars > 0) { val said = many(R.plurals.stars, stop.stars); Text("★".repeat(stop.stars), Modifier.clearAndSetSemantics { contentDescription = said }, color = scheme.tertiary) }
+    }
+}
+
+@Composable internal fun DaySheetPick(trip: Trip, now: String, close: () -> Unit, pick: (String) -> Unit) = Sheet(t(R.string.which_day), close) {
     trip.days.forEachIndexed { i, day -> Line(t(R.string.day_number, i + 1) + " · " + shortDate(day.date), detail = day.title.ifBlank { null } ?: trip.cityOn(day.date)?.label(), end = { if (day.date == now) Icon(Icons.Rounded.Check, null) else Hint(many(R.plurals.stops, trip.stops.count { it.date == day.date })) }, selected = day.date == now) { pick(day.date) } }
 }
 
@@ -251,7 +401,7 @@ internal const val UNPLANNED = -1
     val context = LocalContext.current
     var choosing by rememberSaveable { mutableStateOf(false) }
     val parts = if (route.size <= 5) listOf(route) else (0 until route.lastIndex step 4).map { route.subList(it, minOf(it + 5, route.size)) }
-    SoftButton(t(R.string.open_route), icon = Icons.Rounded.Directions) { if (parts.size == 1) context.openPage(route.directions()) else choosing = true }
+    Pill(t(R.string.open_route), icon = Icons.Rounded.Directions) { if (parts.size == 1) context.openPage(route.directions()) else choosing = true }
     if (choosing) Sheet(t(R.string.open_route), { choosing = false }) { parts.forEach { part -> Line(part.first().place.label() + " → " + part.last().place.label(), detail = many(R.plurals.stops, part.size), icon = Icons.Rounded.Directions) { context.openPage(part.directions()) } } }
 }
 
@@ -336,6 +486,7 @@ internal class LiveText(private val typed: MutableState<String>, private val sto
     Page(place.label(), stage.nav::back, actions = {
         if (view.canEdit) IconButton({ stage.nav.back(); view.edit(removed) { old -> old.copy(stops = old.stops.filterNot { it.id == id }) } }) { Icon(Icons.Rounded.DeleteOutline, t(R.string.remove_stop)) }
     }) {
+        PlacePhoto(place, Modifier.fillMaxWidth().height(if (tight()) 140.dp else 210.dp).lift(MaterialTheme.shapes.large).clip(MaterialTheme.shapes.large), 960)
         if (place.area.isNotBlank()) Hint(place.area)
         if (point != null) Banner(if (bengali()) point.tipBn else point.tip)
         if (view.canEdit) {
