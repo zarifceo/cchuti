@@ -23,14 +23,38 @@ android {
         }
         buildConfigField("String", "PROJECT_URL", "\"$projectUrl\"")
         buildConfigField("String", "PUBLIC_KEY", "\"$publicKey\"")
-        versionCode = 5
-        versionName = "3.2.0"
+        versionCode = 6
+        versionName = "4.0.0"
+        // Services the app talks to directly. Each can be replaced by a paid or self-hosted one without a code change.
+        fun setting(name: String, normal: String) = providers.environmentVariable(name).orNull?.trim()?.trimEnd('/')?.ifEmpty { null } ?: normal
+        fun service(name: String, normal: String) = setting(name, normal).also { require(it.matches(Regex("https://[^\\s\"\\\\]+"))) { "$name needs an https address." } }
+        buildConfigField("String", "ROUTING_URL", "\"${service("CHHUTI_ROUTING_URL", "https://routing.openstreetmap.de")}\"")
+        buildConfigField("String", "MAP_LIGHT", "\"${service("CHHUTI_MAP_LIGHT", "https://tiles.openfreemap.org/styles/liberty")}\"")
+        buildConfigField("String", "MAP_DARK", "\"${service("CHHUTI_MAP_DARK", "https://tiles.openfreemap.org/styles/dark")}\"")
+        buildConfigField("String", "USER_AGENT", "\"${setting("CHHUTI_USER_AGENT", "Chhuti/$versionName (https://github.com/zarifceo/chhuti)").replace(Regex("[^ -~]|[\"\\\\]"), "")}\"")
+        // The Google listing button only makes sense once the server has a key for it.
+        buildConfigField("boolean", "LISTINGS", "${setting("CHHUTI_LISTINGS", "false") == "true"}")
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        // The map library is native code. 32-bit Intel phones have not been sold for years.
+        ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a", "x86_64") }
+    }
+
+    androidResources { localeFilters += listOf("en", "bn") }
+
+    // The upload key never enters the repository. Without these variables a release build stays unsigned.
+    val keyFile = providers.environmentVariable("CHHUTI_KEYSTORE").orNull
+    if (!keyFile.isNullOrBlank()) signingConfigs.create("upload") {
+        storeFile = file(keyFile)
+        storePassword = providers.environmentVariable("CHHUTI_KEYSTORE_PASSWORD").orNull
+        keyAlias = providers.environmentVariable("CHHUTI_KEY_ALIAS").orNull
+        keyPassword = providers.environmentVariable("CHHUTI_KEY_PASSWORD").orNull
     }
 
     buildTypes {
         release {
-            isMinifyEnabled = false
+            isMinifyEnabled = true
+            isShrinkResources = true
+            signingConfig = signingConfigs.findByName("upload")
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro",
@@ -56,7 +80,7 @@ android {
         getByName("test").java.srcDir("src/sharedTest/java")
         getByName("androidTest").java.srcDir("src/sharedTest/java")
         getByName("main") {
-            assets.srcDir(layout.buildDirectory.dir("generated/countryAssets"))
+            assets.srcDir(layout.buildDirectory.dir("generated/content"))
         }
     }
 
@@ -74,13 +98,14 @@ android {
     }
 }
 
-val copyCountryFiles = tasks.register<Copy>("copyCountryFiles") {
-    from(rootProject.layout.projectDirectory.dir("countries"))
-    into(layout.buildDirectory.dir("generated/countryAssets/countries"))
+// Entry rules, guides and reference data are reviewed as plain files and packaged as they are.
+val copyContent = tasks.register<Sync>("copyContent") {
+    for (folder in listOf("countries", "destinations", "data")) from(rootProject.layout.projectDirectory.dir(folder)) { into(folder); exclude("**/*.md") }
+    into(layout.buildDirectory.dir("generated/content"))
 }
 
 tasks.named("preBuild").configure {
-    dependsOn(copyCountryFiles)
+    dependsOn(copyContent)
 }
 
 dependencies {
@@ -95,7 +120,9 @@ dependencies {
     implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.9.0")
     implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.8.1")
     implementation("androidx.security:security-crypto:1.1.0")
-    implementation("org.osmdroid:osmdroid-android:6.1.20")
+    implementation("org.maplibre.gl:android-sdk:12.3.1")
+    // Already part of the map library. Named here so that its requests can carry this app's own User-Agent.
+    implementation("com.squareup.okhttp3:okhttp:4.12.0")
     implementation("androidx.core:core-ktx:1.16.0")
 
     androidTestImplementation(composeBom)
@@ -112,4 +139,5 @@ dependencies {
     testImplementation("org.robolectric:robolectric:4.16.1")
     testImplementation("junit:junit:4.13.2")
     testImplementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.8.1")
+    testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.9.0")
 }

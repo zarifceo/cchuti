@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.Accessible
 import androidx.compose.material.icons.automirrored.rounded.DirectionsWalk
 import androidx.compose.material.icons.rounded.*
 import androidx.compose.material3.*
@@ -21,6 +22,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import app.chhuti.*
+import app.chhuti.R
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -72,7 +74,7 @@ import java.net.URL
             if (spot.hours != null) Hint(t(R.string.hours_listed, spot.hours))
             if (spot.halal || spot.stepFree) FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 if (spot.halal) Tag(t(R.string.halal_listed), icon = Icons.Rounded.Check)
-                if (spot.stepFree) Tag(t(R.string.step_free_listed), icon = Icons.Rounded.Accessible)
+                if (spot.stepFree) Tag(t(R.string.step_free_listed), icon = Icons.AutoMirrored.Rounded.Accessible)
             }
             Row {
                 if (view?.canEdit == true) TextButton({

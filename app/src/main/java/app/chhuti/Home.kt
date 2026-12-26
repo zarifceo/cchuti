@@ -23,6 +23,10 @@ internal class Settings(context: Context) {
     var reminders: Boolean
         get() = prefs.getBoolean("reminders", false)
         set(value) = prefs.edit { putBoolean("reminders", value) }
+    /** Which reminders were already shown. */
+    var told: Set<String>
+        get() = prefs.getString("told", "").orEmpty().split('\n').filter { it.isNotEmpty() }.toSet()
+        set(value) = prefs.edit { putString("told", value.joinToString("\n")) }
     /** The last question asked in "Where can our group go?". */
     var wish: Wish?
         get() = prefs.getString("wish", null)?.let { runCatching { tripJson.decodeFromString<Wish>(it) }.getOrNull() }
@@ -136,6 +140,12 @@ internal class Home(private val app: Application, val fetch: Fetch = ::fetchData
 
     fun desk(backend: Backend, who: Identity): Desk = desk(file(backend, who.user)) { Desk(it, who, backend.cloud) }
     fun deviceDesk(): Desk = desk(deviceFile) { Desk(it) }
+
+    /** The trips of whoever uses this phone now, for work without a screen. Null while signed out. */
+    suspend fun currentDesk(): Desk? {
+        val backend = backend.value ?: return deviceDesk()
+        return when (val status = backend.keeper.status.first { it != SignIn.Checking }) { is SignIn.In -> desk(backend, status.who); else -> null }
+    }
 
     /** Saves and closes the open trips. They stay on the phone for the next sign-in. */
     suspend fun signOut(backend: Backend) {

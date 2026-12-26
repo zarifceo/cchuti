@@ -9,6 +9,8 @@ import androidx.annotation.PluralsRes
 import androidx.annotation.StringRes
 import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
@@ -19,6 +21,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.autofill.ContentType
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -38,6 +41,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import app.chhuti.*
+import app.chhuti.R
 import java.time.Instant
 import java.time.LocalDate
 import java.time.LocalTime
@@ -247,7 +251,7 @@ internal fun initials(name: String): String {
 }
 
 @Composable internal fun Switched(title: String, on: Boolean, detail: String? = null, enabled: Boolean = true, onChange: (Boolean) -> Unit) {
-    Row(Modifier.fillMaxWidth().clip(MaterialTheme.shapes.small).toggleable(on, enabled, Role.Switch, onChange).heightIn(min = 52.dp).padding(vertical = 6.dp),
+    Row(Modifier.fillMaxWidth().clip(MaterialTheme.shapes.small).toggleable(on, enabled, Role.Switch, onValueChange = onChange).heightIn(min = 52.dp).padding(vertical = 6.dp),
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
         Column(Modifier.weight(1f)) { Text(title, style = MaterialTheme.typography.titleSmall); if (detail != null) Hint(detail) }
         Switch(on, null, enabled = enabled)
@@ -256,7 +260,7 @@ internal fun initials(name: String): String {
 
 @Composable internal fun Ticked(title: String, on: Boolean, detail: String? = null, enabled: Boolean = true, struck: Boolean = false, end: @Composable () -> Unit = {}, onChange: (Boolean) -> Unit) {
     Row(Modifier.fillMaxWidth().heightIn(min = 48.dp), verticalAlignment = Alignment.CenterVertically) {
-        Row(Modifier.weight(1f).clip(MaterialTheme.shapes.small).toggleable(on, enabled, Role.Checkbox, onChange).padding(vertical = 4.dp),
+        Row(Modifier.weight(1f).clip(MaterialTheme.shapes.small).toggleable(on, enabled, Role.Checkbox, onValueChange = onChange).padding(vertical = 4.dp),
             verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             Checkbox(on, null, Modifier.padding(vertical = 10.dp), enabled)
             Column(Modifier.weight(1f)) {
@@ -282,7 +286,6 @@ internal fun initials(name: String): String {
 
 internal enum class Typing { TEXT, NAME, NUMBER, EMAIL, PASSWORD, NEW_PASSWORD, CODE, URL, INVITE }
 
-@OptIn(ExperimentalComposeUiApi::class)
 @Composable internal fun Input(label: String, value: String, modifier: Modifier = Modifier, typing: Typing = Typing.TEXT, lines: Int = 1, help: String? = null, error: String? = null,
                                enabled: Boolean = true, prefix: String? = null, limit: Int = 2000, icon: ImageVector? = null, done: (() -> Unit)? = null, onChange: (String) -> Unit) {
     var hidden by remember { mutableStateOf(true) }
@@ -371,10 +374,11 @@ private fun Long.date() = Instant.ofEpochMilli(this).atZone(ZoneOffset.UTC).toLo
 }
 
 /** "14:30", or "2:30 pm" when the phone is set to a 12-hour clock. */
-@Composable internal fun clock(minutes: Int): String {
+@Composable internal fun clock(minutes: Int): String = clockText(minutes, LocalContext.current, locale())
+internal fun clockText(minutes: Int, context: Context, locale: Locale): String {
     val time = LocalTime.of(Math.floorMod(minutes, 1440) / 60, Math.floorMod(minutes, 60))
-    val pattern = if (android.text.format.DateFormat.is24HourFormat(LocalContext.current)) "HH:mm" else "h:mm a"
-    return time.format(java.time.format.DateTimeFormatter.ofPattern(pattern, locale()).withDecimalStyle(java.time.format.DecimalStyle.of(locale())))
+    val pattern = if (android.text.format.DateFormat.is24HourFormat(context)) "HH:mm" else "h:mm a"
+    return time.format(java.time.format.DateTimeFormatter.ofPattern(pattern, locale).withDecimalStyle(java.time.format.DecimalStyle.of(locale)))
 }
 
 // Whole screens

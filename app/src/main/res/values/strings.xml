@@ -905,4 +905,46 @@
     <string name="join_title">Join a trip</string>
     <string name="join_head">Got an invitation?</string>
     <string name="join_text">Enter the code a friend sent you.</string>
+
+    <!-- 16-map -->
+    <string name="map_of">Map: %1$s, %2$s</string>
+    <string name="map_fit">Show all stops</string>
+    <string name="map_credit">OpenFreeMap © OpenMapTiles · Data © OpenStreetMap</string>
+    <string name="map_empty">Nothing on this day’s map yet</string>
+    <string name="map_empty_text">Tap a place on the map, or hold any spot, to add it.</string>
+    <string name="map_offline">The streets need a connection. Your stops are still here.</string>
+    <string name="open_named">Open %1$s</string>
+    <string name="pinned_place">Place on the map</string>
+    <string name="pinned_help">Give it a name you will recognise.</string>
+    <string name="add_on">Add on %1$s</string>
+
+    <!-- 17-export -->
+    <string name="export_failed">The file could not be written. Free some storage and try again.</string>
+    <string name="export_dates">%1$s to %2$s</string>
+    <string name="export_travellers">Travellers: %1$s</string>
+    <string name="export_budget">Budget: %1$s</string>
+    <string name="export_days">Day by day</string>
+    <string name="export_open_time">Open</string>
+    <string name="export_checked">Entry rules checked on %1$s. Look at the official page before you apply.</string>
+    <string name="export_visa_fee">Visa fees, %1$s</string>
+    <string name="export_no_rate">rate missing</string>
+    <string name="export_total">Total entered: %1$s</string>
+    <string name="export_note">Made with Chhuti on %1$s. This is a planning note, not a visa decision.</string>
+    <string name="child">child</string>
+
+    <!-- 18-reminders -->
+    <string name="reminders">Reminders</string>
+    <string name="reminders_text">Visa deadlines, arrival forms, bookings, and changes to shared trips.</string>
+    <string name="reminders_refused">The phone doesn’t let Chhuti send notifications. You can allow it in the settings.</string>
+    <string name="open_settings">Open settings</string>
+    <string name="remind_me">Remind me</string>
+    <string name="remind_apply">Apply for the %1$s visa by %2$s.</string>
+    <string name="remind_window">Applications for %1$s are open now.</string>
+    <string name="remind_form">Fill in “%1$s” before you reach %2$s.</string>
+    <string name="remind_leaving">Tomorrow: %1$s</string>
+    <string name="remind_packing">Still to pack: %1$d</string>
+    <string name="remind_ready">Have a good trip!</string>
+    <string name="remind_changed">%1$s changed the plan.</string>
+    <string name="remind_changed_quiet">The plan changed.</string>
+    <string name="remind_locked">A trip reminder</string>
 </resources>

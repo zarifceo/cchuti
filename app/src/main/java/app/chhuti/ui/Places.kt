@@ -23,6 +23,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import app.chhuti.*
+import app.chhuti.R
 import java.time.LocalDate
 
 /** A wide picture with a title on it, and the back button over it. */

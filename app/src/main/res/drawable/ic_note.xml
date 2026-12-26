@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The same boat as a notification icon. Android only uses its shape. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path android:fillColor="#FFFFFFFF" android:pathData="M2,11.6L7.2,19.4L16.8,19.4L22,11.6L12,14.7z" />
+    <path android:fillColor="#FFFFFFFF" android:pathData="M12,3.8L17.6,12L12,13.7L6.4,12z" />
+</vector>

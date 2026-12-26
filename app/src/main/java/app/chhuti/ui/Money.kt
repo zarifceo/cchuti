@@ -7,6 +7,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowForward
+import androidx.compose.material.icons.automirrored.rounded.ReceiptLong
 import androidx.compose.material.icons.rounded.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -20,6 +21,7 @@ import androidx.compose.ui.semantics.*
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import app.chhuti.*
+import app.chhuti.R
 import java.math.BigDecimal
 import java.time.temporal.ChronoUnit
 
@@ -97,7 +99,7 @@ import java.time.temporal.ChronoUnit
     val stage = stage()
     val trip = view.trip
     Section(t(R.string.bills))
-    if (trip.costs.isEmpty()) { Empty(Icons.Rounded.ReceiptLong, t(R.string.bills_empty), t(R.string.bills_empty_text)); return }
+    if (trip.costs.isEmpty()) { Empty(Icons.AutoMirrored.Rounded.ReceiptLong, t(R.string.bills_empty), t(R.string.bills_empty_text)); return }
     Card(padding = 4.dp, gap = 0.dp) {
         trip.costs.withIndex().sortedWith(compareByDescending<IndexedValue<CostItem>> { it.value.date }.thenByDescending { it.index }).forEach { (_, bill) ->
             val payer = trip.travellers.find { it.id == bill.payerId }

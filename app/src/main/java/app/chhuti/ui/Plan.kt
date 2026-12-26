@@ -24,6 +24,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import app.chhuti.*
+import app.chhuti.R
 import java.io.IOException
 import java.time.ZoneId
 import java.util.UUID

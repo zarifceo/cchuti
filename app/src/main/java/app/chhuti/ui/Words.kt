@@ -1,15 +1,21 @@
 package app.chhuti.ui
 
+import android.content.Context
+import androidx.annotation.PluralsRes
 import androidx.annotation.StringRes
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.DirectionsWalk
+import androidx.compose.material.icons.automirrored.rounded.EventNote
+import androidx.compose.material.icons.automirrored.rounded.ReceiptLong
 import androidx.compose.material.icons.rounded.*
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.graphics.vector.ImageVector
 import app.chhuti.*
+import app.chhuti.R
 import java.time.Month
 import java.time.format.TextStyle
+import java.util.Locale
 
 // Stored values and the words and icons that stand for them on screen.
 
@@ -21,13 +27,34 @@ import java.time.format.TextStyle
 @Composable internal fun GuideRoute.line() = if (bengali()) taglineBn else tagline
 @Composable internal fun Guide.line() = if (bengali()) taglineBn else tagline
 
-/** A saved place keeps the name it was added with. In Bengali the guide's own name is shown when there is one. */
+/** A saved place keeps the name it was added with. In Bengali the guide's own name is used when there is one. */
+internal fun Atlas.nameOf(place: Place, bengali: Boolean): String = if (!bengali) place.name else
+    point(place)?.nameBn ?: place.guide?.takeIf { '/' !in it }?.let { guide(it)?.nameBn } ?: pointFor(place)?.nameBn
+        ?: guideFor(place)?.takeIf { plain(it.name) == plain(place.name) }?.nameBn ?: place.name
+
 @Composable internal fun Place.label(): String {
-    if (!bengali()) return name
+    val bengali = bengali()
+    if (!bengali) return name
     val atlas = stage().atlas
-    return remember(this, atlas) {
-        atlas.point(this)?.nameBn ?: guide?.takeIf { '/' !in it }?.let { atlas.guide(it)?.nameBn } ?: atlas.pointFor(this)?.nameBn
-            ?: atlas.guideFor(this)?.takeIf { plain(it.name) == plain(name) }?.nameBn ?: name
+    return remember(this, atlas) { atlas.nameOf(this, true) }
+}
+
+/** The same wording outside of screens: in exports and notifications. */
+internal class Words(val context: Context) {
+    val locale: Locale = context.resources.configuration.locales[0]
+    val bengali = locale.language == "bn"
+    operator fun invoke(@StringRes id: Int, vararg args: Any): String = context.getString(id, *args)
+    fun many(@PluralsRes id: Int, count: Int): String = context.resources.getQuantityString(id, count, count)
+    fun taka(amount: Long) = Money.taka(amount).digits(locale)
+    fun num(value: Any) = value.toString().digits(locale)
+    fun date(day: String) = Dates.pretty(day, locale)
+    fun day(day: String) = Dates.short(day, locale)
+    fun clock(time: String): String? = Dates.minutes(time)?.let { clockText(it, context, locale) }
+    fun step(step: EntryStep): String = Dates.format(step.date).let { day ->
+        when (step.kind) {
+            StepKind.PASSPORT -> this(R.string.passport_until, date(day)); StepKind.WINDOW_OPENS -> this(R.string.apply_from, date(day))
+            StepKind.APPLY -> this(R.string.apply_by, date(day)); StepKind.ARRIVAL_FORM -> this(R.string.fill_form, step.name, date(day))
+        }
     }
 }
 
@@ -84,7 +111,7 @@ internal val bookingKinds = listOf("Flight", "Stay", "Train", "Bus", "Activity",
     "Flight" -> R.string.booking_flight; "Stay" -> R.string.booking_stay; "Train" -> R.string.booking_train; "Bus" -> R.string.booking_bus; "Activity" -> R.string.booking_activity; else -> R.string.booking_other
 }
 internal fun bookingIcon(kind: String): ImageVector = when (kind) {
-    "Flight" -> Icons.Rounded.Flight; "Stay" -> Icons.Rounded.Hotel; "Train" -> Icons.Rounded.Train; "Bus" -> Icons.Rounded.DirectionsBus; "Activity" -> Icons.Rounded.ConfirmationNumber; else -> Icons.Rounded.EventNote
+    "Flight" -> Icons.Rounded.Flight; "Stay" -> Icons.Rounded.Hotel; "Train" -> Icons.Rounded.Train; "Bus" -> Icons.Rounded.DirectionsBus; "Activity" -> Icons.Rounded.ConfirmationNumber; else -> Icons.AutoMirrored.Rounded.EventNote
 }
 
 internal val costKinds = listOf("Transport", "Stay", "Food", "Tickets", "Shopping", "Other")
@@ -93,7 +120,7 @@ internal val costKinds = listOf("Transport", "Stay", "Food", "Tickets", "Shoppin
 }
 internal fun costIcon(kind: String): ImageVector = when (kind) {
     "Transport" -> Icons.Rounded.DirectionsBus; "Stay" -> Icons.Rounded.Hotel; "Food" -> Icons.Rounded.Restaurant; "Tickets" -> Icons.Rounded.ConfirmationNumber
-    "Shopping" -> Icons.Rounded.ShoppingBag; "Visa" -> Icons.Rounded.Badge; else -> Icons.Rounded.ReceiptLong
+    "Shopping" -> Icons.Rounded.ShoppingBag; "Visa" -> Icons.Rounded.Badge; else -> Icons.AutoMirrored.Rounded.ReceiptLong
 }
 
 @StringRes internal fun roleName(role: String) = when (role) { "owner" -> R.string.role_owner; "editor" -> R.string.role_editor; else -> R.string.role_viewer }

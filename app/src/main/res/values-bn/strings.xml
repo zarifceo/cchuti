@@ -904,4 +904,46 @@
     <string name="join_title">ট্রিপে যোগ দিন</string>
     <string name="join_head">আমন্ত্রণ পেয়েছেন?</string>
     <string name="join_text">বন্ধুর পাঠানো কোডটি লিখুন।</string>
+
+    <!-- 16-map -->
+    <string name="map_of">ম্যাপ: %1$s, %2$s</string>
+    <string name="map_fit">সব জায়গা দেখান</string>
+    <string name="map_credit">OpenFreeMap © OpenMapTiles · তথ্য © OpenStreetMap</string>
+    <string name="map_empty">এই দিনের ম্যাপ এখনো খালি</string>
+    <string name="map_empty_text">ম্যাপের কোনো জায়গায় চাপুন, বা যেকোনো বিন্দু চেপে ধরে যোগ করুন।</string>
+    <string name="map_offline">রাস্তা দেখতে ইন্টারনেট লাগবে। আপনার জায়গাগুলো ঠিকই আছে।</string>
+    <string name="open_named">%1$s খুলুন</string>
+    <string name="pinned_place">ম্যাপের জায়গা</string>
+    <string name="pinned_help">চেনার মতো একটি নাম দিন।</string>
+    <string name="add_on">%1$s-এ যোগ করুন</string>
+
+    <!-- 17-export -->
+    <string name="export_failed">ফাইলটি লেখা যায়নি। কিছু জায়গা খালি করে আবার চেষ্টা করুন।</string>
+    <string name="export_dates">%1$s থেকে %2$s</string>
+    <string name="export_travellers">যাত্রী: %1$s</string>
+    <string name="export_budget">বাজেট: %1$s</string>
+    <string name="export_days">দিন ধরে প্ল্যান</string>
+    <string name="export_open_time">সময় খোলা</string>
+    <string name="export_checked">প্রবেশের নিয়ম %1$s তারিখে যাচাই করা। আবেদনের আগে সরকারি পেজ দেখুন।</string>
+    <string name="export_visa_fee">ভিসা ফি, %1$s</string>
+    <string name="export_no_rate">হার নেই</string>
+    <string name="export_total">মোট: %1$s</string>
+    <string name="export_note">ছুটি অ্যাপে তৈরি, %1$s। এটি পরিকল্পনার নোট, ভিসার সিদ্ধান্ত নয়।</string>
+    <string name="child">শিশু</string>
+
+    <!-- 18-reminders -->
+    <string name="reminders">রিমাইন্ডার</string>
+    <string name="reminders_text">ভিসার শেষ তারিখ, অ্যারাইভাল ফরম, বুকিং আর শেয়ার করা ট্রিপের বদল।</string>
+    <string name="reminders_refused">ফোন ছুটিকে নোটিফিকেশন পাঠাতে দিচ্ছে না। সেটিংসে গিয়ে অনুমতি দিতে পারেন।</string>
+    <string name="open_settings">সেটিংস খুলুন</string>
+    <string name="remind_me">মনে করিয়ে দিন</string>
+    <string name="remind_apply">%1$s ভিসার আবেদন %2$s-এর মধ্যে করুন।</string>
+    <string name="remind_window">%1$s ভিসার আবেদন এখন নেওয়া হচ্ছে।</string>
+    <string name="remind_form">%2$s পৌঁছানোর আগে “%1$s” পূরণ করুন।</string>
+    <string name="remind_leaving">কাল: %1$s</string>
+    <string name="remind_packing">গোছানো বাকি: %1$d</string>
+    <string name="remind_ready">শুভ যাত্রা!</string>
+    <string name="remind_changed">%1$s প্ল্যান বদলেছেন।</string>
+    <string name="remind_changed_quiet">প্ল্যান বদলেছে।</string>
+    <string name="remind_locked">ট্রিপের রিমাইন্ডার</string>
 </resources>

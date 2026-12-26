@@ -21,6 +21,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import app.chhuti.*
+import app.chhuti.R
 import kotlinx.coroutines.launch
 import java.time.LocalDate
 import java.util.Locale
@@ -223,15 +224,16 @@ import java.util.UUID
     }
 }
 
-@Composable internal fun countryName(iso: String): String = Locale("", iso).getDisplayCountry(locale()).ifBlank { iso }
+private fun region(iso: String) = Locale.Builder().setRegion(iso).build()
+@Composable internal fun countryName(iso: String): String = region(iso).getDisplayCountry(locale()).ifBlank { iso }
 
 @Composable private fun CountryPicker(close: () -> Unit, pick: (String) -> Unit) = Sheet(t(R.string.passport_country), close) {
     var text by rememberSaveable { mutableStateOf("") }
     val locale = locale()
-    val all = remember(locale) { Locale.getISOCountries().map { it to Locale("", it).getDisplayCountry(locale) }.sortedWith(compareBy({ it.first != "BD" }, { it.second })) }
+    val all = remember(locale) { Locale.getISOCountries().map { it to region(it).getDisplayCountry(locale) }.sortedWith(compareBy({ it.first != "BD" }, { it.second })) }
     Hint(t(R.string.passport_text))
     Input(t(R.string.search_country), text, icon = Icons.Rounded.Search, limit = 60) { text = it }
-    all.filter { (iso, name) -> text.isBlank() || name.contains(text.trim(), true) || Locale("", iso).getDisplayCountry(Locale.ENGLISH).contains(text.trim(), true) }.take(if (text.isBlank()) 12 else 30)
+    all.filter { (iso, name) -> text.isBlank() || name.contains(text.trim(), true) || region(iso).getDisplayCountry(Locale.ENGLISH).contains(text.trim(), true) }.take(if (text.isBlank()) 12 else 30)
         .forEach { (iso, name) -> Line(flag(iso) + "  " + name) { pick(iso) } }
     Spacer(Modifier.height(200.dp))
 }

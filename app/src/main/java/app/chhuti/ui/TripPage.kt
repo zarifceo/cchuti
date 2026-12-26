@@ -9,6 +9,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.*
 import androidx.compose.material3.*
+import androidx.compose.material3.Tab as MaterialTab
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
@@ -22,6 +23,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import app.chhuti.*
+import app.chhuti.R
 import kotlinx.coroutines.launch
 import java.time.LocalDate
 import java.time.LocalTime
@@ -35,6 +37,7 @@ private fun title(part: Part) = when (part) { Part.OVERVIEW -> R.string.part_ove
     val stage = stage()
     val context = LocalContext.current
     val trip = view.trip
+    val scope = rememberCoroutineScope()
     var part by rememberSaveable { mutableStateOf(Part.OVERVIEW) }
     var menu by remember { mutableStateOf(false) }
     var deleting by rememberSaveable { mutableStateOf(false) }
@@ -54,8 +57,8 @@ private fun title(part: Part) = when (part) { Part.OVERVIEW -> R.string.part_ove
                     DropdownMenu(menu, { menu = false }) {
                         @Composable fun item(text: Int, icon: ImageVector, action: () -> Unit) = DropdownMenuItem({ Text(t(text)) }, { menu = false; action() }, leadingIcon = { Icon(icon, null) })
                         if (view.canEdit) item(R.string.edit_trip, Icons.Rounded.Edit) { stage.nav.open(Page.EditTrip(trip.id)) }
-                        item(R.string.export_pdf, Icons.Rounded.PictureAsPdf) { ExportTrip.share(context, trip, view.content, pdf = true) }
-                        item(R.string.export_text, Icons.Rounded.Share) { ExportTrip.share(context, trip, view.content, pdf = false) }
+                        item(R.string.export_pdf, Icons.Rounded.PictureAsPdf) { scope.launch { ExportTrip.share(context, trip, view.content, pdf = true) } }
+                        item(R.string.export_text, Icons.Rounded.Share) { scope.launch { ExportTrip.share(context, trip, view.content, pdf = false) } }
                         item(R.string.duplicate, Icons.Rounded.ContentCopy) {
                             val copy = trip.privateCopy(copyName)
                             stage.book.put(copy)
@@ -67,7 +70,7 @@ private fun title(part: Part) = when (part) { Part.OVERVIEW -> R.string.part_ove
                     }
                 }, colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.surface))
             PrimaryScrollableTabRow(part.ordinal, Modifier.fillMaxWidth(), edgePadding = 12.dp, containerColor = MaterialTheme.colorScheme.surface, minTabWidth = 66.dp) {
-                Part.entries.forEach { item -> Tab(part == item, { part = item }, text = { Text(t(title(item)), style = MaterialTheme.typography.labelLarge, maxLines = 1) }, unselectedContentColor = MaterialTheme.colorScheme.onSurfaceVariant) }
+                Part.entries.forEach { item -> MaterialTab(part == item, { part = item }, text = { Text(t(title(item)), style = MaterialTheme.typography.labelLarge, maxLines = 1) }, unselectedContentColor = MaterialTheme.colorScheme.onSurfaceVariant) }
             }
         }
     }) { inside ->
@@ -126,13 +129,7 @@ internal fun Trip.privateCopy(name: String) = copy(id = UUID.randomUUID().toStri
 
 // What comes next
 
-@Composable internal fun stepText(step: EntryStep): String = when (step.kind) {
-    StepKind.PASSPORT -> t(R.string.passport_until, longDate(Dates.format(step.date)))
-    StepKind.WINDOW_OPENS -> t(R.string.apply_from, longDate(Dates.format(step.date)))
-    StepKind.APPLY -> t(R.string.apply_by, longDate(Dates.format(step.date)))
-    StepKind.ARRIVAL_FORM -> t(R.string.fill_form, step.name, longDate(Dates.format(step.date)))
-}
-internal fun EntryStep.key() = "step:" + kind.name.lowercase() + if (name.isEmpty()) "" else ":$name"
+@Composable internal fun stepText(step: EntryStep): String { val context = LocalContext.current; val locale = locale(); return remember(step, locale) { Words(context).step(step) } }
 
 /** The one thing to look at before leaving: a border that says no, the nearest deadline, or the nearest booking. */
 @Composable private fun NextStep(view: TripView, open: () -> Unit) {
