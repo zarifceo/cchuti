@@ -76,7 +76,7 @@ private val side = Modifier.padding(horizontal = 20.dp).widthIn(max = 640.dp)
     opened?.let { (of, id) ->
         val view = tripView(of)
         val booking = view?.trip?.bookings?.find { it.id == id }
-        if (view != null && booking != null) ReservationSheet(view, booking, null, Draft(booking.kind, "", booking.date)) { opened = null } else opened = null
+        if (view != null && booking != null) ReservationSheet(view, booking, null, Reservation(booking.kind, "", booking.date)) { opened = null } else opened = null
     }
 }
 

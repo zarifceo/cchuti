@@ -43,7 +43,6 @@ import java.time.temporal.ChronoUnit
         view.borders.forEach { Entry(view, it) }
         SoftButton(t(R.string.compare_entry), Modifier.fillMaxWidth(), icon = Icons.AutoMirrored.Rounded.CompareArrows) { stage.nav.open(Page.Compare(trip.id)) }
         PackingList(view)
-        Bookings(view)
         Speaking(view)
         val countries = view.visits.map { it.country }.distinct().ifEmpty { listOfNotNull(trip.mainCountry(stage.atlas)) }.mapNotNull(stage.atlas::country)
         countries.forEach { country ->
@@ -173,71 +172,6 @@ import java.time.temporal.ChronoUnit
 @Composable internal fun whenDue(date: LocalDate, today: LocalDate): String {
     val days = ChronoUnit.DAYS.between(today, date).toInt()
     return when { days == 0 -> t(R.string.today); days > 0 -> many(R.plurals.in_days, days); else -> many(R.plurals.days_ago, -days) }
-}
-
-// Bookings
-
-@Composable internal fun Bookings(view: TripView) {
-    val trip = view.trip
-    var booking by rememberSaveable { mutableStateOf<String?>(null) }
-    fun open(id: String) { booking = id }
-    booking?.let { id -> BookingSheet(view, trip.bookings.find { it.id == id }) { booking = null } }
-    Section(t(R.string.bookings), action = if (view.canEdit) t(R.string.add) else null) { open("") }
-    if (trip.bookings.isEmpty()) { Hint(t(R.string.bookings_text)); return }
-    Card(padding = 4.dp, gap = 0.dp) {
-        trip.bookings.sortedWith(compareBy({ it.date }, { it.time })).forEach { booking ->
-            val at = Dates.minutes(booking.time)?.let { clock(it) }
-            Line(booking.name, Modifier.padding(horizontal = 12.dp), listOfNotNull(shortDate(booking.date), at, booking.details.lineSequence().first().ifBlank { null }).joinToString(" · "), bookingIcon(booking.kind)) { open(booking.id) }
-        }
-    }
-}
-
-@Composable private fun BookingSheet(view: TripView, old: Booking?, close: () -> Unit) = Sheet(t(R.string.booking), close) {
-    val context = LocalContext.current
-    val stage = stage()
-    val opened = remember { view.trip }
-    val id = rememberSaveable { old?.id ?: newId() }
-    var kind by rememberSaveable { mutableStateOf(old?.kind ?: "Flight") }
-    var name by rememberSaveable { mutableStateOf(old?.name.orEmpty()) }
-    var date by rememberSaveable { mutableStateOf(old?.date ?: view.trip.startDate) }
-    var time by rememberSaveable { mutableStateOf(old?.time.orEmpty()) }
-    var address by rememberSaveable { mutableStateOf(old?.address.orEmpty()) }
-    var details by rememberSaveable { mutableStateOf(old?.details.orEmpty()) }
-    var picking by rememberSaveable { mutableIntStateOf(0) }
-    val removed = t(R.string.booking_removed)
-    if (!view.canEdit && old != null) {
-        Strong(old.name)
-        Text(listOfNotNull(longDate(old.date), Dates.minutes(old.time)?.let { clock(it) }, old.address.ifBlank { null }, old.details.ifBlank { null }).joinToString("\n"))
-    } else {
-        WrapChips(bookingKinds, listOf(kind), single = true, icon = ::bookingIcon, label = { t(bookingName(it)) }) { kind = it }
-        Input(t(if (kind == "Stay") R.string.booking_stay_name else R.string.booking_label), name, limit = 200) { name = it }
-        PickField(t(R.string.date), longDate(date)) { picking = 1 }
-        PickField(t(R.string.time), Dates.minutes(time)?.let { clock(it) } ?: t(R.string.time_open), icon = Icons.Rounded.Schedule, onClear = if (time.isEmpty()) null else ({ time = "" })) { picking = 2 }
-        Input(t(R.string.address), address, limit = 300) { address = it }
-        Input(t(R.string.notes_short), details, lines = 3, limit = 2000, help = t(R.string.booking_help)) { details = it }
-        BigButton(t(R.string.save_booking), enabled = name.isNotBlank()) {
-            val next = Booking(kind, name.trim(), date, details.trim(), id, time, address.trim())
-            val edited = opened.copy(bookings = if (old == null) opened.bookings + next else opened.bookings.map { if (it.id == id) next else it })
-            view.edit { it.saving(opened, edited) }
-            close()
-        }
-    }
-    if (old != null) {
-        SoftButton(t(R.string.to_calendar), Modifier.fillMaxWidth(), icon = Icons.Rounded.Event) {
-            context.start(calendarDraft(date, name, address, time, if (kind == "Stay") 60 else 120, view.trip.bookingZone(kind, date, stage.atlas)))
-        }
-        if (address.isNotBlank()) SoftButton(t(R.string.google_maps), Modifier.fillMaxWidth(), icon = Icons.Rounded.Map) { context.openPage("https://www.google.com/maps/search/?api=1&query=" + address.urlEncoded()) }
-        if (view.canEdit) TextButton({ close(); view.edit(removed) { it.copy(bookings = it.bookings.filterNot { b -> b.id == id }) } }) { Text(t(R.string.remove_booking), color = MaterialTheme.colorScheme.error) }
-    }
-    if (picking == 1) DayPicker(Dates.parse(date), { picking = 0 }) { date = Dates.format(it) }
-    if (picking == 2) ClockPicker(time.ifEmpty { "10:00" }, { picking = 0 }) { time = it }
-}
-
-/** Whose clock a booking's time is on. A ticket says when it leaves, which is where the group woke up that day. */
-internal fun Trip.bookingZone(kind: String, date: String, atlas: Atlas): java.time.ZoneId {
-    val leaving = kind == "Flight" || kind == "Train" || kind == "Bus"
-    if (leaving && date <= startDate) return java.time.ZoneId.of("Asia/Dhaka")
-    return cityOn(if (leaving) Dates.format(Dates.parse(date).minusDays(1)) else date)?.let(atlas::zoneOf) ?: java.time.ZoneId.systemDefault()
 }
 
 // Packing

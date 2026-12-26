@@ -111,6 +111,7 @@ import java.io.IOException
         if (view.phase != Phase.BEFORE && view.visits.isNotEmpty()) item(key = "stamps") { Stamps(view, wide) }
         items(days, key = { it.value.date }) { (index, day) -> MemoryDay(view, index, day, byDay[day.date].orEmpty(), { looking = it }) { choose(day.date) } }
         if (lost.isNotEmpty()) item(key = "lost") { Column(verticalArrangement = Arrangement.spacedBy(8.dp)) { Section(t(R.string.trip_other_days), wide); Prints(lost, null, { looking = it }) } }
+        if (stage.desk.cloud != null) item(key = "album") { Album(view, wide) }
         item(key = "kept") { Column(wide, Arrangement.spacedBy(14.dp)) { KeptJournal(view) } }
     }
     looking?.let { id -> if (trip.photos.any { it.id == id }) Viewer(view, id, store) { looking = null } else looking = null }

@@ -648,7 +648,7 @@ private fun LazyListScope.hotelList(hotels: Hotels, map: () -> Unit, open: (Hote
         val needs = rememberNeeds(trip.trip)
         val match = item ?: needs.find { it.need == need && it.booked == null && it.date == wanted.start && to != null && Place("", "", it.query.to.lat, it.query.to.lon).distance(to) < 30 }
         val title = hotel?.name ?: match?.title() ?: listOfNotNull(t(needName(need)), to?.cityLabel()).joinToString(" · ")
-        ReservationSheet(trip, null, match, Draft(kind, title, wanted.start, hotel?.area.orEmpty(), if (seller.isEmpty()) "" else t(R.string.shop_booked_with, seller))) { close(); chosen = null }
+        ReservationSheet(trip, null, match, Reservation(kind, title, wanted.start, hotel?.area.orEmpty(), if (seller.isEmpty()) "" else t(R.string.shop_booked_with, seller))) { close(); chosen = null }
         return
     }
     val shelf by stage.book.view.collectAsState()

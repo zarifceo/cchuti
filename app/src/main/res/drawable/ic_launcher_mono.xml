@@ -1,11 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- The boat in one colour, for themed icons. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <path android:fillColor="#FFFFFFFF" android:pathData="M67.5,38.5a7,7 0,1 0,14 0a7,7 0,1 0,-14 0z" />
-    <path android:fillColor="#FFFFFFFF" android:pathData="M25,52L41,76L67,76L83,52L54,61z" />
-    <path android:fillColor="#FFFFFFFF" android:pathData="M53,31.5L53,58.6L37.7,53.9z" />
-    <path android:fillColor="#FFFFFFFF" android:pathData="M55,31.5L70.3,53.9L55,58.6z" />
+    <path android:fillColor="#FFFFFFFF" android:pathData="M53,30V55.5H37Z" />
+    <path android:fillColor="#FFFFFFFF" android:pathData="M55,30V55.5H71Z" />
+    <path android:fillColor="#FFFFFFFF" android:pathData="M27,58H81L73.3,70.6C66,68.6 60,68.6 54,71.4S41.500,75.600 34.700,70.600Z" />
+    <path android:fillColor="#FFFFFFFF" android:pathData="M31,76C39,81.5 47,80.5 54,77S69,72.500 77,76L74,80.500C67,77.500 61,78.500 54,82S40,86 34,81.500Z" />
 </vector>

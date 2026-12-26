@@ -1,5 +1,6 @@
 package app.chhuti
 
+import app.chhuti.ui.forgetPeople
 import android.app.Application
 import android.content.Context
 import androidx.core.content.edit
@@ -190,6 +191,7 @@ internal class Home(private val app: Application, val fetch: Fetch = ::fetchData
         val left = backend.keeper.clear()
         closeDesk()
         forgetAstra()
+        forgetPeople(app)
         settings.name = ""
         settings.wish = null
         // The server is told when it can be reached. The phone has already forgotten the session either way.
@@ -212,6 +214,7 @@ internal class Home(private val app: Application, val fetch: Fetch = ::fetchData
         synchronized(this@Home) { open = null }
         desk.book.close()
         forgetAstra()
+        forgetPeople(app)
         backend.keeper.clear()
         val photosGone = withContext(Dispatchers.IO) { desk.who?.let { photoFolder(it.user).deleteRecursively() } ?: true }
         settings.name = ""

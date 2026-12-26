@@ -65,8 +65,8 @@ private val bookedPapers = setOf("ticket", "flight", "hotel", "accommodation", "
     if (papers.isNotEmpty() && trip.rulesApply && view.phase == Phase.BEFORE) Papers(papers) { prepare?.invoke() ?: stage.nav.open(Page.OfTrip(trip.id, "prepare")) }
     Hint(t(R.string.shop_honest))
 
-    editing?.let { id -> ReservationSheet(view, trip.bookings.find { it.id == id }, null, Draft("Flight", "", trip.startDate)) { editing = null } }
-    noting?.let { id -> needs.find { it.id == id }?.let { item -> ReservationSheet(view, null, item, Draft(bookingKind(item), item.title(), item.date)) { noting = null } } }
+    editing?.let { id -> ReservationSheet(view, trip.bookings.find { it.id == id }, null, Reservation("Flight", "", trip.startDate)) { editing = null } }
+    noting?.let { id -> needs.find { it.id == id }?.let { item -> ReservationSheet(view, null, item, Reservation(bookingKind(item), item.title(), item.date)) { noting = null } } }
 }
 
 internal fun bookingKind(item: ToBook) = when (item.need) { Need.FLIGHT -> "Flight"; Need.STAY -> "Stay"; Need.TRAIN_BUS -> when (item.mode) { "Train" -> "Train"; "Ferry" -> "Other"; else -> "Bus" }; Need.ACTIVITY -> "Activity"; else -> "Other" }
@@ -200,7 +200,7 @@ private fun stubShape(at: Dp, density: Density) = GenericShape { size, _ ->
 // The form
 
 /** What a new reservation starts with. */
-internal class Draft(val kind: String, val name: String, val date: String, val address: String = "", val notes: String = "")
+internal class Reservation(val kind: String, val name: String, val date: String, val address: String = "", val notes: String = "")
 
 /** The bill that belongs to a booking. It carries the booking's id, so noting the same thing twice can't make two bills. */
 internal fun costId(booking: String) = "booking:$booking"
@@ -210,7 +210,7 @@ private fun costKind(kind: String) = when (kind) { "Flight", "Train", "Bus" -> "
  * Adds a reservation, or shows and changes an old one. With [item] it settles that part of the trip. A price becomes a bill
  * in Money, where it can be split and changed later.
  */
-@Composable internal fun ReservationSheet(view: TripView, old: Booking?, item: ToBook?, draft: Draft, close: () -> Unit) = Sheet(t(if (old == null) R.string.shop_add_booking else R.string.booking), close) {
+@Composable internal fun ReservationSheet(view: TripView, old: Booking?, item: ToBook?, draft: Reservation, close: () -> Unit) = Sheet(t(if (old == null) R.string.shop_add_booking else R.string.booking), close) {
     val context = LocalContext.current
     val stage = stage()
     val opened = remember { view.trip }
@@ -279,4 +279,11 @@ private fun costKind(kind: String) = when (kind) { "Flight", "Train", "Bus" -> "
     if (picking == 1) DayPicker(Dates.parse(date), { picking = 0 }) { date = Dates.format(it) }
     if (picking == 2) ClockPicker(time.ifEmpty { "10:00" }, { picking = 0 }) { time = it }
     if (picking == 3) DayPicker(Dates.parse(back!!), { picking = 0 }, Dates.parse(date)) { back = Dates.format(it) }
+}
+
+/** Whose clock a booking's time is on. A ticket says when it leaves, which is where the group woke up that day. */
+internal fun Trip.bookingZone(kind: String, date: String, atlas: Atlas): java.time.ZoneId {
+    val leaving = kind == "Flight" || kind == "Train" || kind == "Bus"
+    if (leaving && date <= startDate) return java.time.ZoneId.of("Asia/Dhaka")
+    return cityOn(if (leaving) Dates.format(Dates.parse(date).minusDays(1)) else date)?.let(atlas::zoneOf) ?: java.time.ZoneId.systemDefault()
 }

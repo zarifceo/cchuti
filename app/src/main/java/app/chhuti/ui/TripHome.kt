@@ -72,9 +72,6 @@ import java.time.temporal.ChronoUnit
 /** A heading and what belongs to it, closer to each other than to the rest. */
 @Composable internal fun Together(body: @Composable ColumnScope.() -> Unit) = Column(verticalArrangement = Arrangement.spacedBy(8.dp), content = body)
 
-/** The bookings of this trip. The list with links to book stands here once it is built. */
-@Composable internal fun TripBookings(view: TripView) = Bookings(view)
-
 /** A city's cover. A place without a guide gets its own drawn landscape instead of a plain sign. */
 @Composable internal fun CityPhoto(city: Place?, seed: String, modifier: Modifier = Modifier) {
     val atlas = stage().atlas

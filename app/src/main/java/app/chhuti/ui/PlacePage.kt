@@ -25,9 +25,6 @@ import app.chhuti.*
 import app.chhuti.R
 import java.io.IOException
 
-/** What Astra tells about a place. */
-@Composable internal fun PlaceStory(place: Place) {}
-
 /** The ways to look around a place that people from here ask for first. */
 private val firstLooks = listOf(Category.Halal, Category.Prayer, Category.Cafes, Category.Sights, Category.Essentials)
 
