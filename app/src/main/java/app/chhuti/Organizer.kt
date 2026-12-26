@@ -71,6 +71,7 @@ fun Budget(trip: Trip, country: CountryFile?, costs: () -> Unit) {
 
 @Composable
 fun Organizer(trip: Trip, country: CountryFile?, destinations: () -> Unit, change: (Trip) -> Unit) {
+    val context = LocalContext.current
     var item by rememberSaveable { mutableStateOf("") }
     var booking by rememberSaveable { mutableStateOf(false) }
     var index by rememberSaveable { mutableIntStateOf(-1) }
@@ -82,6 +83,7 @@ fun Organizer(trip: Trip, country: CountryFile?, destinations: () -> Unit, chang
             Text(entry.name,fontWeight = FontWeight.Bold)
             if (entry.details.isNotBlank()) Text(entry.details)
             TextButton({ index = trip.bookings.indexOf(entry); booking = true }) { Text("Edit booking") }
+            TextButton({ context.launchDraft(calendarDraft(entry.date,entry.name)) }) { Text("Add day to calendar") }
         }
     }
     PrimaryButton("Add reservation") { index = -1; booking = true }

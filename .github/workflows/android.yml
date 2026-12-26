@@ -7,6 +7,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - run: node --test supabase/tests/places.test.mjs
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -35,4 +36,5 @@ jobs:
             -f supabase/tests/bootstrap.sql \
             -f supabase/migrations/202612250001_private_trips.sql \
             -f supabase/migrations/202612250002_delete_account.sql \
+            -f supabase/migrations/202612250003_place_quota.sql \
             -f supabase/tests/private.sql

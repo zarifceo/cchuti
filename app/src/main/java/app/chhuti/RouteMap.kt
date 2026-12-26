@@ -75,7 +75,7 @@ fun ColumnScope.RouteMap(route: List<Stop>, base: Place?, edit: (Stop) -> Unit, 
         key(route, base, reset) {
             AndroidView(modifier = Modifier.fillMaxSize(), factory = { context ->
                 Configuration.getInstance().apply {
-                    userAgentValue = "Chhuti/3.1 (app.chhuti; https://github.com/zarifceo/cchuti)"
+                    userAgentValue = "Chhuti/3.2 (app.chhuti; https://github.com/zarifceo/cchuti)"
                     osmdroidBasePath = File(context.cacheDir,"map")
                     osmdroidTileCache = File(osmdroidBasePath,"tiles").apply { mkdirs() }
                 }

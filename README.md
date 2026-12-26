@@ -32,3 +32,11 @@ Use Explore nearby from Explore, Itinerary or Map. Choose a city or stop and a c
 Geocoding uses Photon by komoot. Map data and tiles are from [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). Public endpoints are suitable for light development traffic. Review [Photon hosting](https://github.com/komoot/photon) and the [tile policy](https://operations.osmfoundation.org/policies/tiles/) before scaling. Guide covers include generated destination imagery for illustration.
 
 [Privacy](docs/privacy.md) · [Font license](docs/fonts-OFL.txt) · [MIT license](LICENSE)
+
+## Travel tools in 3.2
+
+Open Overview → Travel tools for a seven-day forecast, local time, reference exchange rates, manual conversion, transit options, meeting point sharing and local help searches. Stop and reservation calendar buttons prepare all-day drafts for review. Use Android Calendar to set precise times and reminders. Stop journals are excluded from itinerary exports.
+
+Open Photos, reviews & tickets on a nearby result or itinerary stop. Wikimedia Commons provides photos of the surrounding area, with attribution and licensing links. Google Maps and GetYourGuide open externally. Booking and payment happen with the provider. A separate Supabase Edge Function can fetch a possible Google Places match for signed-in accounts. See [provider setup](docs/supabase.md).
+
+For optional network integration tests run `CHHUTI_ONLINE_TESTS=1 ./gradlew testDebugUnitTest`. These checks send public example coordinates to providers. Public endpoints have usage limits. Review the Open-Meteo commercial plan and ExchangeRate-API terms before a commercial launch. Weather is a rolling forecast and exchange rates are indicative.

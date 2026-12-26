@@ -209,6 +209,7 @@ private fun StopCard(stop: Stop, index: Int, scheduled: Boolean, edit: () -> Uni
             if (scheduled) Caption("${stop.time.ifBlank { "Any time" }}  ·  ${stop.minutes} min", pine)
             Text(stop.place.name, fontWeight = FontWeight.Bold)
             Caption(stop.notes.ifBlank { stop.place.area })
+            if (stop.stars in 1..5) Caption("My rating · " + "★".repeat(stop.stars),pine)
         }
         if (index > 0 && scheduled) IconButton({ move(-1) }) { Icon(Icons.Outlined.ArrowUpward, "Move earlier") }
         else Icon(Icons.Outlined.ChevronRight, null, tint = ChhutiMuted)
@@ -223,10 +224,14 @@ private fun StopEditor(trip: Trip, stop: Stop, close: () -> Unit, save: (Stop) -
     var minutes by rememberSaveable { mutableStateOf(stop.minutes.toString()) }
     var notes by rememberSaveable { mutableStateOf(stop.notes) }
     var title by rememberSaveable { mutableStateOf(stop.place.name) }
+    var stars by rememberSaveable { mutableIntStateOf(stop.stars) }
+    var reflection by rememberSaveable { mutableStateOf(stop.reflection) }
+    var journaling by rememberSaveable { mutableStateOf(stars > 0 || reflection.isNotBlank()) }
     val existing = trip.stops.any { it.id == stop.id }
     Sheet(if (existing) "Edit stop" else "Add place", close) {
         Field("Place name", title) { title = it }
         Caption(stop.place.area)
+        ListingButton(stop.place)
         Text("When", fontWeight = FontWeight.Bold)
         ChoiceIndex(listOf("Saved") + trip.days.map { it.date.shortDate() },
             trip.days.indexOfFirst { it.date == date } + 1) { date = trip.days.getOrNull(it-1)?.date.orEmpty() }
@@ -235,6 +240,12 @@ private fun StopEditor(trip: Trip, stop: Stop, close: () -> Unit, save: (Stop) -
             Field("Duration in minutes",minutes) { minutes = it.filter(Char::isDigit).take(4) }
         }
         Field("Notes, tickets or reminders", notes, 2) { notes = it }
+        TextButton({ journaling = !journaling }) { Text(if (journaling) "Hide journal" else "Rate & remember this place") }
+        if (journaling) {
+            Caption("Your journal is included in trip backups. It stays out of shared itineraries.")
+            ChoiceIndex(listOf("Clear","1 ★","2 ★","3 ★","4 ★","5 ★"),stars) { stars = it }
+            Field("What would you tell a friend?", reflection, 2) { reflection = it }
+        }
         val valid = date.isBlank() || (time.isBlank() || time.matches(Regex("([01][0-9]|2[0-3]):[0-5][0-9]"))) &&
             (minutes.toIntOrNull() ?: 0) in 1..1440
         if (!valid) Caption("Use 24-hour time and a duration from 1 to 1440 minutes.",ChhutiRedDark)
@@ -247,7 +258,7 @@ private fun StopEditor(trip: Trip, stop: Stop, close: () -> Unit, save: (Stop) -
             if (conflicts) Caption("This overlaps another stop.", ChhutiRedDark)
         }
         Button(onClick = {
-            save(stop.copy(place = stop.place.copy(name = title.trim()), date = date,
+            save(stop.copy(place = stop.place.copy(name = title.trim()), stars = stars, reflection = reflection.trim(), date = date,
                 time = if (date.isBlank()) "" else time.trim(), notes = notes.trim(),
                 minutes = if (date.isBlank()) stop.minutes else minutes.toInt()))
         }, enabled = valid && title.isNotBlank(), modifier = Modifier.fillMaxWidth().height(50.dp)) {
@@ -256,6 +267,9 @@ private fun StopEditor(trip: Trip, stop: Stop, close: () -> Unit, save: (Stop) -
         TextButton({ context.openOfficialPage("https://www.google.com/maps/dir/?api=1&destination=${stop.place.lat},${stop.place.lon}") }) {
             Text("Open directions in Maps")
         }
+        if (existing && stop.date.isNotBlank()) TextButton({
+            context.launchDraft(calendarDraft(stop.date,stop.place.name,"${stop.place.lat},${stop.place.lon}"))
+        }) { Text("Add saved day to calendar") }
         if (existing) TextButton(delete) { Text("Remove place") }
     }
 }

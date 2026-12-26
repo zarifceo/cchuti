@@ -23,8 +23,8 @@ android {
         }
         buildConfigField("String", "PROJECT_URL", "\"$projectUrl\"")
         buildConfigField("String", "PUBLIC_KEY", "\"$publicKey\"")
-        versionCode = 4
-        versionName = "3.1.0"
+        versionCode = 5
+        versionName = "3.2.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
@@ -64,6 +64,7 @@ android {
         unitTests.isIncludeAndroidResources = true
         unitTests.all {
             it.maxHeapSize = "3g"
+            it.inputs.property("onlineTests", providers.environmentVariable("CHHUTI_ONLINE_TESTS").orElse("0"))
             // Keep Robolectric's downloaded SDKs in a writable build cache.
             it.systemProperty("user.home", gradle.gradleUserHomeDir.absolutePath)
             for (key in listOf("https.proxyHost", "https.proxyPort", "http.nonProxyHosts")) {

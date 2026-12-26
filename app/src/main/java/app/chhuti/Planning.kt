@@ -21,6 +21,8 @@ data class Stop(
     val minutes: Int = 60,
     val notes: String = "",
     val id: String = UUID.randomUUID().toString(),
+    val stars: Int = 0,
+    val reflection: String = "",
 ) : java.io.Serializable
 
 @Serializable

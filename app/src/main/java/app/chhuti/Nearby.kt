@@ -69,7 +69,7 @@ internal suspend fun nearbyPlaces(request: NearbyRequest): List<NearbySpot> = wi
     try {
         connection.connectTimeout = 6000
         connection.readTimeout = 18000
-        connection.setRequestProperty("User-Agent","Chhuti/3.1 (https://github.com/zarifceo/cchuti)")
+        connection.setRequestProperty("User-Agent","Chhuti/3.2 (https://github.com/zarifceo/cchuti)")
         if (connection.responseCode !in 200..299) throw IOException("Places unavailable")
         connection.inputStream.bufferedReader().use { request.parse(it.readText()) }
     } finally { connection.disconnect() }

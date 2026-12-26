@@ -213,7 +213,7 @@ internal fun AuthGate(account: Account, app: ChhutiApp) {
     val owner = account.project.url.substringAfter("https://") + "-" + session.user
     key(owner) {
         val store = remember { TripStore(File(app.noBackupFilesDir, "trips-$owner.json")) }
-        ChhutiRoot(store,app.catalog,account)
+        CompositionLocalProvider(LocalCloudAccount provides account) { ChhutiRoot(store,app.catalog,account) }
     }
 }
 

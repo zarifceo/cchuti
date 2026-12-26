@@ -88,6 +88,7 @@ internal fun NearbySheet(
                         Heading(spot.place.name)
                         Caption("${spot.distance.distanceText()} · ${spot.place.area}")
                         spot.hours?.let { Caption("Hours · $it") }
+                        ListingButton(spot.place)
                         Row {
                             TextButton({ context.openOfficialPage(spot.url) }) { Text("View map") }
                             Button({ pick(spot.place) }) { Text(action) }

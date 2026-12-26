@@ -30,3 +30,13 @@ A test APK built without settings asks for both values under Connect cloud accou
 ## Data model
 
 The client uploads only the trip JSON. PostgreSQL derives ownership from auth.uid() and enforces it using row-level security. Owners can insert, list and delete their own snapshots. Rows are immutable, with a one MiB payload limit. Removing the auth user deletes their snapshots. This version uses manual snapshots. There is no live co-editing, conflict merging or unattended background upload.
+
+## Place listings
+
+1. Also apply [the daily quota migration](../supabase/migrations/202612250003_place_quota.sql) once. It creates a private counter for authenticated users with a maximum of 20 attempts per UTC day. Deleting a user removes their counter.
+2. For Google listings, enable Places API (New) on a billing-enabled Google Cloud project. Restrict a dedicated server key to that API. Configure provider quotas and alerts before exposing the endpoint. Text Search with reviews and the optional photo request can incur separate charges. The per-user cap does not limit total project spend.
+3. Set GOOGLE_PLACES_API_KEY as a Supabase Edge Function secret. Keep it out of Android build settings. Deploy the place-details directory using the Supabase CLI from the linked repository with `supabase functions deploy place-details`. The function verifies the bearer token with Supabase Auth and checks the database quota before making any Google request. For a project using asymmetric signing keys, configure gateway verification for that key type. Keep the function's Auth check in place.
+4. In a signed-in staging profile open a stop, choose Photos, reviews & tickets and load a listing. Verify the address, Google attribution, author links and unavailable-listing handling. An area match up to 300 metres away can be a different business.
+5. Review provider terms, required attribution, privacy policy and regional availability before release. Wikimedia area images, OpenStreetMap discovery and external booking links work independently of this function.
+
+Run `node --test supabase/tests/places.test.mjs` for the local provider tests. Files in supabase/tests are only for local testing.

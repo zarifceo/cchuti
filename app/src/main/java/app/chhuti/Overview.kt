@@ -61,6 +61,7 @@ fun Overview(trip: Trip, country: CountryFile?, openDay: (Int) -> Unit, change: 
             }
         }
     }
+    OutlinedButton({ sheet = "Tools" }, Modifier.fillMaxWidth()) { Text("Travel tools · weather, money & more") }
     Row(verticalAlignment = Alignment.CenterVertically) {
         Heading("Your journey", Modifier.weight(1f))
         Caption("${trip.stops.count { it.date.isNotBlank() }} stops", pine)
@@ -99,8 +100,20 @@ fun Overview(trip: Trip, country: CountryFile?, openDay: (Int) -> Unit, change: 
             }) { Text("${city.name} · ${day.date.shortDate()} – ${end.shortDate()}") }
         }
     }
+    val memories = trip.stops.filter { it.stars in 1..5 || it.reflection.isNotBlank() }.sortedBy { it.date }
+    if (memories.isNotEmpty()) {
+        Heading("Trip journal")
+        memories.forEach { stop ->
+            Panel {
+                Text(stop.place.name,fontWeight = FontWeight.Bold)
+                if (stop.stars in 1..5) Caption("★".repeat(stop.stars),pine)
+                if (stop.reflection.isNotBlank()) Text(stop.reflection)
+            }
+        }
+    }
     if (trip.memo.isNotBlank()) Panel { Heading("Trip notes"); Text(trip.memo) }
     when (sheet) {
+        "Tools" -> TravelTools(trip,close)
         "PDF" -> Sheet("Share a copy",close) {
             Caption("Includes traveller names, places, reservations, notes and costs. Only share with people you trust.")
             PrimaryButton("Share PDF") { ExportTrip.share(context,trip,country,true); close() }

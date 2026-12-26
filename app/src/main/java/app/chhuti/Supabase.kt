@@ -51,6 +51,10 @@ internal class Supabase(private val transport: Transport) {
     private suspend fun call(path: String, method: String = "POST", token: String? = null,
                              body: JsonObject? = null) = transport.request(path,method,token,body)
 
+    suspend fun listing(access: String, place: Place) = call("/functions/v1/place-details", token = access, body = buildJsonObject {
+        put("name",place.name.take(200)); put("lat",place.lat); put("lon",place.lon)
+    }).jsonObject
+
     suspend fun password(email: String, password: String, create: Boolean): Session? {
         val path = if (create) "signup" else "token?grant_type=password"
         val answer = call("/auth/v1/$path", body = buildJsonObject {

@@ -826,7 +826,7 @@ private fun CostsScreen(trip: Trip, country: CountryFile?, onBack: () -> Unit, o
         ChoiceIndex(payers, trip.travellers.indexOfFirst { it.id == payer } + 1) { payer = trip.travellers.getOrNull(it-1)?.id }
         OutlinedTextField(label, { label = it }, label = { Text("Cost name, for example flights") }, modifier = Modifier.fillMaxWidth(), singleLine = true)
         Spacer(Modifier.height(8.dp))
-        ChoiceRow(listOf("BDT","JPY","USD","THB","MYR","NPR","SGD","EUR","GBP","TRY","MVR","INR","AED"),currency) { code ->
+        ChoiceRow(currencies,currency) { code ->
             currency = code
             rate = if (code == "BDT") "1" else trip.costs.lastOrNull { it.currency == code }?.rate.orEmpty()
         }
@@ -836,6 +836,7 @@ private fun CostsScreen(trip: Trip, country: CountryFile?, onBack: () -> Unit, o
             OutlinedTextField(rate, { rate = it }, label = { Text("BDT per $currency") }, modifier = Modifier.fillMaxWidth(),
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal), singleLine = true)
             convertTaka(amount,rate)?.let { Caption("Converted total · ${VisaEngine.money(it)}", pine) }
+            RateButton(currency,"BDT") { _,value -> rate = value.toBigDecimal().setScale(8,java.math.RoundingMode.HALF_UP).stripTrailingZeros().toPlainString() }
         }
         Text("Split between", modifier = Modifier.padding(top = 12.dp))
         trip.travellers.forEach { person ->
