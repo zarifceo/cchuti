@@ -1,0 +1,210 @@
+package app.chhuti.ui
+
+import android.content.Intent
+import androidx.activity.compose.BackHandler
+import androidx.compose.animation.*
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.*
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.*
+import androidx.compose.material.icons.rounded.*
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.saveable.rememberSaveableStateHolder
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.core.content.FileProvider
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.repeatOnLifecycle
+import app.chhuti.*
+import kotlinx.coroutines.FlowPreview
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.*
+import java.io.File
+
+/** Decides what the person may see: the first screens, one connection after an upgrade, or their planner. */
+@Composable internal fun App(home: Home, opened: MutableState<Opened?>) {
+    val backend by home.backend.collectAsState()
+    val bengali = bengali()
+    val content by produceState<Content?>(null, bengali) { value = home.content(bengali).await() }
+    val server = backend
+    val ready = content
+    if (server == null) {
+        var unlocked by remember { mutableStateOf(false) }
+        if (!unlocked) DeviceGate(home) { unlocked = true }
+        else if (ready == null) Splash()
+        else Planner(home, remember { home.deviceDesk() }, ready, opened) { unlocked = false }
+        return
+    }
+    when (val sign = server.keeper.status.collectAsState().value) {
+        SignIn.Checking -> Splash()
+        SignIn.Out -> SignInFlow(home, server)
+        SignIn.NeedsConnection -> ConnectOnce(server)
+        is SignIn.In -> if (ready == null) Splash() else key(sign.who.user) { Planner(home, remember { home.desk(server, sign.who) }, ready, opened) }
+    }
+}
+
+/** What somebody tapped outside the app: an invitation link, or a reminder about a trip. */
+internal data class Opened(val invite: String? = null, val trip: String? = null)
+
+@Composable internal fun Planner(home: Home, desk: Desk, content: Content, opened: MutableState<Opened?> = remember { mutableStateOf(null) }, lock: (() -> Unit)? = null) {
+    val shelf by desk.book.view.collectAsState()
+    when (val now = shelf) {
+        Shelf.Opening -> Splash()
+        is Shelf.Damaged -> Unreadable(desk, now.files)
+        is Shelf.Open -> Screens(home, desk, content, now, opened, lock)
+    }
+}
+
+@Composable private fun Screens(home: Home, desk: Desk, content: Content, shelf: Shelf.Open, opened: MutableState<Opened?>, lock: (() -> Unit)?) {
+    val nav = rememberNav()
+    val bar = remember { SnackbarHostState() }
+    val scope = rememberCoroutineScope()
+    val undo = t(R.string.undo)
+    val stage = remember(home, desk, content, undo) { Stage(home, desk, content, nav, bar, scope, undo) }
+    val holder = rememberSaveableStateHolder()
+
+    LaunchedEffect(opened.value) {
+        val request = opened.value ?: return@LaunchedEffect
+        nav.home(Tab.TRIPS)
+        if (request.invite != null) nav.open(Page.Joining(request.invite))
+        else if (request.trip != null && desk.book.trip(request.trip) != null) nav.open(Page.OfTrip(request.trip))
+        opened.value = null
+    }
+    KeepInStep(desk, (nav.top.page as? Page.InTrip)?.trip)
+
+    CompositionLocalProvider(LocalStage provides stage) {
+        BackHandler(nav.deep) { nav.back() }
+        BackHandler(!nav.deep && nav.tab != Tab.EXPLORE) { nav.home(Tab.EXPLORE) }
+        Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
+            AnimatedContent(nav.top, Modifier.fillMaxSize(), {
+                val forward = targetState.id > initialState.id
+                (fadeIn(tween(220)) + slideInHorizontally(tween(260)) { if (forward) it / 9 else -it / 9 }) togetherWith fadeOut(tween(120)) using null
+            }, contentKey = { it.id }, label = "page") { entry ->
+                holder.SaveableStateProvider(entry.id) { Show(entry.page, lock) }
+            }
+            Column(Modifier.align(Alignment.BottomCenter).navigationBarsPadding().imePadding().padding(bottom = if (nav.deep) 76.dp else 84.dp)) {
+                if (shelf.unsaved) Banner(t(R.string.unsaved_text), Modifier.padding(horizontal = 14.dp), Tone.ERROR, t(R.string.unsaved_title), t(R.string.try_again), onAction = desk.book::retry)
+                SnackbarHost(bar)
+            }
+        }
+        if (shelf.recovered) Ask(t(R.string.recovered_title), t(R.string.recovered_text), t(R.string.done), no = t(R.string.close), dismiss = desk.book::dismissRecovery) { desk.book.dismissRecovery() }
+    }
+    // The states of closed screens would otherwise pile up.
+    LaunchedEffect(nav.top.id) { (nav.top.id + 1..nav.top.id + 8).forEach(holder::removeState) }
+}
+
+/** Fetches other people's changes while the app is open, and sends this phone's soon after they are made. */
+@OptIn(FlowPreview::class)
+@Composable private fun KeepInStep(desk: Desk, trip: String?) {
+    if (desk.sync == null) return
+    val life = LocalLifecycleOwner.current.lifecycle
+    LaunchedEffect(desk) {
+        life.repeatOnLifecycle(Lifecycle.State.STARTED) { while (true) { desk.refreshAll(); delay(120_000) } }
+    }
+    LaunchedEffect(desk, trip) {
+        if (trip != null) life.repeatOnLifecycle(Lifecycle.State.STARTED) {
+            while (true) { delay(15_000); if (desk.book.link(trip)?.ended == "") desk.refresh(trip) }
+        }
+    }
+    LaunchedEffect(desk) {
+        desk.book.view.map { shelf ->
+            val state = (shelf as? Shelf.Open)?.state
+            state?.links.orEmpty().filter { (id, link) -> link.ended.isEmpty() && (state?.trips?.find { it.id == id }?.updatedAt ?: 0) > link.syncedAt }.keys to state?.trips?.maxOfOrNull { it.updatedAt }
+        }.distinctUntilChanged().debounce(1500).collect { (changed, _) -> changed.forEach { desk.refresh(it) } }
+    }
+}
+
+@Composable private fun Show(page: Page, lock: (() -> Unit)?) {
+    val nav = stage().nav
+    when (page) {
+        Page.Tabs -> Tabs(lock)
+        is Page.OfGuide -> GuidePage(page.id)
+        is Page.OfRoute -> RoutePage(page.id)
+        is Page.OfCountry -> CountryPage(page.id, page.trip)
+        is Page.NewTrip -> TripForm(null, page)
+        is Page.Joining -> JoinPage(page.code)
+        Page.Backups -> BackupsPage()
+        Page.Sources -> SourcesPage()
+        Page.Privacy -> PrivacyPage(nav::back)
+        is Page.InTrip -> {
+            val view = tripView(page.trip)
+            if (view == null) { LaunchedEffect(Unit) { nav.leave(page.trip) }; return }
+            when (page) {
+                is Page.OfTrip -> TripPage(view)
+                is Page.EditTrip -> TripForm(view.trip, Page.NewTrip())
+                is Page.OfStop -> StopPage(view, page.stop)
+                is Page.OfBill -> BillPage(view, page.bill)
+                is Page.Together -> TogetherPage(view)
+                is Page.History -> HistoryPage(view)
+                is Page.Compare -> ComparePage(view)
+            }
+        }
+    }
+}
+
+@Composable private fun Tabs(lock: (() -> Unit)?) {
+    val nav = stage().nav
+    val holder = rememberSaveableStateHolder()
+    Column(Modifier.fillMaxSize()) {
+        Box(Modifier.weight(1f)) {
+            AnimatedContent(nav.tab, transitionSpec = { fadeIn(tween(180)) togetherWith fadeOut(tween(90)) using null }, label = "tab") { tab ->
+                holder.SaveableStateProvider(tab) {
+                    when (tab) {
+                        Tab.EXPLORE -> ExploreTab()
+                        Tab.TRIPS -> TripsTab()
+                        Tab.WHERE -> WhereTab()
+                        Tab.SAVED -> SavedTab()
+                        Tab.PROFILE -> ProfileTab(lock)
+                    }
+                }
+            }
+        }
+        NavigationBar(containerColor = MaterialTheme.colorScheme.surfaceContainerLowest, tonalElevation = 0.dp) {
+            for (tab in Tab.entries) {
+                val on = tab == nav.tab
+                NavigationBarItem(on, { nav.home(tab) }, { Icon(icon(tab, on), null) }, label = {
+                    Text(t(name(tab)), fontSize = 12.sp, lineHeight = 14.sp, maxLines = 1, overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Center)
+                }, colors = NavigationBarItemDefaults.colors(selectedIconColor = MaterialTheme.colorScheme.onPrimaryContainer, indicatorColor = MaterialTheme.colorScheme.primaryContainer,
+                    selectedTextColor = MaterialTheme.colorScheme.onSurface))
+            }
+        }
+    }
+}
+
+private fun name(tab: Tab) = when (tab) {
+    Tab.EXPLORE -> R.string.tab_explore; Tab.TRIPS -> R.string.tab_trips; Tab.WHERE -> R.string.tab_where; Tab.SAVED -> R.string.tab_saved; Tab.PROFILE -> R.string.tab_profile
+}
+private fun icon(tab: Tab, on: Boolean) = when (tab) {
+    Tab.EXPLORE -> if (on) Icons.Rounded.Explore else Icons.Outlined.Explore
+    Tab.TRIPS -> if (on) Icons.Rounded.Luggage else Icons.Outlined.Luggage
+    Tab.WHERE -> if (on) Icons.Rounded.TravelExplore else Icons.Outlined.TravelExplore
+    Tab.SAVED -> if (on) Icons.Rounded.Bookmark else Icons.Outlined.BookmarkBorder
+    Tab.PROFILE -> if (on) Icons.Rounded.AccountCircle else Icons.Outlined.AccountCircle
+}
+
+/** Nothing on disk could be read. Nothing is deleted either: the person decides. */
+@Composable private fun Unreadable(desk: Desk, files: List<File>) {
+    val context = LocalContext.current
+    var asking by rememberSaveable { mutableStateOf(false) }
+    val title = t(R.string.unreadable_send)
+    Column(Modifier.fillMaxSize().systemBarsPadding().padding(24.dp), Arrangement.spacedBy(12.dp, Alignment.CenterVertically)) {
+        Empty(Icons.Rounded.FolderOff, t(R.string.unreadable_title), t(R.string.unreadable_text))
+        BigButton(title, icon = Icons.Rounded.Share) {
+            val folder = File(context.cacheDir, "exports").apply { mkdirs() }
+            val copies = files.mapNotNull { file -> runCatching { file.copyTo(File(folder, "chhuti-" + file.name.takeLast(12).replace(Regex("[^a-z.]"), "") + ".txt"), overwrite = true) }.getOrNull() }
+            val uris = ArrayList(copies.map { FileProvider.getUriForFile(context, "${context.packageName}.files", it) })
+            context.start(Intent.createChooser(Intent(Intent.ACTION_SEND_MULTIPLE).setType("text/plain").putParcelableArrayListExtra(Intent.EXTRA_STREAM, uris).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION), title))
+        }
+        SoftButton(t(R.string.unreadable_fresh), Modifier.fillMaxWidth()) { asking = true }
+    }
+    if (asking) Ask(t(R.string.unreadable_fresh), t(R.string.unreadable_fresh_text), t(R.string.unreadable_fresh), dismiss = { asking = false }) { asking = false; desk.book.startFresh() }
+}

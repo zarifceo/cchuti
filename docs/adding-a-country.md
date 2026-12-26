@@ -180,7 +180,7 @@ Name the file after the country id: `destinations/thailand.json`. Use the same i
 - Take coordinates from OpenStreetMap and keep the object in `osm` (`node/…`, `way/…` or `relation/…`). `node tools/check-destinations.mjs --suggest <file>` finds candidates, and the same command without `--suggest` checks every place.
 - `routes` are optional multi-city starters. `guides` lists guide ids in travel order, `mode` is how you travel between them (`Train`, `Flight`, `Car`, `Bus` or `Ferry`), and `days` is the total, with at least two days per guide.
 - Do not write prices, opening hours or “open now” claims in tips. They go stale and nobody rechecks them.
-- Covers live in `app/src/main/res/drawable-nodpi/cover_<guide id with underscores>.webp`. Record the author, license and source of every photo in `destinations/credits.json`.
+- Covers are `destinations/covers/<guide or route id>.webp`, 760 pixels wide. A guide without one gets a drawn landscape. Record the author, license and source of every photo in `destinations/credits.json`.
 
 ## After editing
 

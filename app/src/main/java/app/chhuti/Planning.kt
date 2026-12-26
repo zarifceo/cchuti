@@ -72,3 +72,14 @@ fun Trip.assignCity(first: Int, last: Int, place: Place, mode: String): Trip {
         if (i in first..last) d.copy(city = place, transport = if (i == first) mode else "") else d
     })
 }
+
+/** Moves the whole plan to a new first day. Reservations keep their dates, because they were made with somebody else. */
+fun Trip.movedTo(start: String, end: String): Trip {
+    val by = java.time.temporal.ChronoUnit.DAYS.between(Dates.parse(startDate), Dates.parse(start))
+    fun String.moved() = if (isEmpty()) this else Dates.format(Dates.parse(this).plusDays(by))
+    return copy(days = days.map { it.copy(date = it.date.moved()) }, stops = stops.map { it.copy(date = it.date.moved()) }).onDates(start, end)
+}
+
+/** What a change of dates would drop from the calendar: day plans that were written, and stops that would lose their day. */
+fun Trip.outside(start: String, end: String): Int =
+    days.count { it.date !in start..end && (it.title.isNotBlank() || it.notes.isNotBlank()) } + stops.count { it.date.isNotEmpty() && it.date !in start..end }

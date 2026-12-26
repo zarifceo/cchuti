@@ -1,0 +1,139 @@
+package app.chhuti.ui
+
+import android.content.Context
+import android.graphics.BitmapFactory
+import android.util.LruCache
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.*
+import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
+import app.chhuti.*
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import java.io.FileNotFoundException
+import kotlin.math.PI
+import kotlin.math.sin
+import kotlin.random.Random
+
+/** Decoded pictures, by asset path or web address. A twelfth of the app's memory at most. */
+private object Pictures {
+    private val held = object : LruCache<String, ImageBitmap>((Runtime.getRuntime().maxMemory() / 12).toInt()) {
+        override fun sizeOf(key: String, value: ImageBitmap) = value.width * value.height * 4
+    }
+    private val missing = mutableSetOf<String>()
+
+    fun held(key: String): ImageBitmap? = held.get(key)
+    fun isMissing(key: String) = synchronized(missing) { key in missing }
+
+    suspend fun cover(context: Context, id: String): ImageBitmap? = withContext(Dispatchers.IO) {
+        val path = "destinations/covers/$id.webp"
+        held.get(path) ?: try {
+            context.assets.open(path).use(BitmapFactory::decodeStream)?.asImageBitmap()?.also { held.put(path, it) }
+        } catch (_: FileNotFoundException) { synchronized(missing) { missing += path }; null }
+    }
+
+    suspend fun web(url: String): ImageBitmap? = held.get(url) ?: photoBytes(url).let { bytes ->
+        withContext(Dispatchers.Default) { BitmapFactory.decodeByteArray(bytes, 0, bytes.size)?.asImageBitmap()?.also { held.put(url, it) } }
+    }
+}
+
+/**
+ * The picture for a guide or route [id]. Places without one get a drawn landscape that fits their [themes], so a trip to
+ * any city in the world has a face, also offline.
+ */
+@Composable internal fun Cover(id: String?, seed: String, themes: List<String>, modifier: Modifier = Modifier) {
+    val context = LocalContext.current
+    val path = "destinations/covers/$id.webp"
+    val picture by produceState(if (id == null) null else Pictures.held(path), id) {
+        value = if (id == null) null else Pictures.held(path) ?: Pictures.cover(context, id)
+    }
+    Box(modifier.clipToBounds()) {
+        val image = picture
+        if (image != null) Image(image, null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
+        else if (id == null || Pictures.isMissing(path)) Scenery(seed, themes, Modifier.fillMaxSize())
+        else Box(Modifier.fillMaxSize().background(Color(0xFF9DB8B2)))
+    }
+}
+
+@Composable internal fun Cover(guide: Guide, modifier: Modifier = Modifier) = Cover(guide.id, guide.id, guide.themes, modifier)
+
+/** The base city's cover, or a drawn one. */
+@Composable internal fun Cover(trip: Trip, atlas: Atlas, modifier: Modifier = Modifier) {
+    val guide = atlas.guideFor(trip.basePlace())
+    Cover(guide?.id, trip.basePlace()?.name ?: trip.name, guide?.themes ?: listOf("city"), modifier)
+}
+
+/** A photo from the web. [failed] is told once when it can't be shown. */
+@Composable internal fun WebPicture(url: String, label: String, modifier: Modifier = Modifier, failed: () -> Unit = {}) {
+    val picture by produceState(Pictures.held(url), url) {
+        if (value == null) value = try { Pictures.web(url).also { if (it == null) failed() } } catch (_: java.io.IOException) { failed(); null }
+    }
+    Box(modifier.background(androidx.compose.material3.MaterialTheme.colorScheme.surfaceContainerHigh)) {
+        picture?.let { Image(it, label, Modifier.fillMaxSize(), contentScale = ContentScale.Crop) }
+    }
+}
+
+/** Darkens the foot of a cover so that white text on it stays readable whatever the picture. */
+internal val shade = Brush.verticalGradient(0f to Color.Black.copy(alpha = 0.10f), 0.38f to Color.Black.copy(alpha = 0.04f), 0.68f to Color.Black.copy(alpha = 0.48f), 1f to Color.Black.copy(alpha = 0.80f))
+
+// The drawn landscapes. Everything comes from the place's name, so it always looks the same.
+
+private class Mood(val top: Color, val low: Color, val sun: Color, val far: Color, val near: Color)
+private val moods = listOf(
+    Mood(Color(0xFF2B7A8C), Color(0xFFFFD9A8), Color(0xFFFFF1CF), Color(0xFF3F8B87), Color(0xFF0C4A49)),
+    Mood(Color(0xFFD0553B), Color(0xFFFFD08A), Color(0xFFFFF0C4), Color(0xFF9A4A4B), Color(0xFF3C2A3E)),
+    Mood(Color(0xFF38618C), Color(0xFFF7C6B0), Color(0xFFFFE6CF), Color(0xFF55708F), Color(0xFF1D3450)),
+    Mood(Color(0xFF1F7A6B), Color(0xFFE5E9B8), Color(0xFFFFFBDD), Color(0xFF4C9B78), Color(0xFF134C3F)),
+)
+
+@Composable private fun Scenery(seed: String, themes: List<String>, modifier: Modifier) {
+    val random = Random(seed.hashCode())
+    val mood = moods[random.nextInt(moods.size)]
+    val sun = 0.18f + random.nextFloat() * 0.62f
+    val turn = random.nextFloat() * 6f
+    val heights = List(16) { 0.10f + random.nextFloat() * 0.24f }
+    Canvas(modifier) {
+        drawRect(Brush.verticalGradient(listOf(mood.top, mood.low), endY = size.height * 0.75f))
+        drawCircle(mood.sun.copy(alpha = 0.25f), size.minDimension * 0.24f, Offset(size.width * sun, size.height * 0.42f))
+        drawCircle(mood.sun, size.minDimension * 0.13f, Offset(size.width * sun, size.height * 0.42f))
+        val sea = "beach" in themes
+        val peaks = "mountains" in themes
+        ridge(mood.far.copy(alpha = 0.55f), 0.56f, if (peaks) 0.20f else 0.08f, turn, if (peaks) 2.3f else 1.2f, sharp = peaks)
+        if (sea) {
+            drawRect(mood.far, Offset(0f, size.height * 0.64f), Size(size.width, size.height * 0.36f))
+            repeat(4) { i -> ridge(Color.White.copy(alpha = 0.10f + i * 0.03f), 0.68f + i * 0.08f, 0.008f, turn + i, 5f, thin = true) }
+            ridge(mood.near, 0.95f, 0.05f, turn + 2, 0.8f)
+        } else {
+            ridge(mood.far, 0.68f, if (peaks) 0.13f else 0.07f, turn + 1.7f, if (peaks) 3.1f else 1.7f, sharp = peaks)
+            if ("city" in themes || themes.isEmpty()) heights.forEachIndexed { i, height ->
+                val wide = size.width / heights.size
+                drawRect(mood.near.copy(alpha = 0.86f), Offset(i * wide, size.height * (0.90f - height)), Size(wide * 0.86f, size.height))
+            }
+            ridge(mood.near, 0.88f, 0.05f, turn + 3, 1.1f)
+        }
+    }
+}
+
+private fun DrawScope.ridge(color: Color, level: Float, swing: Float, turn: Float, waves: Float, sharp: Boolean = false, thin: Boolean = false) {
+    val path = Path()
+    val steps = 60
+    for (i in 0..steps) {
+        val x = i / steps.toFloat()
+        val angle = x * waves * 2 * PI.toFloat() + turn
+        val lift = if (sharp) 1 - 2 * kotlin.math.abs(((angle / PI.toFloat()) % 2 + 2) % 2 - 1) + 0.25f * sin(angle * 3.7f) else sin(angle) * 0.7f + sin(angle * 2.3f) * 0.3f
+        val y = size.height * (level - swing * lift)
+        if (i == 0) path.moveTo(0f, y) else path.lineTo(x * size.width, y)
+    }
+    if (thin) { drawPath(path, color, style = androidx.compose.ui.graphics.drawscope.Stroke(size.height * 0.008f)); return }
+    path.lineTo(size.width, size.height); path.lineTo(0f, size.height); path.close()
+    drawPath(path, color)
+}

@@ -1,0 +1,119 @@
+package app.chhuti.ui
+
+import androidx.compose.material3.SnackbarDuration
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.SnackbarResult
+import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.Saver
+import androidx.compose.runtime.saveable.rememberSaveable
+import app.chhuti.*
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.launch
+import kotlinx.serialization.Serializable
+import java.math.BigDecimal
+import java.time.LocalDate
+
+/** Every screen that can be opened on top of the tabs. Saved with the app's state, so it only holds ids and small values. */
+@Serializable
+internal sealed interface Page {
+    @Serializable data object Tabs : Page
+    @Serializable data class OfGuide(val id: String) : Page
+    @Serializable data class OfRoute(val id: String) : Page
+    @Serializable data class OfCountry(val id: String, val trip: String? = null) : Page
+    @Serializable data class NewTrip(val place: Place? = null, val route: String? = null, val from: String = "", val to: String = "", val adults: Int = 0, val children: Int = 0, val budget: Long = 0) : Page
+    @Serializable data class Joining(val code: String = "") : Page
+    @Serializable data object Backups : Page
+    @Serializable data object Sources : Page
+    @Serializable data object Privacy : Page
+    @Serializable data class Compare(override val trip: String) : InTrip
+    @Serializable data class OfTrip(override val trip: String) : InTrip
+    @Serializable data class EditTrip(override val trip: String) : InTrip
+    @Serializable data class OfStop(override val trip: String, val stop: String) : InTrip
+    @Serializable data class OfBill(override val trip: String, val bill: String? = null) : InTrip
+    @Serializable data class Together(override val trip: String) : InTrip
+    @Serializable data class History(override val trip: String) : InTrip
+
+    /** A screen about one trip. While it is open that trip is kept in step with the other phones. */
+    interface InTrip : Page { val trip: String }
+}
+
+@Serializable internal data class Entry(val id: Int, val page: Page)
+
+internal enum class Tab { EXPLORE, TRIPS, WHERE, SAVED, PROFILE }
+
+@Stable
+internal class Nav(private val stack: MutableState<List<Entry>>, private val current: MutableState<Int>) {
+    val top get() = stack.value.last()
+    val tab get() = Tab.entries[current.value]
+    val deep get() = stack.value.size > 1
+
+    fun open(page: Page) { if (top.page != page) stack.value += Entry(top.id + 1, page) }
+    fun back() { if (deep) stack.value = stack.value.dropLast(1) }
+    fun replace(page: Page) { stack.value = stack.value.dropLast(1) + Entry(top.id + 1, page) }
+    fun home(tab: Tab = this.tab) { stack.value = stack.value.take(1); current.value = tab.ordinal }
+    /** Closes every screen about a trip that is no longer here. */
+    fun leave(trip: String) { while (deep && (top.page as? Page.InTrip)?.trip == trip) back() }
+}
+
+@Composable internal fun rememberNav(): Nav {
+    val stack = rememberSaveable(stateSaver = Saver({ tripJson.encodeToString(it) }, { tripJson.decodeFromString<List<Entry>>(it) })) { mutableStateOf(listOf(Entry(0, Page.Tabs))) }
+    val tab = rememberSaveable { mutableStateOf(Tab.EXPLORE.ordinal) }
+    return remember { Nav(stack, tab) }
+}
+
+/** What every screen can reach. */
+@Stable
+internal class Stage(val home: Home, val desk: Desk, val content: Content, val nav: Nav, private val bar: SnackbarHostState, private val scope: CoroutineScope, private val undo: String) {
+    val book get() = desk.book
+    val atlas get() = content.atlas
+
+    fun say(text: String, action: String? = null, onAction: () -> Unit = {}) {
+        scope.launch {
+            bar.currentSnackbarData?.dismiss()
+            if (bar.showSnackbar(text, action, duration = if (action == null) SnackbarDuration.Short else SnackbarDuration.Long) == SnackbarResult.ActionPerformed) onAction()
+        }
+    }
+
+    /** Changes a trip and offers to take exactly that change back. */
+    fun change(tripId: String, said: String, edit: (Trip) -> Trip) {
+        val before = book.trip(tripId) ?: return
+        book.editTrip(tripId, edit)
+        val after = book.trip(tripId) ?: return
+        say(said, undo) { book.editTrip(tripId) { it.undo(before, after) } }
+    }
+}
+
+internal val LocalStage = staticCompositionLocalOf<Stage> { error("No stage") }
+@Composable internal fun stage(): Stage = LocalStage.current
+
+/** One trip as the screens show it. */
+@Stable
+internal class TripView(val stage: Stage, val trip: Trip, val link: ShareLink?, val rates: Map<String, BigDecimal>) {
+    val id get() = trip.id
+    val content get() = stage.content
+    val rules: CountryFile? = content.rulesFor(trip)
+    /** The account using this phone, when the trip is shared. */
+    val me: String? = stage.desk.who?.user.takeIf { link != null }
+    val shared get() = link != null && link.ended.isEmpty()
+    val canEdit = link == null || link.ended.isNotEmpty() || link.role != "viewer"
+    val today: LocalDate = LocalDate.now()
+    val phase = when { today < Dates.parse(trip.startDate) -> Phase.BEFORE; today > Dates.parse(trip.endDate) -> Phase.AFTER; else -> Phase.DURING }
+    val visaTaka: Long? = trip.visaCost(rules)?.taka
+    val spent: Long = trip.costs.sumOf { it.amountBdt } + (visaTaka ?: 0)
+
+    fun edit(change: (Trip) -> Trip) = stage.book.editTrip(id, change)
+    fun edit(said: String, change: (Trip) -> Trip) = stage.change(id, said, change)
+    fun nameOf(account: String?) = link?.members?.find { it.id == account }?.name
+}
+
+internal enum class Phase { BEFORE, DURING, AFTER }
+
+/** The trip an open page is about, or null when it was deleted meanwhile. */
+@Composable internal fun tripView(id: String): TripView? {
+    val stage = stage()
+    val shelf by stage.book.view.collectAsState()
+    val state = (shelf as? Shelf.Open)?.state ?: return null
+    val trip = state.trips.find { it.id == id }
+    val link = state.links[id]
+    return remember(trip, link) { trip?.let { TripView(stage, it, link, stage.home.rates.known()?.taka.orEmpty()) } }
+}

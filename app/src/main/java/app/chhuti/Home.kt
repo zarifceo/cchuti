@@ -1,0 +1,196 @@
+package app.chhuti
+
+import android.app.Application
+import android.content.Context
+import androidx.core.content.edit
+import kotlinx.coroutines.*
+import kotlinx.coroutines.flow.*
+import java.io.File
+import java.io.IOException
+import java.util.UUID
+
+/** What the person chose for the app itself. Kept on this phone only. */
+internal class Settings(context: Context) {
+    private val prefs = context.getSharedPreferences("settings", Context.MODE_PRIVATE)
+    /** "en", "bn", or empty to follow the phone. */
+    var language: String
+        get() = prefs.getString("language", "").orEmpty()
+        set(value) = prefs.edit { putString("language", value) }
+    private val themeChoice = MutableStateFlow(prefs.getString("theme", "").orEmpty())
+    /** "light", "dark", or empty to follow the phone. */
+    val theme: StateFlow<String> = themeChoice
+    fun theme(value: String) { prefs.edit { putString("theme", value) }; themeChoice.value = value }
+    var reminders: Boolean
+        get() = prefs.getBoolean("reminders", false)
+        set(value) = prefs.edit { putBoolean("reminders", value) }
+    /** What this person is called in shared trips. */
+    var name: String
+        get() = prefs.getString("name", "").orEmpty()
+        set(value) = prefs.edit { putString("name", value) }
+}
+
+internal class Backend(val project: Project, val api: Supabase, val keeper: SessionKeeper) {
+    val cloud = Cloud(api, keeper)
+}
+
+/** How the last attempt to bring a shared trip up to date went. */
+internal sealed interface SyncState {
+    data object Working : SyncState
+    data object Done : SyncState
+    data object Offline : SyncState
+    data object SignInAgain : SyncState
+    data object NeedsUpdate : SyncState
+    data class Refused(val code: String) : SyncState
+}
+
+/** One person's open planner. [who] is null for the profile that only lives on this phone. */
+internal class Desk(val book: TripBook, val who: Identity? = null, val cloud: Cloud? = null) {
+    val sync = cloud?.let { TripSync(book, it) }
+    private val progress = MutableStateFlow<Map<String, SyncState>>(emptyMap())
+    val syncing: StateFlow<Map<String, SyncState>> = progress
+
+    /** Never throws, except when its own coroutine is cancelled. */
+    suspend fun refresh(tripId: String): SyncState {
+        val sync = sync ?: return SyncState.Done
+        progress.update { it + (tripId to SyncState.Working) }
+        val result = attempt { if (sync.sync(tripId) == TripSync.Outcome.NEEDS_UPDATE) SyncState.NeedsUpdate else SyncState.Done }
+        progress.update { it + (tripId to result) }
+        return result
+    }
+
+    /** Brings every shared trip up to date and fetches those this phone doesn't have yet. */
+    suspend fun refreshAll(): SyncState {
+        val sync = sync ?: return SyncState.Done
+        val found = attempt { sync.discover(); SyncState.Done }
+        if (found == SyncState.Offline || found == SyncState.SignInAgain) return found
+        book.state?.links.orEmpty().filterValues { it.ended.isEmpty() }.keys.forEach { refresh(it) }
+        return found
+    }
+
+    private inline fun attempt(action: () -> SyncState): SyncState = try { action() }
+        catch (e: CancellationException) { throw e }
+        catch (_: SignedOut) { SyncState.SignInAgain }
+        catch (e: ServiceError) { SyncState.Refused(e.code.ifEmpty { "HTTP ${e.status}" }) }
+        catch (_: IOException) { SyncState.Offline }
+        catch (_: Exception) { SyncState.Refused("unexpected") }
+}
+
+/** Everything that lives as long as the app does, whichever screen or background job asks for it. */
+internal class Home(private val app: Application) {
+    val settings = Settings(app)
+    val rates = RateTable(File(app.cacheDir, "rates.json"))
+    val router = Router(File(app.cacheDir, "routes.json"))
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
+
+    private val contents = HashMap<Boolean, Deferred<Content>>()
+    fun content(bengali: Boolean): Deferred<Content> = synchronized(contents) {
+        contents.getOrPut(bengali) { scope.async(Dispatchers.IO) { app.assets.content(bengali) } }
+    }
+
+    // The server
+
+    private val config = app.getSharedPreferences("project", Context.MODE_PRIVATE)
+    private val bundled = Project(BuildConfig.PROJECT_URL, BuildConfig.PUBLIC_KEY)
+    /** Only a build without a bundled project lets its owner enter one. */
+    val canConfigure = !bundled.valid
+    private val server = MutableStateFlow(open(if (bundled.valid) bundled else Project(config.getString("url", "").orEmpty(), config.getString("public", "").orEmpty())))
+    val backend: StateFlow<Backend?> = server
+
+    private fun open(project: Project): Backend? {
+        if (!project.valid) return null
+        val api = Supabase(project)
+        return Backend(project, api, SessionKeeper(api, PhoneVault(app), project.url)).also { backend -> scope.launch { backend.keeper.open() } }
+    }
+
+    fun configure(url: String, key: String): Boolean {
+        val next = Project(url.trim().trimEnd('/'), key.trim())
+        if (!canConfigure || !next.valid) return false
+        config.edit { putString("url", next.url).putString("public", next.key) }
+        server.value = open(next)
+        return true
+    }
+
+    fun forgetProject() {
+        if (!canConfigure) return
+        config.edit { clear() }
+        server.value = null
+    }
+
+    // The trips
+
+    private var open: Pair<File, Desk>? = null
+
+    private fun file(backend: Backend, user: String) = File(app.noBackupFilesDir, "trips-${backend.project.host}-$user.json")
+    private val deviceFile = File(app.noBackupFilesDir, "device.json")
+
+    @Synchronized
+    private fun desk(file: File, make: (TripBook) -> Desk): Desk {
+        open?.let { (at, desk) -> if (at == file) return desk else scope.launch { desk.book.flush(); desk.book.close() } }
+        return make(TripBook(TripStore(file), { it.upgraded() })).also { open = file to it }
+    }
+
+    fun desk(backend: Backend, who: Identity): Desk = desk(file(backend, who.user)) { Desk(it, who, backend.cloud) }
+    fun deviceDesk(): Desk = desk(deviceFile) { Desk(it) }
+
+    /** Saves and closes the open trips. They stay on the phone for the next sign-in. */
+    suspend fun signOut(backend: Backend) {
+        closeDesk()
+        val access = runCatching { backend.keeper.token() }.getOrNull()
+        backend.keeper.clear()
+        // The server is told when it can be reached. The phone has already forgotten the session either way.
+        if (access != null) scope.launch { runCatching { backend.api.logout(access) } }
+    }
+
+    suspend fun closeDesk() {
+        val desk = synchronized(this) { open?.second.also { open = null } } ?: return
+        withContext(NonCancellable) { desk.book.flush(); desk.book.close() }
+    }
+
+    /** False when the account is gone but a file on this phone could not be removed. */
+    suspend fun deleteAccount(backend: Backend, desk: Desk): Boolean {
+        backend.cloud.signed { deleteAccount(it) }
+        return withContext(NonCancellable) {
+            val clean = desk.book.erase()
+            synchronized(this@Home) { open = null }
+            desk.book.close()
+            backend.keeper.clear()
+            clean
+        }
+    }
+
+    // Trips from before accounts existed
+
+    private val firstVersionFile = File(app.filesDir, "chhuti-state.json")
+
+    /** Files on this phone whose trips don't belong to any account yet. */
+    fun looseTrips(): List<File> = listOf(firstVersionFile, deviceFile).filter { it.exists() && it.length() > 0 }
+
+    /** Moves those trips to the signed-in account. The old file is only removed once the trips are safely in the new one. */
+    suspend fun adoptLooseTrips(desk: Desk): Int = withContext(Dispatchers.IO) {
+        var moved = 0
+        for (file in looseTrips()) {
+            val trips = TripStore(file).open().state.upgraded().trips
+            desk.book.opened()
+            desk.book.edit { state ->
+                val taken = state.trips.map { it.id }.toSet()
+                state.copy(trips = state.trips + trips.map { if (it.id in taken) it.copy(id = UUID.randomUUID().toString()) else it })
+            }
+            if (!desk.book.flush()) throw IOException("The trips could not be saved")
+            moved += trips.size
+            TripStore(file).erase()
+        }
+        moved
+    }
+}
+
+class ChhutiApp : Application() {
+    internal lateinit var home: Home
+        private set
+
+    override fun onCreate() {
+        super.onCreate()
+        home = Home(this)
+    }
+}
+
+internal val Context.home get() = (applicationContext as ChhutiApp).home
