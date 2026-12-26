@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="book_need_flight">Flights</string>
+    <string name="book_need_stay">Places to stay</string>
+    <string name="book_need_train_bus">Trains, buses and ferries</string>
+    <string name="book_need_transfer">Airport transfer</string>
+    <string name="book_need_car">Car rental</string>
+    <string name="book_need_activity">Things to do</string>
+    <string name="book_need_esim">eSIM</string>
+    <string name="book_need_insurance">Travel insurance</string>
+
+    <string name="book_carry_route">Route</string>
+    <string name="book_carry_place">Place</string>
+    <string name="book_carry_country">Country</string>
+    <string name="book_carry_dates">Dates</string>
+    <string name="book_carry_adults">Adults</string>
+    <string name="book_carry_children">Children</string>
+    <string name="book_filled_in">Already filled in: %1$s</string>
+    <string name="book_check_there">Check the route, dates and people on their page.</string>
+    <string name="book_only_page">Opens their page. Enter your trip there.</string>
+    <string name="book_leaving">You book and pay on their site. Chhuti sells nothing and doesn\'t know the prices.</string>
+    <string name="book_paid_links">Chhuti may earn a commission from some of these links. You pay the same.</string>
+    <string name="book_rule_of_thumb">A sensible day to book by, not a deadline.</string>
+    <string name="book_required">Asked for by the entry rules</string>
+    <string name="book_required_schengen">A Schengen visa needs medical cover for the whole stay. Ask the embassy which insurers it accepts before you pay.</string>
+    <string name="book_ages_needed">Add the children\'s ages to search for everyone.</string>
+    <string name="book_from_map">From OpenStreetMap. Ask the hotel about halal food and access before you book.</string>
+
+    <string name="book_note_gozayaan">Bangladeshi site. Prices in taka, and you can pay locally.</string>
+    <string name="book_note_sharetrip">Bangladeshi site. Prices in taka, and you can pay locally.</string>
+    <string name="book_note_kayak">Compares many sites. You book with the seller you choose.</string>
+    <string name="book_note_google_flights">Compares airlines and travel sites, and shows cheaper days.</string>
+    <string name="book_note_skyscanner">Compares airlines and travel sites.</string>
+    <string name="book_note_trip">Opens the page for this route. Pick your dates there.</string>
+    <string name="book_note_novoair">The airline\'s own site, for flights between Dhaka and Chattogram, Cox\'s Bazar, Saidpur and Sylhet.</string>
+    <string name="book_note_us_bangla">The airline\'s own site. Check that it flies this route.</string>
+    <string name="book_note_biman">The national airline\'s own site. Check that it flies this route.</string>
+    <string name="book_note_air_astra">The airline\'s own site, for flights inside Bangladesh.</string>
+    <string name="book_note_booking">Check the room\'s cancellation terms, above all while your visa is open. Look at the children\'s ages before you search.</string>
+    <string name="book_note_agoda">Large choice in Asia. Pick your dates there.</string>
+    <string name="book_note_airbnb">Homes and apartments, often with a kitchen. Good for families and groups.</string>
+    <string name="book_note_hostelworld">Hostels, some with private or women-only rooms. Pick your dates there.</string>
+    <string name="book_note_halalbooking">Hotels chosen for Muslim travellers. Each page says what food and which facilities it offers.</string>
+    <string name="book_note_shohoz">Bus tickets across Bangladesh. Launch tickets are on the same site.</string>
+    <string name="book_note_railway">The official site for train tickets. You need an account, and tickets only open some days before the journey.</string>
+    <string name="book_note_12go">Trains, buses, vans and ferries in South-East Asia.</string>
+    <string name="book_note_rome2rio">Shows every way to get there, with rough times and costs. You buy the ticket from the operator.</string>
+    <string name="book_note_redbus">Bus tickets in India and South-East Asia.</string>
+    <string name="book_note_welcome_pickups">A driver who waits for you at the airport.</string>
+    <string name="book_note_uber">Opens a ride to this place. The cars on offer differ from city to city.</string>
+    <string name="book_note_pathao">Rides through their app. Not in every city.</string>
+    <string name="book_note_obhai">Rides through their app. Not in every city.</string>
+    <string name="book_note_klook">Tickets, tours, transfers and rail passes in Asia.</string>
+    <string name="book_note_getyourguide">Tours and tickets. Many can be cancelled free of charge: check before you pay.</string>
+    <string name="book_note_tiqets">Tickets for museums and sights. Not every city is covered.</string>
+    <string name="book_note_viator">Tours and day trips. Search for your city there.</string>
+    <string name="book_note_airalo">Data plans by the gigabyte. Check that your phone takes an eSIM.</string>
+    <string name="book_note_holafly">Unlimited data by the day. Check that your phone takes an eSIM.</string>
+    <string name="book_note_bimafy">Compares policies from Bangladeshi insurers and lists cover for Schengen countries. Ask the embassy whether it accepts the insurer.</string>
+    <string name="book_note_green_delta">A Bangladeshi insurer. Ask the embassy whether it accepts the policy.</string>
+</resources>
