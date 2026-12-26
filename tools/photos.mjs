@@ -244,10 +244,11 @@ tally("countries", k => k.startsWith("country:")); tally("dishes", k => k.starts
 console.log("without: " + wanted.filter(w => !chosen[w.key]).map(w => w.key).join(" "))
 writeFileSync(join(store, "report.json"), JSON.stringify(wanted.map(w => ({ key: w.key, name: w.name, item: w.item, label: w.label, guess: w.guess, near: !!w.near, shot: chosen[w.key], options: w.options?.slice(1, 12) })), null, 1))
 
+// The address that Commons' own imageinfo gives for thumbnails.
 if (thumbs) for (const w of wanted) {
   const s = chosen[w.key]
   if (!s) continue
   const name = s.f.replaceAll(" ", "_"), hash = createHash("md5").update(name).digest("hex")
   const file = join(thumbs, w.key.replace(/[:/]/g, "__") + ".jpg")
-  try { writeFileSync(file, await get(`https://upload.wikimedia.org/wikipedia/commons/thumb/${hash[0]}/${hash.slice(0, 2)}/${encodeURIComponent(name)}/330px-${encodeURIComponent(name)}`, "bytes", 1200)) } catch (e) { console.log(`! ${w.key}: ${e.message}`) }
+  try { writeFileSync(file, await get(`https://thumb.wikimedia.org/wikipedia/commons/thumb/${hash[0]}/${hash.slice(0, 2)}/${encodeURIComponent(name)}/330px-${encodeURIComponent(name)}`, "bytes", 1200)) } catch (e) { console.log(`! ${w.key}: ${e.message}`) }
 }
