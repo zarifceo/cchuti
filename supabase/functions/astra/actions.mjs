@@ -190,8 +190,9 @@ const NO_NEED = /without (having to )?ask|(no|never|not?|don['’]?t|needn['’]
 const careless = part => FOOD.test(part) && NO_NEED.test(part)
 const honest = (value, rule = "") => {
   const [headline] = sentences(rule)
-  const wrong = Object.values(promises).filter(promise => !promise.test(headline))
-  const bad = part => careless(part) || wrong.some(promise => promise.test(part))
+  const wrong = Object.values(promises).filter(promise => !promise.test((headline ?? "").normalize("NFC")))
+  // Bengali has two spellings of য় and ড় that look alike. NFC leaves only the one written above.
+  const bad = part => { const plain = part.normalize("NFC"); return careless(plain) || wrong.some(promise => promise.test(plain)) }
   if (!bad(value)) return value
   return sentences(value).filter(part => !bad(part)).join(" ")
 }
@@ -423,7 +424,7 @@ export const actions = {
   guide: {
     effort: "low", room: 8000,
     rules: `The traveller asks for something about their trip. Answer briefly and propose the exact changes as operations. They see a before and after and decide.
-- reply: one to three sentences on what you propose. Nothing is changed until they accept, so don't say it is done. If you can't do it with the places given, say so and offer what is closest.
+- reply: one to three sentences on what you propose. Nothing is changed until they accept, so don't say it is done.
 - ops: only what the request needs, 12 at most. An answer without changes has none.
 - add_stop uses an id from "places". move_stop, set_minutes and remove_stop use an id from the trip's "stops". Never write a name where an id belongs.
 - Dates are days of the trip. Times are HH:MM. Don't put two stops at the same time. An empty time means no fixed hour. "freeBefore" are the minutes since the stop before ended, "wayBefore" the minutes the way takes. "area" and "where" tell what lies close together.
@@ -431,7 +432,10 @@ export const actions = {
 - When something replaces a stop, remove or move the old one as well. "Lighter" means fewer stops or shorter ones, with the best kept.
 - For rain look for something under a roof: a museum, mall, palace, café or covered market. Beaches, boats, pools, parks and climbs are not for rain. When no place on the list has a roof, say so and offer to exchange the day with a drier one.
 - Don't move or remove a stop that a booking belongs to unless asked.
-- day sets a day's title or note. An empty text leaves it as it is. pack adds one thing to pack, up to six words. idea notes something the places don't cover. todo_booking reminds them to book something.
+- day sets a day's title or note. An empty text leaves it as it is. pack adds one thing to pack, up to six words. todo_booking reminds them to book something. idea notes something for later that has no day.
+- An activity that is booked and has a guide or driver, such as a desert safari, cruise, snorkelling trip, cooking class or show, needs no place from "places". Propose it as todo_booking with kind "Activity" on its day, and in the same answer make room for it: move, shorten or remove what stands in its usual hours. Say in the reply which part of the day it takes and that the exact hour comes with the booking.
+- When they want a sight that isn't in "places", offer the closest one that is. With none, say in half a sentence that you have no checked address for it and that they can find it with "Add a place".
+- The traveller doesn't see your material. Never speak of a places list, an id, an operation, or of what you were given.
 - follow: up to three short next requests the traveller could tap, in their voice, up to six words each.
 - "history" is what was said before, "screen" is what they are looking at.`,
     shape: obj({ reply: str, ops: arr(op), follow: arr(str) }),

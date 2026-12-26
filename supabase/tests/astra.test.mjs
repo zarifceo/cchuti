@@ -464,6 +464,7 @@ test("No answer says that nobody needs to ask about the food", async () => {
   assert.equal(await halal("Many cooks here are Muslim. You can eat in Ao Nang without asking."), "Many cooks here are Muslim.")
   assert.equal(await halal("Everything at the stalls is halal. Ask about the broth."), "Ask about the broth.")
   assert.equal(await halal("এখানে জিজ্ঞেস না করেই খেতে পারেন। ঝোলের কথা জেনে নিন।"), "ঝোলের কথা জেনে নিন।")
+  for (const y of ["\u09df", "\u09af\u09bc"]) assert.equal(await halal(`এখানে হালাল খাবার জিজ্ঞেস করতে হ${y} না। ঝোলের কথা জেনে নিন।`), "ঝোলের কথা জেনে নিন।")
   const fine = "Halal food is common near the mosque. Always ask before you eat."
   assert.equal(await halal(fine), fine)
 })
