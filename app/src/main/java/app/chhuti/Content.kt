@@ -1,10 +1,8 @@
 package app.chhuti
 
-import android.content.res.AssetManager
-import kotlinx.serialization.DeserializationStrategy
 import kotlinx.serialization.json.*
 
-private val contentJson = Json { ignoreUnknownKeys = true }
+internal val contentJson = Json { ignoreUnknownKeys = true }
 
 internal fun parseCountry(text: String): CountryFile = contentJson.decodeFromString(CountryFile.serializer(), text)
 internal fun parseDestination(text: String): DestinationFile = contentJson.decodeFromString(DestinationFile.serializer(), text)
@@ -49,21 +47,3 @@ internal class Content(
     fun country(id: String?) = catalog.get(id)
     fun rulesFor(trip: Trip): CountryFile? = catalog.get(trip.mainCountry(atlas))
 }
-
-internal fun AssetManager.countryCatalog(bengali: Boolean = false) = CountryCatalog(
-    list("countries").orEmpty().filter { it.endsWith(".json") }.sorted().map { name ->
-        val words = if (bengali) runCatching { text("countries/bn/$name") }.getOrNull() else null
-        parseCountry(inBengali(text("countries/$name"), words))
-    })
-
-internal fun AssetManager.atlas() = Atlas(list("destinations").orEmpty().filter { it.endsWith(".json") && it != "credits.json" }.sorted().map { parseDestination(text("destinations/$it")) })
-
-internal fun AssetManager.content(bengali: Boolean): Content {
-    fun <T> optional(path: String, type: DeserializationStrategy<T>): T? = runCatching { text(path) }.getOrNull()?.let { contentJson.decodeFromString(type, it) }
-    val climate = optional("data/climate.json", ClimateFile.serializer())
-    return Content(countryCatalog(bengali), atlas(), climate?.guides.orEmpty(), optional("data/prices.json", PricesFile.serializer()),
-        optional("destinations/credits.json", kotlinx.serialization.builtins.MapSerializer(kotlinx.serialization.serializer<String>(), Credit.serializer())).orEmpty(),
-        climate?.source.orEmpty(), optional("data/advice.json", AdviceFile.serializer()))
-}
-
-private fun AssetManager.text(path: String) = open(path).bufferedReader().use { it.readText() }

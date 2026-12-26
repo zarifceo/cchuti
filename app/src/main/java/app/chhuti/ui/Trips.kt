@@ -120,7 +120,7 @@ import java.util.UUID
     var suggested by rememberSaveable { mutableStateOf(true) }
     var name by rememberSaveable { mutableStateOf(old?.name.orEmpty()) }
     val soon = LocalDate.now().plusDays(30)
-    val length = (route?.let { id -> atlas.countries.flatMap { it.routes }.find { it.id == id }?.days } ?: atlas.guideFor(place)?.days ?: 4).coerceAtLeast(1)
+    val length = (route?.let { id -> atlas.routes.find { it.id == id }?.days } ?: atlas.guideFor(place)?.days ?: 4).coerceAtLeast(1)
     var from by rememberSaveable { mutableStateOf(old?.startDate ?: start.from.ifEmpty { Dates.format(soon) }) }
     var to by rememberSaveable { mutableStateOf(old?.endDate ?: start.to.ifEmpty { Dates.format(soon.plusDays(length - 1L)) }) }
     var datesChosen by rememberSaveable { mutableStateOf(old != null || start.from.isNotEmpty()) }
@@ -135,7 +135,7 @@ import java.util.UUID
     var passportOf by rememberSaveable { mutableStateOf<String?>(null) }
 
     val guide = atlas.guideFor(place)
-    val routes = atlas.countries.flatMap { it.routes }.filter { r -> guide != null && r.guides.firstOrNull() == guide.id }
+    val routes = atlas.routes.filter { r -> guide != null && r.guides.firstOrNull() == guide.id }
     val chosenRoute = routes.find { it.id == route }
     val days = Dates.tripDays(from, to)
     val money = Money.parse(budget)?.toLong()

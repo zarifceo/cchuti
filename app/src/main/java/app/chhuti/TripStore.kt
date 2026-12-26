@@ -29,26 +29,24 @@ class TripStore internal constructor(internal val file: File) {
 
     fun load(): AppState = open().state
 
-    @Synchronized
-    internal fun open(): Opened {
+    internal fun open(): Opened = synchronized(TURN) {
         val main = runCatching { if (file.exists()) decode(file) else null }
         val current = main.getOrNull()
         if (current != null) {
             openedOldFormat = current.format < FORMAT && current.trips.isNotEmpty()
-            return Opened(current, recovered = false)
+            return@synchronized Opened(current, recovered = false)
         }
         // The app stopped between the two renames in save(): the temporary file is complete and is the newest.
-        if (!file.exists()) runCatching { decode(temp) }.getOrNull()?.let { return Opened(it, recovered = false) }
-        if (!file.exists() && !backup.exists()) return Opened(AppState(), recovered = false)
+        if (!file.exists()) runCatching { decode(temp) }.getOrNull()?.let { return@synchronized Opened(it, recovered = false) }
+        if (!file.exists() && !backup.exists()) return@synchronized Opened(AppState(), recovered = false)
         val previous = runCatching { decode(backup) }.getOrNull()
             ?: throw main.exceptionOrNull() ?: IOException("No readable copy of ${file.name}")
         // Set the damaged file aside so that the next save can't replace the good backup with it.
         if (file.exists()) move(file, beside(".damaged"))
-        return Opened(previous, recovered = true)
+        Opened(previous, recovered = true)
     }
 
-    @Synchronized
-    fun save(state: AppState) {
+    fun save(state: AppState): Unit = synchronized(TURN) {
         val bytes = tripJson.encodeToString(AppState.serializer(), state.copy(format = FORMAT)).toByteArray()
         FileOutputStream(temp).use {
             it.write(bytes)
@@ -62,22 +60,21 @@ class TripStore internal constructor(internal val file: File) {
         move(temp, file)
         // Makes the renames themselves survive a power cut. Not every file system allows it.
         runCatching { FileChannel.open(file.parentFile!!.toPath(), StandardOpenOption.READ).use { it.force(true) } }
+        Unit
     }
 
     /** The files a person could still send to support when nothing opens. */
     internal fun unreadable(): List<File> = listOf(file, backup).filter { it.exists() && it.length() > 0 }
 
     /** Starts over without deleting anything: whatever could not be read is renamed. */
-    @Synchronized
-    internal fun setAside() {
+    internal fun setAside(): Unit = synchronized(TURN) {
         val stamp = System.currentTimeMillis()
         for (old in listOf(file, backup, temp)) if (old.exists()) move(old, File(old.path + ".unreadable-$stamp"))
     }
 
     /** Removes every copy, for when an account is deleted. */
-    @Synchronized
-    internal fun erase(): Boolean = file.parentFile?.listFiles { it -> it.name == file.name || it.name.startsWith(file.name + ".") }
-        .orEmpty().map { it.delete() }.all { it }
+    internal fun erase(): Boolean = synchronized(TURN) { file.parentFile?.listFiles { it -> it.name == file.name || it.name.startsWith(file.name + ".") }
+        .orEmpty().map { it.delete() }.all { it } }
 
     private fun decode(from: File) = tripJson.decodeFromString(AppState.serializer(), from.readText())
 
@@ -87,5 +84,10 @@ class TripStore internal constructor(internal val file: File) {
         } catch (_: java.nio.file.AtomicMoveNotSupportedException) {
             Files.move(from.toPath(), to.toPath(), StandardCopyOption.REPLACE_EXISTING)
         }
+    }
+
+    private companion object {
+        /** One turn for every store in the app: reading between the two renames of a save would look like a damaged file. */
+        val TURN = Any()
     }
 }

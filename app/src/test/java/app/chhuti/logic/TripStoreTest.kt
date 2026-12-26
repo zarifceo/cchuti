@@ -176,6 +176,15 @@ class TripStoreTest {
         }
     }
 
+    @Test fun readingDuringASaveNeverLooksLikeDamage() {
+        val target = File(folder.root, "shared.json")
+        TripStore(target).save(AppState(listOf(trip("start"))))
+        val writer = Thread { val store = TripStore(target); repeat(1500) { store.save(AppState(listOf(trip("$it")))) } }.apply { start() }
+        while (writer.isAlive) assertFalse(TripStore(target).open().recovered)
+        assertEquals("1499", TripStore(target).load().trips.single().name)
+        assertFalse(File(target.path + ".damaged").exists())
+    }
+
     @Test fun erasingWhileEditsAreBeingWrittenLeavesNothingBehind() = runBlocking<Unit> {
         withTimeout(30_000) {
             repeat(40) { round ->
