@@ -90,7 +90,7 @@ class TripPlansTest {
 
     @Test fun everyBundledFileIsReadable() {
         val climate = contentJson.decodeFromString(ClimateFile.serializer(), File("../data/climate.json").readText())
-        val guides = File("../destinations").listFiles { f -> f.name.endsWith(".json") && f.name != "credits.json" }!!.flatMap { parseDestination(it.readText()).guides }
+        val guides = File("../destinations").listFiles { f -> f.name.endsWith(".json") && f.name !in besideGuides }!!.flatMap { parseDestination(it.readText()).guides }
         assertEquals(guides.map { it.id }.toSet(), climate.guides.keys)
         for ((id, year) in climate.guides) {
             assertTrue(id, listOf(year.high, year.low, year.rain).all { it.size == 12 })

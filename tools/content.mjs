@@ -203,6 +203,9 @@ export function checkBengaliCountry(base, bn) {
 /** The artwork that came with version 3.2 and still waits for a photo. Everything else needs a credit. */
 const artwork = ["istanbul", "kathmandu", "krabi", "male", "paris", "singapore"]
 
+/** Licences whose terms the app meets by naming the author and linking the licence. NC and ND are not among them. */
+export const allowedLicence = /^(CC BY(-SA)? [1-4]\.\d( [a-z]{2,4})?|CC0|Public domain)$/
+
 /** Every cover photo names its author, licence and source, and every credit has its photo. */
 export function checkCredits(credits, covers) {
   const problems = []
@@ -217,11 +220,60 @@ export function checkCredits(credits, covers) {
   return problems
 }
 
+/** A photo from tools/photos.mjs: a Commons file, its author and its licence, all plain text. */
+function checkShot(s, name) {
+  const problems = []
+  const need = (ok, message) => { if (!ok) problems.push(`${name} ${message}`) }
+  need(/^[^<>\[\]{}|#\/]+\.(jpe?g|png)$/i.test(s?.f ?? "") && !s.f.startsWith("File:"), `file name is invalid: ${s?.f}`)
+  need(typeof s?.a === "string" && s.a.trim().length > 0 && s.a.length <= 70, "needs its author")
+  need(!/<[^>]*>|&[a-z#0-9]+;|https?:/i.test(s?.a ?? ""), `author must be plain text: ${s?.a}`)
+  need(allowedLicence.test(s?.l ?? ""), `has a licence we have not agreed to: ${s?.l}`)
+  need(s?.w === undefined || (count(s.w) && s.w >= 1000 && s.w <= 1280), `width is invalid: ${s?.w}`)
+  for (const key of Object.keys(s ?? {})) need(["f", "a", "l", "w"].includes(key), `has an unknown field: ${key}`)
+  return problems
+}
+
+/** Every photo belongs to a guide, place or country that exists. */
+export function checkPhotos(photos, countries) {
+  const known = new Set(countries.flatMap(c => [`country:${c.id}`, ...c.guides.flatMap(g => [g.id, ...g.places.map(p => `${g.id}/${p.id}`)])]))
+  return Object.entries(photos).flatMap(([key, s]) => [...(known.has(key) ? [] : [`${key} is not a guide, place or country`]), ...checkShot(s, key)])
+}
+
+/** Six dishes or drinks for every country, in both languages, with an honest word about halal. */
+export function checkFood(food, countries) {
+  const { problems, need, text } = checker()
+  for (const c of countries) need(food[c.id], `${c.id} has no dishes`)
+  for (const [id, dishes] of Object.entries(food)) {
+    need(countries.some(c => c.id === id), `${id} is not a country`)
+    need(dishes.length === 6, `${id} needs 6 dishes`)
+    need(new Set(dishes.map(d => d.id)).size === dishes.length, `${id} dish ids repeat`)
+    for (const d of dishes) {
+      const at = `${id} ${d.id}`
+      need(slug.test(d.id ?? ""), `${at} id is invalid`)
+      for (const key of ["name", "text"]) text(d[key], `${at} ${key}`)
+      for (const key of ["nameBn", "textBn"]) need(bengali.test(d[key] ?? ""), `${at} ${key} must be Bengali`)
+      need(!/[\u0980-\u09ff]\.(\s|$)/.test(d.textBn ?? ""), `${at} textBn ends a sentence with a full stop instead of ।`)
+      need((d.text ?? "").length <= 180 && (d.textBn ?? "").length <= 180, `${at} text is too long for a card`)
+      need(["usually", "ask", "no"].includes(d.halal), `${at} halal is unknown: ${d.halal}`)
+      need(d.local === undefined || (typeof d.local === "string" && d.local.trim()), `${at} local is empty`)
+      for (const key of ["name", "nameBn", "local", "text", "textBn"]) need(!/<[^>]*>/.test(d[key] ?? ""), `${at} ${key} has HTML`)
+      if (d.photo) problems.push(...checkShot(d.photo, `${at} photo`))
+    }
+  }
+  return problems
+}
+
+/** Files in destinations/ that hold no guides. */
+export const besideGuides = ["credits.json", "photos.json", "food.json"]
+const guideFiles = folder => readdirSync(folder).filter(name => name.endsWith(".json") && !besideGuides.includes(name)).map(name => JSON.parse(readFileSync(join(folder, name), "utf8")))
+
 export function checkFile(path) {
   const id = basename(path, ".json")
   let data
   try { data = JSON.parse(readFileSync(path, "utf8")) } catch (e) { return [`not valid JSON: ${e.message}`] }
   if (id === "credits") return checkCredits(data, readdirSync(join(dirname(path), "covers")).map(name => basename(name, ".webp")))
+  if (id === "photos") return checkPhotos(data, guideFiles(dirname(path)))
+  if (id === "food") return checkFood(data, guideFiles(dirname(path)))
   if (basename(dirname(path)) === "bn") return checkBengaliCountry(JSON.parse(readFileSync(join(dirname(dirname(path)), basename(path)), "utf8")), data)
   return (data.visa || basename(dirname(path)) === "countries" ? checkCountry : checkDestination)(data, id)
 }
