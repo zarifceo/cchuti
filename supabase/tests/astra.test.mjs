@@ -459,6 +459,15 @@ test("No other answer promises free entry either", async () => {
   assert.ok(!/visa-free/.test(JSON.stringify(check.result)))
 })
 
+test("No answer says that nobody needs to ask about the food", async () => {
+  const halal = async words => (await ask({ action: "place", place: { name: "Ao Nang" } }, saying({ about: "A beach town.", tips: [], eat: [], halal: words, best: "", avoid: "", phrase: null }))).result.halal
+  assert.equal(await halal("Many cooks here are Muslim. You can eat in Ao Nang without asking."), "Many cooks here are Muslim.")
+  assert.equal(await halal("Everything at the stalls is halal. Ask about the broth."), "Ask about the broth.")
+  assert.equal(await halal("এখানে জিজ্ঞেস না করেই খেতে পারেন। ঝোলের কথা জেনে নিন।"), "ঝোলের কথা জেনে নিন।")
+  const fine = "Halal food is common near the mosque. Always ask before you eat."
+  assert.equal(await halal(fine), fine)
+})
+
 test("An action or file type that only looks like one is refused before anything is reserved", async () => {
   for (const bad of [{ ...inputs.plan, action: ["plan"] }, { ...inputs.review, action: ["review"] }, { action: "receipt", files: [{ type: "constructor", data: jpeg }] }, { action: "receipt", files: [{ type: "toString", data: jpeg }] }]) {
     const w = world()

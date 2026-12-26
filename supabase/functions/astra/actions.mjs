@@ -184,11 +184,16 @@ const promises = {
   arrival: /visas? ?(-| )?on[- ]?arrival|on[- ]arrival visa|visa (when|once) you (land|arrive)|visa at the airport|অন[- ]?(অ্যারাইভাল|এরাইভাল)|পৌঁছে(ই|) [^.।]{0,25}ভিসা/i,
 }
 const sentences = value => value.split(/(?<=[.!?।])\s+/)
+// Nor may an answer tell people that they needn't ask what is in their food. Only somebody who was there can know that.
+const FOOD = /\b(eat|eating|food|meals?|dishes|halal|restaurants?|stalls?)\b|খাব|খাও|খেতে|হালাল|রেস্তোরাঁ/i
+const NO_NEED = /without (having to )?ask|(no|never|not?|don['’]?t|needn['’]?t|won['’]?t)[^.]{0,12}(need|have)? ?to (ask|check|worry)|(everything|every (stall|restaurant|dish)|all (of )?(the )?(food|dishes|stalls|restaurants))[^.]{0,30}\bhalal|(জিজ্ঞেস|জিজ্ঞাসা) (না করেই|করার (দরকার|প্রয়োজন|প্রয়োজন) (নেই|হবে না|হয় না|হয় না)|করতে হবে না|করতে হয় না|করতে হয় না)|(সব|সবকিছু|সব খাবার)(ই|) হালাল/i
+const careless = part => FOOD.test(part) && NO_NEED.test(part)
 const honest = (value, rule = "") => {
   const [headline] = sentences(rule)
   const wrong = Object.values(promises).filter(promise => !promise.test(headline))
-  if (!wrong.some(promise => promise.test(value))) return value
-  return sentences(value).filter(part => !wrong.some(promise => promise.test(part))).join(" ")
+  const bad = part => careless(part) || wrong.some(promise => promise.test(part))
+  if (!bad(value)) return value
+  return sentences(value).filter(part => !bad(part)).join(" ")
 }
 /** Text of an answer that was given no entry rules at all. */
 const said = (value, most) => honest(whole(value, most))
@@ -527,7 +532,7 @@ export const actions = {
       const about = said(raw.about, 600)
       if (!about) throw new Unusable()
       const phrase = raw.phrase && { text: text(raw.phrase.text, 120), say: text(raw.phrase.say, 160), meaning: text(raw.phrase.meaning, 160) }
-      return { about, tips: saids(raw.tips, 5, 240), eat: texts(raw.eat, 4, 120), halal: whole(raw.halal, 400), best: said(raw.best, 240), avoid: said(raw.avoid, 240),
+      return { about, tips: saids(raw.tips, 5, 240), eat: texts(raw.eat, 4, 120), halal: said(raw.halal, 400), best: said(raw.best, 240), avoid: said(raw.avoid, 240),
         // Nobody needs a Bengali sentence spelled out for them.
         phrase: phrase?.text && phrase.meaning && !/[\u0980-\u09ff]/.test(phrase.text) ? phrase : null }
     },
@@ -552,7 +557,7 @@ export const actions = {
     finish: raw => ({
       language: text(raw.language, 40), summary: whole(raw.summary, 500),
       lines: priced(objects(raw.lines, 60), raw.prices).map(line => ({ text: text(line.text, 300), translation: text(line.translation, 400), note: text(line.note, 200) })).filter(line => line.text && line.translation),
-      halal: raw.halal ? { level: oneOf(raw.halal.level, ["likely_ok", "ask", "avoid", "unknown"], "unknown"), why: text(raw.halal.why, 240) } : null,
+      halal: raw.halal ? { level: oneOf(raw.halal.level, ["likely_ok", "ask", "avoid", "unknown"], "unknown"), why: honest(text(raw.halal.why, 240)) } : null,
     }),
   },
 

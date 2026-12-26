@@ -34,7 +34,7 @@ A backup is a full copy of a trip, including your journal. Only your account can
 
 Astra needs an account and asks for consent before the first request. A request goes through our server to Anthropic, the company behind the AI. It contains places, dates, budget, the number and kind of travellers, what the person writes, and any photo or paper they choose.
 
-The app removes the names of the group, booking codes, email addresses and phone numbers from what it takes out of a trip and from what is typed, as far as it can recognise them. In a new plan it doesn't know the group's names yet. A photo or paper is read with everything printed on it. Names of places found in a paper are looked up with Photon.
+The app removes the names of the group, booking codes, email addresses and phone numbers from what it takes out of a trip and from what is typed, as far as it can recognise them. In a new plan it doesn't know the group's names yet. A photo or paper is read with everything printed on it. For the story of a trip, Astra also gets the journal texts and star ratings of that trip. Names of places found in a paper are looked up with Photon.
 
 Our server keeps who asked, when, which kind of request, and its size and cost for 60 days. It never keeps the question or the answer.
 

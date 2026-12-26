@@ -114,7 +114,7 @@ class AstraTest {
     /** Answers the hosted function gave in December 2026. See docs/astra.md. */
     @Test fun realAnswersAreRead() = runBlocking<Unit> {
         fun saved(name: String) = astra(File("src/test/resources/astra/$name.json").readText())
-        val real = Atlas(files("destinations").map(::parseDestination)).guides.flatMap { it.stops }.mapNotNull { it.guide }.toSet()
+        val real = Atlas(File("../destinations").listFiles { f -> f.name.endsWith(".json") && f.name !in besideGuides }!!.map { it.readText() }.map(::parseDestination)).guides.flatMap { it.stops }.mapNotNull { it.guide }.toSet()
         for (name in listOf("plan-thai-en", "plan-thai-bn", "plan-nepal-bn")) {
             val plan = saved(name).plan(false, trip.planRequest(atlas, places, AstraBrief())).result
             assertTrue(name, plan.title.isNotEmpty() && plan.days.all { it.title.isNotEmpty() } && plan.days.flatMap { it.stops }.all { it.why.isNotEmpty() })
@@ -239,7 +239,7 @@ class AstraTest {
 
     @Test fun aMatchCarriesTheReviewedRuleAndTheResultsOnly() {
         fun files(folder: String) = File("../$folder").listFiles { f -> f.name.endsWith(".json") && f.name !in besideGuides }!!.map { it.readText() }
-        val world = Atlas(files("destinations").map(::parseDestination))
+        val world = Atlas(File("../destinations").listFiles { f -> f.name.endsWith(".json") && f.name !in besideGuides }!!.map { it.readText() }.map(::parseDestination))
         val rules = CountryCatalog(files("countries").map(::parseCountry))
         val wish = Wish("2027-02-09", "2027-02-14", adults = 4, budget = 250_000, themes = listOf("beach"))
         val sent = wish.matchRequest(suggest(wish, world, rules::get, emptyMap(), today, mapOf("USD" to BigDecimal(120))), false)
