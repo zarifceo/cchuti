@@ -4,7 +4,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 
 // Each of these moves to its own file as the screen is built. Nothing may be left here in a release.
-@Composable internal fun HomeTab() = TripsTab()
 @Composable internal fun DiscoverTab() = ExploreTab()
 @Composable internal fun AstraTab() = Text("Astra")
 @Composable internal fun BookTab() = Text("Book")

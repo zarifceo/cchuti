@@ -29,59 +29,6 @@ import java.time.LocalDate
 import java.util.Locale
 import java.util.UUID
 
-@Composable internal fun TripsTab() {
-    val stage = stage()
-    val shelf by stage.book.view.collectAsState()
-    val state = (shelf as? Shelf.Open)?.state ?: return
-    val today = LocalDate.now()
-    var binned by rememberSaveable { mutableStateOf(false) }
-    val groups = state.trips.groupBy { trip -> when { today > Dates.parse(trip.endDate) -> Phase.AFTER; today < Dates.parse(trip.startDate) -> Phase.BEFORE; else -> Phase.DURING } }
-    LazyColumn(Modifier.fillMaxSize().statusBarsPadding(), contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 14.dp, bottom = 28.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
-        item { Text(t(R.string.tab_trips), Modifier.semantics { heading() }, style = MaterialTheme.typography.headlineLarge) }
-        item {
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                BigButton(t(R.string.plan_a_trip), Modifier.weight(1f), icon = Icons.Rounded.Add) { stage.nav.open(Page.NewTrip()) }
-                if (stage.desk.cloud != null) SoftButton(t(R.string.join), Modifier.heightIn(min = 54.dp), icon = Icons.Rounded.GroupAdd) { stage.nav.open(Page.Joining()) }
-            }
-        }
-        if (stage.desk.who != null) item { LooseTrips() }
-        if (state.trips.isEmpty()) item { Empty(Icons.Rounded.Luggage, t(R.string.trips_empty_title), t(R.string.trips_empty_text), t(R.string.tab_explore)) { stage.nav.home(Tab.DISCOVER) } }
-        fun trips(title: Int, list: List<Trip>) {
-            if (list.isEmpty()) return
-            item(title) { Section(t(title)) }
-            items(list, key = { it.id }) { TripCard(it, state.links[it.id], today) }
-        }
-        trips(R.string.trips_now, groups[Phase.DURING].orEmpty().sortedBy { it.startDate })
-        trips(R.string.trips_next, groups[Phase.BEFORE].orEmpty().sortedBy { it.startDate })
-        trips(R.string.trips_past, groups[Phase.AFTER].orEmpty().sortedByDescending { it.startDate })
-        if (state.deleted.isNotEmpty()) {
-            item { Section(t(R.string.recently_deleted), action = t(if (binned) R.string.show_less else R.string.show_all)) { binned = !binned } }
-            if (binned) items(state.deleted.sortedByDescending { it.at }, key = { "bin" + it.trip.id }) { old ->
-                Line(old.trip.name, detail = t(R.string.kept_30_days), icon = Icons.Rounded.DeleteOutline, end = { TextButton({ stage.book.undelete(old.trip.id) }) { Text(t(R.string.bring_back)) } })
-            }
-        }
-    }
-}
-
-@Composable private fun TripCard(trip: Trip, link: ShareLink?, today: LocalDate) {
-    val stage = stage()
-    Box(Modifier.fillMaxWidth().heightIn(min = 196.dp).clip(MaterialTheme.shapes.large).clickable(role = Role.Button) { stage.nav.open(Page.OfTrip(trip.id)) }) {
-        Cover(trip, stage.atlas, Modifier.matchParentSize())
-        Box(Modifier.matchParentSize().background(shade))
-        Row(Modifier.padding(14.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-            Tag(countdown(trip, today), back = MaterialTheme.colorScheme.surfaceContainerLowest)
-            if (link != null && link.clashes.isNotEmpty()) Tag(many(R.plurals.clashes, link.clashes.size), icon = Icons.Rounded.ErrorOutline, back = MaterialTheme.colorScheme.tertiaryContainer, front = MaterialTheme.colorScheme.onTertiaryContainer)
-            Spacer(Modifier.weight(1f))
-            if (link != null) Faces(link.members.map { it.name })
-        }
-        Column(Modifier.align(Alignment.BottomStart).caption(72.dp).padding(start = 16.dp, end = 16.dp, bottom = 16.dp)) {
-            Text(trip.name, color = Color.White, style = MaterialTheme.typography.headlineSmall, maxLines = 2, overflow = TextOverflow.Ellipsis)
-            Text(listOfNotNull(trip.stays().mapNotNull { it.city }.distinctBy { it.name }.map { it.label() }.joinToString(" → ").ifBlank { null }, dates(trip.startDate, trip.endDate)).joinToString(" · "),
-                color = Color.White.copy(alpha = 0.94f), style = MaterialTheme.typography.labelLarge, maxLines = 2, overflow = TextOverflow.Ellipsis)
-        }
-    }
-}
-
 /** Trips saved on this phone before it had an account. They only move after the phone's own lock was opened. */
 @Composable internal fun LooseTrips() {
     val stage = stage()
