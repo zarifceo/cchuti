@@ -293,6 +293,9 @@ test("A long boat trip never runs into the dark", () => {
   assert.deepEqual([day[0][1], day[2][1]], ["08:30", "19:00"])
   assert.deepEqual(plan({}, [["p2", "09:00"], ["p1", "15:00"]])[0], ["hong", "09:00"])
   assert.deepEqual(plan({ arrive: "13:00" }, [["p2", "15:00"], ["p3", "19:00"]]), [["market", "19:00"]])
+  // A night market has nothing to see in the morning, and nothing at all on a day that ends before dark.
+  assert.deepEqual(plan({}, [["p3", "09:00"], ["p1", "10:00"]]), [["rail", "10:00"], ["market", "18:30"]])
+  assert.deepEqual(plan({ leave: "15:00" }, [["p1", "08:00"], ["p3", "09:30"]]), [["rail", "08:00"]])
 })
 
 test("What can be reckoned is told, not left to the model", async () => {

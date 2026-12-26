@@ -220,6 +220,10 @@ function byDaylight(stops, from = 0) {
   return [{ ...long, time: clock(Math.min(8 * 60 + 30, ...rest.map(stop => minutesOf(stop.time) ?? 1439))) }, ...rest]
 }
 
+const NIGHT = /\bnight ?(market|bazaar)|walking street/i
+/** A night market in the morning is an empty road. It moves to the evening, and where the day ends before that, layDay leaves it out. */
+const byNight = stops => stops.map(stop => NIGHT.test(stop.place.name) && (minutesOf(stop.time) ?? 0) < 17 * 60 ? { ...stop, time: "18:30" } : stop)
+
 /** The order of days and stops, made possible in time and space. The words are written afterwards, for the hours that stand. */
 function finishLayout(raw, c) {
   const { days, places, brief, arrive, leave, anchors, starts } = c
@@ -237,7 +241,7 @@ function finishLayout(raw, c) {
   const last = days.length - 1
   const result = spread(gathered([...byDate.values()].map(day => ({ ...day, stops: day.stops.slice(0, most) })), [...places.values()], most, anchors), c).map((day, i) => {
     const from = i === 0 && arrive !== null ? landed(c) : starts[i] ?? undefined
-    return { ...day, stops: layDay(byDaylight(day.stops, from), from, i === last && leave !== null ? leaving(c) : undefined) }
+    return { ...day, stops: layDay(byNight(byDaylight(day.stops, from)), from, i === last && leave !== null ? leaving(c) : undefined) }
   })
   if (!result.some(day => day.stops.length)) throw new Unusable()
   return { days: result, unmet: text(raw.unmet, 300), left: [...places].filter(([id]) => !result.some(day => day.stops.some(stop => stop.id === id))).map(([, place]) => place.name).slice(0, 12) }
@@ -557,7 +561,7 @@ export const actions = {
     rules: `Give the phrases a Bangladeshi traveller needs most in this country, in its most useful language or the one named.
 - 12 to 16 phrases: greeting, thanks, please, yes and no, I don't eat pork, no alcohol in the food, is this halal, where is the mosque, how much is it, too expensive, I'm allergic, where is the toilet, please take me to this address, I need help, call a doctor.
 - language: the name of the language people speak there, in which "text" is written, said in the answer's language.
-- for: what the phrase means, in the answer's language, up to six words, such as "Is this halal?". No explanation. text: the phrase in its own script. say: how it sounds, written in the letters of the answer's language.
+- for: what the phrase means, in the answer's language, up to six words, such as "Is this halal?". No explanation. text: the phrase in its own script, every word of it, "halal" too. say: how it sounds, written in the letters of the answer's language.
 - Polite and short, as people say it there, and correct in grammar. The two about pork and alcohol are requests to a cook. Where men and women speak differently, give both forms with " / ".`,
     shape: obj({ language: str, phrases: arr(obj({ for: str, text: str, say: str })) }),
     read(input) { const shown = known({ country: text(input.country, 80), language: text(input.language, 40) }); need(shown.country); return { shown } },
