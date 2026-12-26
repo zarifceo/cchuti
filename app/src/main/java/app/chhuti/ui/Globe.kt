@@ -26,12 +26,14 @@ import androidx.compose.ui.graphics.*
 import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
 import androidx.compose.ui.input.pointer.*
 import androidx.compose.ui.input.pointer.util.VelocityTracker
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.layout.onVisibilityChanged
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.animation.core.withInfiniteAnimationFrameNanos
 import androidx.compose.ui.semantics.*
 import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.IntSize
 import androidx.core.content.res.ResourcesCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
@@ -173,7 +175,9 @@ internal class GlobeState(lat: Double = 18.0, lon: Double = 88.0, zoom: Float = 
         if (state.goal === goal) state.goal = null
     }
 
+    var size by remember { mutableStateOf(IntSize.Zero) }
     val press by rememberUpdatedState<(Offset) -> Unit> { spot ->
+        painter.look(size.width.toFloat(), size.height.toFloat(), state.lat, state.lon, state.zoom)
         val pin = painter.pinAt(spot.x, spot.y)
         if (pin != null && onPin != null) onPin(pin) else if (onCountry != null) painter.countryAt(spot.x, spot.y)?.let(onCountry)
     }
@@ -196,14 +200,14 @@ internal class GlobeState(lat: Double = 18.0, lon: Double = 88.0, zoom: Float = 
     }
 
     // Two layers: while only the planes move, the ball itself is a finished picture that isn't drawn again.
-    Box(modifier.clipToBounds().onVisibilityChanged(minDurationMs = 0, minFractionVisible = 0.01f) { seen = it }
-        .globeTouch(state, scrolls, calm, painter::radius) { press(it) }
+    Box(modifier.clipToBounds().onVisibilityChanged(minDurationMs = 0, minFractionVisible = 0.01f) { seen = it }.onSizeChanged { size = it }
+        .globeTouch(state, scrolls, calm) { press(it) }
         .semantics { contentDescription = summary; role = Role.Image; customActions = actions }) {
         Canvas(Modifier.fillMaxSize().graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }) {
-            drawIntoCanvas { painter.drawBall(it.nativeCanvas, size.width, size.height, state.lat, state.lon, state.zoom, detail = !state.moving && state.goal == null) }
+            drawIntoCanvas { painter.drawBall(it.nativeCanvas, this.size.width, this.size.height, state.lat, state.lon, state.zoom, detail = !state.moving && state.goal == null) }
         }
         Canvas(Modifier.fillMaxSize()) {
-            drawIntoCanvas { painter.drawTop(it.nativeCanvas, size.width, size.height, state.lat, state.lon, state.zoom, if (calm) -1f else state.clock) }
+            drawIntoCanvas { painter.drawTop(it.nativeCanvas, this.size.width, this.size.height, state.lat, state.lon, state.zoom, if (calm) -1f else state.clock) }
         }
     }
 }
@@ -231,10 +235,11 @@ private suspend fun GlobeState.travel(goal: GlobeState.Goal) {
 }
 
 /** One finger turns, two come closer, and a throw keeps it turning for a while. */
-private fun Modifier.globeTouch(state: GlobeState, scrolls: Boolean, calm: Boolean, radius: () -> Float, tap: (Offset) -> Unit) = pointerInput(state, scrolls, calm) {
+private fun Modifier.globeTouch(state: GlobeState, scrolls: Boolean, calm: Boolean, tap: (Offset) -> Unit) = pointerInput(state, scrolls, calm) {
     coroutineScope {
         var glide: Job? = null
         val slop = viewConfiguration.touchSlop
+        fun degreesPerPixel() = 57.2958f / GlobePainter.radius(size.width.toFloat(), size.height.toFloat(), state.zoom).coerceAtLeast(1f)
         awaitEachGesture {
             val down = awaitFirstDown(requireUnconsumed = false)
             val gliding = glide?.isActive == true
@@ -259,7 +264,7 @@ private fun Modifier.globeTouch(state: GlobeState, scrolls: Boolean, calm: Boole
                     turning = true; state.moving = true; state.touched()
                 }
                 if (turning) {
-                    val degrees = 57.2958f / radius().coerceAtLeast(1f)
+                    val degrees = degreesPerPixel()
                     if (fingers > 1) {
                         state.show(state.lat, state.lon, state.zoom * event.calculateZoom()); speed.resetTracking()
                     } else event.changes.first { it.pressed }.let { speed.addPosition(it.uptimeMillis, it.position) }
@@ -272,9 +277,9 @@ private fun Modifier.globeTouch(state: GlobeState, scrolls: Boolean, calm: Boole
                 val thrown = speed.calculateVelocity()
                 if (!calm && hypot(thrown.x, thrown.y) > 120f) glide = launch {
                     state.moving = true
-                    val degrees = 57.2958f / radius().coerceAtLeast(1f)
+                    val degrees = degreesPerPixel()
                     var x = -thrown.x * degrees; var y = thrown.y * degrees; var last = 0L
-                    hypot(x, y).let { if (it > 420f) { x *= 420f / it; y *= 420f / it } }
+                    hypot(x, y).let { if (it > 260f) { x *= 260f / it; y *= 260f / it } }
                     while (hypot(x, y) > 2f) withFrameNanos { now ->
                         if (last != 0L) { val dt = ((now - last) / 1e9f).coerceAtMost(0.05f); state.turn(y * dt, x * dt); val rub = exp(-2.4f * dt); x *= rub; y *= rub * rub }
                         last = now
@@ -413,15 +418,13 @@ internal class GlobePainter(
         pinWide = FloatArray(pins.size) { textPaint.measureText(pins[it].label) }
     }
 
-    fun radius() = r
-
     /** The whole globe at once. [clock] is how many seconds the journeys have played, or -1 for a picture that stands still. */
     fun draw(canvas: android.graphics.Canvas, width: Float, height: Float, lat: Float, lon: Float, zoom: Float = 1f, clock: Float = -1f) {
         drawBall(canvas, width, height, lat, lon, zoom, detail = true); drawTop(canvas, width, height, lat, lon, zoom, clock)
     }
 
     private fun aim(width: Float, height: Float, lat: Float, lon: Float, zoom: Float): Boolean {
-        val across = min(width, height) / 2 / GLOW * zoom
+        val across = radius(width, height, zoom)
         if (across <= 0) return false
         if (across != r || width / 2 != cx || height / 2 != cy) {
             cx = width / 2; cy = height / 2; r = across
@@ -433,6 +436,10 @@ internal class GlobePainter(
         sinLat = sin(a); cosLat = cos(a); sinLon = sin(b); cosLon = cos(b)
         return true
     }
+
+    /** Turns to a view without drawing it, so that a touch is judged by what is on screen now. */
+    fun look(width: Float, height: Float, lat: Float, lon: Float, zoom: Float) { if (aim(width, height, lat, lon, zoom)) placePins() }
+    private fun placePins() { for (i in pins.indices) { turn(pinXyz, i, 1f); pinAt[i * 3] = x; pinAt[i * 3 + 1] = y; pinAt[i * 3 + 2] = z } }
 
     fun drawBall(canvas: android.graphics.Canvas, width: Float, height: Float, lat: Float, lon: Float, zoom: Float, detail: Boolean) {
         if (!aim(width, height, lat, lon, zoom)) return
@@ -604,7 +611,7 @@ internal class GlobePainter(
     }
 
     private fun pins(canvas: android.graphics.Canvas) {
-        for (i in pins.indices) { turn(pinXyz, i, 1f); pinAt[i * 3] = x; pinAt[i * 3 + 1] = y; pinAt[i * 3 + 2] = z }
+        placePins()
         for (i in pins.indices) {
             val face = faces[i]; val z = pinAt[i * 3 + 2]
             if (z < 0.03f) continue
@@ -682,6 +689,9 @@ internal class GlobePainter(
         private const val STEPS = 72
         private const val FACE = 17f
         private val NIGHT = FloatArray(9) { it * 1.75f }
+
+        /** How large the ball is drawn. */
+        fun radius(width: Float, height: Float, zoom: Float) = min(width, height) / 2 / GLOW * zoom
 
         private fun angle(latA: Double, lonA: Double, latB: Double, lonB: Double) = (Place("", "", latA, lonA).distance(Place("", "", latB, lonB)) / 6371).toFloat()
 

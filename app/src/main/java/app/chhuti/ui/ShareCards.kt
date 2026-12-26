@@ -20,6 +20,7 @@ import android.text.StaticLayout
 import android.text.TextPaint
 import android.text.TextUtils
 import android.widget.Toast
+import androidx.annotation.PluralsRes
 import androidx.annotation.StringRes
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.aspectRatio
@@ -137,7 +138,17 @@ internal class SharePainter(private val card: ShareCard, private val scheme: Col
     private val soft = scheme.onSurfaceVariant
     private val paper = scheme.surfaceContainerLowest
     private val stamp = StampArt(card.stops.firstOrNull()?.name ?: card.title, card.country, card.iso, card.start, card.end, card.themes, "${card.iso}/${card.title}/${card.start}")
-    private val dates = words.date(card.start).let { from -> if (card.start == card.end) from else if (card.start.take(4) == card.end.take(4)) Dates.show(Dates.parse(card.start), "d MMM", words.locale) + " – " + words.date(card.end) else from + " – " + words.date(card.end) }
+    private val dates = run {
+        val from = Dates.parse(card.start); val to = Dates.parse(card.end)
+        fun show(day: java.time.LocalDate, pattern: String) = Dates.show(day, pattern, words.locale)
+        when {
+            from == to -> words.date(card.start)
+            from.year == to.year && from.month == to.month -> show(from, "d") + "–" + words.date(card.end)
+            from.year == to.year -> show(from, "d MMM") + " – " + words.date(card.end)
+            else -> words.date(card.start) + " – " + words.date(card.end)
+        }
+    }
+    private fun counted(@PluralsRes name: Int, count: Int) = words.context.resources.getQuantityString(name, count) to words.num(count)
 
     fun draw(canvas: Canvas, style: ShareStyle) = when (style) { ShareStyle.PASS -> pass(canvas); ShareStyle.POSTCARD -> postcard(canvas); ShareStyle.ROUTE -> route(canvas) }
 
@@ -153,7 +164,7 @@ internal class SharePainter(private val card: ShareCard, private val scheme: Col
     }
 
     private fun layout(text: String, paint: TextPaint, room: Float, lines: Int, align: Layout.Alignment = Layout.Alignment.ALIGN_NORMAL) =
-        StaticLayout.Builder.obtain(text, 0, text.length, paint, room.toInt()).setMaxLines(lines).setEllipsize(TextUtils.TruncateAt.END).setAlignment(align).setIncludePad(false).build()
+        StaticLayout.Builder.obtain(text, 0, text.length, paint, room.toInt()).setMaxLines(lines).setEllipsize(TextUtils.TruncateAt.END).setAlignment(align).setIncludePad(false).setLineSpacing(0f, 0.76f).build()
 
     /** Wraps [text] and takes smaller letters rather than cutting it off. Returns the height used. */
     private fun Canvas.block(text: String, x: Float, top: Float, paint: TextPaint, room: Float, lines: Int, align: Layout.Alignment = Layout.Alignment.ALIGN_NORMAL, bottom: Boolean = false): Float {
@@ -216,29 +227,35 @@ internal class SharePainter(private val card: ShareCard, private val scheme: Col
         val far = from != null && to != null && from != to
         if (from != null && to != null) {
             // Codes only when both ends have one. Nobody should have to guess at an invented one.
-            val codes = from.code.isNotBlank() && to.code.isNotBlank()
+            val by = if (this@SharePainter.card.from == null) "" else to.by
+            val codes = (by == "Flight" || by.isBlank()) && far && from.code.isNotBlank() && to.code.isNotBlank()
             val half = 330f
             write(words(R.string.art_from), l + 52f, 878f, text(30f, soft, fonts.medium), half)
             if (far) write(words(R.string.art_to), r - 52f, 878f, text(30f, soft, fonts.medium), half, Paint.Align.RIGHT)
-            write(if (codes) from.code else from.name, l + 52f, 990f, text(if (codes) 122f else 74f, ink, fonts.bold), half)
-            if (far) write(if (codes) to.code else to.name, r - 52f, 990f, text(if (codes) 122f else 74f, ink, fonts.bold), half, Paint.Align.RIGHT)
-            if (codes) { write(from.name, l + 52f, 1044f, text(38f, soft, fonts.medium), half); if (far) write(to.name, r - 52f, 1044f, text(38f, soft, fonts.medium), half, Paint.Align.RIGHT) }
+            if (codes) {
+                write(from.code, l + 52f, 990f, text(122f, ink, fonts.bold), half); write(to.code, r - 52f, 990f, text(122f, ink, fonts.bold), half, Paint.Align.RIGHT)
+                write(from.name, l + 52f, 1044f, text(38f, soft, fonts.medium), half); write(to.name, r - 52f, 1044f, text(38f, soft, fonts.medium), half, Paint.Align.RIGHT)
+            } else {
+                write(from.name, l + 52f, 958f, text(72f, ink, fonts.bold), if (far) 410f else 850f)
+                if (far) write(to.name, r - 52f, 958f, text(72f, ink, fonts.bold), 410f, Paint.Align.RIGHT)
+            }
             if (far) {
-                val arc = Path().apply { moveTo(422f, 966f); quadTo(540f, 880f, 658f, 966f) }
-                drawPath(arc, line(scheme.primary, 5f).apply { pathEffect = DashPathEffect(floatArrayOf(2f, 15f), 0f) })
-                drawCircle(422f, 966f, 9f, fill(scheme.primary)); drawCircle(658f, 966f, 9f, fill(scheme.primary))
-                withTranslation(540f, 923f) { rotate(90f); scale(3.6f, 3.6f); drawPath(planeShape(), line(paper, 5f)); drawPath(planeShape(), fill(scheme.primary)) }
+                // Between the codes there is room for the way. Names need the whole width, so it runs underneath.
+                val a = if (codes) 422f else l + 64f; val b = if (codes) 658f else r - 64f; val y = if (codes) 966f else 1046f; val lift = if (codes) 86f else 40f
+                drawPath(Path().apply { moveTo(a, y); quadTo((a + b) / 2, y - lift, b, y) }, line(scheme.primary, 5f).apply { pathEffect = DashPathEffect(floatArrayOf(2f, 15f), 0f) })
+                drawCircle(a, y, 9f, fill(scheme.primary)); drawCircle(b, y, 9f, fill(scheme.primary))
+                vehicle((a + b) / 2, y - lift / 2, by, 90f)
             }
             if (stops.size > 1) write(stops.joinToString("  ›  ") { it.name }, wide / 2, 1140f, text(38f, scheme.secondary, fonts.strong), r - l - 104f, Paint.Align.CENTER)
             else if (this@SharePainter.card.note.isNotBlank()) write(this@SharePainter.card.note, wide / 2, 1140f, text(38f, scheme.secondary, fonts.medium), r - l - 104f, Paint.Align.CENTER)
         }
         drawLine(l + bite + 18f, tear, r - bite - 18f, tear, line(scheme.outlineVariant, 5f).apply { pathEffect = DashPathEffect(floatArrayOf(4f, 18f), 0f) })
 
-        fun fact(@StringRes name: Int, value: String, x: Float, y: Float, room: Float) { write(words(name), x, y, text(30f, soft, fonts.medium), room); write(value, x, y + 58f, text(50f, ink, fonts.strong), room) }
-        fact(R.string.art_when, dates, l + 52f, 1322f, 850f)
-        fact(R.string.art_days, words.num(this@SharePainter.card.days), l + 52f, 1448f, 150f)
-        fact(R.string.art_travellers, words.num(this@SharePainter.card.people), l + 212f, 1448f, 220f)
-        if (this@SharePainter.card.places > 0) fact(R.string.art_stops, words.num(this@SharePainter.card.places), l + 430f, 1448f, 150f)
+        fun fact(said: Pair<String, String>, x: Float, y: Float, room: Float) { val (name, value) = said; write(name, x, y, text(30f, soft, fonts.medium), room); write(value, x, y + 58f, text(50f, ink, fonts.strong), room) }
+        fact(words(R.string.art_when) to dates, l + 52f, 1322f, 850f)
+        fact(counted(R.plurals.art_days, this@SharePainter.card.days), l + 52f, 1448f, 150f)
+        fact(counted(R.plurals.art_travellers, this@SharePainter.card.people), l + 212f, 1448f, 220f)
+        if (this@SharePainter.card.places > 0) fact(counted(R.plurals.art_stops, this@SharePainter.card.places), l + 430f, 1448f, 150f)
         // Stripes for the look of it. They hold nothing to scan.
         val random = Random(stamp.id.hashCode()); var x = l + 52f
         while (x < 610f) { val bar = 3f + random.nextInt(4) * 3f; drawRect(x, 1556f, x + bar, 1632f, fill(ink.copy(alpha = 0.85f))); x += bar + 4f + random.nextInt(3) * 4f }
@@ -269,15 +286,17 @@ internal class SharePainter(private val card: ShareCard, private val scheme: Col
             withSave { clipRect(picture); drawView(this, picture, motifOf(card.themes, card.iso), scheme, Random(card.title.hashCode() + 9)) }
             write("ছুটি", s.left + 24f, s.bottom - 26f, text(30f, red, fonts.bold), 90f); write(card.iso, s.right - 24f, s.bottom - 26f, text(30f, Color(0xFF33504C), fonts.bold), 80f, Paint.Align.RIGHT)
         }
-        stamped(560f, 100f, 290f, -14f, Color(0xFFFFFFFF), StampShape.ROUND)
+        stamped(520f, 84f, 300f, -14f, Color(0xD9142B2A), StampShape.ROUND)
 
         val name = card.stops.firstOrNull()?.name ?: card.title
-        write(words(R.string.art_greetings), wide / 2, 1330f, text(56f, scheme.primary, fonts.medium), 900f, Paint.Align.CENTER)
+        // In Bengali the greeting follows the name.
+        write(words(R.string.art_greetings), wide / 2, if (words.bengali) 1518f else 1318f, text(56f, scheme.primary, fonts.medium), 900f, Paint.Align.CENTER)
         val big = text(188f, ink, fonts.bold); val shown = if (words.bengali) name else name.uppercase()
-        write(shown, wide / 2, 1505f, big, 920f, Paint.Align.CENTER)
+        if (words.bengali) big.textSize = 150f
+        write(shown, wide / 2, if (words.bengali) 1420f else 1490f, big, 920f, Paint.Align.CENTER)
         val sub = listOf(card.title.takeIf { it != name }, dates).filterNotNull().joinToString("  ·  ")
         write(sub, wide / 2, 1596f, text(44f, soft, fonts.medium), 920f, Paint.Align.CENTER)
-        if (card.note.isNotBlank()) block(card.note, 120f, 1634f, text(44f, scheme.secondary, fonts.medium), wide - 240f, 2, Layout.Alignment.ALIGN_CENTER)
+        if (card.note.isNotBlank()) block(card.note, 120f, 1642f, text(44f, scheme.secondary, fonts.medium), wide - 240f, 2, Layout.Alignment.ALIGN_CENTER)
         val mark = text(32f, soft, fonts.medium); write(words(R.string.art_made), wide / 2, 1832f, mark, 700f, Paint.Align.CENTER)
     }
 
@@ -310,11 +329,22 @@ internal class SharePainter(private val card: ShareCard, private val scheme: Col
             dot(x + 33f, y + 33f, 22f, i); chip.textAlign = Paint.Align.LEFT; drawText(name, x + 64f, y + 46f, chip)
             x += room
         }
-        val facts = listOfNotNull(R.string.art_days to words.num(card.days), R.string.art_cities to words.num(card.stops.size), if (card.places > 0) R.string.art_stops to words.num(card.places) else null, R.string.art_distance to words(R.string.art_km, words.num(card.km)))
+        val facts = listOfNotNull(counted(R.plurals.art_days, card.days), counted(R.plurals.art_cities, card.stops.size), if (card.places > 0) counted(R.plurals.art_stops, card.places) else null, words(R.string.art_distance) to words(R.string.art_km, words.num("%,d".format(java.util.Locale.ROOT, card.km))))
         val slot = (wide - 140f) / (facts.size + 0.6f)
         drawLine(70f, 1700f, wide - 70f, 1700f, line(scheme.outlineVariant, 3f))
-        facts.forEachIndexed { i, (name, value) -> write(value, 70f + slot * i, 1776f, text(56f, scheme.primary, fonts.bold), slot * (if (i == facts.lastIndex) 1.6f else 0.92f)); write(words(name), 70f + slot * i, 1818f, text(30f, soft, fonts.medium), slot * 0.92f) }
+        facts.forEachIndexed { i, (name, value) -> write(value, 70f + slot * i, 1776f, text(56f, scheme.primary, fonts.bold), slot * (if (i == facts.lastIndex) 1.6f else 0.92f)); write(name, 70f + slot * i, 1818f, text(30f, soft, fonts.medium), slot * 0.92f) }
         write(words(R.string.art_map_note), 70f, 1876f, text(26f, soft), wide - 140f)
+    }
+
+    /** What one travels with: a plane turned to [heading], a boat, or something with windows. Nothing when the plan doesn't say. */
+    private fun Canvas.vehicle(x: Float, y: Float, by: String, heading: Float) = withTranslation(x, y) {
+        val body = fill(scheme.primary); val edge = line(paper, 20f)
+        when (by) {
+            "Flight" -> { rotate(heading); scale(3.7f, 3.7f); edge.strokeWidth = 5.5f; drawPath(planeShape(), edge); drawPath(planeShape(), body) }
+            "Ferry" -> { val hull = Path().apply { moveTo(-36f, 4f); lineTo(36f, 4f); lineTo(24f, 26f); lineTo(-24f, 26f); close(); addRect(-18f, -10f, 16f, 4f, Path.Direction.CW); addRect(-4f, -26f, 8f, -10f, Path.Direction.CW) }; drawPath(hull, edge); drawPath(hull, body) }
+            "Bus", "Train", "Car" -> { val box = RectF(-40f, -24f, 40f, 18f); drawRoundRect(box, 10f, 10f, edge); drawRoundRect(box, 10f, 10f, body); for (i in 0..2) drawRoundRect(-32f + i * 23, -15f, -14f + i * 23, 0f, 3f, 3f, fill(paper)); for (wheel in listOf(-21f, 21f)) { drawCircle(wheel, 19f, 11f, fill(paper)); drawCircle(wheel, 19f, 7.5f, body) } }
+            else -> Unit
+        }
     }
 
     private fun Canvas.dot(x: Float, y: Float, r: Float, i: Int) {
@@ -353,6 +383,13 @@ internal class SharePainter(private val card: ShareCard, private val scheme: Col
         }
 
         val xs = FloatArray(all.size) { px(lon[it]) }; val ys = FloatArray(all.size) { py(lat[it]) }
+        // Cities close together on a large map are moved apart just far enough for their numbers to be read.
+        repeat(24) { for (i in all.indices) for (k in i + 1 until all.size) {
+            val dx = xs[k] - xs[i]; val dy = ys[k] - ys[i]; val apart = hypot(dx, dy)
+            if (apart < 0.5f || apart >= 64f) continue
+            val push = (64f - apart) / 2 / apart
+            xs[k] += dx * push; ys[k] += dy * push; xs[i] -= dx * push; ys[i] -= dy * push
+        } }
         for (i in 1 until all.size) {
             val ax = xs[i - 1]; val ay = ys[i - 1]; val bx = xs[i]; val by = ys[i]; val length = hypot(bx - ax, by - ay)
             val flight = all[i].by == "Flight" || all[i].by.isBlank() && i == 1 && card.from != null
@@ -362,8 +399,7 @@ internal class SharePainter(private val card: ShareCard, private val scheme: Col
             drawPath(way, line(paper, 15f))
             // Where the plan doesn't say how, the line is dotted.
             drawPath(way, line(scheme.primary, 8f).apply { if (all[i].by.isBlank()) pathEffect = DashPathEffect(floatArrayOf(1f, 19f), 0f) })
-            if (all[i].by == "Flight" && length > 170f) { val at = FloatArray(2); val to = FloatArray(2); PathMeasure(way, false).run { getPosTan(this.length / 2, at, to) }
-                withTranslation(at[0], at[1]) { rotate(Math.toDegrees(atan2(to[1], to[0]).toDouble()).toFloat() + 90f); scale(3.7f, 3.7f); drawPath(planeShape(), line(paper, 5.5f)); drawPath(planeShape(), fill(scheme.primary)) } }
+            if (length > 190f) { val at = FloatArray(2); val to = FloatArray(2); PathMeasure(way, false).run { getPosTan(this.length / 2, at, to) }; vehicle(at[0], at[1], all[i].by, Math.toDegrees(atan2(to[1], to[0]).toDouble()).toFloat() + 90f) }
         }
         val taken = ArrayList<RectF>(); for (i in all.indices) taken += RectF(xs[i] - 30f, ys[i] - 30f, xs[i] + 30f, ys[i] + 30f)
         for (i in all.indices.reversed()) { drawCircle(xs[i], ys[i], 34f, fill(paper)); dot(xs[i], ys[i], 27f, i) }
@@ -372,7 +408,8 @@ internal class SharePainter(private val card: ShareCard, private val scheme: Col
         for (i in all.indices) {
             val long = name.measureText(all[i].name)
             // Right, left, below or above the point, wherever it is free. The list underneath has the ones that don't fit.
-            val spot = listOf(xs[i] + 46f to ys[i] + 15f, xs[i] - 46f - long to ys[i] + 15f, xs[i] - long / 2 to ys[i] + 80f, xs[i] - long / 2 to ys[i] - 48f)
+            val middle = (xs[i] - long / 2).coerceIn(24f, max(24f, wide - 24f - long))
+            val spot = listOf(xs[i] + 46f to ys[i] + 15f, xs[i] - 46f - long to ys[i] + 15f, middle to ys[i] + 80f, middle to ys[i] - 48f, middle to ys[i] - 92f, middle to ys[i] + 124f)
                 .firstOrNull { (x, y) -> x > 20f && x + long < wide - 20f && RectF(x, y - 40f, x + long, y + 12f).let { box -> taken.none { RectF.intersects(it, box) } } } ?: continue
             taken += RectF(spot.first, spot.second - 40f, spot.first + long, spot.second + 12f)
             drawText(all[i].name, spot.first, spot.second, edge); drawText(all[i].name, spot.first, spot.second, name)

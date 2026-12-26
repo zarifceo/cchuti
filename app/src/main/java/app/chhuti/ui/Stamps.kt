@@ -148,7 +148,8 @@ internal class ArtFonts(context: android.content.Context) {
     val bold: Typeface? = ResourcesCompat.getFont(context, R.font.anek_bangla_bold)
 }
 
-private fun shownIn(text: String) = if (text.any { it in 'ঀ'..'৿' }) text else text.uppercase()
+private fun isBengali(text: String) = text.any { it in 'ঀ'..'৿' }
+private fun shownIn(text: String) = if (isBengali(text)) text else text.uppercase()
 
 /** Draws a stamp into a square [side] wide. The canvas needs a layer of its own, because worn spots are cut out of the ink. */
 internal fun drawStamp(canvas: Canvas, side: Float, art: StampArt, shape: StampShape, ink: Int, fonts: ArtFonts, words: Words) {
@@ -235,7 +236,8 @@ private class StampPen(val canvas: Canvas, val ink: Int, val fonts: ArtFonts) {
 
     fun write(text: String, x: Float, base: Float, size: Float, room: Float, font: Typeface?, hollow: Boolean = false) {
         val paint = Paint(fill).apply { typeface = font; textAlign = Paint.Align.CENTER; if (hollow) xfermode = cut }
-        canvas.drawText(paint.fitted(text, size, room), x, base, paint)
+        // Bengali letters reach further up and down at the same size.
+        canvas.drawText(paint.fitted(text, if (isBengali(text)) size * 0.88f else size, room), x, base, paint)
     }
 
     /**
@@ -245,15 +247,15 @@ private class StampPen(val canvas: Canvas, val ink: Int, val fonts: ArtFonts) {
     fun around(text: String, x: Float, y: Float, radius: Float, size: Float, sweep: Float, top: Boolean) {
         if (text.isBlank()) return
         val paint = Paint(fill).apply { typeface = fonts.bold; textAlign = Paint.Align.CENTER }
-        val bengali = text.any { it in 'ঀ'..'৿' }
+        val bengali = isBengali(text)
         val space = if (bengali) 0f else size * 0.12f
         val room = radius * sweep / 57.2958f
-        val shown = paint.fitted(text, size, room - space * text.length)
+        val shown = paint.fitted(text, if (bengali) size * 0.84f else size, room - space * text.length)
         val parts = clusters(shown)
         val wide = parts.map { paint.measureText(it) + space }
         val reach = if (top) radius else radius + paint.textSize * 0.72f
         // Bengali letters hang from a line, and it is there that they have to touch.
-        val along = if (!bengali) reach else if (top) reach + paint.textSize * 0.55f else reach - paint.textSize * 0.55f
+        val along = if (!bengali) reach else if (top) reach + paint.textSize * 0.42f else reach - paint.textSize * 0.42f
         var at = -wide.sum() / 2
         parts.forEachIndexed { i, part ->
             val angle = (at + wide[i] / 2) / along * 57.2958f; at += wide[i]
@@ -277,7 +279,9 @@ internal fun Paint.fitted(text: String, size: Float, room: Float, least: Float =
     val wide = measureText(text)
     if (wide <= room) return text
     textSize = size * max(least, room / wide)
-    if (measureText(text) <= room * 1.005f) return text
+    // Letters don't shrink quite evenly, so the first guess can be a hair too wide.
+    while (measureText(text) > room && textSize > size * least) textSize *= 0.97f
+    if (measureText(text) <= room) return text
     val parts = clusters(text).toMutableList()
     while (parts.size > 1 && measureText(parts.joinToString("").trimEnd() + "…") > room) parts.removeAt(parts.lastIndex)
     return parts.joinToString("").trimEnd() + "…"
